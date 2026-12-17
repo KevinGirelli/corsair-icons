@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to the same PR makes the previous run pointless.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Icons, types and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Icon rules
+        if: github.event_name == 'push'
+        run: pnpm icons:check
+
+      # Also that the PR does not remove a name people already use.
+      - name: Icon rules, against the target branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          pnpm icons:check --base FETCH_HEAD
+        env:
+          BASE: ${{ github.base_ref }}
+
+      - name: Generated files
+        run: pnpm icons:build --check
+
+      - name: Formatting
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Types
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Bundle size
+        run: pnpm size
+
+      - name: Registry
+        run: pnpm registry:validate && pnpm registry:build
+
+  native:
+    name: React Native
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Expo SDK 57 and Jest, from registry/native/package-lock.json.
+      - name: Install the React Native harness
+        run: pnpm native:install
+
+      - name: Types
+        run: pnpm native:typecheck
+
+      - name: Unit tests
+        run: pnpm native:test
+
+      - name: Registry
+        run: pnpm registry:native:validate && pnpm registry:native:build
