@@ -1,0 +1,23 @@
+{
+  "name": "fixture-tailwind-v3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:css": "tailwindcss --input ./src/styles.css --output ./dist/styles.css",
+    "render": "vite build --ssr src/render.tsx --logLevel warn && node dist/render.js",
+    "verify": "npm run typecheck && npm run build:css && npm run render"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.33",
+    "@types/react-dom": "18.3.7",
+    "tailwindcss": "3.4.19",
+    "typescript": "7.0.2",
+    "vite": "8.3.3"
+  }
+}

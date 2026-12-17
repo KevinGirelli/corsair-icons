@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Corsair Icons fixture (SDK 57)",
+    "slug": "corsair-icons-fixture-sdk57",
+    "version": "1.0.0",
+    "platforms": ["ios", "android", "web"],
+    "android": {
+      "package": "dev.corsair.icons.fixture.sdk57"
+    },
+    "ios": {
+      "bundleIdentifier": "dev.corsair.icons.fixture.sdk57"
+    }
+  }
+}
