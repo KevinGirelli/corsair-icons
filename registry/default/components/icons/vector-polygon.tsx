@@ -1,0 +1,18 @@
+// Generated from icons/regular/vector-polygon.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const VectorPolygon = /* @__PURE__ */ createIcon("vector-polygon", {
+  regular: (
+    <>
+      <path d="m12.828 4.813 5.344 2.375" />
+      <path d="m15.769 18.153 3.461-8.306" />
+      <path d="m5.687 14.074 7.625 4.852" />
+      <path d="M9.772 5.579 5.228 11.42" />
+      <circle cx="11" cy="4" r="2" />
+      <circle cx="15" cy="20" r="2" />
+      <circle cx="20" cy="8" r="2" />
+      <circle cx="4" cy="13" r="2" />
+    </>
+  ),
+});
+export { VectorPolygon as VectorPolygonIcon };

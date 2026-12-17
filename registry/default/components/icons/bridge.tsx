@@ -1,0 +1,16 @@
+// Generated from icons/regular/bridge.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const Bridge = /* @__PURE__ */ createIcon("bridge", {
+  regular: (
+    <>
+      <path d="M10 9.728V16" />
+      <path d="M14 9.728V16" />
+      <path d="M18 20V4" />
+      <path d="m22 11-4-4A7.5 7.5 0 0 1 6 7l-4 4" />
+      <path d="M22 16H2" />
+      <path d="M6 20V4" />
+    </>
+  ),
+});
+export { Bridge as BridgeIcon };

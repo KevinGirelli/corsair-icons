@@ -1,0 +1,13 @@
+// Generated from icons/regular/receipt-turkish-lira.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const ReceiptTurkishLira = /* @__PURE__ */ createIcon("receipt-turkish-lira", {
+  regular: (
+    <>
+      <path d="M10 7v10a5 5 0 0 0 5-5" />
+      <path d="m14 8-6 3" />
+      <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+    </>
+  ),
+});
+export { ReceiptTurkishLira as ReceiptTurkishLiraIcon };

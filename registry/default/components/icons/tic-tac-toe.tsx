@@ -1,0 +1,18 @@
+// Generated from icons/regular/tic-tac-toe.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const TicTacToe = /* @__PURE__ */ createIcon("tic-tac-toe", {
+  regular: (
+    <>
+      <path d="M12 2v20" />
+      <path d="m21 16-5 5" />
+      <path d="m21 21-5-5" />
+      <path d="M22 12H2" />
+      <path d="M8 3 3 8" />
+      <path d="M8 8 3 3" />
+      <circle cx="18.5" cy="5.5" r="2.5" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+    </>
+  ),
+});
+export { TicTacToe as TicTacToeIcon };

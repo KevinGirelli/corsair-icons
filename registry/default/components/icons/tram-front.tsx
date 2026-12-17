@@ -1,0 +1,17 @@
+// Generated from icons/regular/tram-front.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const TramFront = /* @__PURE__ */ createIcon("tram-front", {
+  regular: (
+    <>
+      <rect x="4" y="3" width="16" height="16" rx="2" />
+      <path d="M4 11h16" />
+      <path d="M12 3v8" />
+      <path d="m8 19-2 3" />
+      <path d="m18 22-2-3" />
+      <path d="M8 15h.01" />
+      <path d="M16 15h.01" />
+    </>
+  ),
+});
+export { TramFront as TramFrontIcon };

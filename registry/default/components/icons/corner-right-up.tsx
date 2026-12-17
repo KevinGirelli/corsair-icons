@@ -1,0 +1,12 @@
+// Generated from icons/regular/corner-right-up.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const CornerRightUp = /* @__PURE__ */ createIcon("corner-right-up", {
+  regular: (
+    <>
+      <path d="m10 9 5-5 5 5" />
+      <path d="M4 20h7a4 4 0 0 0 4-4V4" />
+    </>
+  ),
+});
+export { CornerRightUp as CornerRightUpIcon };

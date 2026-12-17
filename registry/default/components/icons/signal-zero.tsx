@@ -1,0 +1,7 @@
+// Generated from icons/regular/signal-zero.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const SignalZero = /* @__PURE__ */ createIcon("signal-zero", {
+  regular: <path d="M2 20h.01" />,
+});
+export { SignalZero as SignalZeroIcon };

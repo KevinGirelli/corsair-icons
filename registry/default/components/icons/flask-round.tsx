@@ -1,0 +1,13 @@
+// Generated from icons/regular/flask-round.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const FlaskRound = /* @__PURE__ */ createIcon("flask-round", {
+  regular: (
+    <>
+      <path d="M10 2v6.292a7 7 0 1 0 4 0V2" />
+      <path d="M5 15h14" />
+      <path d="M8.5 2h7" />
+    </>
+  ),
+});
+export { FlaskRound as FlaskRoundIcon };

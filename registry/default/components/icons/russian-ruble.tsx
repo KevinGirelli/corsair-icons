@@ -1,0 +1,12 @@
+// Generated from icons/regular/russian-ruble.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const RussianRuble = /* @__PURE__ */ createIcon("russian-ruble", {
+  regular: (
+    <>
+      <path d="M6 11h8a4 4 0 0 0 0-8H9v18" />
+      <path d="M6 15h8" />
+    </>
+  ),
+});
+export { RussianRuble as RussianRubleIcon };

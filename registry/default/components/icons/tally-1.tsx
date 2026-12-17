@@ -1,0 +1,7 @@
+// Generated from icons/regular/tally-1.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const Tally1 = /* @__PURE__ */ createIcon("tally-1", {
+  regular: <path d="M4 4v16" />,
+});
+export { Tally1 as Tally1Icon };

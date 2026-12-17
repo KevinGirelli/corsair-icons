@@ -1,0 +1,92 @@
+/**
+ * Measures what the icons add to an app, minified and gzipped, without React,
+ * and fails above the budget. It also shows that a bundler drops the icons an
+ * app does not use: one icon imported from a file with all of them has to cost
+ * the same as one imported directly.
+ *
+ *   pnpm size
+ */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { gzipSync } from "node:zlib";
+
+import { build, type Rollup } from "vite";
+
+import { readManifest } from "./lib/manifest.ts";
+
+const root = process.cwd();
+const FOLDER = path.join(root, "registry/default/components/icons");
+
+/** The icons that corsair-ui uses: a realistic set for one app. */
+const CORSAIR_UI =
+  "arrow-down arrow-right arrow-up badge-check calendar chart-column check chevron-down chevron-left chevron-right chevron-up chevrons-up-down circle circle-alert circle-check clock command copy download ellipsis eye eye-off file folder gauge grip-vertical heart house inbox layers life-buoy link loader-circle mail menu minus panel-left pause play plus puzzle search settings share shield-check sparkles star trending-down trending-up upload users x zap".split(
+    " "
+  );
+
+const manifest = readManifest(root);
+const components = new Map(manifest.icons.map((icon) => [icon.name, icon.component]));
+
+const exportLine = (name: string) => {
+  const component = components.get(name);
+  if (!component) throw new Error(`"${name}" is not in the manifest`);
+  return `export { ${component} } from "${FOLDER}/${name}.tsx";`;
+};
+
+const ENTRY = "virtual:entry";
+
+/** Bundles a module with this text the way an app would. Returns its gzip size in bytes. */
+async function bundle(entry: string, modules: Record<string, string> = {}): Promise<number> {
+  const virtual: Record<string, string> = { ...modules, [ENTRY]: entry };
+  const output = (await build({
+    root,
+    configFile: false,
+    logLevel: "silent",
+    mode: "production",
+    resolve: { alias: { "@": root } },
+    define: { "process.env.NODE_ENV": '"production"' },
+    plugins: [
+      {
+        name: "virtual",
+        resolveId: (id) => (id in virtual ? `\0${id}` : undefined),
+        load: (id) => virtual[id.slice(1)],
+      },
+    ],
+    build: {
+      write: false,
+      minify: true,
+      modulePreload: false,
+      // Not the library mode: it keeps the whitespace.
+      rollupOptions: { input: ENTRY, external: [/^react/], preserveEntrySignatures: "strict" },
+    },
+  })) as Rollup.RollupOutput;
+  const { code } = output.output[0];
+  if (!code) throw new Error("the bundle is empty");
+  return gzipSync(code).length;
+}
+
+const everything = { "virtual:all": [...components.keys()].map(exportLine).join("\n") };
+const base = await bundle(`export { createIcon } from "${FOLDER}/icon.tsx";`);
+const one = await bundle(exportLine("bell"));
+const shaken = await bundle('export { Bell } from "virtual:all";', everything);
+const set = await bundle(CORSAIR_UI.map(exportLine).join("\n"));
+const all = await bundle('export * from "virtual:all";', everything);
+const registry = gzipSync(readFileSync(path.join(root, "registry.json"))).length;
+
+const rows: [label: string, bytes: number, limit?: number][] = [
+  ["icon.tsx, shared by every icon", base, 700],
+  ["one icon", one],
+  ["one icon out of a file with all", shaken, one],
+  [`the ${CORSAIR_UI.length} icons of corsair-ui`, set, 5_000],
+  [`all ${components.size} icons`, all],
+  ["registry.json", registry],
+];
+
+let failed = false;
+for (const [label, bytes, limit] of rows) {
+  const over = limit !== undefined && bytes > limit;
+  failed ||= over;
+  const size = `${(bytes / 1000).toFixed(2)} KB`.padStart(10);
+  const note = limit === undefined ? "" : `  limit ${(limit / 1000).toFixed(2)} KB`;
+  console.log(`${over ? "✗" : " "} ${label.padEnd(34)}${size}${note}`);
+}
+if (failed) process.exitCode = 1;

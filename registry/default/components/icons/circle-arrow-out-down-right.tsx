@@ -1,0 +1,13 @@
+// Generated from icons/regular/circle-arrow-out-down-right.svg. Edit the SVG instead.
+import { createIcon } from "@/registry/default/components/icons/icon";
+
+export const CircleArrowOutDownRight = /* @__PURE__ */ createIcon("circle-arrow-out-down-right", {
+  regular: (
+    <>
+      <path d="M12 22a10 10 0 1 1 10-10" />
+      <path d="M22 22 12 12" />
+      <path d="M22 16v6h-6" />
+    </>
+  ),
+});
+export { CircleArrowOutDownRight as CircleArrowOutDownRightIcon };
