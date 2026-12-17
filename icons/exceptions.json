@@ -1,0 +1,187 @@
+[
+  {
+    "icon": "arrow-down-left",
+    "rule": "G10",
+    "reason": "Same arrow as the straight ones, turned 45 degrees."
+  },
+  {
+    "icon": "arrow-down-right",
+    "rule": "G10",
+    "reason": "Same arrow as the straight ones, turned 45 degrees."
+  },
+  {
+    "icon": "arrow-up-left",
+    "rule": "G10",
+    "reason": "Same arrow as the straight ones, turned 45 degrees."
+  },
+  {
+    "icon": "arrow-up-right",
+    "rule": "G10",
+    "reason": "Same arrow as the straight ones, turned 45 degrees."
+  },
+  {
+    "icon": "brain-circuit",
+    "rule": "G9",
+    "reason": "One element per track of the circuit."
+  },
+  {
+    "icon": "brain-cog",
+    "rule": "G9",
+    "reason": "One element per tooth of the gear."
+  },
+  {
+    "icon": "calendar-cog",
+    "rule": "G9",
+    "reason": "One element per tooth of the gear."
+  },
+  {
+    "icon": "candy-cane",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "cog",
+    "rule": "G9",
+    "reason": "One element per tooth of the gear."
+  },
+  {
+    "icon": "cpu",
+    "rule": "G9",
+    "reason": "One element per pin of the chip."
+  },
+  {
+    "icon": "dot",
+    "rule": "G10",
+    "reason": "It is a dot: the size is the meaning."
+  },
+  {
+    "icon": "dumbbell",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "germ-off",
+    "rule": "G9",
+    "reason": "One element per spike."
+  },
+  {
+    "icon": "ham",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.31 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "hand",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.11 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "hand-metal",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.11 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "hourglass-cog",
+    "rule": "G9",
+    "reason": "One element per tooth of the gear."
+  },
+  {
+    "icon": "notepad-text-dashed",
+    "rule": "G9",
+    "reason": "One element per dash."
+  },
+  {
+    "icon": "pointer",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.11 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "pointer-off",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.13 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "popsicle",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "power-off",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.05 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "radio-tower",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.10 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "signal-low",
+    "rule": "G10",
+    "reason": "Lines up with the other signal icons, which have more bars."
+  },
+  {
+    "icon": "signal-medium",
+    "rule": "G10",
+    "reason": "Lines up with the other signal icons, which have more bars."
+  },
+  {
+    "icon": "signal-zero",
+    "rule": "G10",
+    "reason": "Lines up with the other signal icons, which have more bars."
+  },
+  {
+    "icon": "square-dashed-kanban",
+    "rule": "G9",
+    "reason": "One element per dash."
+  },
+  {
+    "icon": "square-dashed-plus",
+    "rule": "G9",
+    "reason": "One element per dash."
+  },
+  {
+    "icon": "square-dashed-text",
+    "rule": "G9",
+    "reason": "One element per dash."
+  },
+  {
+    "icon": "square-dashed-top-solid",
+    "rule": "N5",
+    "reason": "\"solid\" is the top line of the drawing, not a style."
+  },
+  {
+    "icon": "square-dashed-x",
+    "rule": "G9",
+    "reason": "One element per dash."
+  },
+  {
+    "icon": "user-star",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.06 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "virus",
+    "rule": "G9",
+    "reason": "One element per spike."
+  },
+  {
+    "icon": "virus-off",
+    "rule": "G9",
+    "reason": "One element per spike."
+  },
+  {
+    "icon": "wifi-low",
+    "rule": "G10",
+    "reason": "Lines up with the other Wi-Fi icons, which have more waves."
+  },
+  {
+    "icon": "wifi-sync",
+    "rule": "G2",
+    "reason": "Imported drawing: a curve goes 0.11 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "wifi-zero",
+    "rule": "G10",
+    "reason": "Lines up with the other Wi-Fi icons, which have more waves."
+  }
+]
