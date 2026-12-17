@@ -108,6 +108,15 @@ Review every suggested category, and add the license text that the drawings need
 - Keep one icon, or one fix, per PR when you can.
 - Fill in the PR template, including how you checked the result.
 
+## Update dependencies
+
+Versions move by hand, in PRs of their own; no bot opens them. `pnpm outdated` lists what is behind at the root.
+
+- Minor and patch versions go together in one PR; a major goes alone, so CI shows what it breaks. `@types/node` follows the Node.js line in `.nvmrc`.
+- GitHub Actions stay pinned to a commit, with the version in a comment.
+- Each project in `tests/fixtures` pins the versions it proves the icons work with: move them when the supported versions change.
+- The React Native packages have to match one Expo SDK, so they move together with it (`npx expo install --fix`).
+
 ## Licensing
 
 Everything here is MIT. Only submit artwork that is yours, or that comes from a source whose license allows relicensing under MIT with attribution kept.
