@@ -4,7 +4,7 @@ Thanks for helping out. By taking part you agree to the [code of conduct](./CODE
 
 ## Setup
 
-- Node.js 22 (see `.nvmrc`)
+- Node.js 22.18 or newer (CI runs on the version in `.nvmrc`, on 22.18 and on the newest LTS)
 - pnpm 9
 
 ```bash
@@ -107,6 +107,7 @@ Review every suggested category, and add the license text that the drawings need
 - PRs are squash-merged: the PR title becomes the commit on `main`, so write it as the commit message.
 - Keep one icon, or one fix, per PR when you can.
 - Fill in the PR template, including how you checked the result.
+- `pnpm size` fails above a budget. Raise one only in the PR that needs it, and say why there.
 
 ## Update dependencies
 

@@ -2,7 +2,8 @@
  * Measures what the icons add to an app, minified and gzipped, without React,
  * and fails above the budget. It also shows that a bundler drops the icons an
  * app does not use: one icon imported from a file with all of them has to cost
- * the same as one imported directly.
+ * the same as one imported directly. registry.json has a budget too: the shadcn
+ * CLI downloads it to list and search the icons.
  *
  *   pnpm size
  */
@@ -77,8 +78,9 @@ const rows: [label: string, bytes: number, limit?: number][] = [
   ["one icon", one],
   ["one icon out of a file with all", shaken, one],
   [`the ${CORSAIR_UI.length} icons of corsair-ui`, set, 5_000],
-  [`all ${components.size} icons`, all],
-  ["registry.json", registry],
+  // About 15% above today: room for new icons, not for a style or a new field.
+  [`all ${components.size} icons`, all, 120_000],
+  ["registry.json", registry, 112_000],
 ];
 
 let failed = false;
