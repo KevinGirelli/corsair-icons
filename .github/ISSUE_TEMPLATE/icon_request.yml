@@ -1,0 +1,26 @@
+name: Icon request
+description: Suggest a new icon for the set.
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: Icons get in when they are needed across projects and fit the set, so the real use case matters more than the idea.
+  - type: input
+    id: icon
+    attributes:
+      label: What should it show?
+      placeholder: Compass rose, anchor, shopping bag...
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Where did you need it?
+      description: The screen or component, and what you used instead.
+    validations:
+      required: true
+  - type: textarea
+    id: prior-art
+    attributes:
+      label: Prior art
+      description: Icons from other sets that show the idea. Mention their license, but do not copy artwork you cannot relicense.

@@ -1,0 +1,28 @@
+name: Bug report
+description: An icon looks wrong, is misaligned, or fails to install or render in your project.
+labels: [bug]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: Icon
+      description: Icon name, e.g. arrow-right.
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Platform and framework
+      placeholder: Next.js 16 + React 19, Expo SDK 57
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected and what you got. A screenshot and the size you render it at help a lot.
+    validations:
+      required: true
+  - type: input
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Link to a repository or sandbox, if you have one.
