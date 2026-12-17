@@ -13,6 +13,7 @@
     "icons:import": "node scripts/import-icons.ts",
     "icons:build": "node scripts/build-icons.ts",
     "icons:check": "node scripts/check-icons.ts",
+    "icons:sheet": "node scripts/icon-sheet.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
