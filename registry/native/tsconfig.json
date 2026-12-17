@@ -1,0 +1,18 @@
+{
+  // Type checks the React Native icons against Expo SDK 57. No DOM library on
+  // purpose: using `document` fails here instead of on someone's phone.
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": ["jest"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@/registry/native/*": ["./*"]
+    }
+  },
+  "include": ["components", "tests"],
+  // The react-native-web tests drive a DOM; tsconfig.web.json checks them.
+  "exclude": ["node_modules", "**/*.web.test.tsx"]
+}

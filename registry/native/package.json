@@ -1,0 +1,35 @@
+{
+  "name": "corsair-icons-native-dev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development harness for the React Native icons: unit tests and type checks against Expo SDK 57. Nothing here is published to npm.",
+  "license": "MIT",
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.web.json"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "57.0.16",
+    "expo": "57.0.26",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
+    "react-native-web": "0.21.3"
+  },
+  "devDependencies": {
+    "@react-native/jest-preset": "0.86.3",
+    "@testing-library/react-native": "14.0.1",
+    "@types/jest": "29.5.14",
+    "@types/react": "19.2.18",
+    "jest": "29.7.0",
+    "jest-expo": "57.0.5",
+    "test-renderer": "1.3.0",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "xcode": {
+      "uuid": "11.1.1"
+    }
+  }
+}

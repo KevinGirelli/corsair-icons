@@ -1,0 +1,10 @@
+{
+  // The tests that render with react-native-web in jsdom: the same settings
+  // plus the DOM library, which the icons themselves must not use.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"]
+  },
+  "include": ["tests/*.web.test.tsx"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,14 @@
+// Generated from icons/regular/folder-check.svg. Edit the SVG instead.
+import { Path } from "react-native-svg";
+
+import { createIcon } from "@/registry/native/components/icons/icon";
+
+export const FolderCheck = /* @__PURE__ */ createIcon("folder-check", {
+  regular: (
+    <>
+      <Path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      <Path d="m9 13 2 2 4-4" />
+    </>
+  ),
+});
+export { FolderCheck as FolderCheckIcon };

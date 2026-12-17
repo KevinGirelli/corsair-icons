@@ -1,0 +1,15 @@
+// Generated from icons/regular/map-pin-plus-inside.svg. Edit the SVG instead.
+import { Path } from "react-native-svg";
+
+import { createIcon } from "@/registry/native/components/icons/icon";
+
+export const MapPinPlusInside = /* @__PURE__ */ createIcon("map-pin-plus-inside", {
+  regular: (
+    <>
+      <Path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+      <Path d="M12 7v6" />
+      <Path d="M9 10h6" />
+    </>
+  ),
+});
+export { MapPinPlusInside as MapPinPlusInsideIcon };

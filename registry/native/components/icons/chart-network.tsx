@@ -1,0 +1,19 @@
+// Generated from icons/regular/chart-network.svg. Edit the SVG instead.
+import { Circle, Path } from "react-native-svg";
+
+import { createIcon } from "@/registry/native/components/icons/icon";
+
+export const ChartNetwork = /* @__PURE__ */ createIcon("chart-network", {
+  regular: (
+    <>
+      <Path d="m13.11 7.664 1.78 2.672" />
+      <Path d="m14.162 12.788-3.324 1.424" />
+      <Path d="m20 4-6.06 1.515" />
+      <Path d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <Circle cx="12" cy="6" r="2" />
+      <Circle cx="16" cy="12" r="2" />
+      <Circle cx="9" cy="15" r="2" />
+    </>
+  ),
+});
+export { ChartNetwork as ChartNetworkIcon };

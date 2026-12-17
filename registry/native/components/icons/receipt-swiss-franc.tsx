@@ -1,0 +1,16 @@
+// Generated from icons/regular/receipt-swiss-franc.svg. Edit the SVG instead.
+import { Path } from "react-native-svg";
+
+import { createIcon } from "@/registry/native/components/icons/icon";
+
+export const ReceiptSwissFranc = /* @__PURE__ */ createIcon("receipt-swiss-franc", {
+  regular: (
+    <>
+      <Path d="M10 11h4" />
+      <Path d="M10 17V7h5" />
+      <Path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+      <Path d="M8 15h5" />
+    </>
+  ),
+});
+export { ReceiptSwissFranc as ReceiptSwissFrancIcon };
