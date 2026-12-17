@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Corsair Icons manifest, version 1",
+  "description": "One record per icon. `pnpm icons:build` fills component, variants and hash; people write the rest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "icons"],
+  "properties": {
+    "$schema": { "const": "./manifest.schema.json" },
+    "schemaVersion": { "const": 1 },
+    "icons": { "type": "array", "items": { "$ref": "#/definitions/icon" } }
+  },
+  "definitions": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "component",
+        "categories",
+        "tags",
+        "aliases",
+        "variants",
+        "since",
+        "source",
+        "hash"
+      ],
+      "properties": {
+        "name": { "$ref": "#/definitions/name" },
+        "component": {
+          "description": "The name in PascalCase: arrow-right is ArrowRight.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "categories": {
+          "description": "The first one is the main category.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "arrows",
+              "actions",
+              "status",
+              "navigation",
+              "layout",
+              "text",
+              "files",
+              "communication",
+              "people",
+              "media",
+              "devices",
+              "development",
+              "security",
+              "commerce",
+              "charts",
+              "time",
+              "maps",
+              "transport",
+              "weather",
+              "nature",
+              "food",
+              "home",
+              "health",
+              "symbols"
+            ]
+          }
+        },
+        "tags": {
+          "description": "Search words in English: what the icon is for, not how it is drawn.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "aliases": {
+          "description": "Old names and exact synonyms. They work in search and have no component.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "deprecatedIn"],
+            "properties": {
+              "name": { "$ref": "#/definitions/name" },
+              "deprecatedIn": {
+                "description": "The version that renamed the icon; null for a synonym.",
+                "anyOf": [{ "$ref": "#/definitions/version" }, { "type": "null" }]
+              }
+            }
+          }
+        },
+        "variants": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["thin", "light", "regular", "bold", "filled"] }
+        },
+        "since": { "$ref": "#/definitions/version" },
+        "source": {
+          "description": "imported: covered by the LICENSES file. original: drawn here.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "enum": ["imported", "original"] } }
+        },
+        "hash": {
+          "description": "SHA-256 of the icon's SVG files.",
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
