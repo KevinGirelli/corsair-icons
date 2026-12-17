@@ -63,6 +63,41 @@ jobs:
       - name: Registry
         run: pnpm registry:validate && pnpm registry:build
 
+  # The job above runs on the version in .nvmrc; these are the ends of the range
+  # that package.json supports. The names carry no version because main requires
+  # them: update the versions here alone.
+  node:
+    name: ${{ matrix.label }} Node.js
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Lowest
+            version: 22.18.0
+          - label: Newest LTS
+            version: 26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.version }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Icon rules and generated files
+        run: pnpm icons:check && pnpm icons:build --check
+
+      - name: Types and unit tests
+        run: pnpm typecheck && pnpm test
+
+      - name: Registry
+        run: pnpm registry:validate && pnpm registry:build
+
   native:
     name: React Native
     runs-on: ubuntu-latest
