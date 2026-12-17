@@ -1,0 +1,104 @@
+/** Writes the two shadcn registries: one item per icon, per category, and `all`. */
+import { CATEGORIES } from "./categories.ts";
+import type { IconRecord, Manifest } from "./manifest.ts";
+
+const HOMEPAGE = "https://github.com/KevinGirelli/corsair-icons";
+const FOLDER = "components/icons";
+
+interface RegistryFile {
+  path: string;
+  type: "registry:component";
+}
+
+interface RegistryItem {
+  name: string;
+  type: "registry:component";
+  title: string;
+  description: string;
+  categories?: string[];
+  dependencies?: string[];
+  registryDependencies?: string[];
+  files: RegistryFile[];
+  docs?: string;
+}
+
+interface Platform {
+  name: string;
+  namespace: string;
+  /** Where the component files are, from the root: the CLI reads them from there. */
+  folder: string;
+  docs?: string;
+}
+
+export const WEB: Platform = {
+  name: "corsair-icons",
+  namespace: "@corsair-icons",
+  folder: `registry/default/${FOLDER}`,
+};
+
+export const NATIVE: Platform = {
+  name: "corsair-icons-native",
+  namespace: "@corsair-icons-native",
+  folder: `registry/native/${FOLDER}`,
+  // Expo picks the version that matches the SDK, so the item does not name one.
+  docs: "Needs react-native-svg. In an Expo app: `npx expo install react-native-svg`.",
+};
+
+const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+export function buildRegistry(manifest: Manifest, platform: Platform): string {
+  const file = (name: string): RegistryFile => ({
+    path: `${platform.folder}/${name}.tsx`,
+    type: "registry:component",
+  });
+  const base = { registryDependencies: [`${platform.namespace}/icon`] };
+
+  const single = (icon: IconRecord): RegistryItem => ({
+    name: icon.name,
+    type: "registry:component",
+    title: sentenceCase(icon.name.replaceAll("-", " ")),
+    description: `Icon: ${icon.tags.join(", ")}.`,
+    categories: icon.categories,
+    files: [file(icon.name)],
+    ...base,
+  });
+
+  // These carry their files instead of depending on each icon: installing
+  // everything through dependencies would take one request per icon.
+  const group = (name: string, title: string, icons: IconRecord[]): RegistryItem => ({
+    name,
+    type: "registry:component",
+    title,
+    description: `${icons.length} icons in one install.`,
+    files: icons.map((icon) => file(icon.name)),
+    ...base,
+  });
+
+  const items: RegistryItem[] = [
+    {
+      name: "icon",
+      type: "registry:component",
+      title: "Icon",
+      description: "What every icon is made with. It comes along with the first one you add.",
+      files: [file("icon")],
+      // Only here: the CLI shows it once for each item that has it, and every
+      // install brings this one.
+      ...(platform.docs ? { docs: platform.docs } : {}),
+    },
+    ...manifest.icons.map(single),
+    ...CATEGORIES.flatMap((category) => {
+      const icons = manifest.icons.filter((icon) => icon.categories.includes(category));
+      if (icons.length === 0) return [];
+      return [group(`category-${category}`, `${sentenceCase(category)} icons`, icons)];
+    }),
+    group("all", "All icons", manifest.icons),
+  ];
+
+  const registry = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: platform.name,
+    homepage: HOMEPAGE,
+    items,
+  };
+  return `${JSON.stringify(registry, null, 2)}\n`;
+}
