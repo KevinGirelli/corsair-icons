@@ -2,12 +2,105 @@
 
 Thanks for helping out. By taking part you agree to the [code of conduct](./CODE_OF_CONDUCT.md); security issues go through [SECURITY.md](./SECURITY.md), not public issues.
 
-> The technical rules (grid, stroke, naming, build and how icons reach React and React Native) are being defined and will be added here before the first icons land.
-
 ## Setup
 
 - Node.js 22 (see `.nvmrc`)
 - pnpm 9
+
+```bash
+pnpm install
+pnpm check            # every rule, type and unit test for the web
+pnpm native:install   # once, for the React Native icons
+pnpm native:test
+pnpm verify:fixtures  # installs the icons into Tailwind 3 and 4 projects
+pnpm verify:native    # the same for Expo SDK 54 and 57; takes a few minutes
+```
+
+## How it fits together
+
+```
+icons/regular/*.svg        the drawings: the only place to edit one
+icons/filled/*.svg         drawings of the filled style, when an icon has it
+icons/manifest.json        categories, tags and aliases of each icon
+icons/exceptions.json      icons that break a drawing rule, and why
+registry/default/…         web components, generated; icon.tsx is written by hand
+registry/native/…          React Native components, the same way
+registry.json              what the shadcn CLI installs, generated
+```
+
+Never edit a generated file: `pnpm icons:build` writes them from `icons/`, and CI fails when they are out of date.
+
+## Add or change an icon
+
+1. Save the drawing as `icons/regular/<name>.svg`.
+2. For a new icon, add its record to `icons/manifest.json`:
+
+   ```json
+   {
+     "name": "anchor",
+     "categories": ["transport"],
+     "tags": ["boat", "harbor", "port"],
+     "aliases": [],
+     "since": "0.2.0",
+     "source": { "kind": "original" }
+   }
+   ```
+
+   The main category comes first. Tags are other words people search for, not the name again.
+
+3. Run `pnpm icons:build`. It fills in the other fields and writes the components and both registries.
+4. Run `pnpm check`.
+5. Look at the icon at 16, 24 and 32 px, next to others of its category.
+
+To rename an icon, keep the old name in `aliases` with the version of the change in `deprecatedIn`.
+
+## Drawing rules
+
+`pnpm icons:check` checks all of them. Only G2, G9, G10 and N5 take exceptions, with a reason, in `icons/exceptions.json`.
+
+| Rule | What it asks for                                                                                               |
+| ---- | -------------------------------------------------------------------------------------------------------------- |
+| G0   | The file in the standard format. `pnpm icons:build` writes it.                                                 |
+| G1   | `viewBox="0 0 24 24"`, without `width` or `height`.                                                            |
+| G2   | Paint between 1 and 23 on both axes, stroke included.                                                          |
+| G3   | Paint never past 0.5 to 23.5, or 0 to 24 in `filled`: a bolder stroke would be cut.                            |
+| G4   | Stroke 2, round ends and joins and `currentColor`, set on the `<svg>` only.                                    |
+| G5   | Only `path`, `rect`, `circle`, `ellipse`, `line`, `polyline` and `polygon`, without groups, styles or scripts. |
+| G6   | `fill` only as `currentColor`, never a fixed colour. In `filled`, an open stroke takes `fill="none"`.          |
+| G7   | A circle with a radius of 1 or less is filled; otherwise it becomes a ring in `thin`.                          |
+| G8   | At most 3 decimal places.                                                                                      |
+| G9   | At most 12 elements.                                                                                           |
+| G10  | At least 14 on the larger side, so the icon does not look small next to others.                                |
+| G11  | No comments or declarations.                                                                                   |
+
+## Naming rules
+
+N2 to N4 and the category need judgement, so a reviewer checks them. The others are automatic.
+
+| Rule | What it asks for                                                                                   |
+| ---- | -------------------------------------------------------------------------------------------------- |
+| N1   | Kebab-case, starting with a letter: `arrow-right`.                                                 |
+| N2   | The object in the drawing, in English and singular: `trash`, not `delete-item`.                    |
+| N3   | The object, then what changes it: `bell-off`, `user-plus`.                                         |
+| N4   | The shape around it comes first: `circle-check`.                                                   |
+| N5   | No style and no animation in a name: those are the `variant` and `animate` props.                  |
+| N6   | A name or an alias belongs to one icon.                                                            |
+| N7   | One drawing, one name. The same drawing under another name is an alias.                            |
+| N8   | A published name never goes away: a rename leaves an alias.                                        |
+| N9   | `icon`, `all`, and names that start with `category-` or `animated-` are reserved for the registry. |
+
+The checker also reports tags that repeat the name or are not lowercase (T1), unknown categories (T2), files without a record or the other way around (M1), generated fields out of date (M2), exceptions that are no longer needed (E1), a manifest that does not match its schema (S1) and missing license texts (L1).
+
+## Import a folder of SVGs
+
+```bash
+pnpm icons:import <folder> --since <version> --tags <tags.json>
+pnpm icons:build
+```
+
+The folder stays outside the repository, and `tags.json` is an object of icon name to list of words. The importer rounds coordinates, fills small dots, turns identical drawings into aliases and suggests a category for each new icon. It refuses any file that is not a flat 24 × 24 drawing, and lists what it refused. Running it again changes nothing, and it keeps categories and tags edited by hand.
+
+Review every suggested category, and add the license text that the drawings need to `LICENSES` in the same PR.
 
 ## Pull requests
 

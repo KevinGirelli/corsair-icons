@@ -11,12 +11,103 @@
   <strong>The icon set for <a href="https://github.com/KevinGirelli/corsair-ui">Corsair UI</a>, for the web and for React Native.</strong>
 </p>
 
-> **Status: setting up.** The repository has its configuration and community files; there are no icons yet. This README grows with the set.
+<p align="center">
+  <a href="https://github.com/KevinGirelli/corsair-icons/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KevinGirelli/corsair-icons/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+</p>
+
+1,865 icons on a 24 × 24 grid. You add the ones you need with the shadcn CLI, and each one lands in your project as a small React component that you own.
+
+> **Status: preparing 0.1.0.** The icons, the components and the registry are in this repository. The registry is not published yet, so the commands below start to work with the 0.1.0 release.
+
+## Add an icon
+
+Tell the CLI where the icons are, once, in `components.json`:
+
+```json
+{
+  "registries": {
+    "@corsair-icons": "https://kevingirelli.github.io/corsair-icons/r/{name}.json"
+  }
+}
+```
+
+Then add icons by name:
+
+```bash
+npx shadcn add @corsair-icons/bell
+npx shadcn add @corsair-icons/bell @corsair-icons/user-plus
+npx shadcn add @corsair-icons/category-weather
+npx shadcn add @corsair-icons/all
+```
+
+Each icon is one file in `components/icons`. The first one also brings `icon.tsx`, which they all share. There is no package to install, and your bundle only has the icons you import.
+
+## Use it
+
+```tsx
+import { Bell } from "@/components/icons/bell";
+
+<Bell />
+<Bell className="size-4 text-red-500" />
+<Bell variant="bold" size={32} />
+```
+
+Every file also exports the component with an `Icon` suffix, such as `BellIcon`, for when the short name is taken.
+
+| Prop          | Default        | What it does                                                                     |
+| ------------- | -------------- | -------------------------------------------------------------------------------- |
+| `size`        | `24`           | Width and height. A class such as `size-4` wins over it.                         |
+| `variant`     | `"regular"`    | `thin`, `light`, `regular` or `bold`: the stroke is 1, 1.5, 2 or 2.5.            |
+| `strokeWidth` | from `variant` | Any other stroke width.                                                          |
+| `title`       |                | A name for screen readers.                                                       |
+| …             |                | Anything an `<svg>` takes: `className`, `style`, `color`, `onClick`, `ref`, etc. |
+
+The icon has the colour of the text around it. It works with React 18 and 19, with Tailwind CSS 3.4 and 4, and without Tailwind.
+
+### Accessibility
+
+An icon is hidden from screen readers unless you give it a name. Next to text, leave it without one. When it is the only content of a button, name the button:
+
+```tsx
+<button aria-label="Open notifications">
+  <Bell />
+</button>
+```
+
+When the icon says something by itself, name the icon: `<Bell title="New notifications" />`.
+
+## React Native
+
+The same icons and the same props, drawn with `react-native-svg`. In an Expo app with a `components.json`:
+
+```json
+{
+  "registries": {
+    "@corsair-icons-native": "https://kevingirelli.github.io/corsair-icons/r/native/{name}.json"
+  }
+}
+```
+
+```bash
+npx expo install react-native-svg
+npx shadcn add @corsair-icons-native/bell
+```
+
+```tsx
+<Bell size={20} color="tomato" variant="bold" />
+<Bell accessibilityLabel="New notifications" />
+```
+
+There is no text colour to inherit here: without `color`, the icon is black, or white when the system is in dark mode. Every release is installed and bundled in apps on Expo SDK 54 and 57.
 
 ## Why a separate repository
 
 Corsair UI keeps components, hooks and utilities. The icons have their own pace (adding, renaming and fixing a drawing), so they live here and are consumed by Corsair UI like any other project would.
 
+## Contributing
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) has the drawing and naming rules, and how to add an icon.
+
 ## License
 
-[MIT](./LICENSE). See [CONTRIBUTING.md](./CONTRIBUTING.md) for what can be submitted.
+[MIT](./LICENSE). The notices that go with the drawings are in [LICENSES](./LICENSES).

@@ -2,4 +2,9 @@
 
 ## Unreleased
 
-Project setup: repository configuration, community files and issue and pull request templates. No icons yet.
+The first icons, to be released as 0.1.0:
+
+- 1,865 icons in 24 categories, with search tags and aliases.
+- React components for React 18 and 19 and for React Native, with the `thin`, `light`, `regular` and `bold` styles.
+- Registries for the shadcn CLI, with one item per icon, one per category, and one with everything.
+- `pnpm icons:check`, which checks every drawing and name against the rules in CONTRIBUTING.md.
