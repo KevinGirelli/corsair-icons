@@ -17,35 +17,11 @@ updates:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
-  # These projects prove the icons still work on an older major, so React and
-  # Tailwind CSS never move to the next one here.
-  - package-ecosystem: npm
-    directory: /tests/fixtures/tailwind-v3
-    schedule:
-      interval: weekly
-      day: monday
-    groups:
-      fixture:
-        update-types: [minor, patch]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-
-  - package-ecosystem: npm
-    directory: /tests/fixtures/tailwind-v4
-    schedule:
-      interval: weekly
-      day: monday
-    groups:
-      fixture:
-        update-types: [minor, patch]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-
-  # Not listed on purpose: registry/native and the Expo fixtures. Their React
-  # Native packages have to match one Expo SDK, so they move together when the
-  # SDK does (`npx expo install --fix`), never one by one.
+  # Not listed on purpose:
+  # - tests/fixtures: each project pins the versions it proves the icons work
+  #   with, so a person moves them, when the supported versions change.
+  # - registry/native: its React Native packages have to match one Expo SDK, so
+  #   they move together with it (`npx expo install --fix`), never one by one.
 
   - package-ecosystem: github-actions
     directory: /
