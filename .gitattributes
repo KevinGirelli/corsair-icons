@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# Written by `pnpm icons:build`: collapsed in diffs, reviewed through the SVGs.
+registry.json linguist-generated
+registry/native/registry.json linguist-generated
+registry/*/components/icons/*.tsx linguist-generated
+registry/*/components/icons/icon.tsx -linguist-generated
