@@ -14,9 +14,13 @@ export const BrainCircuit = /* @__PURE__ */ createIcon("brain-circuit", {
       <path d="M12 8h8" />
       <path d="M16 8V5a2 2 0 0 1 2-2" />
       <circle cx="16" cy="13" r=".5" fill="currentColor" />
+      <path d="M16 13h.01" />
       <circle cx="18" cy="3" r=".5" fill="currentColor" />
+      <path d="M18 3h.01" />
       <circle cx="20" cy="21" r=".5" fill="currentColor" />
+      <path d="M20 21h.01" />
       <circle cx="20" cy="8" r=".5" fill="currentColor" />
+      <path d="M20 8h.01" />
     </>
   ),
 });

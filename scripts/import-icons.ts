@@ -45,6 +45,22 @@ export function normalizeShape({ tag, attributes }: Shape): Shape {
   return { tag, attributes: clean };
 }
 
+/**
+ * The stroke of a circle smaller than a quarter of the stroke width leaves an
+ * unpainted ring around its center, so a filled dot of radius 0.5 turns into a
+ * bubble in `bold` (2.5). A round dot in its center fills the ring in every
+ * weight and is hidden under the circle in `regular`.
+ */
+const RING_RADIUS = 2.5 / 4;
+
+export function solidDot(shape: Shape): Shape[] {
+  const { tag, attributes } = shape;
+  if (tag !== "circle" || attributes.fill !== "currentColor") return [shape];
+  if (Number(attributes.r) >= RING_RADIUS) return [shape];
+  const { cx = "0", cy = "0" } = attributes;
+  return [shape, { tag: "path", attributes: { d: `M${cx} ${cy}h.01` } }];
+}
+
 /** Search words: lowercase, no repeats, without the name itself, at most fifteen. */
 export function cleanTags(name: string, tags: string[]): { tags: string[]; cut: string[] } {
   const own = name.replaceAll("-", " ");
@@ -106,7 +122,7 @@ export function importIcons({ root, folder, tags, since }: ImportOptions): Impor
       const source = readFileSync(path.join(folder, file), "utf8").replace(/<!--[\s\S]*?-->/g, "");
       const drawing = parseSvg(source);
       if (drawing.root.viewBox !== "0 0 24 24") throw new Error("the viewBox is not 0 0 24 24");
-      const svg = writeSvg("regular", drawing.shapes.map(normalizeShape));
+      const svg = writeSvg("regular", drawing.shapes.map(normalizeShape).flatMap(solidDot));
       byDrawing.set(svg, [...(byDrawing.get(svg) ?? []), file.slice(0, -".svg".length)]);
     } catch (error) {
       report.ignored.push({ file, reason: (error as Error).message });

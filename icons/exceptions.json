@@ -20,6 +20,26 @@
     "reason": "Same arrow as the straight ones, turned 45 degrees."
   },
   {
+    "icon": "beer-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "bike",
+    "rule": "W3",
+    "reason": "At 32 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "book-a",
+    "rule": "W3",
+    "reason": "At 16 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "bot-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
     "icon": "brain-circuit",
     "rule": "G9",
     "reason": "One element per track of the circuit."
@@ -30,6 +50,21 @@
     "reason": "One element per tooth of the gear."
   },
   {
+    "icon": "bug-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "bug-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "bus-front",
+    "rule": "W3",
+    "reason": "At 24 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
     "icon": "calendar-cog",
     "rule": "G9",
     "reason": "One element per tooth of the gear."
@@ -38,6 +73,36 @@
     "icon": "candy-cane",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "car-taxi-front",
+    "rule": "W3",
+    "reason": "At 24 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "carton-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "cctv-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "cigarette",
+    "rule": "W3",
+    "reason": "At 16 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "cigarette-off",
+    "rule": "W3",
+    "reason": "At 16 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "circle-parking-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
   },
   {
     "icon": "cog",
@@ -60,9 +125,39 @@
     "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
   },
   {
+    "icon": "eye-off",
+    "rule": "W3",
+    "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "fish",
+    "rule": "W3",
+    "reason": "At 16 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "fish-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "fish-off",
+    "rule": "W3",
+    "reason": "At 16 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "gamepad-2",
+    "rule": "W3",
+    "reason": "At 16 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
     "icon": "germ-off",
     "rule": "G9",
     "reason": "One element per spike."
+  },
+  {
+    "icon": "germ-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
   },
   {
     "icon": "ham",
@@ -75,9 +170,24 @@
     "reason": "Imported drawing: a curve goes 0.11 past the safe area, inside the hard limit."
   },
   {
+    "icon": "hand-coins",
+    "rule": "W1",
+    "reason": "In thin, the coin and the hand that touch in regular come apart. The icon still reads the same."
+  },
+  {
     "icon": "hand-metal",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.11 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "headphone-off",
+    "rule": "W3",
+    "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "hop-off",
+    "rule": "W3",
+    "reason": "At 24 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
   },
   {
     "icon": "hourglass-cog",
@@ -85,9 +195,74 @@
     "reason": "One element per tooth of the gear."
   },
   {
+    "icon": "image-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "image-off",
+    "rule": "W2",
+    "reason": "In light, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "keyboard-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "keyboard-off",
+    "rule": "W3",
+    "reason": "At 32 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "languages",
+    "rule": "W3",
+    "reason": "At 24 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "lightbulb-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "map-pin-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "mic-off",
+    "rule": "W3",
+    "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "microscope",
+    "rule": "W1",
+    "reason": "In thin, the parts of the microscope that touch in regular come apart. The icon still reads the same."
+  },
+  {
+    "icon": "microscope",
+    "rule": "W2",
+    "reason": "In light, the parts of the microscope that touch in regular come apart. The icon still reads the same."
+  },
+  {
+    "icon": "mouse-pointer-2-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "navigation-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
     "icon": "notepad-text-dashed",
     "rule": "G9",
     "reason": "One element per dash."
+  },
+  {
+    "icon": "pocket-knife",
+    "rule": "W3",
+    "reason": "At 16 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
   },
   {
     "icon": "pointer",
@@ -110,9 +285,24 @@
     "reason": "Imported drawing: a curve goes 0.05 past the safe area, inside the hard limit."
   },
   {
+    "icon": "radio-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "radio-off",
+    "rule": "W2",
+    "reason": "In light, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
     "icon": "radio-tower",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.10 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "save-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
   },
   {
     "icon": "signal-low",
@@ -128,6 +318,11 @@
     "icon": "signal-zero",
     "rule": "G10",
     "reason": "Lines up with the other signal icons, which have more bars."
+  },
+  {
+    "icon": "square-bottom-dashed-scissors",
+    "rule": "W3",
+    "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
   },
   {
     "icon": "square-dashed-kanban",
@@ -155,9 +350,29 @@
     "reason": "One element per dash."
   },
   {
+    "icon": "square-scissors",
+    "rule": "W3",
+    "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
+  },
+  {
+    "icon": "usb",
+    "rule": "W1",
+    "reason": "In thin, the line no longer fills the small square and circle at the ends of the cable, so they show as outlines."
+  },
+  {
+    "icon": "usb",
+    "rule": "W2",
+    "reason": "In light, the line no longer fills the small square and circle at the ends of the cable, so they show as outlines."
+  },
+  {
     "icon": "user-star",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.06 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "vault",
+    "rule": "G9",
+    "reason": "Each of the four dots has a round dot in its center, so it stays solid in bold."
   },
   {
     "icon": "virus",
@@ -168,6 +383,26 @@
     "icon": "virus-off",
     "rule": "G9",
     "reason": "One element per spike."
+  },
+  {
+    "icon": "virus-off",
+    "rule": "W3",
+    "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "webcam-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "wheat",
+    "rule": "W1",
+    "reason": "In thin, the grains that touch in regular come apart. The icon still reads the same."
+  },
+  {
+    "icon": "wheat-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
   },
   {
     "icon": "wifi-low",
@@ -183,5 +418,25 @@
     "icon": "wifi-zero",
     "rule": "G10",
     "reason": "Lines up with the other Wi-Fi icons, which have more waves."
+  },
+  {
+    "icon": "wine-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "wine-off",
+    "rule": "W2",
+    "reason": "In light, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "zap-off",
+    "rule": "W1",
+    "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
+  },
+  {
+    "icon": "zap-off",
+    "rule": "W2",
+    "reason": "In light, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
   }
 ]
