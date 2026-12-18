@@ -61,7 +61,7 @@ To rename an icon, keep the old name in `aliases` with the version of the change
 
 ## Drawing rules
 
-`pnpm icons:check` checks all of them. Only G2, G9, G10 and N5 take exceptions, with a reason, in `icons/exceptions.json`.
+`pnpm icons:check` checks all of them. Only G2, G9, G10, N5 and W1 to W3 take exceptions, with a reason, in `icons/exceptions.json`.
 
 | Rule | What it asks for                                                                                               |
 | ---- | -------------------------------------------------------------------------------------------------------------- |
@@ -77,6 +77,18 @@ To rename an icon, keep the old name in `aliases` with the version of the change
 | G9   | At most 12 elements.                                                                                           |
 | G10  | At least 14 on the larger side, so the icon does not look small next to others.                                |
 | G11  | No comments or declarations.                                                                                   |
+
+## Weight rules
+
+The components draw `thin`, `light` and `bold` from the regular drawing with a stroke of 1, 1.5 and 2.5. `pnpm icons:check` draws each icon in those weights and counts its pieces of ink and the holes in them. When a count differs from the regular one, two lines touch, a gap closes or a line comes apart:
+
+| Rule | What it asks for                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------ |
+| W1   | The same shape in `thin`.                                                                        |
+| W2   | The same shape in `light`.                                                                       |
+| W3   | The same shape in `bold`, also at 32, 24 and 16 px, where a gap under half a pixel looks closed. |
+
+Look at the icon with `pnpm icons:sheet --icons <name> --variants thin,light,regular,bold`. Change the drawing, or add an exception that says what changes and why the icon still reads. A filled dot smaller than 0.625 shows a ring in `bold`: `pnpm icons:import` adds a round dot in its center, `M<cx> <cy>h.01`, and a drawing made by hand needs one too.
 
 ## Naming rules
 
