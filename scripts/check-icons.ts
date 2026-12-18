@@ -14,6 +14,7 @@ import { Ajv } from "ajv";
 import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
 import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
+import { weightProblems } from "./lib/weights.ts";
 
 const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
 
@@ -87,6 +88,7 @@ function main() {
         exceptions: readJson(path.join(root, "icons", "exceptions.json")) as Exception[],
         hasLicenses: existsSync(path.join(root, "LICENSES")),
         base: values.base ? baseManifest(root, values.base) : undefined,
+        weights: weightProblems,
       })
     );
   }

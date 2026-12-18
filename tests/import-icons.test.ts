@@ -4,7 +4,13 @@ import path from "node:path";
 
 import { expect, test } from "vitest";
 
-import { cleanTags, importIcons, normalizeShape, pickName } from "../scripts/import-icons.ts";
+import {
+  cleanTags,
+  importIcons,
+  normalizeShape,
+  pickName,
+  solidDot,
+} from "../scripts/import-icons.ts";
 import { readManifest, writeManifest } from "../scripts/lib/manifest.ts";
 import { CIRCLE, tempFolder } from "./icon-files.ts";
 
@@ -101,4 +107,15 @@ test("a ring stays a ring: only dots get a fill", () => {
     normalizeShape({ tag: "circle", attributes: { cx: "1", cy: "1", r } }).attributes.fill;
   expect(fill("1")).toBe("currentColor");
   expect(fill("1.5")).toBeUndefined();
+});
+
+test("a dot too small for bold gets a dot in its center", () => {
+  const dot = (r: string) =>
+    solidDot({ tag: "circle", attributes: { cx: "7.5", cy: "8", r, fill: "currentColor" } });
+  expect(dot(".5").map(({ tag, attributes }) => [tag, attributes.d])).toEqual([
+    ["circle", undefined],
+    ["path", "M7.5 8h.01"],
+  ]);
+  expect(dot("1")).toHaveLength(1);
+  expect(solidDot({ tag: "circle", attributes: { cx: "1", cy: "1", r: ".5" } })).toHaveLength(1);
 });
