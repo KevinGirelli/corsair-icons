@@ -11,5 +11,6 @@ export const Gavel = /* @__PURE__ */ createIcon("gavel", {
       <path d="m8.5 7.5 8 8" />
     </>
   ),
+  sharp: true,
 });
 export { Gavel as GavelIcon };

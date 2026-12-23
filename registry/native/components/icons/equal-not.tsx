@@ -11,5 +11,6 @@ export const EqualNot = /* @__PURE__ */ createIcon("equal-not", {
       <Line x1="19" y1="5" x2="5" y2="19" />
     </>
   ),
+  sharp: true,
 });
 export { EqualNot as EqualNotIcon };

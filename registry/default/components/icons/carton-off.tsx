@@ -12,5 +12,15 @@ export const CartonOff = /* @__PURE__ */ createIcon("carton-off", {
       <path d="M7.034 7.034 5.539 8.633A2 2 0 005 10" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 10L5 10L5 22L19 22L19 19" />
+      <path d="M13 22v-9" />
+      <path d="M13.902 8.245 16 6h-4.343" />
+      <path d="M19 13.343L19 9.21L16 6L16 2L9 2A1 1 0 0 0 8.143 2.486" />
+      <path d="m2 2 20 20" />
+      <path d="M7.034 7.034 5.539 8.633A2 2 0 005 10" />
+    </>
+  ),
 });
 export { CartonOff as CartonOffIcon };

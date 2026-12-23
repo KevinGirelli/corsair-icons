@@ -12,5 +12,13 @@ export const ConciergeBell = /* @__PURE__ */ createIcon("concierge-bell", {
       <Path d="M10 4h4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 20L2 20L2 16L22 16L22 20L21 20Z" />
+      <Path d="M20 16a8 8 0 1 0-16 0" />
+      <Path d="M12 4v4" />
+      <Path d="M10 4h4" />
+    </>
+  ),
 });
 export { ConciergeBell as ConciergeBellIcon };

@@ -15,5 +15,6 @@ export const FerrisWheel = /* @__PURE__ */ createIcon("ferris-wheel", {
       <path d="M18 18.7a9 9 0 1 0-12 0" />
     </>
   ),
+  sharp: true,
 });
 export { FerrisWheel as FerrisWheelIcon };

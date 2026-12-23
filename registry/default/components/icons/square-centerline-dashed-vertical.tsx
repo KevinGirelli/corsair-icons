@@ -12,5 +12,15 @@ export const SquareCenterlineDashedVertical = /* @__PURE__ */ createIcon("square
       <path d="M22 12h-2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M21 8L21 3L3 3L3 8" />
+      <path d="M21 16L21 21L3 21L3 16" />
+      <path d="M4 12H2" />
+      <path d="M10 12H8" />
+      <path d="M16 12h-2" />
+      <path d="M22 12h-2" />
+    </>
+  ),
 });
 export { SquareCenterlineDashedVertical as SquareCenterlineDashedVerticalIcon };

@@ -9,5 +9,6 @@ export const Italic = /* @__PURE__ */ createIcon("italic", {
       <line x1="15" y1="4" x2="9" y2="20" />
     </>
   ),
+  sharp: true,
 });
 export { Italic as ItalicIcon };

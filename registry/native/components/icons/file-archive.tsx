@@ -14,5 +14,15 @@ export const FileArchive = /* @__PURE__ */ createIcon("file-archive", {
       <Circle cx="8" cy="20" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13.659 22L20 22L20 7L15 2L4 2L4 15.5" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M8 12v-1" />
+      <Path d="M8 18v-2" />
+      <Path d="M8 7V6" />
+      <Circle cx="8" cy="20" r="2" />
+    </>
+  ),
 });
 export { FileArchive as FileArchiveIcon };

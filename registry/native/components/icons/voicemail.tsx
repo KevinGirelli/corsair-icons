@@ -11,5 +11,6 @@ export const Voicemail = /* @__PURE__ */ createIcon("voicemail", {
       <Line x1="6" y1="16" x2="18" y2="16" />
     </>
   ),
+  sharp: true,
 });
 export { Voicemail as VoicemailIcon };

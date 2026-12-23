@@ -11,5 +11,14 @@ export const CircuitBoard = /* @__PURE__ */ createIcon("circuit-board", {
       <circle cx="15" cy="15" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M11 9L17 9L17 3" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="M7 21L7 15L13 15" />
+      <circle cx="15" cy="15" r="2" />
+    </>
+  ),
 });
 export { CircuitBoard as CircuitBoardIcon };

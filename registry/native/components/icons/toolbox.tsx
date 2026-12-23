@@ -13,5 +13,14 @@ export const Toolbox = /* @__PURE__ */ createIcon("toolbox", {
       <Path d="M8 12v4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M16 12v4" />
+      <Path d="M16 6L16 2L8 2L8 6" />
+      <Path d="M17 6L17.828 6L22 10.172L22 21L2 21L2 10.172L6.172 6L7 6Z" />
+      <Path d="M2 14h20" />
+      <Path d="M8 12v4" />
+    </>
+  ),
 });
 export { Toolbox as ToolboxIcon };

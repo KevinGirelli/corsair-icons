@@ -16,5 +16,6 @@ export const Sunset = /* @__PURE__ */ createIcon("sunset", {
       <Path d="M16 18a4 4 0 0 0-8 0" />
     </>
   ),
+  sharp: true,
 });
 export { Sunset as SunsetIcon };

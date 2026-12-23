@@ -10,5 +10,6 @@ export const Clock1 = /* @__PURE__ */ createIcon("clock-1", {
       <Path d="M12 6v6l2-4" />
     </>
   ),
+  sharp: true,
 });
 export { Clock1 as Clock1Icon };

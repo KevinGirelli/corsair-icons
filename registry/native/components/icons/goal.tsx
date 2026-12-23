@@ -11,5 +11,6 @@ export const Goal = /* @__PURE__ */ createIcon("goal", {
       <Path d="M8.002 9.997a5 5 0 1 0 8.9 2.02" />
     </>
   ),
+  sharp: true,
 });
 export { Goal as GoalIcon };

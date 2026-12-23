@@ -9,5 +9,12 @@ export const Download = /* @__PURE__ */ createIcon("download", {
       <path d="m7 10 5 5 5-5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 15V3" />
+      <path d="M21 15L21 21L3 21L3 15" />
+      <path d="m7 10 5 5 5-5" />
+    </>
+  ),
 });
 export { Download as DownloadIcon };

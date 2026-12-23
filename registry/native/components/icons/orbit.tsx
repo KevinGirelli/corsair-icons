@@ -13,5 +13,6 @@ export const Orbit = /* @__PURE__ */ createIcon("orbit", {
       <Circle cx="5" cy="19" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Orbit as OrbitIcon };

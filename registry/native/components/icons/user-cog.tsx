@@ -19,5 +19,6 @@ export const UserCog = /* @__PURE__ */ createIcon("user-cog", {
       <Circle cx="9" cy="7" r="4" />
     </>
   ),
+  sharp: true,
 });
 export { UserCog as UserCogIcon };

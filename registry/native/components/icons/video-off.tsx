@@ -11,5 +11,12 @@ export const VideoOff = /* @__PURE__ */ createIcon("video-off", {
       <Path d="m2 2 20 20" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10.66 6L16 6L16 10.5L22 6.999L22 16.066" />
+      <Path d="M16 16A2 2 0 0 1 14 18L2 18L2 6L6 6" />
+      <Path d="m2 2 20 20" />
+    </>
+  ),
 });
 export { VideoOff as VideoOffIcon };

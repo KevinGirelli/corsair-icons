@@ -10,5 +10,6 @@ export const MoveDown = /* @__PURE__ */ createIcon("move-down", {
       <Path d="M12 2V22" />
     </>
   ),
+  sharp: true,
 });
 export { MoveDown as MoveDownIcon };

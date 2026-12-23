@@ -12,5 +12,13 @@ export const ChartColumnDecreasing = /* @__PURE__ */ createIcon("chart-column-de
       <Path d="M8 17V5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13 17V9" />
+      <Path d="M18 17v-3" />
+      <Path d="M3 3L3 21L21 21" />
+      <Path d="M8 17V5" />
+    </>
+  ),
 });
 export { ChartColumnDecreasing as ChartColumnDecreasingIcon };

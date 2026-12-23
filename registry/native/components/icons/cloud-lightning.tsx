@@ -10,5 +10,6 @@ export const CloudLightning = /* @__PURE__ */ createIcon("cloud-lightning", {
       <Path d="m13 12-3 5h4l-3 5" />
     </>
   ),
+  sharp: true,
 });
 export { CloudLightning as CloudLightningIcon };

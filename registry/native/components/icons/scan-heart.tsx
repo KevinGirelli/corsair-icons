@@ -13,5 +13,14 @@ export const ScanHeart = /* @__PURE__ */ createIcon("scan-heart", {
       <Path d="M7.828 13.07A3 3 0 0 1 12 8.764a3 3 0 0 1 4.172 4.306l-3.447 3.62a1 1 0 0 1-1.449 0z" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M17 3L21 3L21 7" />
+      <Path d="M21 17L21 21L17 21" />
+      <Path d="M3 7L3 3L7 3" />
+      <Path d="M7 21L3 21L3 17" />
+      <Path d="M7.828 13.07A3 3 0 0 1 12 8.764A3 3 0 0 1 16.172 13.07L12.001 17.451L11.276 16.69Z" />
+    </>
+  ),
 });
 export { ScanHeart as ScanHeartIcon };

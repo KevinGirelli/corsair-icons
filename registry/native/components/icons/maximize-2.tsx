@@ -12,5 +12,6 @@ export const Maximize2 = /* @__PURE__ */ createIcon("maximize-2", {
       <Path d="M9 21H3v-6" />
     </>
   ),
+  sharp: true,
 });
 export { Maximize2 as Maximize2Icon };

@@ -11,5 +11,12 @@ export const ClipboardMinus = /* @__PURE__ */ createIcon("clipboard-minus", {
       <Path d="M9 14h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="8" y="2" width="8" height="4" />
+      <Path d="M16 4L20 4L20 22L4 22L4 4L8 4" />
+      <Path d="M9 14h6" />
+    </>
+  ),
 });
 export { ClipboardMinus as ClipboardMinusIcon };

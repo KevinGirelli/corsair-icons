@@ -10,5 +10,13 @@ export const FolderTree = /* @__PURE__ */ createIcon("folder-tree", {
       <path d="M3 3v13a2 2 0 0 0 2 2h3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M20 10L21 10L21 5L17 5L15.5 3L12 3L12 10L13 10Z" />
+      <path d="M20 21L21 21L21 16L16.492 16L15.8 14.6A1 1 0 0 0 14.88 14L12 14L12 21L13 21Z" />
+      <path d="M3 5a2 2 0 0 0 2 2h3" />
+      <path d="M3 3L3 18L8 18" />
+    </>
+  ),
 });
 export { FolderTree as FolderTreeIcon };

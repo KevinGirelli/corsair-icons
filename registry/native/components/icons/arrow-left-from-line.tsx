@@ -11,5 +11,6 @@ export const ArrowLeftFromLine = /* @__PURE__ */ createIcon("arrow-left-from-lin
       <Path d="M21 19V5" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowLeftFromLine as ArrowLeftFromLineIcon };

@@ -12,5 +12,6 @@ export const Panda = /* @__PURE__ */ createIcon("panda", {
       <path d="m9 12-2 2" />
     </>
   ),
+  sharp: true,
 });
 export { Panda as PandaIcon };

@@ -10,5 +10,13 @@ export const CakeSlice = /* @__PURE__ */ createIcon("cake-slice", {
       <circle cx="9" cy="7" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 13H3" />
+      <path d="M16 17H3" />
+      <path d="M7.2 7.9L3 10.999L3 21L21 21L21 11.346C21 9.346 18.56 5.32 14.56 3.32A1 1 0 0 0 13.478 3.377L10.4 5.6" />
+      <circle cx="9" cy="7" r="2" />
+    </>
+  ),
 });
 export { CakeSlice as CakeSliceIcon };

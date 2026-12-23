@@ -9,5 +9,6 @@ export const TextAlignStart = /* @__PURE__ */ createIcon("text-align-start", {
       <path d="M17 19H3" />
     </>
   ),
+  sharp: true,
 });
 export { TextAlignStart as TextAlignStartIcon };

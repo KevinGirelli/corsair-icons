@@ -14,5 +14,6 @@ export const PointerOff = /* @__PURE__ */ createIcon("pointer-off", {
       <Path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { PointerOff as PointerOffIcon };

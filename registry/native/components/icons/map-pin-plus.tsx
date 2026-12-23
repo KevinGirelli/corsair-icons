@@ -12,5 +12,6 @@ export const MapPinPlus = /* @__PURE__ */ createIcon("map-pin-plus", {
       <Path d="M19 15v6" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinPlus as MapPinPlusIcon };

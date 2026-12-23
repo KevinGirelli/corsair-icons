@@ -10,5 +10,13 @@ export const BriefcaseBusiness = /* @__PURE__ */ createIcon("briefcase-business"
       <rect x="2" y="6" width="20" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 12h.01" />
+      <path d="M16 6L16 2L8 2L8 6" />
+      <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+      <rect x="2" y="6" width="20" height="14" />
+    </>
+  ),
 });
 export { BriefcaseBusiness as BriefcaseBusinessIcon };

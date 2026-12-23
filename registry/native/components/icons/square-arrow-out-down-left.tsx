@@ -11,5 +11,12 @@ export const SquareArrowOutDownLeft = /* @__PURE__ */ createIcon("square-arrow-o
       <Path d="M9 21H3v-6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13 21L21 21L21 3L3 3L3 11" />
+      <Path d="m3 21 9-9" />
+      <Path d="M9 21H3v-6" />
+    </>
+  ),
 });
 export { SquareArrowOutDownLeft as SquareArrowOutDownLeftIcon };

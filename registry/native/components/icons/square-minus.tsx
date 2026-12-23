@@ -10,5 +10,11 @@ export const SquareMinus = /* @__PURE__ */ createIcon("square-minus", {
       <Path d="M8 12h8" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M8 12h8" />
+    </>
+  ),
 });
 export { SquareMinus as SquareMinusIcon };

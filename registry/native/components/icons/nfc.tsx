@@ -12,5 +12,6 @@ export const Nfc = /* @__PURE__ */ createIcon("nfc", {
       <Path d="M16.37 2a20.16 20.16 0 0 1 0 20" />
     </>
   ),
+  sharp: true,
 });
 export { Nfc as NfcIcon };

@@ -12,5 +12,15 @@ export const ServerPlus = /* @__PURE__ */ createIcon("server-plus", {
       <path d="M6 6h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12.5 10L2 10L2 2L22 2L22 6" />
+      <path d="M16 12h6" />
+      <path d="M19 9v6" />
+      <path d="M22 18L22 22L2 22L2 14L12.5 14" />
+      <path d="M6 18h.01" />
+      <path d="M6 6h.01" />
+    </>
+  ),
 });
 export { ServerPlus as ServerPlusIcon };

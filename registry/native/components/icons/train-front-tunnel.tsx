@@ -15,5 +15,6 @@ export const TrainFrontTunnel = /* @__PURE__ */ createIcon("train-front-tunnel",
       <Path d="m15 19 2 3" />
     </>
   ),
+  sharp: true,
 });
 export { TrainFrontTunnel as TrainFrontTunnelIcon };

@@ -13,5 +13,14 @@ export const Stethoscope = /* @__PURE__ */ createIcon("stethoscope", {
       <Circle cx="20" cy="10" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 2v2" />
+      <Path d="M5 2v2" />
+      <Path d="M5 3L2 3L2 9A6 6 0 0 0 14 9L14 3L11 3" />
+      <Path d="M8 15a6 6 0 0 0 12 0v-3" />
+      <Circle cx="20" cy="10" r="2" />
+    </>
+  ),
 });
 export { Stethoscope as StethoscopeIcon };

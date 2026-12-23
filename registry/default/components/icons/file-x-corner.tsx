@@ -10,5 +10,13 @@ export const FileXCorner = /* @__PURE__ */ createIcon("file-x-corner", {
       <path d="m20 17-5 5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11 22L4 22L4 2L15 2L20 7L20 13" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="m15 17 5 5" />
+      <path d="m20 17-5 5" />
+    </>
+  ),
 });
 export { FileXCorner as FileXCornerIcon };

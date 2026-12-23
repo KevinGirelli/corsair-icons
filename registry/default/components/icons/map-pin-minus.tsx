@@ -9,5 +9,6 @@ export const MapPinMinus = /* @__PURE__ */ createIcon("map-pin-minus", {
       <path d="M16 18h6" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinMinus as MapPinMinusIcon };

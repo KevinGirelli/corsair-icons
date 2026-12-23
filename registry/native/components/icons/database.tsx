@@ -11,5 +11,6 @@ export const Database = /* @__PURE__ */ createIcon("database", {
       <Path d="M3 12A9 3 0 0 0 21 12" />
     </>
   ),
+  sharp: true,
 });
 export { Database as DatabaseIcon };

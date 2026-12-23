@@ -16,5 +16,6 @@ export const SquircleDashed = /* @__PURE__ */ createIcon("squircle-dashed", {
       <Path d="M6.26 3.82c-1.149.51-1.93 1.291-2.44 2.44" />
     </>
   ),
+  sharp: true,
 });
 export { SquircleDashed as SquircleDashedIcon };

@@ -15,5 +15,6 @@ export const UtilityPole = /* @__PURE__ */ createIcon("utility-pole", {
       <Path d="m19 5-7 7-7-7" />
     </>
   ),
+  sharp: true,
 });
 export { UtilityPole as UtilityPoleIcon };

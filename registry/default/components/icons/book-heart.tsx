@@ -8,5 +8,11 @@ export const BookHeart = /* @__PURE__ */ createIcon("book-heart", {
       <path d="M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <path d="M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
+    </>
+  ),
 });
 export { BookHeart as BookHeartIcon };

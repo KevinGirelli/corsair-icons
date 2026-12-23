@@ -11,5 +11,12 @@ export const LogIn = /* @__PURE__ */ createIcon("log-in", {
       <Path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="m10 17 5-5-5-5" />
+      <Path d="M15 12H3" />
+      <Path d="M15 3L21 3L21 21L15 21" />
+    </>
+  ),
 });
 export { LogIn as LogInIcon };

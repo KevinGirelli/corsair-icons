@@ -12,5 +12,6 @@ export const ClockAlert = /* @__PURE__ */ createIcon("clock-alert", {
       <Path d="M21.25 8.2A10 10 0 1 0 16 21.16" />
     </>
   ),
+  sharp: true,
 });
 export { ClockAlert as ClockAlertIcon };

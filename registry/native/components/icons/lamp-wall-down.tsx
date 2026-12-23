@@ -11,5 +11,12 @@ export const LampWallDown = /* @__PURE__ */ createIcon("lamp-wall-down", {
       <Path d="M8 6h4a2 2 0 0 1 2 2v5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M19.929 18.629L20.478 20L7.524 20L10.324 13L17.676 13L17.928 13.629Z" />
+      <Path d="M6 3L8 3L8 9L4 9L4 3L5 3Z" />
+      <Path d="M8 6L14 6L14 13" />
+    </>
+  ),
 });
 export { LampWallDown as LampWallDownIcon };

@@ -12,5 +12,6 @@ export const Radius = /* @__PURE__ */ createIcon("radius", {
       <Circle cx="12" cy="12" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Radius as RadiusIcon };

@@ -11,5 +11,6 @@ export const Container = /* @__PURE__ */ createIcon("container", {
       <path d="M18 17.5V9.4" />
     </>
   ),
+  sharp: true,
 });
 export { Container as ContainerIcon };

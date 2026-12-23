@@ -13,5 +13,14 @@ export const Contact = /* @__PURE__ */ createIcon("contact", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M16 2v2" />
+      <Path d="M7 21L7 17L17 17L17 21" />
+      <Path d="M8 2v2" />
+      <Circle cx="12" cy="10" r="3" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { Contact as ContactIcon };

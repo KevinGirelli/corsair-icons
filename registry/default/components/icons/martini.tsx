@@ -9,5 +9,12 @@ export const Martini = /* @__PURE__ */ createIcon("martini", {
       <path d="M7 22h10" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 12L3 3L21 3L19.793 4.207Z" />
+      <path d="M12 12v10" />
+      <path d="M7 22h10" />
+    </>
+  ),
 });
 export { Martini as MartiniIcon };

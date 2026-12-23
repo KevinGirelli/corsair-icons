@@ -14,5 +14,6 @@ export const Languages = /* @__PURE__ */ createIcon("languages", {
       <Path d="M14 18h6" />
     </>
   ),
+  sharp: true,
 });
 export { Languages as LanguagesIcon };

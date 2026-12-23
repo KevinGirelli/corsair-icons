@@ -10,5 +10,6 @@ export const MouseOff = /* @__PURE__ */ createIcon("mouse-off", {
       <path d="M22 22 2 2" />
     </>
   ),
+  sharp: true,
 });
 export { MouseOff as MouseOffIcon };

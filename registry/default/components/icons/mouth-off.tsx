@@ -11,5 +11,6 @@ export const MouthOff = /* @__PURE__ */ createIcon("mouth-off", {
       <path d="M7.695 7.695c-1.7 1.247-2.92 1.967-5.238 3.464a1 1 0 00-.307 1.369 11.6 11.6 0 0014.766 4.388" />
     </>
   ),
+  sharp: true,
 });
 export { MouthOff as MouthOffIcon };

@@ -13,5 +13,14 @@ export const Handshake = /* @__PURE__ */ createIcon("handshake", {
       <Path d="M3 4h8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="m11 17 2 2a1 1 0 1 0 3-3" />
+      <Path d="M14 14L16.5 16.5A1 1 0 1 0 19.5 13.5L13.5 7.5L10.5 10.5A1 1 0 1 1 7.5 7.5L10.31 4.69A5.79 5.79 0 0 1 17.37 3.82L18.512 4.5L21 4" />
+      <Path d="m21 3 1 11h-2" />
+      <Path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+      <Path d="M3 4h8" />
+    </>
+  ),
 });
 export { Handshake as HandshakeIcon };

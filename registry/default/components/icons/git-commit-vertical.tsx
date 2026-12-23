@@ -9,5 +9,6 @@ export const GitCommitVertical = /* @__PURE__ */ createIcon("git-commit-vertical
       <path d="M12 15v6" />
     </>
   ),
+  sharp: true,
 });
 export { GitCommitVertical as GitCommitVerticalIcon };

@@ -8,5 +8,11 @@ export const Rows2 = /* @__PURE__ */ createIcon("rows-2", {
       <path d="M3 12h18" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M3 12h18" />
+    </>
+  ),
 });
 export { Rows2 as Rows2Icon };

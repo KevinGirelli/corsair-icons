@@ -11,5 +11,14 @@ export const MailSearch = /* @__PURE__ */ createIcon("mail-search", {
       <path d="m22 22-1.5-1.5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M22 12.5L22 4L2 4L2 18C2 19.1 2.9 20 4 20L11.5 20" />
+      <path d="M22 7L12 13.355L2 7" />
+      <path d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+      <circle cx="18" cy="18" r="3" />
+      <path d="m22 22-1.5-1.5" />
+    </>
+  ),
 });
 export { MailSearch as MailSearchIcon };

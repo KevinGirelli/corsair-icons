@@ -8,5 +8,6 @@ export const ShieldMinus = /* @__PURE__ */ createIcon("shield-minus", {
       <path d="M9 12h6" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldMinus as ShieldMinusIcon };

@@ -13,5 +13,6 @@ export const ArrowDownZA = /* @__PURE__ */ createIcon("arrow-down-z-a", {
       <Path d="M20 18h-5" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowDownZA as ArrowDownZAIcon };

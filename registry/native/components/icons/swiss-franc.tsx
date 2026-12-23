@@ -11,5 +11,6 @@ export const SwissFranc = /* @__PURE__ */ createIcon("swiss-franc", {
       <Path d="M10 9.5h7" />
     </>
   ),
+  sharp: true,
 });
 export { SwissFranc as SwissFrancIcon };

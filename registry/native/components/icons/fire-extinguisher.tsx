@@ -14,5 +14,15 @@ export const FireExtinguisher = /* @__PURE__ */ createIcon("fire-extinguisher", 
       <Path d="M17 10a4 4 0 0 0-8 0v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2Z" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15 6.5L15 2L11 2L11 6.5" />
+      <Path d="M9 18h8" />
+      <Path d="M18 3h-3" />
+      <Path d="M11 3a6 6 0 0 0-6 6v11" />
+      <Path d="M5 13h4" />
+      <Path d="M17 10A4 4 0 0 0 9 10L9 22L17 22L17 20Z" />
+    </>
+  ),
 });
 export { FireExtinguisher as FireExtinguisherIcon };

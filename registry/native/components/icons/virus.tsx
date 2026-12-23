@@ -28,5 +28,6 @@ export const Virus = /* @__PURE__ */ createIcon("virus", {
       <Circle cx="12" cy="12" r="7" />
     </>
   ),
+  sharp: true,
 });
 export { Virus as VirusIcon };

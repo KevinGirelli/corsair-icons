@@ -13,5 +13,6 @@ export const Tornado = /* @__PURE__ */ createIcon("tornado", {
       <Path d="M11 20H9" />
     </>
   ),
+  sharp: true,
 });
 export { Tornado as TornadoIcon };

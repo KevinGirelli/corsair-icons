@@ -10,5 +10,13 @@ export const Factory = /* @__PURE__ */ createIcon("factory", {
       <path d="M8 16h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 16h.01" />
+      <path d="M16 16h.01" />
+      <path d="M3 19L3 21L21 21L21 7.588L15 11.412L15 7.588L9 11.413L9 3L3 3L3 5Z" />
+      <path d="M8 16h.01" />
+    </>
+  ),
 });
 export { Factory as FactoryIcon };

@@ -12,5 +12,6 @@ export const RadioOff = /* @__PURE__ */ createIcon("radio-off", {
       <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
     </>
   ),
+  sharp: true,
 });
 export { RadioOff as RadioOffIcon };

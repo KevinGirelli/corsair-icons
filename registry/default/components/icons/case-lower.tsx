@@ -10,5 +10,6 @@ export const CaseLower = /* @__PURE__ */ createIcon("case-lower", {
       <circle cx="6.5" cy="12.5" r="3.5" />
     </>
   ),
+  sharp: true,
 });
 export { CaseLower as CaseLowerIcon };

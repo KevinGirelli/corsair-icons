@@ -22,5 +22,6 @@ export const Cog = /* @__PURE__ */ createIcon("cog", {
       <Circle cx="12" cy="12" r="8" />
     </>
   ),
+  sharp: true,
 });
 export { Cog as CogIcon };

@@ -12,5 +12,6 @@ export const Unlink = /* @__PURE__ */ createIcon("unlink", {
       <line x1="19" y1="16" x2="22" y2="16" />
     </>
   ),
+  sharp: true,
 });
 export { Unlink as UnlinkIcon };

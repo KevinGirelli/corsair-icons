@@ -11,5 +11,6 @@ export const BicepsFlexed = /* @__PURE__ */ createIcon("biceps-flexed", {
       <Path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" />
     </>
   ),
+  sharp: true,
 });
 export { BicepsFlexed as BicepsFlexedIcon };

@@ -11,5 +11,6 @@ export const ChartNoAxesColumnIncreasing = /* @__PURE__ */ createIcon("chart-no-
       <Path d="M19 21V3" />
     </>
   ),
+  sharp: true,
 });
 export { ChartNoAxesColumnIncreasing as ChartNoAxesColumnIncreasingIcon };

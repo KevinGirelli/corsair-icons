@@ -11,5 +11,6 @@ export const Wind = /* @__PURE__ */ createIcon("wind", {
       <Path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
     </>
   ),
+  sharp: true,
 });
 export { Wind as WindIcon };

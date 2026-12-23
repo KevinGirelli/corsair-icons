@@ -14,5 +14,6 @@ export const FoldHorizontal = /* @__PURE__ */ createIcon("fold-horizontal", {
       <path d="m5 15 3-3-3-3" />
     </>
   ),
+  sharp: true,
 });
 export { FoldHorizontal as FoldHorizontalIcon };

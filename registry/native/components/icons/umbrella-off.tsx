@@ -13,5 +13,6 @@ export const UmbrellaOff = /* @__PURE__ */ createIcon("umbrella-off", {
       <Path d="M5.961 5.957a10.28 10.28 0 0 0-3.922 5.769A1 1 0 0 0 3 13h10" />
     </>
   ),
+  sharp: true,
 });
 export { UmbrellaOff as UmbrellaOffIcon };

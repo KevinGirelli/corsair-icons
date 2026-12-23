@@ -12,5 +12,13 @@ export const Scale3d = /* @__PURE__ */ createIcon("scale-3d", {
       <Circle cx="5" cy="5" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M5 7L5 19L17 19" />
+      <Path d="M5.293 18.707 11 13" />
+      <Circle cx="19" cy="19" r="2" />
+      <Circle cx="5" cy="5" r="2" />
+    </>
+  ),
 });
 export { Scale3d as Scale3dIcon };

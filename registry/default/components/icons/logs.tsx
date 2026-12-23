@@ -15,5 +15,6 @@ export const Logs = /* @__PURE__ */ createIcon("logs", {
       <path d="M13 19h8" />
     </>
   ),
+  sharp: true,
 });
 export { Logs as LogsIcon };

@@ -22,7 +22,8 @@ function writeShape(shape: Shape, tag: string): string {
   return `<${tag}${attributes} />`;
 }
 
-function writeDrawing(style: DrawnStyle, elements: string[]): string {
+function writeDrawing(style: DrawnStyle, elements: string[] | true): string {
+  if (elements === true) return `  ${style}: true,`;
   const [only] = elements;
   if (elements.length === 1 && only) return `  ${style}: ${only},`;
   const lines = elements.map((element) => `      ${element}`).join("\n");
@@ -34,13 +35,16 @@ type Sources = Partial<Record<DrawnStyle, string>>;
 function writeComponent(
   name: string,
   sources: Sources,
+  sharp: boolean,
   platform: "default" | "native",
   extraImports: string[],
   tagName: (tag: ShapeTag) => string
 ): string {
   const component = componentName(name);
-  const drawings = (["regular", "filled"] as const).flatMap((style) => {
+  const drawings = (["regular", "sharp", "filled"] as const).flatMap((style) => {
     const source = sources[style];
+    // The regular shapes, with square ends and corners.
+    if (style === "sharp" && source === undefined && sharp) return [writeDrawing(style, true)];
     if (source === undefined) return [];
     const elements = parseSvg(source).shapes.map((shape) => writeShape(shape, tagName(shape.tag)));
     return [writeDrawing(style, elements)];
@@ -59,11 +63,12 @@ function writeComponent(
   ].join("\n");
 }
 
-export function webComponent(name: string, sources: Sources): string {
-  return writeComponent(name, sources, "default", [], (tag) => tag);
+/** `sharp` says the icon has that style, even without a drawing of it. */
+export function webComponent(name: string, sources: Sources, sharp = false): string {
+  return writeComponent(name, sources, sharp, "default", [], (tag) => tag);
 }
 
-export function nativeComponent(name: string, sources: Sources): string {
+export function nativeComponent(name: string, sources: Sources, sharp = false): string {
   const component = componentName(name);
   const tags = new Set(
     Object.values(sources).flatMap((source) => parseSvg(source).shapes.map((shape) => shape.tag))
@@ -77,5 +82,5 @@ export function nativeComponent(name: string, sources: Sources): string {
     )
     .sort();
   const imports = [`import { ${names.join(", ")} } from "react-native-svg";`, ""];
-  return writeComponent(name, sources, "native", imports, local);
+  return writeComponent(name, sources, sharp, "native", imports, local);
 }

@@ -16,5 +16,17 @@ export const Helicopter = /* @__PURE__ */ createIcon("helicopter", {
       <Path d="M8 13H2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 17v4" />
+      <Path d="M14 3L14 13L21.865 13" />
+      <Path d="M17 17v4" />
+      <Path d="M18 17A4 4 0 0 0 22 13A8 6 0 0 0 14 7A6 5 0 0 0 8 12L8 17L10 17Z" />
+      <Path d="M2 10v5" />
+      <Path d="M6 3h16" />
+      <Path d="M7 21h14" />
+      <Path d="M8 13H2" />
+    </>
+  ),
 });
 export { Helicopter as HelicopterIcon };

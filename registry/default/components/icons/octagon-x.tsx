@@ -9,5 +9,12 @@ export const OctagonX = /* @__PURE__ */ createIcon("octagon-x", {
       <path d="m9 9 6 6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m15 9-6 6" />
+      <path d="M2.586 16.726L2 16.14L2 7.86L7.86 2L16.14 2L22 7.86L22 16.14L16.14 22L7.86 22L7.274 21.414Z" />
+      <path d="m9 9 6 6" />
+    </>
+  ),
 });
 export { OctagonX as OctagonXIcon };

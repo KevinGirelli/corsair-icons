@@ -10,5 +10,11 @@ export const HdmiPort = /* @__PURE__ */ createIcon("hdmi-port", {
       <Path d="M8 12h8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 9L22 8L2 8L2 14L4.5 14L6 16L18 16L19.5 14L22 14L22 13Z" />
+      <Path d="M8 12h8" />
+    </>
+  ),
 });
 export { HdmiPort as HdmiPortIcon };

@@ -12,5 +12,6 @@ export const Disc3 = /* @__PURE__ */ createIcon("disc-3", {
       <Path d="M18 12c0 1.7-.7 3.2-1.8 4.2" />
     </>
   ),
+  sharp: true,
 });
 export { Disc3 as Disc3Icon };

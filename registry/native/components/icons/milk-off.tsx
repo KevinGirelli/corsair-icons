@@ -12,5 +12,13 @@ export const MilkOff = /* @__PURE__ */ createIcon("milk-off", {
       <Line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M8 2h8" />
+      <Path d="M9 2L9 3.343M15 2L15 4.789A4 4 0 0 0 15.672 7.008L16.328 7.992A4 4 0 0 1 17 10.212L17 11.343M7.8 7.8L7.672 7.992A4 4 0 0 0 7 10.212L7 22L17 22L17 17" />
+      <Path d="M7 15a6.47 6.47 0 0 1 5 0 6.472 6.472 0 0 0 3.435.435" />
+      <Line x1="2" y1="2" x2="22" y2="22" />
+    </>
+  ),
 });
 export { MilkOff as MilkOffIcon };

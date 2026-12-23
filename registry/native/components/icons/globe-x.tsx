@@ -11,5 +11,6 @@ export const GlobeX = /* @__PURE__ */ createIcon("globe-x", {
       <Path d="m21 3-5 5" />
     </>
   ),
+  sharp: true,
 });
 export { GlobeX as GlobeXIcon };

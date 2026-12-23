@@ -11,3 +11,4 @@ The first icons, to be released as 0.1.0:
 - The check also draws every icon in `thin`, `light` and `bold`, and at 32, 24 and 16 px in `bold`, and reports where its shape changes.
 - Small filled dots stay solid in `bold`.
 - `pnpm icons:sheet`, which draws the icons at 16, 24 and 32 px on light and on dark, to review them by eye.
+- The `sharp` style, with square ends and corners, on 1,821 icons. `pnpm icons:build` writes it from the regular drawing, and the check draws it to see that it stays on the canvas and keeps its shape.

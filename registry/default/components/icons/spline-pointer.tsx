@@ -10,5 +10,13 @@ export const SplinePointer = /* @__PURE__ */ createIcon("spline-pointer", {
       <circle cx="5" cy="19" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12.034 12.681L11.622 11.622L23.015 16.053L17.7 17.701L16.053 23.016L15.534 21.681Z" strokeMiterlimit="2" />
+      <path d="M5 17A12 12 0 0 1 17 5" strokeMiterlimit="2" />
+      <circle cx="19" cy="5" r="2" strokeMiterlimit="2" />
+      <circle cx="5" cy="19" r="2" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { SplinePointer as SplinePointerIcon };

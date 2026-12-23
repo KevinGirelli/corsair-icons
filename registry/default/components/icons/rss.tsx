@@ -9,5 +9,6 @@ export const Rss = /* @__PURE__ */ createIcon("rss", {
       <circle cx="5" cy="19" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { Rss as RssIcon };

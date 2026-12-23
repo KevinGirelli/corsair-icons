@@ -13,5 +13,6 @@ export const WineOff = /* @__PURE__ */ createIcon("wine-off", {
       <Line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
+  sharp: true,
 });
 export { WineOff as WineOffIcon };

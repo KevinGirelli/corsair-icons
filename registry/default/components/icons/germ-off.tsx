@@ -19,5 +19,6 @@ export const GermOff = /* @__PURE__ */ createIcon("germ-off", {
       <path d="M9 20v2" />
     </>
   ),
+  sharp: true,
 });
 export { GermOff as GermOffIcon };

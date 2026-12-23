@@ -17,5 +17,18 @@ export const Tractor = /* @__PURE__ */ createIcon("tractor", {
       <Circle cx="7" cy="15" r="5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 11L21 11.9A1 1 0 0 1 21.8 13L21 18L20 18" />
+      <Path d="M16 18h-5" />
+      <Path d="M18 5a1 1 0 0 0-1 1v5.573" />
+      <Path d="M3 4L12 4L13 11.246" />
+      <Path d="M4 11V4" />
+      <Path d="M7 15h.01" />
+      <Path d="M8 10.1V4" />
+      <Circle cx="18" cy="18" r="2" />
+      <Circle cx="7" cy="15" r="5" />
+    </>
+  ),
 });
 export { Tractor as TractorIcon };

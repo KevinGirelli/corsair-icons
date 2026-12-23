@@ -10,5 +10,13 @@ export const FileClock = /* @__PURE__ */ createIcon("file-clock", {
       <circle cx="8" cy="16" r="6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 22L20 22L20 7L15 2L4 2L4 6.85" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M8 14v2.2l1.6 1" />
+      <circle cx="8" cy="16" r="6" />
+    </>
+  ),
 });
 export { FileClock as FileClockIcon };

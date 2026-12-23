@@ -9,5 +9,6 @@ export const HeartPlus = /* @__PURE__ */ createIcon("heart-plus", {
       <path d="M18 12v6" />
     </>
   ),
+  sharp: true,
 });
 export { HeartPlus as HeartPlusIcon };

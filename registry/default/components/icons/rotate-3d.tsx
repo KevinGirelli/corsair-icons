@@ -9,5 +9,6 @@ export const Rotate3d = /* @__PURE__ */ createIcon("rotate-3d", {
       <path d="M21.798 11A10 5 0 1 0 19 15.571" />
     </>
   ),
+  sharp: true,
 });
 export { Rotate3d as Rotate3dIcon };

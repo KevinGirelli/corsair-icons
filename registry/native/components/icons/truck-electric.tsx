@@ -15,5 +15,16 @@ export const TruckElectric = /* @__PURE__ */ createIcon("truck-electric", {
       <Circle cx="7" cy="19" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 19L14 5L9 5" />
+      <Path d="M15 19H9" />
+      <Path d="M19 19L22 19L22 14.005L17.996 9L14 9" />
+      <Path d="M2 13L2 19L5 19" />
+      <Path d="M4 3 2.15 5.15a.495.495 0 0 0 .35.86h2.15a.47.47 0 0 1 .35.86L3 9.02" />
+      <Circle cx="17" cy="19" r="2" />
+      <Circle cx="7" cy="19" r="2" />
+    </>
+  ),
 });
 export { TruckElectric as TruckElectricIcon };

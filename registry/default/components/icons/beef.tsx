@@ -9,5 +9,6 @@ export const Beef = /* @__PURE__ */ createIcon("beef", {
       <circle cx="12.5" cy="8.5" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Beef as BeefIcon };

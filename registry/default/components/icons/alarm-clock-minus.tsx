@@ -12,5 +12,6 @@ export const AlarmClockMinus = /* @__PURE__ */ createIcon("alarm-clock-minus", {
       <path d="M9 13h6" />
     </>
   ),
+  sharp: true,
 });
 export { AlarmClockMinus as AlarmClockMinusIcon };

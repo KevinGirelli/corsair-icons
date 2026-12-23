@@ -8,5 +8,6 @@ export const LineDotRightHorizontal = /* @__PURE__ */ createIcon("line-dot-right
       <circle cx="18" cy="12" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { LineDotRightHorizontal as LineDotRightHorizontalIcon };

@@ -12,5 +12,15 @@ export const ServerOff = /* @__PURE__ */ createIcon("server-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M7 2L22 2L22 10L15 10" />
+      <path d="M10 10L2.5 2.5C2 2 2 2.5 2 5L2 10L10 10Z" />
+      <path d="M22 17L22 14L19 14" />
+      <path d="M4 14L2 14L2 22L20.5 22L21.5 21.5L22 22L14 14L4 14Z" />
+      <path d="M6 18h.01" />
+      <path d="m2 2 20 20" />
+    </>
+  ),
 });
 export { ServerOff as ServerOffIcon };

@@ -9,5 +9,12 @@ export const SquareDashedBottom = /* @__PURE__ */ createIcon("square-dashed-bott
       <path d="M14 21h1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M5 21A2 2 0 0 1 3 19L3 3L21 3L21 19A2 2 0 0 1 19 21" />
+      <path d="M9 21h1" />
+      <path d="M14 21h1" />
+    </>
+  ),
 });
 export { SquareDashedBottom as SquareDashedBottomIcon };

@@ -34,14 +34,15 @@ export interface Exception {
 }
 
 /** Rules a drawing may break with a reason. The others have no exceptions. */
-export const EXCEPTIONAL_RULES = ["G2", "G9", "G10", "N5", "W1", "W2", "W3"];
+export const EXCEPTIONAL_RULES = ["G2", "G9", "G10", "N5", "W1", "W2", "W3", "W4"];
 
 const MAX_ELEMENTS = 12;
 const MIN_SIDE = 14;
 /** Room for rounding in the measured box. */
 const TOLERANCE = 0.05;
 const SAFE_AREA = { min: 1, max: 23 };
-const HARD_LIMIT: Record<DrawnStyle, { min: number; max: number }> = {
+/** `sharp` is not here: its mitred corners are measured by drawing it, in sharp.ts. */
+const HARD_LIMIT: Partial<Record<DrawnStyle, { min: number; max: number }>> = {
   regular: { min: 0.5, max: 23.5 },
   filled: { min: 0, max: 24 },
 };
@@ -92,6 +93,10 @@ function checkDrawing(style: DrawnStyle, source: string, report: Report) {
     for (const [name, value] of Object.entries(attributes)) {
       if (/\.\d{4,}/.test(value)) report("G8", `${name} has more than 3 decimal places`);
     }
+    const limit = attributes["stroke-miterlimit"];
+    if (limit !== undefined && (style !== "sharp" || limit !== "2")) {
+      report("G4", `<${tag}> has stroke-miterlimit="${limit}": only sharp takes it, as 2`);
+    }
   }
 
   if (shapes.length > MAX_ELEMENTS) {
@@ -117,7 +122,7 @@ function checkDrawing(style: DrawnStyle, source: string, report: Report) {
     lowest < min - TOLERANCE || highest > max + TOLERANCE;
 
   const limit = HARD_LIMIT[style];
-  if (outside(limit)) {
+  if (limit && outside(limit)) {
     report("G3", `${reach}; the hard limit is ${limit.min} to ${limit.max}`);
   } else if (style === "regular" && outside(SAFE_AREA)) {
     report("G2", `${reach}; the safe area is ${SAFE_AREA.min} to ${SAFE_AREA.max}`);
@@ -170,6 +175,10 @@ export interface CheckInput {
   base?: Manifest;
   /** Where the regular drawing changes shape in another weight (W1 to W3). */
   weights?: (regular: string) => { rule: string; message: string }[];
+  /** Where the `sharp` drawing paints past the canvas (G3) or changes shape (W4). */
+  sharp?: (regular: string, sharp: string) => { rule: string; message: string }[];
+  /** The regular drawing as `sharp` draws it when the icon has no file of it. */
+  squareEnds?: (regular: string) => string;
 }
 
 export function checkIcons(input: CheckInput): Problem[] {
@@ -216,7 +225,16 @@ export function checkIcons(input: CheckInput): Problem[] {
       report("M1", `has no record in ${MANIFEST}`);
       continue;
     }
-    for (const [field, value] of Object.entries(derivedFields(name, files))) {
+    // Without a file, the record says whether the icon has `sharp`; `pnpm icons:build --check` checks it.
+    const sharp = files.sharp !== undefined || record.variants.includes("sharp");
+    const sharpSource = files.sharp ?? (sharp ? input.squareEnds?.(regular ?? "") : undefined);
+    if (regular !== undefined && sharpSource !== undefined) {
+      const sharpReport = reporter(svgFile(files.sharp ? "sharp" : "regular", name), name);
+      for (const { rule, message } of input.sharp?.(regular, sharpSource) ?? []) {
+        sharpReport(rule, message);
+      }
+    }
+    for (const [field, value] of Object.entries(derivedFields(name, files, sharp))) {
       if (JSON.stringify(record[field as keyof IconRecord]) !== JSON.stringify(value)) {
         reporter(MANIFEST, name)(
           "M2",

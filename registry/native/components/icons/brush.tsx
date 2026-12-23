@@ -11,5 +11,6 @@ export const Brush = /* @__PURE__ */ createIcon("brush", {
       <Path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031" />
     </>
   ),
+  sharp: true,
 });
 export { Brush as BrushIcon };

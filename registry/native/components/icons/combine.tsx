@@ -14,5 +14,15 @@ export const Combine = /* @__PURE__ */ createIcon("combine", {
       <Rect x="3" y="3" width="7" height="7" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" />
+      <Path d="M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1" />
+      <Path d="m7 15 3 3" />
+      <Path d="M7 21L10 18L3 18L3 14" />
+      <Rect x="14" y="14" width="7" height="7" />
+      <Rect x="3" y="3" width="7" height="7" />
+    </>
+  ),
 });
 export { Combine as CombineIcon };

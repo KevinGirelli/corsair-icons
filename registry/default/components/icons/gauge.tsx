@@ -8,5 +8,6 @@ export const Gauge = /* @__PURE__ */ createIcon("gauge", {
       <path d="M3.34 19a10 10 0 1 1 17.32 0" />
     </>
   ),
+  sharp: true,
 });
 export { Gauge as GaugeIcon };

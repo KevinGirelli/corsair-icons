@@ -9,5 +9,6 @@ export const SwissFranc = /* @__PURE__ */ createIcon("swiss-franc", {
       <path d="M10 9.5h7" />
     </>
   ),
+  sharp: true,
 });
 export { SwissFranc as SwissFrancIcon };

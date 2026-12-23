@@ -9,5 +9,6 @@ export const ShieldKeyhole = /* @__PURE__ */ createIcon("shield-keyhole", {
       <circle cx="12" cy="11" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldKeyhole as ShieldKeyholeIcon };

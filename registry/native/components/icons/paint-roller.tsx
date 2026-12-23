@@ -11,5 +11,12 @@ export const PaintRoller = /* @__PURE__ */ createIcon("paint-roller", {
       <Rect x="8" y="16" width="4" height="6" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="2" y="2" width="16" height="6" />
+      <Path d="M10 16L10 12L22 12L22 5L18 5" />
+      <Rect x="8" y="16" width="4" height="6" />
+    </>
+  ),
 });
 export { PaintRoller as PaintRollerIcon };

@@ -10,5 +10,6 @@ export const FaceSlightlySmiling = /* @__PURE__ */ createIcon("face-slightly-smi
       <circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { FaceSlightlySmiling as FaceSlightlySmilingIcon };

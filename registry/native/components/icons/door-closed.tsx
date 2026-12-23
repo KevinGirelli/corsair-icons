@@ -11,5 +11,12 @@ export const DoorClosed = /* @__PURE__ */ createIcon("door-closed", {
       <Path d="M9 12h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M19 21L19 3L5 3L5 21" />
+      <Path d="M2 21h20" />
+      <Path d="M9 12h.01" />
+    </>
+  ),
 });
 export { DoorClosed as DoorClosedIcon };

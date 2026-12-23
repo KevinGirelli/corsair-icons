@@ -12,5 +12,13 @@ export const CupSoda = /* @__PURE__ */ createIcon("cup-soda", {
       <Path d="m12 8 1-6h2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 8L7.995 22L16.05 22L18 8" />
+      <Path d="M5 8h14" />
+      <Path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" />
+      <Path d="m12 8 1-6h2" />
+    </>
+  ),
 });
 export { CupSoda as CupSodaIcon };

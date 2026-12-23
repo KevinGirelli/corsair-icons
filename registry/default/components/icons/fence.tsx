@@ -13,5 +13,6 @@ export const Fence = /* @__PURE__ */ createIcon("fence", {
       <path d="m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z" />
     </>
   ),
+  sharp: true,
 });
 export { Fence as FenceIcon };

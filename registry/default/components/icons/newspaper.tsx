@@ -10,5 +10,13 @@ export const Newspaper = /* @__PURE__ */ createIcon("newspaper", {
       <rect x="10" y="6" width="8" height="4" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15 18h-5" />
+      <path d="M18 14h-8" />
+      <path d="M4 22L22 22L22 2L6 2L6 20A2 2 0 0 1 2 20L2 9L6 9" />
+      <rect x="10" y="6" width="8" height="4" />
+    </>
+  ),
 });
 export { Newspaper as NewspaperIcon };

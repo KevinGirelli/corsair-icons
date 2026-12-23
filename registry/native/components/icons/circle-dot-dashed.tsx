@@ -17,5 +17,6 @@ export const CircleDotDashed = /* @__PURE__ */ createIcon("circle-dot-dashed", {
       <Circle cx="12" cy="12" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { CircleDotDashed as CircleDotDashedIcon };

@@ -9,5 +9,6 @@ export const CheckLine = /* @__PURE__ */ createIcon("check-line", {
       <path d="M9 15L4 10" />
     </>
   ),
+  sharp: true,
 });
 export { CheckLine as CheckLineIcon };

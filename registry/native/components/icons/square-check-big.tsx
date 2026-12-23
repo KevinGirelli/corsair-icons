@@ -10,5 +10,11 @@ export const SquareCheckBig = /* @__PURE__ */ createIcon("square-check-big", {
       <Path d="m9 11 3 3L22 4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M21 10.656L21 21L3 21L3 3L17.344 3" />
+      <Path d="m9 11 3 3L22 4" />
+    </>
+  ),
 });
 export { SquareCheckBig as SquareCheckBigIcon };

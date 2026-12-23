@@ -14,5 +14,15 @@ export const Dome = /* @__PURE__ */ createIcon("dome", {
       <Path d="M6 12v9" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 21v-3a2 2 0 014 0v3" />
+      <Path d="M12 2v2" />
+      <Path d="M18 12v9" />
+      <Path d="M22 19L22 21L2 21L2 12L22 12L22 13Z" />
+      <Path d="M4 12a8 8 0 0116 0" />
+      <Path d="M6 12v9" />
+    </>
+  ),
 });
 export { Dome as DomeIcon };

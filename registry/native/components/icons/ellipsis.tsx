@@ -11,5 +11,6 @@ export const Ellipsis = /* @__PURE__ */ createIcon("ellipsis", {
       <Circle cx="5" cy="12" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { Ellipsis as EllipsisIcon };

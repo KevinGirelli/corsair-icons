@@ -11,5 +11,12 @@ export const Grid2x2 = /* @__PURE__ */ createIcon("grid-2x2", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 3v18" />
+      <Path d="M3 12h18" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { Grid2x2 as Grid2x2Icon };

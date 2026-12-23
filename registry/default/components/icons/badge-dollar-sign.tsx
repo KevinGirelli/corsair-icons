@@ -9,5 +9,6 @@ export const BadgeDollarSign = /* @__PURE__ */ createIcon("badge-dollar-sign", {
       <path d="M12 18V6" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeDollarSign as BadgeDollarSignIcon };

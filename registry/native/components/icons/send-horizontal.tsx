@@ -10,5 +10,11 @@ export const SendHorizontal = /* @__PURE__ */ createIcon("send-horizontal", {
       <Path d="M6 12h16" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3.714 3.048L2.601 2.523L6.134 12L2.603 21.477L22.671 12L21.714 11.548Z" strokeMiterlimit="2" />
+      <Path d="M6 12h16" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { SendHorizontal as SendHorizontalIcon };

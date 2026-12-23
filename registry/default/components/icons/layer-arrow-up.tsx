@@ -9,5 +9,12 @@ export const LayerArrowUp = /* @__PURE__ */ createIcon("layer-arrow-up", {
       <path d="m9 7 3-3 3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 14V4" strokeMiterlimit="2" />
+      <path d="M7.674 10.774L0.576 14.001L12.005 19.197L21.41 14.922A1 1 0 0 0 22 14.002A1 1 0 0 0 21.41 13.08L16.332 10.772" strokeMiterlimit="2" />
+      <path d="m9 7 3-3 3 3" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { LayerArrowUp as LayerArrowUpIcon };

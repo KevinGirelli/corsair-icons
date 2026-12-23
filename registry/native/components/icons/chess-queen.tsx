@@ -16,5 +16,17 @@ export const ChessQueen = /* @__PURE__ */ createIcon("chess-queen", {
       <Circle cx="4" cy="7" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 20L4 18L20 18L20 22L4 22L4 21Z" />
+      <Path d="M12.474 5.943L14.594 13.168L18.407 8.209" />
+      <Path d="m20 9-3 9" />
+      <Path d="M5.594 8.209L9.406 13.169L11.526 5.943" />
+      <Path d="M7 18 4 9" />
+      <Circle cx="12" cy="4" r="2" />
+      <Circle cx="20" cy="7" r="2" />
+      <Circle cx="4" cy="7" r="2" />
+    </>
+  ),
 });
 export { ChessQueen as ChessQueenIcon };

@@ -9,5 +9,6 @@ export const FlameKindling = /* @__PURE__ */ createIcon("flame-kindling", {
       <path d="m5 18 14 4" />
     </>
   ),
+  sharp: true,
 });
 export { FlameKindling as FlameKindlingIcon };

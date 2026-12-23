@@ -12,5 +12,6 @@ export const MicOff = /* @__PURE__ */ createIcon("mic-off", {
       <path d="M9 9v3a3 3 0 0 0 5.12 2.12" />
     </>
   ),
+  sharp: true,
 });
 export { MicOff as MicOffIcon };

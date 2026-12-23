@@ -11,5 +11,12 @@ export const Shrub = /* @__PURE__ */ createIcon("shrub", {
       <Path d="M17 8.8A6 6 0 0 1 13.8 20H10A6.5 6.5 0 0 1 7 8a5 5 0 0 1 10 0z" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 22L12 16L9.5 13.5" />
+      <Path d="M14.5 14.5 12 17" />
+      <Path d="M17 8.8A6 6 0 0 1 13.8 20H10A6.5 6.5 0 0 1 7 8a5 5 0 0 1 10 0z" />
+    </>
+  ),
 });
 export { Shrub as ShrubIcon };

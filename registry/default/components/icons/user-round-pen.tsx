@@ -9,5 +9,12 @@ export const UserRoundPen = /* @__PURE__ */ createIcon("user-round-pen", {
       <circle cx="10" cy="8" r="5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2 21a8 8 0 0 1 10.821-7.487" />
+      <path d="M21.378 16.626A1 1 0 0 0 18.374 13.622L14.001 17.997L12.766 22.233L17.002 20.998L17.365 20.635Z" />
+      <circle cx="10" cy="8" r="5" />
+    </>
+  ),
 });
 export { UserRoundPen as UserRoundPenIcon };

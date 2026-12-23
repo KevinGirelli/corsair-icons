@@ -11,5 +11,6 @@ export const Strikethrough = /* @__PURE__ */ createIcon("strikethrough", {
       <Line x1="4" y1="12" x2="20" y2="12" />
     </>
   ),
+  sharp: true,
 });
 export { Strikethrough as StrikethroughIcon };

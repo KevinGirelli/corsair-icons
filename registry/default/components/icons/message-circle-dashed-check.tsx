@@ -15,5 +15,6 @@ export const MessageCircleDashedCheck = /* @__PURE__ */ createIcon("message-circ
       <path d="m16 9-5.5 5.5L8 12" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleDashedCheck as MessageCircleDashedCheckIcon };

@@ -11,5 +11,14 @@ export const CreditCardPlus = /* @__PURE__ */ createIcon("credit-card-plus", {
       <path d="M19 14v6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M22 11.354L22 5L2 5L2 19L12.536 19" />
+      <path d="M22 10H2" />
+      <path d="M6 14h2" />
+      <path d="M16 17h6" />
+      <path d="M19 14v6" />
+    </>
+  ),
 });
 export { CreditCardPlus as CreditCardPlusIcon };

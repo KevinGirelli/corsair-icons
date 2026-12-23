@@ -13,5 +13,6 @@ export const ListChevronsUpDown = /* @__PURE__ */ createIcon("list-chevrons-up-d
       <Path d="m15 16 3 3 3-3" />
     </>
   ),
+  sharp: true,
 });
 export { ListChevronsUpDown as ListChevronsUpDownIcon };

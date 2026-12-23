@@ -11,5 +11,14 @@ export const PlugZap = /* @__PURE__ */ createIcon("plug-zap", {
       <path d="m18 3-4 4h6l-4 4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6.3 20.3L8 22L12 18L6 12L2 16L3.7 17.7Z" />
+      <path d="m2 22 3-3" />
+      <path d="M7.5 13.5 10 11" />
+      <path d="M10.5 16.5 13 14" />
+      <path d="m18 3-4 4h6l-4 4" />
+    </>
+  ),
 });
 export { PlugZap as PlugZapIcon };

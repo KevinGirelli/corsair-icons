@@ -11,5 +11,6 @@ export const ListFilter = /* @__PURE__ */ createIcon("list-filter", {
       <Path d="M9 19h6" />
     </>
   ),
+  sharp: true,
 });
 export { ListFilter as ListFilterIcon };

@@ -12,5 +12,15 @@ export const Trailer = /* @__PURE__ */ createIcon("trailer", {
       <circle cx="8" cy="17" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 11.341V10" />
+      <path d="M14 13v-3" />
+      <path d="M18 17L18 6L2 6L2 17L6 17" />
+      <path d="M22 15L22 17L10 17" />
+      <path d="M6 11.341V10" />
+      <circle cx="8" cy="17" r="2" />
+    </>
+  ),
 });
 export { Trailer as TrailerIcon };

@@ -15,5 +15,6 @@ export const SlidersVertical = /* @__PURE__ */ createIcon("sliders-vertical", {
       <path d="M5 21v-7" />
     </>
   ),
+  sharp: true,
 });
 export { SlidersVertical as SlidersVerticalIcon };

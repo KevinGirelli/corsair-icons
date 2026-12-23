@@ -12,5 +12,6 @@ export const TestTubes = /* @__PURE__ */ createIcon("test-tubes", {
       <path d="M20 16h-5" />
     </>
   ),
+  sharp: true,
 });
 export { TestTubes as TestTubesIcon };

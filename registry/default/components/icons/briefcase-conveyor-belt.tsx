@@ -13,5 +13,16 @@ export const BriefcaseConveyorBelt = /* @__PURE__ */ createIcon("briefcase-conve
       <rect x="4" y="6" width="16" height="10" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 20v2" />
+      <path d="M14 20v2" />
+      <path d="M18 20v2" />
+      <path d="M21 20H3" />
+      <path d="M6 20v2" />
+      <path d="M8 16L8 2L16 2L16 16" />
+      <rect x="4" y="6" width="16" height="10" />
+    </>
+  ),
 });
 export { BriefcaseConveyorBelt as BriefcaseConveyorBeltIcon };

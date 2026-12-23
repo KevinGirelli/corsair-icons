@@ -12,5 +12,13 @@ export const PenTool = /* @__PURE__ */ createIcon("pen-tool", {
       <Circle cx="11" cy="11" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15.707 21.293L15 22L12 19L19 12L22 15L21.293 15.707Z" />
+      <Path d="M18 13L16.625 6.126A1 1 0 0 0 15.879 5.35L1.598 1.598L5.35 15.879A1 1 0 0 0 6.126 16.625L13 18" />
+      <Path d="m2.3 2.3 7.286 7.286" />
+      <Circle cx="11" cy="11" r="2" />
+    </>
+  ),
 });
 export { PenTool as PenToolIcon };

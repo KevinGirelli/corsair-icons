@@ -11,5 +11,6 @@ export const Clover = /* @__PURE__ */ createIcon("clover", {
       <Path d="m7.83 7.83 8.34 8.34" />
     </>
   ),
+  sharp: true,
 });
 export { Clover as CloverIcon };

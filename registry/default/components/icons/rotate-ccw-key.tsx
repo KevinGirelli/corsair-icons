@@ -11,5 +11,6 @@ export const RotateCcwKey = /* @__PURE__ */ createIcon("rotate-ccw-key", {
       <circle cx="12" cy="15" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { RotateCcwKey as RotateCcwKeyIcon };

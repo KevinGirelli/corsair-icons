@@ -11,5 +11,12 @@ export const PillBottle = /* @__PURE__ */ createIcon("pill-bottle", {
       <Rect x="4" y="2" width="16" height="5" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M18 11L13 11L13 18L18 18" />
+      <Path d="M6 7L6 22L18 22L18 7" />
+      <Rect x="4" y="2" width="16" height="5" />
+    </>
+  ),
 });
 export { PillBottle as PillBottleIcon };

@@ -11,5 +11,6 @@ export const Percent = /* @__PURE__ */ createIcon("percent", {
       <Circle cx="17.5" cy="17.5" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Percent as PercentIcon };

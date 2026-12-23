@@ -11,5 +11,6 @@ export const UserRoundCheck = /* @__PURE__ */ createIcon("user-round-check", {
       <Path d="m16 19 2 2 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { UserRoundCheck as UserRoundCheckIcon };

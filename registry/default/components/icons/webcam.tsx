@@ -10,5 +10,6 @@ export const Webcam = /* @__PURE__ */ createIcon("webcam", {
       <path d="M12 22v-4" />
     </>
   ),
+  sharp: true,
 });
 export { Webcam as WebcamIcon };

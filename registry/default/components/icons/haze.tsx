@@ -14,5 +14,6 @@ export const Haze = /* @__PURE__ */ createIcon("haze", {
       <path d="M12 5V2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Haze as HazeIcon };

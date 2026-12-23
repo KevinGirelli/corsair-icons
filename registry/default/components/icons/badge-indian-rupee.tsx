@@ -10,5 +10,6 @@ export const BadgeIndianRupee = /* @__PURE__ */ createIcon("badge-indian-rupee",
       <path d="m13 17-5-1h1a4 4 0 0 0 0-8" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeIndianRupee as BadgeIndianRupeeIcon };

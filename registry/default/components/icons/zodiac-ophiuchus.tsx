@@ -8,5 +8,6 @@ export const ZodiacOphiuchus = /* @__PURE__ */ createIcon("zodiac-ophiuchus", {
       <path d="M6 3v12a6 6 0 0 0 12 0V3" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacOphiuchus as ZodiacOphiuchusIcon };

@@ -13,5 +13,16 @@ export const ScanText = /* @__PURE__ */ createIcon("scan-text", {
       <path d="M7 16h6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 7L3 3L7 3" />
+      <path d="M17 3L21 3L21 7" />
+      <path d="M21 17L21 21L17 21" />
+      <path d="M7 21L3 21L3 17" />
+      <path d="M7 8h8" />
+      <path d="M7 12h10" />
+      <path d="M7 16h6" />
+    </>
+  ),
 });
 export { ScanText as ScanTextIcon };

@@ -13,5 +13,14 @@ export const PictureInPicture = /* @__PURE__ */ createIcon("picture-in-picture",
       <Rect x="12" y="14" width="10" height="7" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 10h6V4" />
+      <Path d="m2 4 6 6" />
+      <Path d="M21 10L21 5L12 5" />
+      <Path d="M3 14L3 18L8 18" />
+      <Rect x="12" y="14" width="10" height="7" />
+    </>
+  ),
 });
 export { PictureInPicture as PictureInPictureIcon };

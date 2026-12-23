@@ -16,5 +16,19 @@ export const MessageSquareDashed = /* @__PURE__ */ createIcon("message-square-da
       <path d="M8 3h2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14 3h2" strokeMiterlimit="2" />
+      <path d="M16 19h-2" strokeMiterlimit="2" />
+      <path d="M2 12v-2" strokeMiterlimit="2" />
+      <path d="M2 16L2 23L4.361 20.639" strokeMiterlimit="2" />
+      <path d="M20 19a2 2 0 0 0 2-2v-1" strokeMiterlimit="2" />
+      <path d="M22 10v2" strokeMiterlimit="2" />
+      <path d="M22 6V5a2 2 0 0 0-2-2" strokeMiterlimit="2" />
+      <path d="M4 3a2 2 0 0 0-2 2v1" strokeMiterlimit="2" />
+      <path d="M8 19h2" strokeMiterlimit="2" />
+      <path d="M8 3h2" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareDashed as MessageSquareDashedIcon };

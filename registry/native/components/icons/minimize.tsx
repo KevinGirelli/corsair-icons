@@ -12,5 +12,13 @@ export const Minimize = /* @__PURE__ */ createIcon("minimize", {
       <Path d="M16 21v-3a2 2 0 0 1 2-2h3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M8 3L8 8L3 8" />
+      <Path d="M21 8L16 8L16 3" />
+      <Path d="M3 16L8 16L8 21" />
+      <Path d="M16 21L16 16L21 16" />
+    </>
+  ),
 });
 export { Minimize as MinimizeIcon };

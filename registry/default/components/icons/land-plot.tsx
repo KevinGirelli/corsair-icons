@@ -10,5 +10,13 @@ export const LandPlot = /* @__PURE__ */ createIcon("land-plot", {
       <path d="M17.51 12.85 6.5 19.15" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m12 8 6-3-6-3v10" strokeMiterlimit="2" />
+      <path d="M8 11.99L0.977 15.999L12 22.302L23.025 15.998L16 12" strokeMiterlimit="2" />
+      <path d="m6.49 12.85 11.02 6.3" strokeMiterlimit="2" />
+      <path d="M17.51 12.85 6.5 19.15" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { LandPlot as LandPlotIcon };

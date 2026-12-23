@@ -9,5 +9,6 @@ export const BellDot = /* @__PURE__ */ createIcon("bell-dot", {
       <circle cx="18" cy="5" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { BellDot as BellDotIcon };

@@ -13,5 +13,14 @@ export const FileKey = /* @__PURE__ */ createIcon("file-key", {
       <Circle cx="4" cy="20" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M4 12v6" />
+      <Path d="M4 14h2" />
+      <Path d="M9.65 22L20 22L20 7L15 2L4 2L4 8" />
+      <Circle cx="4" cy="20" r="2" />
+    </>
+  ),
 });
 export { FileKey as FileKeyIcon };

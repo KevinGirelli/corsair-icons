@@ -9,5 +9,12 @@ export const FileMinusCorner = /* @__PURE__ */ createIcon("file-minus-corner", {
       <path d="M14 18h6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M20 14L20 7L15 2L4 2L4 22L18 22" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M14 18h6" />
+    </>
+  ),
 });
 export { FileMinusCorner as FileMinusCornerIcon };

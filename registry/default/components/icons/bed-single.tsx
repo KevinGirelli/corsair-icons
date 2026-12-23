@@ -9,5 +9,12 @@ export const BedSingle = /* @__PURE__ */ createIcon("bed-single", {
       <path d="M3 18h18" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 20L3 10L21 10L21 20" />
+      <path d="M5 10L5 4L19 4L19 10" />
+      <path d="M3 18h18" />
+    </>
+  ),
 });
 export { BedSingle as BedSingleIcon };

@@ -11,5 +11,12 @@ export const WalletCards = /* @__PURE__ */ createIcon("wallet-cards", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 11L7.75 11L8.8 12.4A4 4 0 0 0 15.2 12.4L16.25 11L21 11" />
+      <Path d="M3 7h18" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { WalletCards as WalletCardsIcon };

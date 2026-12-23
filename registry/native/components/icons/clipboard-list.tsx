@@ -14,5 +14,15 @@ export const ClipboardList = /* @__PURE__ */ createIcon("clipboard-list", {
       <Path d="M8 16h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="8" y="2" width="8" height="4" />
+      <Path d="M16 4L20 4L20 22L4 22L4 4L8 4" />
+      <Path d="M12 11h4" />
+      <Path d="M12 16h4" />
+      <Path d="M8 11h.01" />
+      <Path d="M8 16h.01" />
+    </>
+  ),
 });
 export { ClipboardList as ClipboardListIcon };

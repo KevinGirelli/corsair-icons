@@ -10,5 +10,6 @@ export const Eye = /* @__PURE__ */ createIcon("eye", {
       <Circle cx="12" cy="12" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { Eye as EyeIcon };

@@ -9,5 +9,12 @@ export const Beaker = /* @__PURE__ */ createIcon("beaker", {
       <path d="M6 14h12" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M4.5 3h15" />
+      <path d="M6 3L6 21L18 21L18 3" />
+      <path d="M6 14h12" />
+    </>
+  ),
 });
 export { Beaker as BeakerIcon };

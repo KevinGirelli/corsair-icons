@@ -13,5 +13,14 @@ export const EvCharger = /* @__PURE__ */ createIcon("ev-charger", {
       <Path d="m9 11-2 3h3l-2 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 13L18 13L18 17A2 2 0 0 0 22 17L22 10.002A2 2 0 0 0 21.41 8.582L18 5" />
+      <Path d="M14 21L14 3L3 3L3 21" />
+      <Path d="M2 21h13" />
+      <Path d="M3 7h11" />
+      <Path d="m9 11-2 3h3l-2 3" />
+    </>
+  ),
 });
 export { EvCharger as EvChargerIcon };

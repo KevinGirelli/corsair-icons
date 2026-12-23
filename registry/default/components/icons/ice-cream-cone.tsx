@@ -9,5 +9,6 @@ export const IceCreamCone = /* @__PURE__ */ createIcon("ice-cream-cone", {
       <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4" />
     </>
   ),
+  sharp: true,
 });
 export { IceCreamCone as IceCreamConeIcon };

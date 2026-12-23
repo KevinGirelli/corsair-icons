@@ -11,5 +11,6 @@ export const CirclePlus = /* @__PURE__ */ createIcon("circle-plus", {
       <Path d="M12 8v8" />
     </>
   ),
+  sharp: true,
 });
 export { CirclePlus as CirclePlusIcon };

@@ -9,5 +9,6 @@ export const CloudOff = /* @__PURE__ */ createIcon("cloud-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { CloudOff as CloudOffIcon };

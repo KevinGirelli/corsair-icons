@@ -13,5 +13,14 @@ export const PackageMinus = /* @__PURE__ */ createIcon("package-minus", {
       <Path d="m7.5 4.27 8.997 5.148" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 22V12" />
+      <Path d="M16 17h6" />
+      <Path d="M21 13L21 6.841L12 1.699L3 6.841L3 17.158L12 22.3L14.675 20.775" />
+      <Path d="M3.29 7 12 12l8.71-5" />
+      <Path d="m7.5 4.27 8.997 5.148" />
+    </>
+  ),
 });
 export { PackageMinus as PackageMinusIcon };

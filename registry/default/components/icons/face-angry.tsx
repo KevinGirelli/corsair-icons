@@ -12,5 +12,6 @@ export const FaceAngry = /* @__PURE__ */ createIcon("face-angry", {
       <circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { FaceAngry as FaceAngryIcon };

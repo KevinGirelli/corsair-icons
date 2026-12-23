@@ -11,5 +11,6 @@ export const ShieldUser = /* @__PURE__ */ createIcon("shield-user", {
       <Circle cx="12" cy="11" r="4" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldUser as ShieldUserIcon };

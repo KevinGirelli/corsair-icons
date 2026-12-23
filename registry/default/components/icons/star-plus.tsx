@@ -9,5 +9,12 @@ export const StarPlus = /* @__PURE__ */ createIcon("star-plus", {
       <path d="M18 15v6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11.013 18.582L5.444 21.511L6.696 14.21L1.389 9.045L8.723 7.973L12 1.333L15.278 7.973L21.546 8.89A0.53 0.53 0 0 1 21.84 9.794L20 11.5" strokeMiterlimit="2" />
+      <path d="M15 18h6" strokeMiterlimit="2" />
+      <path d="M18 15v6" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { StarPlus as StarPlusIcon };

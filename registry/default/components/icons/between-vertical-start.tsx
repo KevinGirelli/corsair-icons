@@ -9,5 +9,12 @@ export const BetweenVerticalStart = /* @__PURE__ */ createIcon("between-vertical
       <rect x="14" y="8" width="7" height="13" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="8" width="7" height="13" />
+      <path d="m15 2-3 3-3-3" />
+      <rect x="14" y="8" width="7" height="13" />
+    </>
+  ),
 });
 export { BetweenVerticalStart as BetweenVerticalStartIcon };

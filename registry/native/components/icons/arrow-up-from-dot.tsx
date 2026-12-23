@@ -11,5 +11,6 @@ export const ArrowUpFromDot = /* @__PURE__ */ createIcon("arrow-up-from-dot", {
       <Circle cx="12" cy="21" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowUpFromDot as ArrowUpFromDotIcon };

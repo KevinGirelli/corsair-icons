@@ -14,5 +14,15 @@ export const FileSpreadsheet = /* @__PURE__ */ createIcon("file-spreadsheet", {
       <Path d="M14 17h2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M8 13h2" />
+      <Path d="M14 13h2" />
+      <Path d="M8 17h2" />
+      <Path d="M14 17h2" />
+    </>
+  ),
 });
 export { FileSpreadsheet as FileSpreadsheetIcon };

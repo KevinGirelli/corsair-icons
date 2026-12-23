@@ -8,5 +8,11 @@ export const StarCheck = /* @__PURE__ */ createIcon("star-check", {
       <path d="m15 18 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M19.06 12.501L22.61 9.044L15.278 7.973L12 1.332L8.723 7.973L1.389 9.045L6.695 14.21L5.446 21.51L11.04 18.568" strokeMiterlimit="2" />
+      <path d="m15 18 2 2 4-4" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { StarCheck as StarCheckIcon };

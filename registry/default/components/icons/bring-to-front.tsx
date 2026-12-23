@@ -9,5 +9,12 @@ export const BringToFront = /* @__PURE__ */ createIcon("bring-to-front", {
       <path d="M14 20a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="8" y="8" width="8" height="8" />
+      <path d="M4 10A2 2 0 0 1 2 8L2 2L8 2A2 2 0 0 1 10 4" />
+      <path d="M14 20A2 2 0 0 0 16 22L22 22L22 16A2 2 0 0 0 20 14" />
+    </>
+  ),
 });
 export { BringToFront as BringToFrontIcon };

@@ -13,5 +13,6 @@ export const MirrorRound = /* @__PURE__ */ createIcon("mirror-round", {
       <Circle cx="12" cy="10" r="8" />
     </>
   ),
+  sharp: true,
 });
 export { MirrorRound as MirrorRoundIcon };

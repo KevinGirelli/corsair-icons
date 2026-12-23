@@ -10,5 +10,6 @@ export const BeanOff = /* @__PURE__ */ createIcon("bean-off", {
       <line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
+  sharp: true,
 });
 export { BeanOff as BeanOffIcon };

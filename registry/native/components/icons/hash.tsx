@@ -12,5 +12,6 @@ export const Hash = /* @__PURE__ */ createIcon("hash", {
       <Line x1="16" y1="3" x2="14" y2="21" />
     </>
   ),
+  sharp: true,
 });
 export { Hash as HashIcon };

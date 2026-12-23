@@ -12,5 +12,13 @@ export const Bed = /* @__PURE__ */ createIcon("bed", {
       <Path d="M6 8v9" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 4v16" />
+      <Path d="M2 8L22 8L22 20" />
+      <Path d="M2 17h20" />
+      <Path d="M6 8v9" />
+    </>
+  ),
 });
 export { Bed as BedIcon };

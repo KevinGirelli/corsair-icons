@@ -10,5 +10,13 @@ export const MonitorSmartphone = /* @__PURE__ */ createIcon("monitor-smartphone"
       <rect x="16" y="12" width="6" height="10" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M18 8L18 4L2 4L2 15L12 15" />
+      <path d="M10 19v-3.96 3.15" />
+      <path d="M7 19h5" />
+      <rect x="16" y="12" width="6" height="10" />
+    </>
+  ),
 });
 export { MonitorSmartphone as MonitorSmartphoneIcon };

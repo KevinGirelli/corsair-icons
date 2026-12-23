@@ -12,5 +12,13 @@ export const FileDiff = /* @__PURE__ */ createIcon("file-diff", {
       <Path d="M9 17h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M9 10h6" />
+      <Path d="M12 13V7" />
+      <Path d="M9 17h6" />
+    </>
+  ),
 });
 export { FileDiff as FileDiffIcon };

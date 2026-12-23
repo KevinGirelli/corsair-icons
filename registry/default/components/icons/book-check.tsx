@@ -8,5 +8,11 @@ export const BookCheck = /* @__PURE__ */ createIcon("book-check", {
       <path d="m9 9.5 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <path d="m9 9.5 2 2 4-4" />
+    </>
+  ),
 });
 export { BookCheck as BookCheckIcon };

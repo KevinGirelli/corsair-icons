@@ -9,5 +9,12 @@ export const FileCheck = /* @__PURE__ */ createIcon("file-check", {
       <path d="m9 15 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="m9 15 2 2 4-4" />
+    </>
+  ),
 });
 export { FileCheck as FileCheckIcon };

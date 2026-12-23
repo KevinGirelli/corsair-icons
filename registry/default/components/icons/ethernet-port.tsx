@@ -11,5 +11,14 @@ export const EthernetPort = /* @__PURE__ */ createIcon("ethernet-port", {
       <path d="M6 8v1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 8v1" />
+      <path d="M14 8v1" />
+      <path d="M18 8v1" />
+      <path d="M19 17L17.799 17L16.201 20L7.799 20L6.201 17L2 17L2 4L22 4L22 17L20 17Z" />
+      <path d="M6 8v1" />
+    </>
+  ),
 });
 export { EthernetPort as EthernetPortIcon };

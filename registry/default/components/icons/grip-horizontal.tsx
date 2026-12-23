@@ -12,5 +12,6 @@ export const GripHorizontal = /* @__PURE__ */ createIcon("grip-horizontal", {
       <circle cx="5" cy="15" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { GripHorizontal as GripHorizontalIcon };

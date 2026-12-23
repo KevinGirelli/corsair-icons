@@ -8,5 +8,6 @@ export const ChevronFirst = /* @__PURE__ */ createIcon("chevron-first", {
       <path d="M7 6v12" />
     </>
   ),
+  sharp: true,
 });
 export { ChevronFirst as ChevronFirstIcon };

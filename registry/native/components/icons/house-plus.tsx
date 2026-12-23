@@ -12,5 +12,13 @@ export const HousePlus = /* @__PURE__ */ createIcon("house-plus", {
       <Path d="M18 15v6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.35 21L3 21L3 9.079L12 1.364L21 9.079L21 12.35" />
+      <Path d="M14.8 12.4A1 1 0 0 0 14 12L9 12L9 21" />
+      <Path d="M15 18h6" />
+      <Path d="M18 15v6" />
+    </>
+  ),
 });
 export { HousePlus as HousePlusIcon };

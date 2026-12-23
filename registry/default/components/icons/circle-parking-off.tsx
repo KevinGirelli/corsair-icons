@@ -12,5 +12,6 @@ export const CircleParkingOff = /* @__PURE__ */ createIcon("circle-parking-off",
       <path d="M9 17V9" />
     </>
   ),
+  sharp: true,
 });
 export { CircleParkingOff as CircleParkingOffIcon };

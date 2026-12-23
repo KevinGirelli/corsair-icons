@@ -11,5 +11,12 @@ export const GalleryVertical = /* @__PURE__ */ createIcon("gallery-vertical", {
       <Path d="M3 22h18" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 2h18" />
+      <Rect x="3" y="6" width="18" height="12" />
+      <Path d="M3 22h18" />
+    </>
+  ),
 });
 export { GalleryVertical as GalleryVerticalIcon };

@@ -17,5 +17,6 @@ export const ToothbrushSparkles = /* @__PURE__ */ createIcon("toothbrush-sparkle
       <Path d="M9 2v2" />
     </>
   ),
+  sharp: true,
 });
 export { ToothbrushSparkles as ToothbrushSparklesIcon };

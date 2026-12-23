@@ -12,5 +12,15 @@ export const GitCompareArrows = /* @__PURE__ */ createIcon("git-compare-arrows",
       <path d="m9 15 3 3-3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <circle cx="5" cy="6" r="3" />
+      <path d="M12 6L19 6L19 15" />
+      <path d="m15 9-3-3 3-3" />
+      <circle cx="19" cy="18" r="3" />
+      <path d="M12 18L5 18L5 9" />
+      <path d="m9 15 3 3-3 3" />
+    </>
+  ),
 });
 export { GitCompareArrows as GitCompareArrowsIcon };

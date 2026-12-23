@@ -10,5 +10,6 @@ export const PowerOff = /* @__PURE__ */ createIcon("power-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { PowerOff as PowerOffIcon };

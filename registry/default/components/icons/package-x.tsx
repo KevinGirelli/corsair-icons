@@ -12,5 +12,15 @@ export const PackageX = /* @__PURE__ */ createIcon("package-x", {
       <path d="m7.5 4.27 8.997 5.148" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 22V12" />
+      <path d="m16.5 14.5 5 5" />
+      <path d="m16.5 19.5 5-5" />
+      <path d="M21 10.5L21 6.841L12 1.699L3 6.841L3 17.158L11.999 22.3L13.13 21.656" />
+      <path d="M3.29 7 12 12l8.71-5" />
+      <path d="m7.5 4.27 8.997 5.148" />
+    </>
+  ),
 });
 export { PackageX as PackageXIcon };

@@ -15,5 +15,6 @@ export const Waypoints = /* @__PURE__ */ createIcon("waypoints", {
       <Circle cx="4" cy="12" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Waypoints as WaypointsIcon };

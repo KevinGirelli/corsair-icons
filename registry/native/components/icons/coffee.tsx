@@ -12,5 +12,13 @@ export const Coffee = /* @__PURE__ */ createIcon("coffee", {
       <Path d="M6 2v2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 2v2" />
+      <Path d="M14 2v2" />
+      <Path d="M16 8A1 1 0 0 1 17 9L17 17A4 4 0 0 1 13 21L7 21A4 4 0 0 1 3 17L3 8L18 8A4 4 0 1 1 18 16L17 16" />
+      <Path d="M6 2v2" />
+    </>
+  ),
 });
 export { Coffee as CoffeeIcon };

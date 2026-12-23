@@ -13,5 +13,14 @@ export const Spotlight = /* @__PURE__ */ createIcon("spotlight", {
       <Path d="M8 9V2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15.295 19.562 16 22" />
+      <Path d="m17 16 3.758 2.098" />
+      <Path d="m19 12.5 3.026-.598" />
+      <Path d="M7.61 6.3A3 3 0 0 0 3.69 7.6L2.31 10.39A3 3 0 0 0 3.61 14.3L11.387 18.36L15.387 10.361L14.501 9.898Z" />
+      <Path d="M8 9V2" />
+    </>
+  ),
 });
 export { Spotlight as SpotlightIcon };

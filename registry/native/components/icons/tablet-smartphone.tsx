@@ -11,5 +11,12 @@ export const TabletSmartphone = /* @__PURE__ */ createIcon("tablet-smartphone", 
       <Path d="M8 18h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="8" width="10" height="14" />
+      <Path d="M5 4A2 2 0 0 1 7 2L21 2L21 22L16.6 22" />
+      <Path d="M8 18h.01" />
+    </>
+  ),
 });
 export { TabletSmartphone as TabletSmartphoneIcon };

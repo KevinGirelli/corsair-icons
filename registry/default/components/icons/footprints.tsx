@@ -10,5 +10,6 @@ export const Footprints = /* @__PURE__ */ createIcon("footprints", {
       <path d="M4 13h4" />
     </>
   ),
+  sharp: true,
 });
 export { Footprints as FootprintsIcon };

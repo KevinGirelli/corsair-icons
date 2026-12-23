@@ -12,5 +12,13 @@ export const Ticket = /* @__PURE__ */ createIcon("ticket", {
       <Path d="M13 11v2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 9A3 3 0 0 1 2 15L2 19L22 19L22 15A3 3 0 0 1 22 9L22 5L2 5L2 7Z" />
+      <Path d="M13 5v2" />
+      <Path d="M13 17v2" />
+      <Path d="M13 11v2" />
+    </>
+  ),
 });
 export { Ticket as TicketIcon };

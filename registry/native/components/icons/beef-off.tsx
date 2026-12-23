@@ -14,5 +14,6 @@ export const BeefOff = /* @__PURE__ */ createIcon("beef-off", {
       <Path d="M6.355 6.37a7 7 0 0 0-.075.23c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c3.356 0 6.993-1.267 9.85-3.151" />
     </>
   ),
+  sharp: true,
 });
 export { BeefOff as BeefOffIcon };

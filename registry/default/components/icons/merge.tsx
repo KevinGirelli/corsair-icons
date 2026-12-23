@@ -9,5 +9,6 @@ export const Merge = /* @__PURE__ */ createIcon("merge", {
       <path d="m20 22-5-5" />
     </>
   ),
+  sharp: true,
 });
 export { Merge as MergeIcon };

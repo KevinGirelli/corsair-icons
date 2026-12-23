@@ -13,5 +13,6 @@ export const ArrowsUpFromLine = /* @__PURE__ */ createIcon("arrows-up-from-line"
       <Path d="M4 21h16" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowsUpFromLine as ArrowsUpFromLineIcon };

@@ -10,5 +10,13 @@ export const ClipboardPen = /* @__PURE__ */ createIcon("clipboard-pen", {
       <rect x="8" y="2" width="8" height="4" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 4L20 4L20 8" />
+      <path d="M21.34 15.664A1 1 0 1 0 18.336 12.66L12.963 18.035L11.728 22.271L15.964 21.036L16.327 20.673Z" />
+      <path d="M8 22L4 22L4 4L8 4" />
+      <rect x="8" y="2" width="8" height="4" />
+    </>
+  ),
 });
 export { ClipboardPen as ClipboardPenIcon };

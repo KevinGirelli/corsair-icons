@@ -8,5 +8,11 @@ export const Angle = /* @__PURE__ */ createIcon("angle", {
       <path d="M3 11a10 10 0 0 1 10 10" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 3L3 21L21 21" />
+      <path d="M3 11a10 10 0 0 1 10 10" />
+    </>
+  ),
 });
 export { Angle as AngleIcon };

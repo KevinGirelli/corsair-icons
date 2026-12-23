@@ -13,5 +13,16 @@ export const Shredder = /* @__PURE__ */ createIcon("shredder", {
       <path d="M6 20v-3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M4 13L4 2L15 2L20 7L20 13" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M10 22v-5" />
+      <path d="M14 19v-2" />
+      <path d="M18 20v-3" />
+      <path d="M2 13h20" />
+      <path d="M6 20v-3" />
+    </>
+  ),
 });
 export { Shredder as ShredderIcon };

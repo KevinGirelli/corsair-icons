@@ -16,5 +16,6 @@ export const UnfoldVertical = /* @__PURE__ */ createIcon("unfold-vertical", {
       <Path d="m15 5-3-3-3 3" />
     </>
   ),
+  sharp: true,
 });
 export { UnfoldVertical as UnfoldVerticalIcon };

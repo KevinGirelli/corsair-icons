@@ -9,5 +9,6 @@ export const Carrot = /* @__PURE__ */ createIcon("carrot", {
       <path d="m8 15-2.58-2.58" />
     </>
   ),
+  sharp: true,
 });
 export { Carrot as CarrotIcon };

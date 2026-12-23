@@ -16,5 +16,6 @@ export const ThermometerSnowflake = /* @__PURE__ */ createIcon("thermometer-snow
       <Path d="m7 3 3 6h2" />
     </>
   ),
+  sharp: true,
 });
 export { ThermometerSnowflake as ThermometerSnowflakeIcon };

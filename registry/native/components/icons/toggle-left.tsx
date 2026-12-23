@@ -10,5 +10,6 @@ export const ToggleLeft = /* @__PURE__ */ createIcon("toggle-left", {
       <Rect x="2" y="5" width="20" height="14" rx="7" />
     </>
   ),
+  sharp: true,
 });
 export { ToggleLeft as ToggleLeftIcon };

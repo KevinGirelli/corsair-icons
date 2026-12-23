@@ -13,5 +13,6 @@ export const RouteOff = /* @__PURE__ */ createIcon("route-off", {
       <circle cx="18" cy="5" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { RouteOff as RouteOffIcon };

@@ -17,7 +17,9 @@ export const CIRCLE = '<circle cx="12" cy="12" r="9" />';
 export const svg = (shapes: string, style: DrawnStyle = "regular") =>
   writeSvg(style, parseSvg(`<svg>${shapes}</svg>`).shapes);
 
-export function iconRecord(name: string, files: { regular?: string; filled?: string }): IconRecord {
+type Files = Partial<Record<DrawnStyle, string>>;
+
+export function iconRecord(name: string, files: Files): IconRecord {
   return {
     name,
     ...derivedFields(name, files),
@@ -31,7 +33,7 @@ export function iconRecord(name: string, files: { regular?: string; filled?: str
 
 /** What the checker reads for these icons, all in order. */
 export function checkInput(
-  icons: Record<string, { regular?: string; filled?: string }>,
+  icons: Record<string, Files>,
   edit: (records: IconRecord[]) => void = () => {}
 ): CheckInput {
   const records = Object.entries(icons).map(([name, files]) => iconRecord(name, files));

@@ -11,5 +11,12 @@ export const MessageSquareLock = /* @__PURE__ */ createIcon("message-square-lock
       <Rect x="14" y="15" width="8" height="5" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 8.5L22 3L2 3L2 23L6 19L10 19" strokeMiterlimit="2" />
+      <Path d="M20 15v-2a2 2 0 0 0-4 0v2" strokeMiterlimit="2" />
+      <Rect x="14" y="15" width="8" height="5" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareLock as MessageSquareLockIcon };

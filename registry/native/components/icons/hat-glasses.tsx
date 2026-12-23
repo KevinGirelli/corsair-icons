@@ -13,5 +13,14 @@ export const HatGlasses = /* @__PURE__ */ createIcon("hat-glasses", {
       <Circle cx="7" cy="18" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 18a2 2 0 0 0-4 0" />
+      <Path d="M19 11L16.89 4.343A2 2 0 0 0 14.138 3.195L12.454 4L6.989 4L5 11" />
+      <Path d="M2 11h20" />
+      <Circle cx="17" cy="18" r="3" />
+      <Circle cx="7" cy="18" r="3" />
+    </>
+  ),
 });
 export { HatGlasses as HatGlassesIcon };

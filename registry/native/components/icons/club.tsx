@@ -10,5 +10,6 @@ export const Club = /* @__PURE__ */ createIcon("club", {
       <Path d="M12 17.66L12 22" />
     </>
   ),
+  sharp: true,
 });
 export { Club as ClubIcon };

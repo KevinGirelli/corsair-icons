@@ -12,5 +12,6 @@ export const LocateFixed = /* @__PURE__ */ createIcon("locate-fixed", {
       <circle cx="12" cy="12" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { LocateFixed as LocateFixedIcon };

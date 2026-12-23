@@ -13,5 +13,14 @@ export const ChartColumnStacked = /* @__PURE__ */ createIcon("chart-column-stack
       <Rect x="7" y="8" width="4" height="9" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 13H7" />
+      <Path d="M19 9h-4" />
+      <Path d="M3 3L3 21L21 21" />
+      <Rect x="15" y="5" width="4" height="12" />
+      <Rect x="7" y="8" width="4" height="9" />
+    </>
+  ),
 });
 export { ChartColumnStacked as ChartColumnStackedIcon };

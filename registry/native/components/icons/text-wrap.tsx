@@ -12,5 +12,6 @@ export const TextWrap = /* @__PURE__ */ createIcon("text-wrap", {
       <Path d="M3 5h18" />
     </>
   ),
+  sharp: true,
 });
 export { TextWrap as TextWrapIcon };

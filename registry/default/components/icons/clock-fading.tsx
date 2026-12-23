@@ -12,5 +12,6 @@ export const ClockFading = /* @__PURE__ */ createIcon("clock-fading", {
       <path d="M8.644 21.42a10 10 0 0 0 7.631-.38" />
     </>
   ),
+  sharp: true,
 });
 export { ClockFading as ClockFadingIcon };

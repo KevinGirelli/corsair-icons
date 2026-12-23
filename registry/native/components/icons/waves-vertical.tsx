@@ -11,5 +11,6 @@ export const WavesVertical = /* @__PURE__ */ createIcon("waves-vertical", {
       <Path d="M5 2q2 2.5 0 5t0 5 0 5 0 5" />
     </>
   ),
+  sharp: true,
 });
 export { WavesVertical as WavesVerticalIcon };

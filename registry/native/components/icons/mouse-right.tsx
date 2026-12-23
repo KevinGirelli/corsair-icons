@@ -11,5 +11,6 @@ export const MouseRight = /* @__PURE__ */ createIcon("mouse-right", {
       <Circle cx="17" cy="4" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { MouseRight as MouseRightIcon };

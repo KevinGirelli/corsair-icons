@@ -9,5 +9,12 @@ export const ChartColumnBig = /* @__PURE__ */ createIcon("chart-column-big", {
       <rect x="7" y="8" width="4" height="9" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 3L3 21L21 21" />
+      <rect x="15" y="5" width="4" height="12" />
+      <rect x="7" y="8" width="4" height="9" />
+    </>
+  ),
 });
 export { ChartColumnBig as ChartColumnBigIcon };

@@ -9,5 +9,12 @@ export const PiggyBank = /* @__PURE__ */ createIcon("piggy-bank", {
       <path d="M2 8v1a2 2 0 0 0 2 2h1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11 17L14 17L14 20L18 20L18 16A3.16 3.16 0 0 0 20 14L22 14L22 10L20 10A5 5 0 0 0 18 6L18 3A4 4 0 0 0 14.8 4.6L14.5 5L11 5A6 6 0 0 0 5 11L5 12A5 5 0 0 0 7 16L7 20L11 20L11 19Z" />
+      <path d="M16 10h.01" />
+      <path d="M2 8L2 11L5 11" />
+    </>
+  ),
 });
 export { PiggyBank as PiggyBankIcon };

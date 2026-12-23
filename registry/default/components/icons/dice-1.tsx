@@ -8,5 +8,11 @@ export const Dice1 = /* @__PURE__ */ createIcon("dice-1", {
       <path d="M12 12h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M12 12h.01" />
+    </>
+  ),
 });
 export { Dice1 as Dice1Icon };

@@ -10,5 +10,13 @@ export const BrushCleaning = /* @__PURE__ */ createIcon("brush-cleaning", {
       <path d="m8 22 1-4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m16 22-1-4" />
+      <path d="M19 14A1 1 0 0 0 20 13L20 10L14 10L14 4A2 2 0 0 0 10 4L10 10L4 10L4 13A1 1 0 0 0 5 14" />
+      <path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z" />
+      <path d="m8 22 1-4" />
+    </>
+  ),
 });
 export { BrushCleaning as BrushCleaningIcon };

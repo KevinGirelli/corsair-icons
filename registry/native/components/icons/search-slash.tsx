@@ -11,5 +11,6 @@ export const SearchSlash = /* @__PURE__ */ createIcon("search-slash", {
       <Path d="m21 21-4.3-4.3" />
     </>
   ),
+  sharp: true,
 });
 export { SearchSlash as SearchSlashIcon };

@@ -11,5 +11,12 @@ export const MessageSquareQuote = /* @__PURE__ */ createIcon("message-square-quo
       <Path d="M8 14a2 2 0 0 0 2-2V8H8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 14a2 2 0 0 0 2-2V8h-2" strokeMiterlimit="2" />
+      <Path d="M22 17L22 19L6 19L2 23L2 3L22 3L22 5Z" strokeMiterlimit="2" />
+      <Path d="M8 14a2 2 0 0 0 2-2V8H8" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareQuote as MessageSquareQuoteIcon };

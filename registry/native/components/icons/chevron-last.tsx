@@ -10,5 +10,6 @@ export const ChevronLast = /* @__PURE__ */ createIcon("chevron-last", {
       <Path d="M17 6v12" />
     </>
   ),
+  sharp: true,
 });
 export { ChevronLast as ChevronLastIcon };

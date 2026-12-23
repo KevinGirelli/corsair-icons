@@ -10,5 +10,6 @@ export const Tally4 = /* @__PURE__ */ createIcon("tally-4", {
       <path d="M19 4v16" />
     </>
   ),
+  sharp: true,
 });
 export { Tally4 as Tally4Icon };

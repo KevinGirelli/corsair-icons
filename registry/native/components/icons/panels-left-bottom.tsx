@@ -11,5 +11,12 @@ export const PanelsLeftBottom = /* @__PURE__ */ createIcon("panels-left-bottom",
       <Path d="M9 15h12" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M9 3v18" />
+      <Path d="M9 15h12" />
+    </>
+  ),
 });
 export { PanelsLeftBottom as PanelsLeftBottomIcon };

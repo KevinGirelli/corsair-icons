@@ -12,5 +12,13 @@ export const BriefcasePlus = /* @__PURE__ */ createIcon("briefcase-plus", {
       <Path d="M19 14v6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13.354 20L2 20L2 6L22 6L22 11.354" />
+      <Path d="M16 11.354L16 2L8 2L8 20" />
+      <Path d="M16 17h6" />
+      <Path d="M19 14v6" />
+    </>
+  ),
 });
 export { BriefcasePlus as BriefcasePlusIcon };

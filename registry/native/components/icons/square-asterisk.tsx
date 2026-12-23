@@ -12,5 +12,13 @@ export const SquareAsterisk = /* @__PURE__ */ createIcon("square-asterisk", {
       <Path d="m8.5 10 7 4" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M12 8v8" />
+      <Path d="m8.5 14 7-4" />
+      <Path d="m8.5 10 7 4" />
+    </>
+  ),
 });
 export { SquareAsterisk as SquareAsteriskIcon };

@@ -10,5 +10,11 @@ export const ThumbsDown = /* @__PURE__ */ createIcon("thumbs-down", {
       <Path d="M17 14V2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M9 18.12L10 14L1.504 14L4.999 2L22 2L22 14L16.006 14L12 22A3.13 3.13 0 0 1 9 18.12Z" />
+      <Path d="M17 14V2" />
+    </>
+  ),
 });
 export { ThumbsDown as ThumbsDownIcon };

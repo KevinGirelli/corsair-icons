@@ -12,5 +12,15 @@ export const PackageSearch = /* @__PURE__ */ createIcon("package-search", {
       <circle cx="18.5" cy="16.5" r="2.5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 22V12" />
+      <path d="M20.27 18.27 22 20" />
+      <path d="M21 10.498L21 6.841L12 1.699L3 6.841L3 17.158L12 22.3L13.98 21.171" />
+      <path d="M3.29 7 12 12l8.71-5" />
+      <path d="m7.5 4.27 8.997 5.148" />
+      <circle cx="18.5" cy="16.5" r="2.5" />
+    </>
+  ),
 });
 export { PackageSearch as PackageSearchIcon };

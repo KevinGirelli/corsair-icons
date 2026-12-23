@@ -9,5 +9,6 @@ export const GitBranch = /* @__PURE__ */ createIcon("git-branch", {
       <circle cx="6" cy="18" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { GitBranch as GitBranchIcon };

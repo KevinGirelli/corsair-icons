@@ -13,5 +13,14 @@ export const BowArrow = /* @__PURE__ */ createIcon("bow-arrow", {
       <Path d="M9.707 14.293 21 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M17 3h4v4" strokeMiterlimit="2" />
+      <Path d="M18.575 11.082a13 13 0 0 1 1.048 9.027 1.17 1.17 0 0 1-1.914.597L14 17" strokeMiterlimit="2" />
+      <Path d="M7 10 3.29 6.29a1.17 1.17 0 0 1 .6-1.91 13 13 0 0 1 9.03 1.05" strokeMiterlimit="2" />
+      <Path d="M7 14L6.293 14L2.293 18L6 18L6 21.708L10 17.707L10 14L9 14Z" strokeMiterlimit="2" />
+      <Path d="M9.707 14.293 21 3" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { BowArrow as BowArrowIcon };

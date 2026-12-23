@@ -47,9 +47,32 @@ const mark = (at: number) => {
 
 /** Counts the pieces and holes of a drawing with this stroke width. */
 export function measureShape(source: string, strokeWidth: number): Shape {
+  const { pieces, holes } = measureSvg(
+    source.replace(`stroke-width="${REGULAR}"`, `stroke-width="${strokeWidth}"`)
+  );
+  return { pieces, holes };
+}
+
+/** A pixel of ink in the room around the canvas. */
+function inkOutside(): boolean {
+  const low = PAD * SCALE;
+  const high = SIDE - PAD * SCALE;
+  for (let at = 0; at < ink.length; at++) {
+    if (!ink[at]) continue;
+    const x = at % SIDE;
+    const y = Math.floor(at / SIDE);
+    if (x < low || x >= high || y < low || y >= high) return true;
+  }
+  return false;
+}
+
+/**
+ * Counts the pieces and holes of a drawing as it is written, and says whether
+ * it paints outside the 24 by 24 canvas.
+ */
+export function measureSvg(source: string): Shape & { outside: boolean } {
   const svg = source
     .replace('viewBox="0 0 24 24"', `viewBox="${-PAD} ${-PAD} ${24 + 2 * PAD} ${24 + 2 * PAD}"`)
-    .replace(`stroke-width="${REGULAR}"`, `stroke-width="${strokeWidth}"`)
     .replaceAll("currentColor", "#000");
   const pixels = new Resvg(svg, {
     fitTo: { mode: "width", value: SIDE },
@@ -87,12 +110,13 @@ export function measureShape(source: string, strokeWidth: number): Shape {
     if (value) shape.pieces++;
     else shape.holes++;
   }
-  return shape;
+  return { ...shape, outside: inkOutside() };
 }
 
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-const changes = (from: Shape, to: Shape) =>
+/** How the shape changes, in words: `1 piece becomes 2`. */
+export const changes = (from: Shape, to: Shape) =>
   (["pieces", "holes"] as const)
     .filter((key) => from[key] !== to[key])
     .map((key) => {

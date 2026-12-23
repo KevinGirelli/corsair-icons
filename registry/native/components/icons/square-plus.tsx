@@ -11,5 +11,12 @@ export const SquarePlus = /* @__PURE__ */ createIcon("square-plus", {
       <Path d="M12 8v8" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M8 12h8" />
+      <Path d="M12 8v8" />
+    </>
+  ),
 });
 export { SquarePlus as SquarePlusIcon };

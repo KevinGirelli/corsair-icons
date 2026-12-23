@@ -13,5 +13,6 @@ export const RefreshCcwDot = /* @__PURE__ */ createIcon("refresh-ccw-dot", {
       <Circle cx="12" cy="12" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { RefreshCcwDot as RefreshCcwDotIcon };

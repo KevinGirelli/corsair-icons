@@ -12,5 +12,6 @@ export const ClockArrowRight = /* @__PURE__ */ createIcon("clock-arrow-right", {
       <Path d="m18 22 4-4-4-4" />
     </>
   ),
+  sharp: true,
 });
 export { ClockArrowRight as ClockArrowRightIcon };

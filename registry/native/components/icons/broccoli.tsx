@@ -12,5 +12,6 @@ export const Broccoli = /* @__PURE__ */ createIcon("broccoli", {
       <Path d="M7.14 10.907a4 4 0 112.756-7.43A4 4 0 0116.7 4.48a2 2 0 012.82 2.82 4 4 0 011.002 6.805 4 4 0 11-7.51 1.59" />
     </>
   ),
+  sharp: true,
 });
 export { Broccoli as BroccoliIcon };

@@ -13,5 +13,6 @@ export const LassoSelect = /* @__PURE__ */ createIcon("lasso-select", {
       <Path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z" />
     </>
   ),
+  sharp: true,
 });
 export { LassoSelect as LassoSelectIcon };

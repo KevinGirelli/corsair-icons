@@ -11,5 +11,14 @@ export const MailClock = /* @__PURE__ */ createIcon("mail-clock", {
       <circle cx="16" cy="16" r="6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 14v2.2l1.6 1" />
+      <path d="m22 7-.759.484" />
+      <path d="M6.835 20L2 20L2 4L22 4L22 8" />
+      <path d="M7.605 10.567 2 7" />
+      <circle cx="16" cy="16" r="6" />
+    </>
+  ),
 });
 export { MailClock as MailClockIcon };

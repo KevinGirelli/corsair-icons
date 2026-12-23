@@ -13,5 +13,6 @@ export const CloudDrizzle = /* @__PURE__ */ createIcon("cloud-drizzle", {
       <path d="M12 16v1" />
     </>
   ),
+  sharp: true,
 });
 export { CloudDrizzle as CloudDrizzleIcon };

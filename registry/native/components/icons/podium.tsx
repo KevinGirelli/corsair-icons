@@ -11,5 +11,12 @@ export const Podium = /* @__PURE__ */ createIcon("podium", {
       <Path d="M9 21V11a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 6V2h-1" />
+      <Path d="M9 15A1 1 0 0 0 8 14L3 14L3 21L21 21L21 16L16 16A1 1 0 0 0 15 17" />
+      <Path d="M9 21L9 10L15 10L15 21" />
+    </>
+  ),
 });
 export { Podium as PodiumIcon };

@@ -9,5 +9,12 @@ export const BookUser = /* @__PURE__ */ createIcon("book-user", {
       <circle cx="12" cy="8" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15 13a3 3 0 1 0-6 0" />
+      <path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <circle cx="12" cy="8" r="2" />
+    </>
+  ),
 });
 export { BookUser as BookUserIcon };

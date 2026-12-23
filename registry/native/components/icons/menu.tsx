@@ -11,5 +11,6 @@ export const Menu = /* @__PURE__ */ createIcon("menu", {
       <Path d="M4 19h16" />
     </>
   ),
+  sharp: true,
 });
 export { Menu as MenuIcon };

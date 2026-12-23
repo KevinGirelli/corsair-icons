@@ -14,5 +14,6 @@ export const LineStyle = /* @__PURE__ */ createIcon("line-style", {
       <Path d="M3 5h2" />
     </>
   ),
+  sharp: true,
 });
 export { LineStyle as LineStyleIcon };

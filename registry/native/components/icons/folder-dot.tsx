@@ -10,5 +10,11 @@ export const FolderDot = /* @__PURE__ */ createIcon("folder-dot", {
       <Circle cx="12" cy="13" r="1" fill="currentColor" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 20L22 20L22 6L11.025 6L8.975 3L2 3L2 18C2 19.1 2.9 20 4 20Z" />
+      <Circle cx="12" cy="13" r="1" fill="currentColor" />
+    </>
+  ),
 });
 export { FolderDot as FolderDotIcon };

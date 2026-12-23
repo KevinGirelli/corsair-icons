@@ -11,5 +11,6 @@ export const CandyCane = /* @__PURE__ */ createIcon("candy-cane", {
       <path d="m7.906 9.712 2.005 4.411" />
     </>
   ),
+  sharp: true,
 });
 export { CandyCane as CandyCaneIcon };

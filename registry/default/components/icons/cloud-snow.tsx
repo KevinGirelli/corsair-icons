@@ -13,5 +13,6 @@ export const CloudSnow = /* @__PURE__ */ createIcon("cloud-snow", {
       <path d="M16 19h.01" />
     </>
   ),
+  sharp: true,
 });
 export { CloudSnow as CloudSnowIcon };

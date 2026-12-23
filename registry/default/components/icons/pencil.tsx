@@ -8,5 +8,11 @@ export const Pencil = /* @__PURE__ */ createIcon("pencil", {
       <path d="m15 5 4 4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M21.174 6.812A1 1 0 0 0 17.188 2.825L3.486 16.53L1.75 22.249L7.475 20.513L7.827 20.161Z" />
+      <path d="m15 5 4 4" />
+    </>
+  ),
 });
 export { Pencil as PencilIcon };

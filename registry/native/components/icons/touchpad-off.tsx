@@ -14,5 +14,15 @@ export const TouchpadOff = /* @__PURE__ */ createIcon("touchpad-off", {
       <Path d="M9.656 4H20a2 2 0 0 1 2 2v10.344" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 20v-6" />
+      <Path d="M19.656 14H22" />
+      <Path d="M2 14h12" />
+      <Path d="m2 2 20 20" />
+      <Path d="M20 20L2 20L2 6A2 2 0 0 1 4 4" />
+      <Path d="M9.656 4L22 4L22 16.344" />
+    </>
+  ),
 });
 export { TouchpadOff as TouchpadOffIcon };

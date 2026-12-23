@@ -13,5 +13,14 @@ export const ChessPawn = /* @__PURE__ */ createIcon("chess-pawn", {
       <Circle cx="12" cy="6" r="4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M5 20L5 18L19 18L19 22L5 22L5 21Z" />
+      <Path d="m14.5 10 1.5 8" />
+      <Path d="M7 10h10" />
+      <Path d="m8 18 1.5-8" />
+      <Circle cx="12" cy="6" r="4" />
+    </>
+  ),
 });
 export { ChessPawn as ChessPawnIcon };

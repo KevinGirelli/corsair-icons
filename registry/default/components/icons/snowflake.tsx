@@ -18,5 +18,6 @@ export const Snowflake = /* @__PURE__ */ createIcon("snowflake", {
       <path d="m7 3 3 6h4" />
     </>
   ),
+  sharp: true,
 });
 export { Snowflake as SnowflakeIcon };

@@ -13,5 +13,14 @@ export const ChessKnight = /* @__PURE__ */ createIcon("chess-knight", {
       <Path d="M9.713 12.185 7 18" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M5 20L5 18L19 18L19 22L5 22L5 21Z" />
+      <Path d="M16.5 18C17.5 16 19 13 19 9A7 7 0 0 0 12 2L4.501 2L7 5L4.001 12.501L8.5 14.784" />
+      <Path d="m15 5 1.425-1.425" />
+      <Path d="m17 8 1.53-1.53" />
+      <Path d="M9.713 12.185 7 18" />
+    </>
+  ),
 });
 export { ChessKnight as ChessKnightIcon };

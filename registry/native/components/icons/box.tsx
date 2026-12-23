@@ -11,5 +11,12 @@ export const Box = /* @__PURE__ */ createIcon("box", {
       <Path d="M12 22V12" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M21 8L21 6.841L12 1.699L3 6.841L3 17.159L12 22.301L21 17.159L21 16Z" />
+      <Path d="m3.3 7 8.7 5 8.7-5" />
+      <Path d="M12 22V12" />
+    </>
+  ),
 });
 export { Box as BoxIcon };

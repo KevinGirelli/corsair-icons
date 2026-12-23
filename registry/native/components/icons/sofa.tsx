@@ -13,5 +13,14 @@ export const Sofa = /* @__PURE__ */ createIcon("sofa", {
       <Path d="M12 4v9" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M20 9L20 4L4 4L4 9" />
+      <Path d="M2 16L2 18L22 18L22 11A2 2 0 0 0 18 11L18 13L6 13L6 11A2 2 0 0 0 2 11Z" />
+      <Path d="M4 18v2" />
+      <Path d="M20 18v2" />
+      <Path d="M12 4v9" />
+    </>
+  ),
 });
 export { Sofa as SofaIcon };

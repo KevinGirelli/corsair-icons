@@ -10,5 +10,11 @@ export const MessageSquareDot = /* @__PURE__ */ createIcon("message-square-dot",
       <Circle cx="19" cy="6" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.7 3L2 3L2 23L6 19L22 19L22 12.3" strokeMiterlimit="2" />
+      <Circle cx="19" cy="6" r="3" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareDot as MessageSquareDotIcon };

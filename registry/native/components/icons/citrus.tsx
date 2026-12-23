@@ -12,5 +12,6 @@ export const Citrus = /* @__PURE__ */ createIcon("citrus", {
       <Path d="M14 17.85V10H6.15" />
     </>
   ),
+  sharp: true,
 });
 export { Citrus as CitrusIcon };

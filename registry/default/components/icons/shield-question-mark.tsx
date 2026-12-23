@@ -9,5 +9,6 @@ export const ShieldQuestionMark = /* @__PURE__ */ createIcon("shield-question-ma
       <path d="M12 17h.01" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldQuestionMark as ShieldQuestionMarkIcon };

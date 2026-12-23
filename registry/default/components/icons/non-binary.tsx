@@ -10,5 +10,6 @@ export const NonBinary = /* @__PURE__ */ createIcon("non-binary", {
       <circle cx="12" cy="17" r="5" />
     </>
   ),
+  sharp: true,
 });
 export { NonBinary as NonBinaryIcon };

@@ -10,5 +10,6 @@ export const Frame = /* @__PURE__ */ createIcon("frame", {
       <line x1="18" y1="2" x2="18" y2="22" />
     </>
   ),
+  sharp: true,
 });
 export { Frame as FrameIcon };

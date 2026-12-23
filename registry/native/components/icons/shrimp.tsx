@@ -13,5 +13,6 @@ export const Shrimp = /* @__PURE__ */ createIcon("shrimp", {
       <Path d="M8 16c-2 0-4.5-4-4-6" />
     </>
   ),
+  sharp: true,
 });
 export { Shrimp as ShrimpIcon };

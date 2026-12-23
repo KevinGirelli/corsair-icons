@@ -10,5 +10,13 @@ export const FilePlus = /* @__PURE__ */ createIcon("file-plus", {
       <path d="M12 18v-6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M9 15h6" />
+      <path d="M12 18v-6" />
+    </>
+  ),
 });
 export { FilePlus as FilePlusIcon };

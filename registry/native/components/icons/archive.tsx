@@ -11,5 +11,12 @@ export const Archive = /* @__PURE__ */ createIcon("archive", {
       <Path d="M10 12h4" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="2" y="3" width="20" height="5" />
+      <Path d="M4 8L4 21L20 21L20 8" />
+      <Path d="M10 12h4" />
+    </>
+  ),
 });
 export { Archive as ArchiveIcon };

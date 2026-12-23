@@ -12,5 +12,6 @@ export const Recycle = /* @__PURE__ */ createIcon("recycle", {
       <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
     </>
   ),
+  sharp: true,
 });
 export { Recycle as RecycleIcon };

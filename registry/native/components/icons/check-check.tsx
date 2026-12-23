@@ -10,5 +10,6 @@ export const CheckCheck = /* @__PURE__ */ createIcon("check-check", {
       <Path d="m22 10-7.5 7.5L13 16" />
     </>
   ),
+  sharp: true,
 });
 export { CheckCheck as CheckCheckIcon };

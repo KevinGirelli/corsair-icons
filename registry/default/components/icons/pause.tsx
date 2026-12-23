@@ -8,5 +8,11 @@ export const Pause = /* @__PURE__ */ createIcon("pause", {
       <rect x="5" y="3" width="5" height="18" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="14" y="3" width="5" height="18" />
+      <rect x="5" y="3" width="5" height="18" />
+    </>
+  ),
 });
 export { Pause as PauseIcon };

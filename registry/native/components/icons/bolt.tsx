@@ -10,5 +10,11 @@ export const Bolt = /* @__PURE__ */ createIcon("bolt", {
       <Circle cx="12" cy="12" r="4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M21 16L21 6.841L12 1.699L3 6.841L3 17.159L12 22.301L21 17.159L21 16Z" />
+      <Circle cx="12" cy="12" r="4" />
+    </>
+  ),
 });
 export { Bolt as BoltIcon };

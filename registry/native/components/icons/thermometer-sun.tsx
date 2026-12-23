@@ -14,5 +14,6 @@ export const ThermometerSun = /* @__PURE__ */ createIcon("thermometer-sun", {
       <Path d="m6.34 17.66-1.41 1.41" />
     </>
   ),
+  sharp: true,
 });
 export { ThermometerSun as ThermometerSunIcon };

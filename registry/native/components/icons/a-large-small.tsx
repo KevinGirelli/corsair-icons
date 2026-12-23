@@ -12,5 +12,13 @@ export const ALargeSmall = /* @__PURE__ */ createIcon("a-large-small", {
       <Path d="M3.304 13h6.392" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15 16L18.5 5.886L22 16" />
+      <Path d="M15.697 14h5.606" />
+      <Path d="M2 16L6.501 5.203L11 16" />
+      <Path d="M3.304 13h6.392" />
+    </>
+  ),
 });
 export { ALargeSmall as ALargeSmallIcon };

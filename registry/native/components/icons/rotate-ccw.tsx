@@ -10,5 +10,6 @@ export const RotateCcw = /* @__PURE__ */ createIcon("rotate-ccw", {
       <Path d="M3 3v5h5" />
     </>
   ),
+  sharp: true,
 });
 export { RotateCcw as RotateCcwIcon };

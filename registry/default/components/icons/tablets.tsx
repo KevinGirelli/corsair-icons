@@ -10,5 +10,6 @@ export const Tablets = /* @__PURE__ */ createIcon("tablets", {
       <path d="m3.46 10.54 7.08-7.08" />
     </>
   ),
+  sharp: true,
 });
 export { Tablets as TabletsIcon };

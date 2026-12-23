@@ -13,5 +13,14 @@ export const IdCardLanyard = /* @__PURE__ */ createIcon("id-card-lanyard", {
       <Circle cx="12" cy="15" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13.5 8h-3" />
+      <Path d="M15 2L14 4L19 4L19 22L5 22L5 4L10 4" />
+      <Path d="M16 22a4 4 0 00-8 0" />
+      <Path d="m9 2 3 6" />
+      <Circle cx="12" cy="15" r="3" />
+    </>
+  ),
 });
 export { IdCardLanyard as IdCardLanyardIcon };

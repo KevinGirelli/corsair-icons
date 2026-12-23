@@ -11,5 +11,6 @@ export const UserMinus = /* @__PURE__ */ createIcon("user-minus", {
       <Line x1="22" y1="11" x2="16" y2="11" />
     </>
   ),
+  sharp: true,
 });
 export { UserMinus as UserMinusIcon };

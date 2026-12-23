@@ -10,5 +10,6 @@ export const ArrowLeftRight = /* @__PURE__ */ createIcon("arrow-left-right", {
       <path d="M20 17H4" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowLeftRight as ArrowLeftRightIcon };

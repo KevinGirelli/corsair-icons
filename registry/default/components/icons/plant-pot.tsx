@@ -9,5 +9,12 @@ export const PlantPot = /* @__PURE__ */ createIcon("plant-pot", {
       <path d="M5 17h14" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14 8.536L14 6A4 4 0 0 1 18 2L20 2L20 4A4 4 0 0 1 16 8A4 4 0 0 0 12 12A5 5 0 0 1 4 8A5 5 0 0 1 12 12C12 14 13 15 13 17" />
+      <path d="M18 17L16.485 22L7.52 22L6 17" />
+      <path d="M5 17h14" />
+    </>
+  ),
 });
 export { PlantPot as PlantPotIcon };

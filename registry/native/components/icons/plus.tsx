@@ -10,5 +10,6 @@ export const Plus = /* @__PURE__ */ createIcon("plus", {
       <Path d="M12 5v14" />
     </>
   ),
+  sharp: true,
 });
 export { Plus as PlusIcon };

@@ -9,5 +9,6 @@ export const ShieldPlus = /* @__PURE__ */ createIcon("shield-plus", {
       <path d="M12 9v6" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldPlus as ShieldPlusIcon };

@@ -12,5 +12,13 @@ export const AirVent = /* @__PURE__ */ createIcon("air-vent", {
       <Path d="M6.6 15.572A2 2 0 1 0 10 17v-5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12" />
+      <Path d="M6 12L2 12L2 3L22 3L22 12L18 12" />
+      <Path d="M6 8h12" />
+      <Path d="M6.6 15.572A2 2 0 1 0 10 17v-5" />
+    </>
+  ),
 });
 export { AirVent as AirVentIcon };

@@ -10,5 +10,6 @@ export const SignalLow = /* @__PURE__ */ createIcon("signal-low", {
       <Path d="M7 20v-4" />
     </>
   ),
+  sharp: true,
 });
 export { SignalLow as SignalLowIcon };

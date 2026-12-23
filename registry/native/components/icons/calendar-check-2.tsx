@@ -19,5 +19,6 @@ export const CalendarCheck2 = /* @__PURE__ */ createIcon("calendar-check-2", {
       <Path d="M8 2v3" />
     </>
   ),
+  sharp: true,
 });
 export { CalendarCheck2 as CalendarCheck2Icon };

@@ -12,5 +12,6 @@ export const Shrink = /* @__PURE__ */ createIcon("shrink", {
       <Path d="M9 4.2V9m0 0H4.2M9 9 3 3" />
     </>
   ),
+  sharp: true,
 });
 export { Shrink as ShrinkIcon };

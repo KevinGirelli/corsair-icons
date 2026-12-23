@@ -9,5 +9,6 @@ export const MoveHorizontal = /* @__PURE__ */ createIcon("move-horizontal", {
       <path d="m6 8-4 4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { MoveHorizontal as MoveHorizontalIcon };

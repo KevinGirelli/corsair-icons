@@ -13,5 +13,14 @@ export const SavePlus = /* @__PURE__ */ createIcon("save-plus", {
       <Path d="M7 3v4a1 1 0 0 0 1 1h7" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.5 21L3 21L3 3L16 3L21 8L21 12" />
+      <Path d="M16 13L7 13L7 21" />
+      <Path d="M19 22v-6" />
+      <Path d="M22 19h-6" />
+      <Path d="M7 3L7 8L15 8" />
+    </>
+  ),
 });
 export { SavePlus as SavePlusIcon };

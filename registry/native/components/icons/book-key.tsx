@@ -13,5 +13,14 @@ export const BookKey = /* @__PURE__ */ createIcon("book-key", {
       <Circle cx="17" cy="10" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13 2L4 2L4 19.5" />
+      <Path d="M17 2v6" />
+      <Path d="M17 4h2" />
+      <Path d="M20 15.2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <Circle cx="17" cy="10" r="2" />
+    </>
+  ),
 });
 export { BookKey as BookKeyIcon };

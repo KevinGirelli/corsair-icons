@@ -17,5 +17,6 @@ export const Cookie = /* @__PURE__ */ createIcon("cookie", {
       <Path d="M9 8h.01" />
     </>
   ),
+  sharp: true,
 });
 export { Cookie as CookieIcon };

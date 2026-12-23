@@ -11,5 +11,12 @@ export const FolderDown = /* @__PURE__ */ createIcon("folder-down", {
       <Path d="m15 13-3 3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M20 20L22 20L22 6L11.018 6L8.993 3L2 3L2 20L4 20Z" />
+      <Path d="M12 10v6" />
+      <Path d="m15 13-3 3-3-3" />
+    </>
+  ),
 });
 export { FolderDown as FolderDownIcon };

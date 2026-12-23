@@ -11,5 +11,6 @@ export const GitMerge = /* @__PURE__ */ createIcon("git-merge", {
       <Path d="M6 21V9a9 9 0 0 0 9 9" />
     </>
   ),
+  sharp: true,
 });
 export { GitMerge as GitMergeIcon };

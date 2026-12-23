@@ -8,5 +8,6 @@ export const CircleMinus = /* @__PURE__ */ createIcon("circle-minus", {
       <path d="M8 12h8" />
     </>
   ),
+  sharp: true,
 });
 export { CircleMinus as CircleMinusIcon };

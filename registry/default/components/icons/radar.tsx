@@ -14,5 +14,6 @@ export const Radar = /* @__PURE__ */ createIcon("radar", {
       <path d="m13.41 10.59 5.66-5.66" />
     </>
   ),
+  sharp: true,
 });
 export { Radar as RadarIcon };

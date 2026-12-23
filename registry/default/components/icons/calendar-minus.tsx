@@ -11,5 +11,14 @@ export const CalendarMinus = /* @__PURE__ */ createIcon("calendar-minus", {
       <path d="M8 2v3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 18h6" />
+      <path d="M16 2v3" />
+      <path d="M21 14L21 3L3 3L3 21L13.3 21" />
+      <path d="M3 9h18" />
+      <path d="M8 2v3" />
+    </>
+  ),
 });
 export { CalendarMinus as CalendarMinusIcon };

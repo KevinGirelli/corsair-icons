@@ -10,5 +10,6 @@ export const SearchAlert = /* @__PURE__ */ createIcon("search-alert", {
       <path d="M11 15h.01" />
     </>
   ),
+  sharp: true,
 });
 export { SearchAlert as SearchAlertIcon };

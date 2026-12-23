@@ -8,5 +8,11 @@ export const ArrowBigRightDash = /* @__PURE__ */ createIcon("arrow-big-right-das
       <path d="M4 9v6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11 9L12 9L12 3L21.001 12.001L12 21.001L12 15L8 15L8 9L9 9Z" />
+      <path d="M4 9v6" />
+    </>
+  ),
 });
 export { ArrowBigRightDash as ArrowBigRightDashIcon };

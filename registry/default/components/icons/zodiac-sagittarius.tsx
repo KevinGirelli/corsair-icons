@@ -9,5 +9,6 @@ export const ZodiacSagittarius = /* @__PURE__ */ createIcon("zodiac-sagittarius"
       <path d="m9 9 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacSagittarius as ZodiacSagittariusIcon };

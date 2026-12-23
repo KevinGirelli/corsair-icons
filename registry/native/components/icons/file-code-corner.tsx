@@ -12,5 +12,13 @@ export const FileCodeCorner = /* @__PURE__ */ createIcon("file-code-corner", {
       <Path d="m9 22 3-3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 12.15L4 2L15 2L20 7L20 22L14.65 22" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="m5 16-3 3 3 3" />
+      <Path d="m9 22 3-3-3-3" />
+    </>
+  ),
 });
 export { FileCodeCorner as FileCodeCornerIcon };

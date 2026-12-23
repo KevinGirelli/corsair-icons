@@ -11,5 +11,6 @@ export const Spline = /* @__PURE__ */ createIcon("spline", {
       <Path d="M5 17A12 12 0 0 1 17 5" />
     </>
   ),
+  sharp: true,
 });
 export { Spline as SplineIcon };

@@ -13,5 +13,6 @@ export const Usb = /* @__PURE__ */ createIcon("usb", {
       <path d="m18 12 1-1 1 1-1 1Z" />
     </>
   ),
+  sharp: true,
 });
 export { Usb as UsbIcon };

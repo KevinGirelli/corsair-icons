@@ -11,5 +11,6 @@ export const KazakhTenge = /* @__PURE__ */ createIcon("kazakh-tenge", {
       <Path d="M6 8h12" />
     </>
   ),
+  sharp: true,
 });
 export { KazakhTenge as KazakhTengeIcon };

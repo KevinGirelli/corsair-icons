@@ -10,5 +10,6 @@ export const Fan = /* @__PURE__ */ createIcon("fan", {
       <Path d="M12 12v.01" />
     </>
   ),
+  sharp: true,
 });
 export { Fan as FanIcon };

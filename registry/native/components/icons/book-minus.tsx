@@ -10,5 +10,11 @@ export const BookMinus = /* @__PURE__ */ createIcon("book-minus", {
       <Path d="M9 10h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <Path d="M9 10h6" />
+    </>
+  ),
 });
 export { BookMinus as BookMinusIcon };

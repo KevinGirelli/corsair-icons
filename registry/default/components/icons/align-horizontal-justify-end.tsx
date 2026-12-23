@@ -9,5 +9,12 @@ export const AlignHorizontalJustifyEnd = /* @__PURE__ */ createIcon("align-horiz
       <path d="M22 2v20" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="2" y="5" width="6" height="14" />
+      <rect x="12" y="7" width="6" height="10" />
+      <path d="M22 2v20" />
+    </>
+  ),
 });
 export { AlignHorizontalJustifyEnd as AlignHorizontalJustifyEndIcon };

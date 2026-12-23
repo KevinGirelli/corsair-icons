@@ -10,5 +10,13 @@ export const PaintbrushVertical = /* @__PURE__ */ createIcon("paintbrush-vertica
       <path d="M6 12a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a1 1 0 0 1 1 1v2.9a2 2 0 1 0 4 0V17a1 1 0 0 1 1-1h2a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 2v2" />
+      <path d="M14 2v4" />
+      <path d="M17 2L18 2L18 12L6 12L6 2L7 2Z" />
+      <path d="M6 12A1 1 0 0 0 5 13L5 16L10 16L10 19.9A2 2 0 1 0 14 19.9L14 16L19 16L19 13A1 1 0 0 0 18 12" />
+    </>
+  ),
 });
 export { PaintbrushVertical as PaintbrushVerticalIcon };

@@ -16,5 +16,6 @@ export const MessageCircleDashed = /* @__PURE__ */ createIcon("message-circle-da
       <Path d="m6.163 21.117-2.906.85a1 1 0 0 1-1.236-1.169l.965-2.98" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleDashed as MessageCircleDashedIcon };

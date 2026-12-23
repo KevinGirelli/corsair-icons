@@ -10,5 +10,6 @@ export const TreeDeciduous = /* @__PURE__ */ createIcon("tree-deciduous", {
       <Path d="M12 19v3" />
     </>
   ),
+  sharp: true,
 });
 export { TreeDeciduous as TreeDeciduousIcon };

@@ -10,5 +10,6 @@ export const RussianRuble = /* @__PURE__ */ createIcon("russian-ruble", {
       <Path d="M6 15h8" />
     </>
   ),
+  sharp: true,
 });
 export { RussianRuble as RussianRubleIcon };

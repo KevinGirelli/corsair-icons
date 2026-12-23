@@ -11,5 +11,14 @@ export const FileText = /* @__PURE__ */ createIcon("file-text", {
       <path d="M16 17H8" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
+    </>
+  ),
 });
 export { FileText as FileTextIcon };

@@ -18,5 +18,6 @@ export const ShieldCogCorner = /* @__PURE__ */ createIcon("shield-cog-corner", {
       <Circle cx="17.695" cy="17.695" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldCogCorner as ShieldCogCornerIcon };

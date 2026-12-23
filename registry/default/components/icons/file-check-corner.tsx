@@ -9,5 +9,12 @@ export const FileCheckCorner = /* @__PURE__ */ createIcon("file-check-corner", {
       <path d="m14 20 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10.5 22L4 22L4 2L15 2L20 7L20 14" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="m14 20 2 2 4-4" />
+    </>
+  ),
 });
 export { FileCheckCorner as FileCheckCornerIcon };

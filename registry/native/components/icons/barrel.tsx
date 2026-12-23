@@ -13,5 +13,6 @@ export const Barrel = /* @__PURE__ */ createIcon("barrel", {
       <Path d="M3.54 8h16.914" />
     </>
   ),
+  sharp: true,
 });
 export { Barrel as BarrelIcon };

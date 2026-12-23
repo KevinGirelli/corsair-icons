@@ -11,5 +11,6 @@ export const VenusAndMars = /* @__PURE__ */ createIcon("venus-and-mars", {
       <circle cx="12" cy="11" r="5" />
     </>
   ),
+  sharp: true,
 });
 export { VenusAndMars as VenusAndMarsIcon };

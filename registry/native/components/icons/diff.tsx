@@ -11,5 +11,6 @@ export const Diff = /* @__PURE__ */ createIcon("diff", {
       <Path d="M5 21h14" />
     </>
   ),
+  sharp: true,
 });
 export { Diff as DiffIcon };

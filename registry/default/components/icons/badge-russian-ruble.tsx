@@ -9,5 +9,6 @@ export const BadgeRussianRuble = /* @__PURE__ */ createIcon("badge-russian-ruble
       <path d="M9 12h5a2 2 0 1 0 0-4h-3v9" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeRussianRuble as BadgeRussianRubleIcon };

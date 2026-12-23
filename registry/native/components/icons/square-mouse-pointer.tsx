@@ -10,5 +10,11 @@ export const SquareMousePointer = /* @__PURE__ */ createIcon("square-mouse-point
       <Path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.034 12.681L11.622 11.622L23.015 16.053L17.7 17.701L16.053 23.016L15.534 21.681Z" strokeMiterlimit="2" />
+      <Path d="M21 11L21 3L3 3L3 21L11 21" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { SquareMousePointer as SquareMousePointerIcon };

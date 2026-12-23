@@ -14,5 +14,15 @@ export const ScanSearch = /* @__PURE__ */ createIcon("scan-search", {
       <Path d="m16 16-1.9-1.9" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 7L3 3L7 3" />
+      <Path d="M17 3L21 3L21 7" />
+      <Path d="M21 17L21 21L17 21" />
+      <Path d="M7 21L3 21L3 17" />
+      <Circle cx="12" cy="12" r="3" />
+      <Path d="m16 16-1.9-1.9" />
+    </>
+  ),
 });
 export { ScanSearch as ScanSearchIcon };

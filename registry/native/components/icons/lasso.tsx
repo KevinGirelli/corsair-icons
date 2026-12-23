@@ -11,5 +11,6 @@ export const Lasso = /* @__PURE__ */ createIcon("lasso", {
       <Circle cx="5" cy="16" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Lasso as LassoIcon };

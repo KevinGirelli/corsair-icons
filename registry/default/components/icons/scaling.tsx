@@ -10,5 +10,13 @@ export const Scaling = /* @__PURE__ */ createIcon("scaling", {
       <path d="M21 3 9 15" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 3L3 3L3 21L21 21L21 12" />
+      <path d="M14 15H9v-5" />
+      <path d="M16 3h5v5" />
+      <path d="M21 3 9 15" />
+    </>
+  ),
 });
 export { Scaling as ScalingIcon };

@@ -9,5 +9,6 @@ export const MouseLeft = /* @__PURE__ */ createIcon("mouse-left", {
       <circle cx="7" cy="4" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { MouseLeft as MouseLeftIcon };

@@ -11,5 +11,6 @@ export const Timer = /* @__PURE__ */ createIcon("timer", {
       <Circle cx="12" cy="14" r="8" />
     </>
   ),
+  sharp: true,
 });
 export { Timer as TimerIcon };

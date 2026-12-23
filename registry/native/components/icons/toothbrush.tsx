@@ -10,5 +10,6 @@ export const Toothbrush = /* @__PURE__ */ createIcon("toothbrush", {
       <Path d="m22 4-7.414 7.414-2-2A2 2 0 0114 6c0-.512.196-1.024.586-1.414A2 2 0 0116 4a2 2 0 013.262-1.552l2.152 2.138" />
     </>
   ),
+  sharp: true,
 });
 export { Toothbrush as ToothbrushIcon };

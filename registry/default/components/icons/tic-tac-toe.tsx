@@ -14,5 +14,6 @@ export const TicTacToe = /* @__PURE__ */ createIcon("tic-tac-toe", {
       <circle cx="5.5" cy="18.5" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { TicTacToe as TicTacToeIcon };

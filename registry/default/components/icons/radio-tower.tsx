@@ -13,5 +13,6 @@ export const RadioTower = /* @__PURE__ */ createIcon("radio-tower", {
       <path d="m8 22 4-11 4 11" />
     </>
   ),
+  sharp: true,
 });
 export { RadioTower as RadioTowerIcon };

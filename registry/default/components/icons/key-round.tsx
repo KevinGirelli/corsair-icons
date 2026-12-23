@@ -9,5 +9,12 @@ export const KeyRound = /* @__PURE__ */ createIcon("key-round", {
       <path d="M16.5 7.5h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2.586 17.414L2 18L2 22L7 22L7 19L10 19L10 16L12 16L13.4 14.6A6.5 6.5 0 1 0 9.4 10.6Z" />
+      <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+      <path d="M16.5 7.5h.01" />
+    </>
+  ),
 });
 export { KeyRound as KeyRoundIcon };

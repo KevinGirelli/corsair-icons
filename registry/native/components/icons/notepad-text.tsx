@@ -15,5 +15,16 @@ export const NotepadText = /* @__PURE__ */ createIcon("notepad-text", {
       <Path d="M8 18h5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M8 2v4" />
+      <Path d="M12 2v4" />
+      <Path d="M16 2v4" />
+      <Rect x="4" y="4" width="16" height="18" />
+      <Path d="M8 10h6" />
+      <Path d="M8 14h8" />
+      <Path d="M8 18h5" />
+    </>
+  ),
 });
 export { NotepadText as NotepadTextIcon };

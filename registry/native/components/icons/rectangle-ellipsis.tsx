@@ -12,5 +12,13 @@ export const RectangleEllipsis = /* @__PURE__ */ createIcon("rectangle-ellipsis"
       <Path d="M7 12h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="2" y="6" width="20" height="12" />
+      <Path d="M12 12h.01" />
+      <Path d="M17 12h.01" />
+      <Path d="M7 12h.01" />
+    </>
+  ),
 });
 export { RectangleEllipsis as RectangleEllipsisIcon };

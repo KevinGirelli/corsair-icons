@@ -12,5 +12,13 @@ export const SendToBack = /* @__PURE__ */ createIcon("send-to-back", {
       <Path d="M14 7h1a2 2 0 0 1 2 2v1" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="14" y="14" width="8" height="8" />
+      <Rect x="2" y="2" width="8" height="8" />
+      <Path d="M7 14L7 17L10 17" />
+      <Path d="M14 7L17 7L17 10" />
+    </>
+  ),
 });
 export { SendToBack as SendToBackIcon };

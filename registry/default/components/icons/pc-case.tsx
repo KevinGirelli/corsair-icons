@@ -10,5 +10,13 @@ export const PcCase = /* @__PURE__ */ createIcon("pc-case", {
       <path d="M9 10h6" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="5" y="2" width="14" height="20" />
+      <path d="M15 14h.01" />
+      <path d="M9 6h6" />
+      <path d="M9 10h6" />
+    </>
+  ),
 });
 export { PcCase as PcCaseIcon };

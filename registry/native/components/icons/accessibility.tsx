@@ -13,5 +13,6 @@ export const Accessibility = /* @__PURE__ */ createIcon("accessibility", {
       <Path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
     </>
   ),
+  sharp: true,
 });
 export { Accessibility as AccessibilityIcon };

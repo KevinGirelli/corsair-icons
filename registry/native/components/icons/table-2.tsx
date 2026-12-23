@@ -11,5 +11,12 @@ export const Table2 = /* @__PURE__ */ createIcon("table-2", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 9h18" />
+      <Path d="M9 3v18" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { Table2 as Table2Icon };

@@ -11,5 +11,6 @@ export const Rose = /* @__PURE__ */ createIcon("rose", {
       <circle cx="17" cy="8" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Rose as RoseIcon };

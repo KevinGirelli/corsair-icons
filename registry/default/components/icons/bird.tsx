@@ -12,5 +12,6 @@ export const Bird = /* @__PURE__ */ createIcon("bird", {
       <path d="M7 18a6 6 0 0 0 3.84-10.61" />
     </>
   ),
+  sharp: true,
 });
 export { Bird as BirdIcon };

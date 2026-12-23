@@ -10,5 +10,6 @@ export const Music3 = /* @__PURE__ */ createIcon("music-3", {
       <Path d="M16 18V2" />
     </>
   ),
+  sharp: true,
 });
 export { Music3 as Music3Icon };

@@ -12,5 +12,13 @@ export const ShoppingCart = /* @__PURE__ */ createIcon("shopping-cart", {
       <Circle cx="8" cy="20" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2.05 2.05L4 2L7 18L18 18" />
+      <Path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+      <Circle cx="18" cy="20" r="2" />
+      <Circle cx="8" cy="20" r="2" />
+    </>
+  ),
 });
 export { ShoppingCart as ShoppingCartIcon };

@@ -13,5 +13,6 @@ export const TrainTrack = /* @__PURE__ */ createIcon("train-track", {
       <path d="M7 22 22 7" />
     </>
   ),
+  sharp: true,
 });
 export { TrainTrack as TrainTrackIcon };

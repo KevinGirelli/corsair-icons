@@ -13,5 +13,6 @@ export const LocateOff = /* @__PURE__ */ createIcon("locate-off", {
       <path d="M7.05 7.05a7 7 0 0 0 9.9 9.9" />
     </>
   ),
+  sharp: true,
 });
 export { LocateOff as LocateOffIcon };

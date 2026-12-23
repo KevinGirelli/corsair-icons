@@ -9,5 +9,6 @@ export const Lollipop = /* @__PURE__ */ createIcon("lollipop", {
       <path d="M11 11a2 2 0 0 0 4 0 4 4 0 0 0-8 0 6 6 0 0 0 12 0" />
     </>
   ),
+  sharp: true,
 });
 export { Lollipop as LollipopIcon };

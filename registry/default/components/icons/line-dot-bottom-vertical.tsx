@@ -8,5 +8,6 @@ export const LineDotBottomVertical = /* @__PURE__ */ createIcon("line-dot-bottom
       <circle cx="12" cy="18" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { LineDotBottomVertical as LineDotBottomVerticalIcon };

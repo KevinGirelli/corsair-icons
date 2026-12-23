@@ -13,5 +13,14 @@ export const Van = /* @__PURE__ */ createIcon("van", {
       <Circle cx="7" cy="18" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13 6L13 12L20.52 12L22 13.5L22 18L18 18" />
+      <Path d="M5 18L2 18L2 6L16 6C17.1 6 18.1 6.8 18.4 7.8L19.576 12" />
+      <Path d="M9 18h5" />
+      <Circle cx="16" cy="18" r="2" />
+      <Circle cx="7" cy="18" r="2" />
+    </>
+  ),
 });
 export { Van as VanIcon };

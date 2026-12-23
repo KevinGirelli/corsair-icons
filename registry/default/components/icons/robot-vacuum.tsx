@@ -14,5 +14,6 @@ export const RobotVacuum = /* @__PURE__ */ createIcon("robot-vacuum", {
       <circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { RobotVacuum as RobotVacuumIcon };

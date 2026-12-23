@@ -10,5 +10,6 @@ export const Terminal = /* @__PURE__ */ createIcon("terminal", {
       <Path d="m4 17 6-6-6-6" />
     </>
   ),
+  sharp: true,
 });
 export { Terminal as TerminalIcon };

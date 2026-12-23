@@ -10,5 +10,6 @@ export const CloudCheck = /* @__PURE__ */ createIcon("cloud-check", {
       <Path d="M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327" />
     </>
   ),
+  sharp: true,
 });
 export { CloudCheck as CloudCheckIcon };

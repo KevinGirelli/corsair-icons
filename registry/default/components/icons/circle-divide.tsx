@@ -10,5 +10,6 @@ export const CircleDivide = /* @__PURE__ */ createIcon("circle-divide", {
       <line x1="12" y1="8" x2="12" y2="8" />
     </>
   ),
+  sharp: true,
 });
 export { CircleDivide as CircleDivideIcon };

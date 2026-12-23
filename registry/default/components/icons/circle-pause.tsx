@@ -9,5 +9,6 @@ export const CirclePause = /* @__PURE__ */ createIcon("circle-pause", {
       <line x1="14" y1="15" x2="14" y2="9" />
     </>
   ),
+  sharp: true,
 });
 export { CirclePause as CirclePauseIcon };

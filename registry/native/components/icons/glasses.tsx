@@ -13,5 +13,6 @@ export const Glasses = /* @__PURE__ */ createIcon("glasses", {
       <Path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2" />
     </>
   ),
+  sharp: true,
 });
 export { Glasses as GlassesIcon };

@@ -10,5 +10,11 @@ export const CirclePlay = /* @__PURE__ */ createIcon("circle-play", {
       <Circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M9 9.003L9 7.234L16.946 12L9 16.766L9 14.996Z" />
+      <Circle cx="12" cy="12" r="10" />
+    </>
+  ),
 });
 export { CirclePlay as CirclePlayIcon };

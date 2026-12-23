@@ -9,5 +9,12 @@ export const MessageSquareReply = /* @__PURE__ */ createIcon("message-square-rep
       <path d="M17 14v-1a2 2 0 0 0-2-2H7" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M22 17L22 19L6 19L2 23L2 3L22 3L22 5Z" strokeMiterlimit="2" />
+      <path d="m10 8-3 3 3 3" strokeMiterlimit="2" />
+      <path d="M17 14L17 11L7 11" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareReply as MessageSquareReplyIcon };

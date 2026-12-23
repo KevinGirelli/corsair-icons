@@ -11,5 +11,6 @@ export const GitCommitHorizontal = /* @__PURE__ */ createIcon("git-commit-horizo
       <Line x1="15" y1="12" x2="21" y2="12" />
     </>
   ),
+  sharp: true,
 });
 export { GitCommitHorizontal as GitCommitHorizontalIcon };

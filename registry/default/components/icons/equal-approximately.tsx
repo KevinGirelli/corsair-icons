@@ -8,5 +8,6 @@ export const EqualApproximately = /* @__PURE__ */ createIcon("equal-approximatel
       <path d="M5 9a6.5 6.5 0 0 1 7 0 6.5 6.5 0 0 0 7 0" />
     </>
   ),
+  sharp: true,
 });
 export { EqualApproximately as EqualApproximatelyIcon };

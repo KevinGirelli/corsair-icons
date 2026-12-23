@@ -12,5 +12,13 @@ export const Cast = /* @__PURE__ */ createIcon("cast", {
       <Line x1="2" y1="20" x2="2.01" y2="20" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 8L2 4L22 4L22 20L14 20" />
+      <Path d="M2 12a9 9 0 0 1 8 8" />
+      <Path d="M2 16a5 5 0 0 1 4 4" />
+      <Line x1="2" y1="20" x2="2.01" y2="20" />
+    </>
+  ),
 });
 export { Cast as CastIcon };

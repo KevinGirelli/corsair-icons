@@ -12,5 +12,6 @@ export const ListIndentDecrease = /* @__PURE__ */ createIcon("list-indent-decrea
       <Path d="m7 8-4 4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { ListIndentDecrease as ListIndentDecreaseIcon };

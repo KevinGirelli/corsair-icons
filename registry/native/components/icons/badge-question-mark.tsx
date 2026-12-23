@@ -11,5 +11,6 @@ export const BadgeQuestionMark = /* @__PURE__ */ createIcon("badge-question-mark
       <Line x1="12" y1="17" x2="12.01" y2="17" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeQuestionMark as BadgeQuestionMarkIcon };

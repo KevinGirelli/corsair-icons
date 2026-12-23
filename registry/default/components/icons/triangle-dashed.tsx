@@ -15,5 +15,6 @@ export const TriangleDashed = /* @__PURE__ */ createIcon("triangle-dashed", {
       <path d="m8.102 7.743-1 1.732" />
     </>
   ),
+  sharp: true,
 });
 export { TriangleDashed as TriangleDashedIcon };

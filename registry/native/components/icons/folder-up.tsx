@@ -11,5 +11,12 @@ export const FolderUp = /* @__PURE__ */ createIcon("folder-up", {
       <Path d="m9 13 3-3 3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M20 20L22 20L22 6L11.018 6L8.993 3L2 3L2 20L4 20Z" />
+      <Path d="M12 10v6" />
+      <Path d="m9 13 3-3 3 3" />
+    </>
+  ),
 });
 export { FolderUp as FolderUpIcon };

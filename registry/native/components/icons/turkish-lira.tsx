@@ -11,5 +11,6 @@ export const TurkishLira = /* @__PURE__ */ createIcon("turkish-lira", {
       <Path d="M18 12a9 9 0 0 1-9 9V3" />
     </>
   ),
+  sharp: true,
 });
 export { TurkishLira as TurkishLiraIcon };

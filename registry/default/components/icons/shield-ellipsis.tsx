@@ -10,5 +10,6 @@ export const ShieldEllipsis = /* @__PURE__ */ createIcon("shield-ellipsis", {
       <path d="M16 12h.01" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldEllipsis as ShieldEllipsisIcon };

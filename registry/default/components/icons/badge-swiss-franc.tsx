@@ -10,5 +10,6 @@ export const BadgeSwissFranc = /* @__PURE__ */ createIcon("badge-swiss-franc", {
       <path d="M9 16h4" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeSwissFranc as BadgeSwissFrancIcon };

@@ -17,5 +17,6 @@ export const HopOff = /* @__PURE__ */ createIcon("hop-off", {
       <Path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { HopOff as HopOffIcon };

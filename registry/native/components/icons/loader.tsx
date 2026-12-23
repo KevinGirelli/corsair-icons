@@ -16,5 +16,6 @@ export const Loader = /* @__PURE__ */ createIcon("loader", {
       <Path d="m4.9 4.9 2.9 2.9" />
     </>
   ),
+  sharp: true,
 });
 export { Loader as LoaderIcon };

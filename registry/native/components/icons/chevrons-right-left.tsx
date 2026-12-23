@@ -10,5 +10,6 @@ export const ChevronsRightLeft = /* @__PURE__ */ createIcon("chevrons-right-left
       <Path d="m4 17 5-5-5-5" />
     </>
   ),
+  sharp: true,
 });
 export { ChevronsRightLeft as ChevronsRightLeftIcon };

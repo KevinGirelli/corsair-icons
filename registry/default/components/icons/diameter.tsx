@@ -11,5 +11,6 @@ export const Diameter = /* @__PURE__ */ createIcon("diameter", {
       <path d="M3.66 6.48a10 10 0 0 0 13.86 13.86" />
     </>
   ),
+  sharp: true,
 });
 export { Diameter as DiameterIcon };

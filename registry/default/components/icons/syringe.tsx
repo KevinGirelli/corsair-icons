@@ -12,5 +12,6 @@ export const Syringe = /* @__PURE__ */ createIcon("syringe", {
       <path d="m14 4 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { Syringe as SyringeIcon };

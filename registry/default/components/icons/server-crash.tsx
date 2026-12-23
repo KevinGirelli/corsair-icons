@@ -11,5 +11,14 @@ export const ServerCrash = /* @__PURE__ */ createIcon("server-crash", {
       <path d="m13 6-4 6h6l-4 6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 10L2 10L2 2L22 2L22 10L18 10" />
+      <path d="M6 14L2 14L2 22L22 22L22 14L18 14" />
+      <path d="M6 6h.01" />
+      <path d="M6 18h.01" />
+      <path d="m13 6-4 6h6l-4 6" />
+    </>
+  ),
 });
 export { ServerCrash as ServerCrashIcon };

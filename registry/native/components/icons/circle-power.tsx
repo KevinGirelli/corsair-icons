@@ -11,5 +11,6 @@ export const CirclePower = /* @__PURE__ */ createIcon("circle-power", {
       <Path d="M7.998 9.003a5 5 0 1 0 8-.005" />
     </>
   ),
+  sharp: true,
 });
 export { CirclePower as CirclePowerIcon };

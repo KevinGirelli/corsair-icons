@@ -20,6 +20,7 @@ pnpm verify:native    # the same for Expo SDK 54 and 57; takes a few minutes
 
 ```
 icons/regular/*.svg        the drawings: the only place to edit one
+icons/sharp/*.svg          the sharp style, generated from the regular drawing
 icons/filled/*.svg         drawings of the filled style, when an icon has it
 icons/manifest.json        categories, tags and aliases of each icon
 icons/exceptions.json      icons that break a drawing rule, and why
@@ -61,7 +62,7 @@ To rename an icon, keep the old name in `aliases` with the version of the change
 
 ## Drawing rules
 
-`pnpm icons:check` checks all of them. Only G2, G9, G10, N5 and W1 to W3 take exceptions, with a reason, in `icons/exceptions.json`.
+`pnpm icons:check` checks all of them. Only G2, G9, G10, N5 and W1 to W4 take exceptions, with a reason, in `icons/exceptions.json`.
 
 | Rule | What it asks for                                                                                               |
 | ---- | -------------------------------------------------------------------------------------------------------------- |
@@ -89,6 +90,21 @@ The components draw `thin`, `light` and `bold` from the regular drawing with a s
 | W3   | The same shape in `bold`, also at 32, 24 and 16 px, where a gap under half a pixel looks closed. |
 
 Look at the icon with `pnpm icons:sheet --icons <name> --variants thin,light,regular,bold`. Change the drawing, or add an exception that says what changes and why the icon still reads. A filled dot smaller than 0.625 shows a ring in `bold`: `pnpm icons:import` adds a round dot in its center, `M<cx> <cy>h.01`, and a drawing made by hand needs one too.
+
+## Sharp
+
+`sharp` draws the regular icon with square ends and mitred corners. `pnpm icons:build` writes it from the regular drawing:
+
+- An arc of radius 3 or less that joins two straight lines, touching both, becomes the point where the lines meet. A `rect` with `rx` of 3 or less loses it. Circles, curves, larger arcs and half circles stay.
+- When that changes the drawing, it goes to `icons/sharp/<name>.svg`. Otherwise the component draws the regular shapes with square ends.
+- A narrow corner reaches far past its line. When the paint leaves the canvas, the shapes get `stroke-miterlimit="2"`, which cuts corners under 60 degrees flat.
+- When it still leaves the canvas, or the shape changes (W4) without an exception, the icon has no `sharp` until someone draws one. `variant="sharp"` is then a TypeScript error on it, and `variants` in the manifest leaves it out.
+
+| Rule | What it asks for                                                         |
+| ---- | ------------------------------------------------------------------------ |
+| W4   | The same shape in `sharp`, where square ends or corners can close a gap. |
+
+Compare it with `pnpm icons:sheet --icons <name> --variants regular,sharp`. An exception for W4 says what changes and why the icon still reads; `pnpm icons:build` then keeps its `sharp`.
 
 ## Naming rules
 

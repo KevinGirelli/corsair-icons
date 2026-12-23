@@ -11,5 +11,6 @@ export const SearchCheck = /* @__PURE__ */ createIcon("search-check", {
       <Path d="m21 21-4.3-4.3" />
     </>
   ),
+  sharp: true,
 });
 export { SearchCheck as SearchCheckIcon };

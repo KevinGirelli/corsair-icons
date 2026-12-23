@@ -11,5 +11,12 @@ export const PanelTopOpen = /* @__PURE__ */ createIcon("panel-top-open", {
       <Path d="m15 14-3 3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M3 9h18" />
+      <Path d="m15 14-3 3-3-3" />
+    </>
+  ),
 });
 export { PanelTopOpen as PanelTopOpenIcon };

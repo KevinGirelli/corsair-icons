@@ -11,5 +11,6 @@ export const RugbyBall = /* @__PURE__ */ createIcon("rugby-ball", {
       <path d="m7 13 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { RugbyBall as RugbyBallIcon };

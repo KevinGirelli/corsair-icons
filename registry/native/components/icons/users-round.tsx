@@ -11,5 +11,6 @@ export const UsersRound = /* @__PURE__ */ createIcon("users-round", {
       <Path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
     </>
   ),
+  sharp: true,
 });
 export { UsersRound as UsersRoundIcon };

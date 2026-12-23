@@ -13,5 +13,6 @@ export const ShoppingBasket = /* @__PURE__ */ createIcon("shopping-basket", {
       <path d="m9 11 1 9" />
     </>
   ),
+  sharp: true,
 });
 export { ShoppingBasket as ShoppingBasketIcon };

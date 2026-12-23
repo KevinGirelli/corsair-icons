@@ -11,5 +11,6 @@ export const MessageCirclePlus = /* @__PURE__ */ createIcon("message-circle-plus
       <Path d="M12 8v8" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCirclePlus as MessageCirclePlusIcon };

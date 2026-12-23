@@ -12,5 +12,6 @@ export const Tangent = /* @__PURE__ */ createIcon("tangent", {
       <Path d="M12 22s-4-9-1.5-11.5S22 12 22 12" />
     </>
   ),
+  sharp: true,
 });
 export { Tangent as TangentIcon };

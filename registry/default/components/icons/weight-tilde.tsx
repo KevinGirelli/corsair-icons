@@ -9,5 +9,12 @@ export const WeightTilde = /* @__PURE__ */ createIcon("weight-tilde", {
       <circle cx="12" cy="5" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6.5 8L4.997 8L1.41 21L22.641 21L19.4 9.5A2 2 0 0 0 17.48 8Z" />
+      <path d="M7.999 15a2.5 2.5 0 0 1 4 0 2.5 2.5 0 0 0 4 0" />
+      <circle cx="12" cy="5" r="3" />
+    </>
+  ),
 });
 export { WeightTilde as WeightTildeIcon };

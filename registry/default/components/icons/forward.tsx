@@ -8,5 +8,6 @@ export const Forward = /* @__PURE__ */ createIcon("forward", {
       <path d="M4 18v-2a4 4 0 0 1 4-4h12" />
     </>
   ),
+  sharp: true,
 });
 export { Forward as ForwardIcon };

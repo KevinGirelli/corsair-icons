@@ -13,5 +13,14 @@ export const AlarmSmoke = /* @__PURE__ */ createIcon("alarm-smoke", {
       <Path d="M6 21c0-2.5 2-2.5 2-5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 21c0-2.5 2-2.5 2-5" />
+      <Path d="M16 21c0-2.5 2-2.5 2-5" />
+      <Path d="m19 8-.8 3a1.25 1.25 0 0 1-1.2 1H7a1.25 1.25 0 0 1-1.2-1L5 8" />
+      <Path d="M21 3L22 3L22 8L2 8L2 3L3 3Z" />
+      <Path d="M6 21c0-2.5 2-2.5 2-5" />
+    </>
+  ),
 });
 export { AlarmSmoke as AlarmSmokeIcon };

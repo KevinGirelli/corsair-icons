@@ -11,5 +11,12 @@ export const Columns3 = /* @__PURE__ */ createIcon("columns-3", {
       <Path d="M15 3v18" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M9 3v18" />
+      <Path d="M15 3v18" />
+    </>
+  ),
 });
 export { Columns3 as Columns3Icon };

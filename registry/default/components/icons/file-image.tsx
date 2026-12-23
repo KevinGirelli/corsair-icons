@@ -10,5 +10,13 @@ export const FileImage = /* @__PURE__ */ createIcon("file-image", {
       <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <circle cx="10" cy="12" r="2" />
+      <path d="M20 17L17 14L9 22" />
+    </>
+  ),
 });
 export { FileImage as FileImageIcon };

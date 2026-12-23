@@ -8,5 +8,11 @@ export const Signature = /* @__PURE__ */ createIcon("signature", {
       <path d="M3 21h18" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M21 17L18.844 15.132A0.5 0.5 0 0 0 18 15.5L18 17L15 17A1 1 0 0 1 14 16C14 13.455 10.009 12.03 5.5 12A1 1 0 0 0 5.5 17C9.653 17 10.245 5.705 11.208 3.5A2.5 2.5 0 1 1 14.518 6.784" />
+      <path d="M3 21h18" />
+    </>
+  ),
 });
 export { Signature as SignatureIcon };

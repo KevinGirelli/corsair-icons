@@ -14,5 +14,15 @@ export const FileSliders = /* @__PURE__ */ createIcon("file-sliders", {
       <Path d="M14 16v2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M8 12h8" />
+      <Path d="M10 11v2" />
+      <Path d="M8 17h8" />
+      <Path d="M14 16v2" />
+    </>
+  ),
 });
 export { FileSliders as FileSlidersIcon };

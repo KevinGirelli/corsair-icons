@@ -14,5 +14,6 @@ export const GitPullRequestClosed = /* @__PURE__ */ createIcon("git-pull-request
       <Circle cx="6" cy="6" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { GitPullRequestClosed as GitPullRequestClosedIcon };

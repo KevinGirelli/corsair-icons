@@ -15,5 +15,16 @@ export const University = /* @__PURE__ */ createIcon("university", {
       <Circle cx="12" cy="10" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+      <Path d="M18 12h.01" />
+      <Path d="M18 16h.01" />
+      <Path d="M22 7L22 6L18.373 6L11.999 1.564L5.626 6L2 6L2 21L22 21L22 19Z" />
+      <Path d="M6 12h.01" />
+      <Path d="M6 16h.01" />
+      <Circle cx="12" cy="10" r="2" />
+    </>
+  ),
 });
 export { University as UniversityIcon };

@@ -12,5 +12,13 @@ export const Warehouse = /* @__PURE__ */ createIcon("warehouse", {
       <Path d="M6 17h12" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M18 21L18 9L6 9L6 21" />
+      <Path d="M22 19L22 21L2 21L2 6.763L12.001 1.764L22 6.764L22 8Z" />
+      <Path d="M6 13h12" />
+      <Path d="M6 17h12" />
+    </>
+  ),
 });
 export { Warehouse as WarehouseIcon };

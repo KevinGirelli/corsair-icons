@@ -11,5 +11,14 @@ export const Hd = /* @__PURE__ */ createIcon("hd", {
       <rect x="2" y="5" width="20" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 12H6" />
+      <path d="M10 15V9" />
+      <path d="M14 14.5L14 15L18 15L18 9L14 9L14 9.5Z" />
+      <path d="M6 15V9" />
+      <rect x="2" y="5" width="20" height="14" />
+    </>
+  ),
 });
 export { Hd as HdIcon };

@@ -10,5 +10,6 @@ export const ZoomIn = /* @__PURE__ */ createIcon("zoom-in", {
       <line x1="8" y1="11" x2="14" y2="11" />
     </>
   ),
+  sharp: true,
 });
 export { ZoomIn as ZoomInIcon };

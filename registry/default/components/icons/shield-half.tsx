@@ -8,5 +8,6 @@ export const ShieldHalf = /* @__PURE__ */ createIcon("shield-half", {
       <path d="M12 22V2" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldHalf as ShieldHalfIcon };

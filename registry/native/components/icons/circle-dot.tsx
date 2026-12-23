@@ -10,5 +10,6 @@ export const CircleDot = /* @__PURE__ */ createIcon("circle-dot", {
       <Circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { CircleDot as CircleDotIcon };

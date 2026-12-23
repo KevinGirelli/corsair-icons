@@ -11,5 +11,12 @@ export const FolderSearch2 = /* @__PURE__ */ createIcon("folder-search-2", {
       <Path d="M13.3 14.3 15 16" />
     </>
   ),
+  sharp: (
+    <>
+      <Circle cx="11.5" cy="12.5" r="2.5" />
+      <Path d="M20 20L22 20L22 6L11.018 6L8.993 3L2 3L2 20L4 20Z" />
+      <Path d="M13.3 14.3 15 16" />
+    </>
+  ),
 });
 export { FolderSearch2 as FolderSearch2Icon };

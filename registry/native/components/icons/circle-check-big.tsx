@@ -10,5 +10,6 @@ export const CircleCheckBig = /* @__PURE__ */ createIcon("circle-check-big", {
       <Path d="m9 11 3 3L22 4" />
     </>
   ),
+  sharp: true,
 });
 export { CircleCheckBig as CircleCheckBigIcon };

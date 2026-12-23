@@ -12,5 +12,13 @@ export const FileCode = /* @__PURE__ */ createIcon("file-code", {
       <Path d="m14 12.5 2 2.5-2 2.5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M10 12.5 8 15l2 2.5" />
+      <Path d="m14 12.5 2 2.5-2 2.5" />
+    </>
+  ),
 });
 export { FileCode as FileCodeIcon };

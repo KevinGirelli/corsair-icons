@@ -12,5 +12,6 @@ export const PoundSterling = /* @__PURE__ */ createIcon("pound-sterling", {
       <Path d="M6 13h10" />
     </>
   ),
+  sharp: true,
 });
 export { PoundSterling as PoundSterlingIcon };

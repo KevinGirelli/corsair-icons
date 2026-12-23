@@ -10,5 +10,11 @@ export const FolderClosed = /* @__PURE__ */ createIcon("folder-closed", {
       <Path d="M2 10h20" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M20 20L22 20L22 6L11.018 6L8.993 3L2 3L2 20L4 20Z" />
+      <Path d="M2 10h20" />
+    </>
+  ),
 });
 export { FolderClosed as FolderClosedIcon };

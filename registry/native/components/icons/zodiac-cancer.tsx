@@ -12,5 +12,6 @@ export const ZodiacCancer = /* @__PURE__ */ createIcon("zodiac-cancer", {
       <Circle cx="6.5" cy="9.5" r="3.5" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacCancer as ZodiacCancerIcon };

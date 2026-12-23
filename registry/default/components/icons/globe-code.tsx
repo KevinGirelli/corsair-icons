@@ -10,5 +10,6 @@ export const GlobeCode = /* @__PURE__ */ createIcon("globe-code", {
       <path d="M2 12h8.5" />
     </>
   ),
+  sharp: true,
 });
 export { GlobeCode as GlobeCodeIcon };

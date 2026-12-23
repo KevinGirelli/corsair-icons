@@ -10,5 +10,11 @@ export const SmartphoneCharging = /* @__PURE__ */ createIcon("smartphone-chargin
       <Path d="M12.667 8 10 12h4l-2.667 4" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="5" y="2" width="14" height="20" />
+      <Path d="M12.667 8 10 12h4l-2.667 4" />
+    </>
+  ),
 });
 export { SmartphoneCharging as SmartphoneChargingIcon };

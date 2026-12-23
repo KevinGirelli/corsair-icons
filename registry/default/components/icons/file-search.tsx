@@ -10,5 +10,13 @@ export const FileSearch = /* @__PURE__ */ createIcon("file-search", {
       <path d="M13.3 16.3 15 18" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <circle cx="11.5" cy="14.5" r="2.5" />
+      <path d="M13.3 16.3 15 18" />
+    </>
+  ),
 });
 export { FileSearch as FileSearchIcon };

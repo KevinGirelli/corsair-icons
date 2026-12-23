@@ -14,5 +14,6 @@ export const AlarmClock = /* @__PURE__ */ createIcon("alarm-clock", {
       <Path d="M17.64 18.67 20 21" />
     </>
   ),
+  sharp: true,
 });
 export { AlarmClock as AlarmClockIcon };

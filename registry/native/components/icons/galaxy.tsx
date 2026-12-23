@@ -13,5 +13,6 @@ export const Galaxy = /* @__PURE__ */ createIcon("galaxy", {
       <Circle cx="12" cy="12" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { Galaxy as GalaxyIcon };

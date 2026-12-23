@@ -9,5 +9,6 @@ export const Dessert = /* @__PURE__ */ createIcon("dessert", {
       <circle cx="12" cy="4" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Dessert as DessertIcon };

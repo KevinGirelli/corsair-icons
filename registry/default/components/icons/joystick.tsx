@@ -10,5 +10,13 @@ export const Joystick = /* @__PURE__ */ createIcon("joystick", {
       <circle cx="12" cy="6" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M21 17L21 15L3 15L3 21L21 21L21 17Z" />
+      <path d="M6 15v-2" />
+      <path d="M12 15V9" />
+      <circle cx="12" cy="6" r="3" />
+    </>
+  ),
 });
 export { Joystick as JoystickIcon };

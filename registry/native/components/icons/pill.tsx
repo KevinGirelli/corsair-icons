@@ -10,5 +10,6 @@ export const Pill = /* @__PURE__ */ createIcon("pill", {
       <Path d="m8.5 8.5 7 7" />
     </>
   ),
+  sharp: true,
 });
 export { Pill as PillIcon };

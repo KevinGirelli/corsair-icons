@@ -10,5 +10,6 @@ export const ZodiacVirgo = /* @__PURE__ */ createIcon("zodiac-virgo", {
       <path d="M6 5.5a1 1 0 0 1 5 0V19" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacVirgo as ZodiacVirgoIcon };

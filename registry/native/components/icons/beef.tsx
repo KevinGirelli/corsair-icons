@@ -11,5 +11,6 @@ export const Beef = /* @__PURE__ */ createIcon("beef", {
       <Circle cx="12.5" cy="8.5" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Beef as BeefIcon };

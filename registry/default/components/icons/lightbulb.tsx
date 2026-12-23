@@ -9,5 +9,6 @@ export const Lightbulb = /* @__PURE__ */ createIcon("lightbulb", {
       <path d="M10 22h4" />
     </>
   ),
+  sharp: true,
 });
 export { Lightbulb as LightbulbIcon };

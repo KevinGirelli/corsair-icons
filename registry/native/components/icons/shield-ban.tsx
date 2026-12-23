@@ -10,5 +10,6 @@ export const ShieldBan = /* @__PURE__ */ createIcon("shield-ban", {
       <Path d="m4.243 5.21 14.39 12.472" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldBan as ShieldBanIcon };

@@ -10,5 +10,6 @@ export const Parentheses = /* @__PURE__ */ createIcon("parentheses", {
       <Path d="M16 3s4 3 4 9-4 9-4 9" />
     </>
   ),
+  sharp: true,
 });
 export { Parentheses as ParenthesesIcon };

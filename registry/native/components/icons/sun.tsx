@@ -17,5 +17,6 @@ export const Sun = /* @__PURE__ */ createIcon("sun", {
       <Path d="m19.07 4.93-1.41 1.41" />
     </>
   ),
+  sharp: true,
 });
 export { Sun as SunIcon };

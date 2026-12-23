@@ -38,6 +38,7 @@ test("one component per icon and platform", () => {
           <circle cx="12" cy="12" r="3" />
         </>
       ),
+      sharp: true,
       filled: <path d="M3 3h18v18H3z" fillRule="evenodd" />,
     });
     export { Circle as CircleIcon };
@@ -56,6 +57,7 @@ test("one component per icon and platform", () => {
           <SvgCircle cx="12" cy="12" r="3" />
         </>
       ),
+      sharp: true,
       filled: <Path d="M3 3h18v18H3z" fillRule="evenodd" />,
     });
     export { Circle as CircleIcon };
@@ -90,7 +92,11 @@ test("it fills in what follows from the drawings, and is stable", () => {
   const { manifest } = checkInput({ ring, circle });
   for (const icon of manifest.icons) Object.assign(icon, { component: "", variants: [], hash: "" });
   const files = build(formatManifest(manifest));
-  expect(files.get("icons/manifest.json")).toBe(checkInput({ ring, circle }).manifestText);
+  // Both have `sharp`: their corners are already square.
+  const expected = checkInput({ ring, circle }, (records) => {
+    for (const record of records) record.variants.splice(4, 0, "sharp");
+  });
+  expect(files.get("icons/manifest.json")).toBe(expected.manifestText);
   expect(build(files.get("icons/manifest.json"))).toEqual(files);
 });
 
@@ -103,4 +109,30 @@ test("the manifest schema knows every category and refuses an unknown field", ()
   expect(validate(manifest)).toBe(true);
   const [icon] = manifest.icons;
   expect(validate({ ...manifest, icons: [{ ...icon, colour: "red" }] })).toBe(false);
+});
+
+test("sharp: a drawing when the corners change, none when they would leave the canvas", () => {
+  const rounded = svg('<rect x="3" y="3" width="18" height="18" rx="2" />');
+  const spike = svg('<path d="M.5 12V.5H12" />');
+  const icons = { rounded: { regular: rounded }, spike: { regular: spike } };
+  const root = tempFolder({
+    "icons/manifest.json": checkInput(icons).manifestText,
+    "icons/regular/rounded.svg": rounded,
+    "icons/regular/spike.svg": spike,
+    // Left from an older drawing.
+    "icons/sharp/spike.svg": svg('<path d="M.5 12V.5H12" />', "sharp"),
+  });
+  const files = buildFiles(root);
+  expect(files.get("icons/sharp/rounded.svg")).toBe(
+    svg('<rect x="3" y="3" width="18" height="18" />', "sharp")
+  );
+  expect(files.has("icons/sharp/spike.svg")).toBe(false);
+  expect(files.get("registry/default/components/icons/rounded.tsx")).toContain(
+    'sharp: <rect x="3" y="3" width="18" height="18" />,'
+  );
+  expect(files.get("registry/default/components/icons/spike.tsx")).not.toContain("sharp");
+  const manifest = JSON.parse(files.get("icons/manifest.json") ?? "") as {
+    icons: { name: string; variants: string[] }[];
+  };
+  expect(manifest.icons.map(({ variants }) => variants.includes("sharp"))).toEqual([true, false]);
 });

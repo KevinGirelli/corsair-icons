@@ -13,5 +13,16 @@ export const ScanFace = /* @__PURE__ */ createIcon("scan-face", {
       <path d="M15 9h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 7L3 3L7 3" />
+      <path d="M17 3L21 3L21 7" />
+      <path d="M21 17L21 21L17 21" />
+      <path d="M7 21L3 21L3 17" />
+      <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+      <path d="M9 9h.01" />
+      <path d="M15 9h.01" />
+    </>
+  ),
 });
 export { ScanFace as ScanFaceIcon };

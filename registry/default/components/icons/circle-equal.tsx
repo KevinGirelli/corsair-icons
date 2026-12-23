@@ -9,5 +9,6 @@ export const CircleEqual = /* @__PURE__ */ createIcon("circle-equal", {
       <path d="M7 14h10" />
     </>
   ),
+  sharp: true,
 });
 export { CircleEqual as CircleEqualIcon };

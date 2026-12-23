@@ -10,5 +10,13 @@ export const FileX = /* @__PURE__ */ createIcon("file-x", {
       <path d="m9.5 12.5 5 5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="m14.5 12.5-5 5" />
+      <path d="m9.5 12.5 5 5" />
+    </>
+  ),
 });
 export { FileX as FileXIcon };

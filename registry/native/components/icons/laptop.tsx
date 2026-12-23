@@ -10,5 +10,11 @@ export const Laptop = /* @__PURE__ */ createIcon("laptop", {
       <Path d="M20.054 15.987H3.946" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M18 5L20 5L20 16.001L22.008 20L1.992 20L4 16.001L4 5L6 5Z" />
+      <Path d="M20.054 15.987H3.946" />
+    </>
+  ),
 });
 export { Laptop as LaptopIcon };

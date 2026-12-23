@@ -11,5 +11,6 @@ export const ListMusic = /* @__PURE__ */ createIcon("list-music", {
       <circle cx="18" cy="16" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { ListMusic as ListMusicIcon };

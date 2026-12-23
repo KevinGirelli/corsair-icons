@@ -10,5 +10,13 @@ export const ChartGantt = /* @__PURE__ */ createIcon("chart-gantt", {
       <path d="M8 11h7" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 6h8" />
+      <path d="M12 16h6" />
+      <path d="M3 3L3 21L21 21" />
+      <path d="M8 11h7" />
+    </>
+  ),
 });
 export { ChartGantt as ChartGanttIcon };

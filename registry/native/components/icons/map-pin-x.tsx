@@ -12,5 +12,6 @@ export const MapPinX = /* @__PURE__ */ createIcon("map-pin-x", {
       <Path d="m21.5 20.5-5-5" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinX as MapPinXIcon };

@@ -11,5 +11,12 @@ export const AlignEndVertical = /* @__PURE__ */ createIcon("align-end-vertical",
       <Path d="M22 22V2" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="2" y="4" width="16" height="6" />
+      <Rect x="9" y="14" width="9" height="6" />
+      <Path d="M22 22V2" />
+    </>
+  ),
 });
 export { AlignEndVertical as AlignEndVerticalIcon };

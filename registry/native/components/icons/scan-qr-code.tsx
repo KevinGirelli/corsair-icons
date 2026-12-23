@@ -16,5 +16,17 @@ export const ScanQrCode = /* @__PURE__ */ createIcon("scan-qr-code", {
       <Rect x="7" y="7" width="5" height="5" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M17 12L17 17L12 17" />
+      <Path d="M17 3L21 3L21 7" />
+      <Path d="M17 8V7" />
+      <Path d="M21 17L21 21L17 21" />
+      <Path d="M3 7L3 3L7 3" />
+      <Path d="M7 17h.01" />
+      <Path d="M7 21L3 21L3 17" />
+      <Rect x="7" y="7" width="5" height="5" />
+    </>
+  ),
 });
 export { ScanQrCode as ScanQrCodeIcon };

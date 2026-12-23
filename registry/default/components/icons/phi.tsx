@@ -8,5 +8,6 @@ export const Phi = /* @__PURE__ */ createIcon("phi", {
       <circle cx="12" cy="12" r="7" />
     </>
   ),
+  sharp: true,
 });
 export { Phi as PhiIcon };

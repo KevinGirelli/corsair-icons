@@ -8,5 +8,6 @@ export const ToggleRight = /* @__PURE__ */ createIcon("toggle-right", {
       <rect x="2" y="5" width="20" height="14" rx="7" />
     </>
   ),
+  sharp: true,
 });
 export { ToggleRight as ToggleRightIcon };

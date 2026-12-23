@@ -11,5 +11,12 @@ export const StickyNoteMinus = /* @__PURE__ */ createIcon("sticky-note-minus", {
       <Path d="M21 18h-6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15 3L15 9L21 9" />
+      <Path d="M21 14L21 8L16 3L3 3L3 21L12.35 21" />
+      <Path d="M21 18h-6" />
+    </>
+  ),
 });
 export { StickyNoteMinus as StickyNoteMinusIcon };

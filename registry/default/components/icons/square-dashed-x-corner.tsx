@@ -17,5 +17,6 @@ export const SquareDashedXCorner = /* @__PURE__ */ createIcon("square-dashed-x-c
       <path d="M9 3h1" />
     </>
   ),
+  sharp: true,
 });
 export { SquareDashedXCorner as SquareDashedXCornerIcon };

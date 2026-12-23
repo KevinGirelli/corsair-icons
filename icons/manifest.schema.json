@@ -102,7 +102,7 @@
         "variants": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["thin", "light", "regular", "bold", "filled"] }
+          "items": { "enum": ["thin", "light", "regular", "bold", "sharp", "filled"] }
         },
         "since": { "$ref": "#/definitions/version" },
         "source": {

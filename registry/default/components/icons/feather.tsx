@@ -9,5 +9,12 @@ export const Feather = /* @__PURE__ */ createIcon("feather", {
       <path d="M17.488 15H9" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14.086 18.412L13.5 19L5 19L5 10.5L11.75 3.75A6 6 0 1 1 20.24 12.24Z" />
+      <path d="M16 8 2 22" />
+      <path d="M17.488 15H9" />
+    </>
+  ),
 });
 export { Feather as FeatherIcon };

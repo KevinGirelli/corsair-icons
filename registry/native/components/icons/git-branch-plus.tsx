@@ -14,5 +14,6 @@ export const GitBranchPlus = /* @__PURE__ */ createIcon("git-branch-plus", {
       <Path d="M21 18h-6" />
     </>
   ),
+  sharp: true,
 });
 export { GitBranchPlus as GitBranchPlusIcon };

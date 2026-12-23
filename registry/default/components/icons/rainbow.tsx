@@ -9,5 +9,6 @@ export const Rainbow = /* @__PURE__ */ createIcon("rainbow", {
       <path d="M10 17a2 2 0 0 1 4 0" />
     </>
   ),
+  sharp: true,
 });
 export { Rainbow as RainbowIcon };

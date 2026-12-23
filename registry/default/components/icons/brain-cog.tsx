@@ -21,5 +21,6 @@ export const BrainCog = /* @__PURE__ */ createIcon("brain-cog", {
       <circle cx="12" cy="12" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { BrainCog as BrainCogIcon };

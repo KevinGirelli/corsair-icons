@@ -11,5 +11,12 @@ export const FolderClock = /* @__PURE__ */ createIcon("folder-clock", {
       <Circle cx="16" cy="16" r="6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M16 14v2.2l1.6 1" />
+      <Path d="M7 20L2 20L2 3L8.983 3L11.008 6L20 6A2 2 0 0 1 22 8" />
+      <Circle cx="16" cy="16" r="6" />
+    </>
+  ),
 });
 export { FolderClock as FolderClockIcon };

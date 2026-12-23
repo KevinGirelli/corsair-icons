@@ -10,5 +10,6 @@ export const Link2Off = /* @__PURE__ */ createIcon("link-2-off", {
       <line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
+  sharp: true,
 });
 export { Link2Off as Link2OffIcon };

@@ -11,5 +11,12 @@ export const Origami = /* @__PURE__ */ createIcon("origami", {
       <Path d="m12.214 3.381 8.414 14.966a1 1 0 0 1-.167 1.199l-1.168 1.163a1 1 0 0 1-.706.291H6.351a1 1 0 0 1-.625-.219L3.25 18.8a1 1 0 0 1 .631-1.781l4.165.027" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 12L12 3L22 3L15.252 8.784" strokeMiterlimit="2" />
+      <Path d="M12 21L4 13L4 4L20 20.009" strokeMiterlimit="2" />
+      <Path d="M12.214 3.381L21 19.009L19.001 21L6 21L1.001 17L8.046 17.046" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { Origami as OrigamiIcon };

@@ -13,5 +13,14 @@ export const MonitorSpeaker = /* @__PURE__ */ createIcon("monitor-speaker", {
       <Circle cx="17" cy="15" r="1" fill="currentColor" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M5.5 20H8" />
+      <Path d="M17 9h.01" />
+      <Rect x="12" y="4" width="10" height="16" />
+      <Path d="M8 6L2 6L2 16L8 16" />
+      <Circle cx="17" cy="15" r="1" fill="currentColor" />
+    </>
+  ),
 });
 export { MonitorSpeaker as MonitorSpeakerIcon };

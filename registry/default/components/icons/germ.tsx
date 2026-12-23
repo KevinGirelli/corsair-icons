@@ -18,5 +18,6 @@ export const Germ = /* @__PURE__ */ createIcon("germ", {
       <circle cx="15" cy="9" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Germ as GermIcon };

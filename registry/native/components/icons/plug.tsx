@@ -12,5 +12,13 @@ export const Plug = /* @__PURE__ */ createIcon("plug", {
       <Path d="M9 8V2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 22v-5" />
+      <Path d="M15 8V2" />
+      <Path d="M17 8L18 8L18 13A4 4 0 0 1 14 17L10 17A4 4 0 0 1 6 13L6 8L7 8Z" />
+      <Path d="M9 8V2" />
+    </>
+  ),
 });
 export { Plug as PlugIcon };

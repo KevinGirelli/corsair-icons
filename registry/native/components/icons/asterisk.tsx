@@ -11,5 +11,6 @@ export const Asterisk = /* @__PURE__ */ createIcon("asterisk", {
       <Path d="m5.94 8.504 12.125 7" />
     </>
   ),
+  sharp: true,
 });
 export { Asterisk as AsteriskIcon };

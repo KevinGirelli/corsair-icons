@@ -9,5 +9,6 @@ export const CloudBackup = /* @__PURE__ */ createIcon("cloud-backup", {
       <path d="M8 19a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5 4.82 4.82 0 0 0-3.41 1.41L7 15" />
     </>
   ),
+  sharp: true,
 });
 export { CloudBackup as CloudBackupIcon };

@@ -11,5 +11,6 @@ export const TextAlignCenter = /* @__PURE__ */ createIcon("text-align-center", {
       <Path d="M19 19H5" />
     </>
   ),
+  sharp: true,
 });
 export { TextAlignCenter as TextAlignCenterIcon };

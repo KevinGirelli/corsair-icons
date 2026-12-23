@@ -12,5 +12,13 @@ export const ChessBishop = /* @__PURE__ */ createIcon("chess-bishop", {
       <Path d="M9 2h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M5 20L5 18L19 18L19 22L5 22L5 21Z" />
+      <Path d="M15 18c1.5-.615 3-2.461 3-4.923C18 8.769 14.5 4.462 12 2 9.5 4.462 6 8.77 6 13.077 6 15.539 7.5 17.385 9 18" />
+      <Path d="m16 7-2.5 2.5" />
+      <Path d="M9 2h6" />
+    </>
+  ),
 });
 export { ChessBishop as ChessBishopIcon };

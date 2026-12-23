@@ -14,5 +14,15 @@ export const CalendarArrowUp = /* @__PURE__ */ createIcon("calendar-arrow-up", {
       <Path d="M8 2v3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="m14 17 4-4 4 4" />
+      <Path d="M16 2v3" />
+      <Path d="M18 21v-8" />
+      <Path d="M21 10.343L21 3L3 3L3 21L14 21" />
+      <Path d="M3 9h18" />
+      <Path d="M8 2v3" />
+    </>
+  ),
 });
 export { CalendarArrowUp as CalendarArrowUpIcon };

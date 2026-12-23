@@ -12,5 +12,13 @@ export const Axis3d = /* @__PURE__ */ createIcon("axis-3d", {
       <Path d="m9 15 1.5-1.5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13.5 10.5 15 9" />
+      <Path d="M4 4L4 20L20 20" />
+      <Path d="M4.293 19.707 6 18" />
+      <Path d="m9 15 1.5-1.5" />
+    </>
+  ),
 });
 export { Axis3d as Axis3dIcon };

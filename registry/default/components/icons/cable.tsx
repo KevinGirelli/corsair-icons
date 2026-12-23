@@ -13,5 +13,16 @@ export const Cable = /* @__PURE__ */ createIcon("cable", {
       <path d="M7 5V3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M17 19L16 19L16 14L22 14L22 19L21 19Z" />
+      <path d="M17 21v-2" />
+      <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />
+      <path d="M21 21v-2" />
+      <path d="M3 5V3" />
+      <path d="M4 10L2 10L2 5L8 5L8 10L6 10Z" />
+      <path d="M7 5V3" />
+    </>
+  ),
 });
 export { Cable as CableIcon };

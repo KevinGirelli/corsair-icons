@@ -13,5 +13,6 @@ export const ScissorsLineDashed = /* @__PURE__ */ createIcon("scissors-line-dash
       <path d="M22 12h-2" />
     </>
   ),
+  sharp: true,
 });
 export { ScissorsLineDashed as ScissorsLineDashedIcon };

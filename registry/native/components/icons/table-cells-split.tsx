@@ -12,5 +12,13 @@ export const TableCellsSplit = /* @__PURE__ */ createIcon("table-cells-split", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 15V9" />
+      <Path d="M3 15h18" />
+      <Path d="M3 9h18" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { TableCellsSplit as TableCellsSplitIcon };

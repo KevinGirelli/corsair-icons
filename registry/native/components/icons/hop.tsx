@@ -16,5 +16,6 @@ export const Hop = /* @__PURE__ */ createIcon("hop", {
       <Path d="M9.58 12.18c1.24 2.98 1.77 5.95 1.57 8.28a.8.8 0 0 1-1.13.68 20.82 20.82 0 0 1-4.5-3.15" />
     </>
   ),
+  sharp: true,
 });
 export { Hop as HopIcon };

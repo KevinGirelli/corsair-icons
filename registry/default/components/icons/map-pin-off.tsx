@@ -11,5 +11,6 @@ export const MapPinOff = /* @__PURE__ */ createIcon("map-pin-off", {
       <path d="M9.13 9.13a3 3 0 0 0 3.74 3.74" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinOff as MapPinOffIcon };

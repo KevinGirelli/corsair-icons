@@ -10,5 +10,6 @@ export const ZodiacTaurus = /* @__PURE__ */ createIcon("zodiac-taurus", {
       <Path d="M18 3A6 6 0 0 1 6 3" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacTaurus as ZodiacTaurusIcon };

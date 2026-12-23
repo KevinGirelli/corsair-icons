@@ -10,5 +10,6 @@ export const PersonStanding = /* @__PURE__ */ createIcon("person-standing", {
       <path d="M12 10v4" />
     </>
   ),
+  sharp: true,
 });
 export { PersonStanding as PersonStandingIcon };

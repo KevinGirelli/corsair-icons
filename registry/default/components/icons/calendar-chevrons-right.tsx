@@ -12,5 +12,15 @@ export const CalendarChevronsRight = /* @__PURE__ */ createIcon("calendar-chevro
       <path d="M8 2v3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m13 21 3-3-3-3" />
+      <path d="M16 2v3" />
+      <path d="m19 21 3-3-3-3" />
+      <path d="M21 11.5L21 3L3 3L3 21L9 21" />
+      <path d="M3 9h18" />
+      <path d="M8 2v3" />
+    </>
+  ),
 });
 export { CalendarChevronsRight as CalendarChevronsRightIcon };

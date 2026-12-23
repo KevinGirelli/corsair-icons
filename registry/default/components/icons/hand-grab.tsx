@@ -11,5 +11,6 @@ export const HandGrab = /* @__PURE__ */ createIcon("hand-grab", {
       <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0" />
     </>
   ),
+  sharp: true,
 });
 export { HandGrab as HandGrabIcon };

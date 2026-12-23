@@ -8,5 +8,6 @@ export const Contrast = /* @__PURE__ */ createIcon("contrast", {
       <path d="M12 18a6 6 0 0 0 0-12v12z" />
     </>
   ),
+  sharp: true,
 });
 export { Contrast as ContrastIcon };

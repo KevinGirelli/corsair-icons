@@ -12,5 +12,13 @@ export const FolderArchive = /* @__PURE__ */ createIcon("folder-archive", {
       <Path d="M15 17v-2" />
     </>
   ),
+  sharp: (
+    <>
+      <Circle cx="15" cy="19" r="2" />
+      <Path d="M20.9 19.8A2 2 0 0 0 22 18L22 6L11.018 6L8.993 3L2 3L2 20L9.1 20" />
+      <Path d="M15 11v-1" />
+      <Path d="M15 17v-2" />
+    </>
+  ),
 });
 export { FolderArchive as FolderArchiveIcon };

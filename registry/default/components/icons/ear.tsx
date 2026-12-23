@@ -8,5 +8,6 @@ export const Ear = /* @__PURE__ */ createIcon("ear", {
       <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" />
     </>
   ),
+  sharp: true,
 });
 export { Ear as EarIcon };

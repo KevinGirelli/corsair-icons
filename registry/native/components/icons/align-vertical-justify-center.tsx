@@ -11,5 +11,12 @@ export const AlignVerticalJustifyCenter = /* @__PURE__ */ createIcon("align-vert
       <Path d="M2 12h20" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="5" y="16" width="14" height="6" />
+      <Rect x="7" y="2" width="10" height="6" />
+      <Path d="M2 12h20" />
+    </>
+  ),
 });
 export { AlignVerticalJustifyCenter as AlignVerticalJustifyCenterIcon };

@@ -13,5 +13,14 @@ export const FileChartColumn = /* @__PURE__ */ createIcon("file-chart-column", {
       <Path d="M16 18v-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M8 18v-1" />
+      <Path d="M12 18v-6" />
+      <Path d="M16 18v-3" />
+    </>
+  ),
 });
 export { FileChartColumn as FileChartColumnIcon };

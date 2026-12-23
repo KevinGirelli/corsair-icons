@@ -9,5 +9,12 @@ export const Delete = /* @__PURE__ */ createIcon("delete", {
       <path d="m18 9-6 6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 5L9.228 5L1.512 11.999L9.228 19L22 19L22 5L20 5Z" />
+      <path d="m12 9 6 6" />
+      <path d="m18 9-6 6" />
+    </>
+  ),
 });
 export { Delete as DeleteIcon };

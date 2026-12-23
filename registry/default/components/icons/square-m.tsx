@@ -8,5 +8,11 @@ export const SquareM = /* @__PURE__ */ createIcon("square-m", {
       <rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M8 16L8 7L12 12.332L16 6.999L16 16" />
+      <rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { SquareM as SquareMIcon };

@@ -11,5 +11,12 @@ export const AlignHorizontalJustifyCenter = /* @__PURE__ */ createIcon("align-ho
       <Path d="M12 2v20" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="2" y="5" width="6" height="14" />
+      <Rect x="16" y="7" width="6" height="10" />
+      <Path d="M12 2v20" />
+    </>
+  ),
 });
 export { AlignHorizontalJustifyCenter as AlignHorizontalJustifyCenterIcon };

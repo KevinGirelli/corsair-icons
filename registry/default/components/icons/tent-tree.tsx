@@ -13,5 +13,6 @@ export const TentTree = /* @__PURE__ */ createIcon("tent-tree", {
       <path d="m9 14 5 8" />
     </>
   ),
+  sharp: true,
 });
 export { TentTree as TentTreeIcon };

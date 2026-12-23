@@ -11,5 +11,6 @@ export const BadgeJapaneseYen = /* @__PURE__ */ createIcon("badge-japanese-yen",
       <path d="M9 16h6" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeJapaneseYen as BadgeJapaneseYenIcon };

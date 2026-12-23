@@ -9,5 +9,6 @@ export const Stone = /* @__PURE__ */ createIcon("stone", {
       <path d="M14 12 8.47 2.302" />
     </>
   ),
+  sharp: true,
 });
 export { Stone as StoneIcon };

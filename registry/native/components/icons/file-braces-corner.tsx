@@ -12,5 +12,13 @@ export const FileBracesCorner = /* @__PURE__ */ createIcon("file-braces-corner",
       <Path d="M9 22a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-2a1 1 0 0 0-1-1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 22L20 22L20 7L15 2L4 2L4 10" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M5 14a1 1 0 0 0-1 1v2a1 1 0 0 1-1 1 1 1 0 0 1 1 1v2a1 1 0 0 0 1 1" />
+      <Path d="M9 22a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-2a1 1 0 0 0-1-1" />
+    </>
+  ),
 });
 export { FileBracesCorner as FileBracesCornerIcon };

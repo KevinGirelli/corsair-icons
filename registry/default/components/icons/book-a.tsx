@@ -9,5 +9,12 @@ export const BookA = /* @__PURE__ */ createIcon("book-a", {
       <path d="M9.1 11h5.7" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <path d="m8 13 4-7 4 7" />
+      <path d="M9.1 11h5.7" />
+    </>
+  ),
 });
 export { BookA as BookAIcon };

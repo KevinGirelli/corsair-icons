@@ -11,5 +11,14 @@ export const Rabbit = /* @__PURE__ */ createIcon("rabbit", {
       <path d="M7.612 12.524a3 3 0 1 0-1.6 4.3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M13 16a3 3 0 0 1 2.24 5" />
+      <path d="M18 12h.01" />
+      <path d="M18 21L10 21A4 4 0 0 1 6 17A7 7 0 0 1 13 10L13.2 10L9.6 6.4A1 1 0 1 1 12.4 3.6L15.8 7L16 7C19.3 7 22 9.7 22 13L22 16L19 16A3 3 0 0 0 16 19" />
+      <path d="M20 8.54V4a2 2 0 1 0-4 0v3" />
+      <path d="M7.612 12.524a3 3 0 1 0-1.6 4.3" />
+    </>
+  ),
 });
 export { Rabbit as RabbitIcon };

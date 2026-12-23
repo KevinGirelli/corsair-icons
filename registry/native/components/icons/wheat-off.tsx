@@ -18,5 +18,6 @@ export const WheatOff = /* @__PURE__ */ createIcon("wheat-off", {
       <Line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
+  sharp: true,
 });
 export { WheatOff as WheatOffIcon };

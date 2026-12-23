@@ -10,5 +10,6 @@ export const CornerUpLeft = /* @__PURE__ */ createIcon("corner-up-left", {
       <Path d="M9 14 4 9l5-5" />
     </>
   ),
+  sharp: true,
 });
 export { CornerUpLeft as CornerUpLeftIcon };

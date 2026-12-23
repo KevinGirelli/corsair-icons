@@ -11,5 +11,6 @@ export const UserRoundKey = /* @__PURE__ */ createIcon("user-round-key", {
       <circle cx="19" cy="19" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { UserRoundKey as UserRoundKeyIcon };

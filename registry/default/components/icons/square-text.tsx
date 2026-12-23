@@ -10,5 +10,13 @@ export const SquareText = /* @__PURE__ */ createIcon("square-text", {
       <path d="M7 16h6" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M7 8h8" />
+      <path d="M7 12h10" />
+      <path d="M7 16h6" />
+    </>
+  ),
 });
 export { SquareText as SquareTextIcon };

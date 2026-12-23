@@ -13,5 +13,14 @@ export const GitMergeConflict = /* @__PURE__ */ createIcon("git-merge-conflict",
       <Circle cx="18" cy="18" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 6L18 6L18 15" />
+      <Path d="M6 12v9" />
+      <Path d="m8.5 3.5-5 5" />
+      <Path d="m8.5 8.5-5-5" />
+      <Circle cx="18" cy="18" r="3" />
+    </>
+  ),
 });
 export { GitMergeConflict as GitMergeConflictIcon };

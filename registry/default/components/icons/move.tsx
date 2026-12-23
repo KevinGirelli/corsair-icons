@@ -12,5 +12,6 @@ export const Move = /* @__PURE__ */ createIcon("move", {
       <path d="m9 5 3-3 3 3" />
     </>
   ),
+  sharp: true,
 });
 export { Move as MoveIcon };

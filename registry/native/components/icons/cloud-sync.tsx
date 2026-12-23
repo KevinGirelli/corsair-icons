@@ -13,5 +13,6 @@ export const CloudSync = /* @__PURE__ */ createIcon("cloud-sync", {
       <Path d="m7 14 1.535-1.605a5 5 0 0 1 8 1.5" />
     </>
   ),
+  sharp: true,
 });
 export { CloudSync as CloudSyncIcon };

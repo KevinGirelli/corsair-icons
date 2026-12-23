@@ -8,5 +8,11 @@ export const FolderSymlink = /* @__PURE__ */ createIcon("folder-symlink", {
       <path d="m8 16 3-3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2 9.35L2 3L8.983 3L11.008 6L22 6L22 20L2 20L2 13L11 13" />
+      <path d="m8 16 3-3-3-3" />
+    </>
+  ),
 });
 export { FolderSymlink as FolderSymlinkIcon };

@@ -11,5 +11,12 @@ export const MessageSquareShare = /* @__PURE__ */ createIcon("message-square-sha
       <Path d="m16 9 6-6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 3L2 3L2 23L6 19L22 19L22 13" strokeMiterlimit="2" />
+      <Path d="M16 3h6v6" strokeMiterlimit="2" />
+      <Path d="m16 9 6-6" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareShare as MessageSquareShareIcon };

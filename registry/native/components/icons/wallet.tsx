@@ -10,5 +10,11 @@ export const Wallet = /* @__PURE__ */ createIcon("wallet", {
       <Path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M19 7L19 3L5 3A2 2 0 0 0 5 7L21 7L21 12L18 12A2 2 0 0 0 18 16L22 16L22 13A1 1 0 0 0 21 12" />
+      <Path d="M3 5L3 21L21 21L21 16" />
+    </>
+  ),
 });
 export { Wallet as WalletIcon };

@@ -11,5 +11,12 @@ export const Map = /* @__PURE__ */ createIcon("map", {
       <Path d="M9 3.236v15" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14.106 5.553L15 6L21 2.999L21 18L15 21.001L9 18.001L3 21.002L3 6.001L9 3L9.894 3.447Z" />
+      <Path d="M15 5.764v15" />
+      <Path d="M9 3.236v15" />
+    </>
+  ),
 });
 export { Map as MapIcon };

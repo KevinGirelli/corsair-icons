@@ -11,5 +11,6 @@ export const ZoomOut = /* @__PURE__ */ createIcon("zoom-out", {
       <Line x1="8" y1="11" x2="14" y2="11" />
     </>
   ),
+  sharp: true,
 });
 export { ZoomOut as ZoomOutIcon };

@@ -8,5 +8,11 @@ export const Headset = /* @__PURE__ */ createIcon("headset", {
       <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 11L8 11L8 18L3 18L3 11ZM3 11A9 9 0 1 1 21 11M21 11L21 18L16 18L16 11L21 11Z" />
+      <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
+    </>
+  ),
 });
 export { Headset as HeadsetIcon };

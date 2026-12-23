@@ -9,5 +9,12 @@ export const TvMinimalPlay = /* @__PURE__ */ createIcon("tv-minimal-play", {
       <rect x="2" y="3" width="20" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15.033 9.44L16.001 10L10 13.472L10 6.529L10.967 7.088Z" />
+      <path d="M7 21h10" />
+      <rect x="2" y="3" width="20" height="14" />
+    </>
+  ),
 });
 export { TvMinimalPlay as TvMinimalPlayIcon };

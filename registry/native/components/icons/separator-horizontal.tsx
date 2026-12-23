@@ -11,5 +11,6 @@ export const SeparatorHorizontal = /* @__PURE__ */ createIcon("separator-horizon
       <Path d="m8 8 4-4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { SeparatorHorizontal as SeparatorHorizontalIcon };
