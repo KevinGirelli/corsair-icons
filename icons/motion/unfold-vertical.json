@@ -1,0 +1,71 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arrows lean on the fold and open the sheet up and down, smoothing the line.",
+  "family": "actions",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": 0.6, "scale": [1, 0.567], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "y": -0.4, "scale": [1, 1.117] },
+        {}
+      ]
+    },
+    {
+      "parts": [7],
+      "origin": "12 2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": 3.2, "scale": [0.86, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "y": -1.1, "scale": [1.08, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.24,
+          "y": -0.6,
+          "scale": [1, 0.567],
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
+        },
+        { "offset": 0.5, "y": 0.4, "scale": [1, 1.117] },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -3.2, "scale": [0.86, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "y": 1.1, "scale": [1.08, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3, 4, 5],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": [0.86, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "scale": [1.06, 1] },
+        {}
+      ]
+    }
+  ]
+}

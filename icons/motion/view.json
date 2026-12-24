@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The frame closes in on the eye, and the eye takes in the scene from side to side.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": 1.2 },
+        { "offset": 0.68, "y": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -1.2 },
+        { "offset": 0.68, "y": -1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": -2.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.34, "x": -2.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.56, "x": 2.5 },
+        { "offset": 0.68, "x": 2.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "scale": [1, 0.86] },
+        { "offset": 0.68, "scale": [1, 0.86] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The two bands shrink to the middle and stretch from side to side, the top one first.",
+  "family": "actions",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 7",
+      "spring": "lively",
+      "at": [0, 0.9],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": [0.84, 1.04], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "scale": [1.07, 0.93] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 17",
+      "spring": "lively",
+      "at": [0.1, 1],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": [0.84, 1.04], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "scale": [1.07, 0.93] },
+        {}
+      ]
+    }
+  ]
+}

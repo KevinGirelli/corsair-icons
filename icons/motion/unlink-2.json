@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The two halves reach for each other, tremble, do not fit, and drift apart again.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 0, "segments": ["M15 7h2a5 5 0 0 1 0 10h-2", "M9 17H7A5 5 0 0 1 7 7h2"] }],
+  "tracks": [
+    {
+      "parts": ["0.0"],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": -1.4 },
+        { "offset": 0.34, "x": -0.8 },
+        { "offset": 0.44, "x": -1.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "x": 1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.1"],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 1.4 },
+        { "offset": 0.34, "x": 0.8 },
+        { "offset": 0.44, "x": 1.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "x": -1.5 },
+        {}
+      ]
+    }
+  ]
+}

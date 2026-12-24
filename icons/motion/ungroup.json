@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The two pieces squeeze together, come unstuck, and each falls to its own corner.",
+  "family": "actions",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "8 6.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 1.2, "y": 0.45 },
+        { "offset": 0.34, "x": 1.2, "y": 0.45, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "x": -1.5, "y": -1.4, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "16 17.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": -1.2, "y": -0.45 },
+        { "offset": 0.34, "x": -1.2, "y": -0.45, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "x": 1.5, "y": 1.4, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

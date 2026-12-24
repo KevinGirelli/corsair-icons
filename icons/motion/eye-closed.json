@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The eyelid tries to open, peeks out from under, and shuts tight.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -1.4, "scale": [1, 0.81] },
+        { "offset": 0.42, "y": -1.4, "scale": [1, 0.81], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "scale": [1, 1.14] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 4],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -2.46 },
+        { "offset": 0.42, "y": -2.46, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "y": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -2.12 },
+        { "offset": 0.42, "y": -2.12, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "y": 0.69 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The ballot rises and drops into the slot, the box feels it, and the vote is confirmed.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 19",
+      "spring": "lively",
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -2.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.44, "y": 0.4, "scale": [1.03, 0.94] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -2.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.44, "y": 0.8, "scale": 0.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "scale": 1.22 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 19",
+      "spring": "lively",
+      "touch": true,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "y": 1.2 },
+        {}
+      ]
+    }
+  ]
+}

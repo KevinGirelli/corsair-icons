@@ -1,0 +1,44 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Each arrow pushes the next one, and the push goes all around the triangle.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 3],
+      "spring": "lively",
+      "at": [0, 0.68],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -0.625, "y": 1.083, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "x": 0.5, "y": -0.866 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 5],
+      "spring": "lively",
+      "at": [0.16, 0.84],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -0.625, "y": -1.082, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "x": 0.5, "y": 0.866 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "spring": "lively",
+      "at": [0.32, 1],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 1.25, "y": 0, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "x": -1, "y": 0 },
+        {}
+      ]
+    }
+  ]
+}

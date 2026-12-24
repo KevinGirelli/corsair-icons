@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A finger glides across the pad and presses, and the two buttons sink.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M12 9.5h.01\"/>"],
+  "tracks": [
+    {
+      "parts": ["e0"],
+      "origin": "12 9.5",
+      "frames": [
+        { "x": -5, "scale": 0.5, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -5, "opacity": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.5, "x": 3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "x": 3, "scale": 1.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "x": 3, "scale": 0.5, "opacity": 0, "easing": "steps(1, end)" },
+        { "x": -5, "scale": 0.5, "opacity": 0 }
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "at": [0.46, 1],
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "y": 1.4 },
+        { "offset": 0.4, "y": 1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 20",
+      "spring": "lively",
+      "at": [0.46, 1],
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": [1, 0.767] },
+        { "offset": 0.4, "scale": [1, 0.767] },
+        {}
+      ]
+    }
+  ]
+}
