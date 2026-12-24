@@ -8,4 +8,6 @@ The first icons, to be released as 0.1.0:
 - React components for React 18 and 19 and for React Native, with the `thin`, `light`, `regular` and `bold` styles.
 - Registries for the shadcn CLI, with one item per icon, one per category, and one with everything.
 - `pnpm icons:check`, which checks every drawing and name against the rules in CONTRIBUTING.md.
+- The check also draws every icon in `thin`, `light` and `bold`, and at 32, 24 and 16 px in `bold`, and reports where its shape changes.
+- Small filled dots stay solid in `bold`.
 - `pnpm icons:sheet`, which draws the icons at 16, 24 and 32 px on light and on dark, to review them by eye.

@@ -8,6 +8,7 @@ export const TagX = /* @__PURE__ */ createIcon("tag-x", {
       <path d="m16.5 10.5 5 5" />
       <path d="m21.5 10.5-5 5" />
       <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+      <path d="M7.5 7.5h.01" />
     </>
   ),
 });

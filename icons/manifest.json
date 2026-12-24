@@ -2596,7 +2596,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:82647e3143f63427d08fa7c6833f6aa988d42a3954f1be0fda422098ec2c3f40"
+      "hash": "sha256:3f435f5d00d3d382130cfd029a259ca369d4fa81d1cc6e31effbfbf7d7a75236"
     },
     {
       "name": "brain-cog",
@@ -3740,7 +3740,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:d5ee3bcbf50f901303a855888457bc9a88bbf4cd946db24f902ba50e0b6d7f2b"
+      "hash": "sha256:461c68c92763035269134937405cae039e0a50fe3259be4e2656ca0db50abe05"
     },
     {
       "name": "chart-spline",
@@ -9944,7 +9944,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:f2153e047dc5be212e087e40e36be240b9e0d6309129607b6bd113bcea89e462"
+      "hash": "sha256:3055948180ad70ed660157d29748f59c576c2a012f62022f83e03cde1bc4a4a4"
     },
     {
       "name": "key-square",
@@ -13057,7 +13057,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:186207e98a43b46347da58b4bd63ea1e59e689ef24c50d8091d908df8ce4808b"
+      "hash": "sha256:173b215917521a9e64351142b16d672d7f6c0fbf450f19cb1178209f7e557d05"
     },
     {
       "name": "panda",
@@ -17985,7 +17985,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:9a76f341f0545fc11fec75dd28573804dfd751e4f7955eff688b4bb488a24817"
+      "hash": "sha256:478a4e6178113a5f887818b63a287091c8e52f594ce2b35e05cf3b11459bd8ea"
     },
     {
       "name": "tag-plus",
@@ -17996,7 +17996,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:e2fa6158aad722450d9f12de44033042a50d51541f81f17e8bfd3876fc0d5109"
+      "hash": "sha256:456f98c12250142515c97c4f2ae0c424bbef0a67ca3c9167cae0b20cc155f2fc"
     },
     {
       "name": "tag-x",
@@ -18007,7 +18007,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:a577da341d0770802de54fa086d9d6522251596e6ed71ce394bd4257623b98be"
+      "hash": "sha256:bf3a582e2647b7572a1b9c885bb5e2c0cf45175c90682fa8e0b85151a09ab0de"
     },
     {
       "name": "tags",
@@ -18018,7 +18018,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:1d2c41d6d9ba5121f98fe37b6eb24313d2d05cc9dc0a49e814e17725f280cc9b"
+      "hash": "sha256:b50b6a683b1fcf0489a646e4cf03b4cf14e39835231e35960f2dd59903368c2d"
     },
     {
       "name": "tally-1",
@@ -19602,7 +19602,7 @@
       "variants": ["thin", "light", "regular", "bold"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:83bc497fd008c625f868badc60e996244f42b84129a30472f71fd458d813d496"
+      "hash": "sha256:3bdf3e19a7ea0341f1da85f2910f8611ca2178bb6c9ecb0f199b3b2d074e7128"
     },
     {
       "name": "vector-polygon",

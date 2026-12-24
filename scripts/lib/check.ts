@@ -34,7 +34,7 @@ export interface Exception {
 }
 
 /** Rules a drawing may break with a reason. The others have no exceptions. */
-export const EXCEPTIONAL_RULES = ["G2", "G9", "G10", "N5"];
+export const EXCEPTIONAL_RULES = ["G2", "G9", "G10", "N5", "W1", "W2", "W3"];
 
 const MAX_ELEMENTS = 12;
 const MIN_SIDE = 14;
@@ -168,6 +168,8 @@ export interface CheckInput {
   hasLicenses: boolean;
   /** The manifest of the branch this one merges into. */
   base?: Manifest;
+  /** Where the regular drawing changes shape in another weight (W1 to W3). */
+  weights?: (regular: string) => { rule: string; message: string }[];
 }
 
 export function checkIcons(input: CheckInput): Problem[] {
@@ -208,6 +210,7 @@ export function checkIcons(input: CheckInput): Problem[] {
       const twin = drawings.get(regular);
       if (twin) report("N7", `is the same drawing as "${twin}": make it an alias`);
       else drawings.set(regular, name);
+      for (const { rule, message } of input.weights?.(regular) ?? []) report(rule, message);
     }
     if (!record) {
       report("M1", `has no record in ${MANIFEST}`);
