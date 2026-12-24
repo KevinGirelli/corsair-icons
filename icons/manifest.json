@@ -1240,10 +1240,10 @@
       "categories": ["status"],
       "tags": ["verified", "check"],
       "aliases": [{ "name": "verified", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:2f6eacb3e17cac4b5c56f014559d12283b62d27acfd7109d818b9479507af6eb"
+      "hash": "sha256:c24264b74bddc48b1d74a3c289788014e35b538ebc01431a1f859a219548cc2f"
     },
     {
       "name": "badge-dollar-sign",
@@ -1757,10 +1757,10 @@
       "categories": ["status", "communication"],
       "tags": ["alarm", "notification", "sound", "reminder"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:901420f6003e7e39a67b084e1ba4d88bb8f98afd40b3f05689ba3bd2c25ee287"
+      "hash": "sha256:13998ddce5f54c2cee803181207063f8d792a9f53f220a234bac27e494dd6658"
     },
     {
       "name": "bell-check",
@@ -2406,10 +2406,10 @@
       "categories": ["actions", "navigation"],
       "tags": ["save", "favorite", "mark", "label", "attachment", "file", "stick", "pin", "read", "clip", "marker", "tag"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:6e009297fca753c04bac582cd81834b02f08faf334725a600cba8e326b2467b9"
+      "hash": "sha256:8dd096a329733ca369fb4810759af78b62bb5e382ad123fd03c8e49fba02fe32"
     },
     {
       "name": "bookmark-check",
@@ -2923,10 +2923,10 @@
       "categories": ["devices"],
       "tags": ["count", "calculating machine"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:2d43e88c67bee8f1cefbe03925423b79ee270eb534273b20cd3065c074b123f7"
+      "hash": "sha256:e84a396e19af3aa972fab476a9e8c07b4773f05cf0409ace4777f2eb2062474e"
     },
     {
       "name": "calendar",
@@ -4078,10 +4078,10 @@
       "categories": ["symbols"],
       "tags": ["off", "zero", "record", "shape"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:02c6d9dae7219d7fc3fb4067611d4dd0c258807e13d8388b45b0886b9b96aab5"
+      "hash": "sha256:2bfb3b1a89cda6f66a79661c9ed976653f6b059671f3ee915b54696ede08d5d0"
     },
     {
       "name": "circle-alert",
@@ -4089,10 +4089,10 @@
       "categories": ["status"],
       "tags": ["warning", "alert", "danger", "exclamation mark"],
       "aliases": [{ "name": "alert-circle", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:c525305333703dd474733c40cea55f2e25d25ccb70254805f9454fa1e8c21c37"
+      "hash": "sha256:3fc617a2157cb8f835853ece80188451918f9f5d10769bb274fafc0e90fbe5be"
     },
     {
       "name": "circle-arrow-down",
@@ -4188,10 +4188,10 @@
       "categories": ["status"],
       "tags": ["done", "todo", "tick", "complete", "task"],
       "aliases": [{ "name": "check-circle-2", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:725cd219bb8ec46d5ca8f379bd3e5341a4a7237320710261bc738fa60c303d63"
+      "hash": "sha256:291fad26e81c0a39bd9e80c7750e4e20c89110aa383b52fbfa0a5ebaf193a009"
     },
     {
       "name": "circle-check-big",
@@ -4804,10 +4804,10 @@
       "categories": ["time"],
       "tags": ["time", "watch", "alarm"],
       "aliases": [{ "name": "clock-4", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:72962d23a4395f4158bc2212d900497597e4dffb208d12d1a84d14383bddb4f2"
+      "hash": "sha256:2ebe44ae4663ce50c5ab55fc3fd7e871f2aa9ac87b125fef11c4f1c52b64649f"
     },
     {
       "name": "clock-1",
@@ -5541,10 +5541,10 @@
       "categories": ["actions"],
       "tags": ["clone", "duplicate", "multiple"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:09beba5f19746d54e0429f8cdec81c564d6d413f186a9be33ba46d52344ce51f"
+      "hash": "sha256:59b81f8a31c190f7168cd24dfad4b77d5aa6d8751c2228cc785d8ce375470890"
     },
     {
       "name": "copy-check",
@@ -5739,10 +5739,10 @@
       "categories": ["commerce"],
       "tags": ["bank", "purchase", "payment", "cc"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:9c7b63324f4e46497f3bdb3395e6d07979b6320ea9ec1258496df8239195820a"
+      "hash": "sha256:f38d2dc10a6ddf2818b0b9aaa743ad9f57e67c7cdc5290b5718a9d485c5e8dd6"
     },
     {
       "name": "credit-card-check",
@@ -6806,10 +6806,10 @@
       "categories": ["actions"],
       "tags": ["view", "watch", "see", "show", "expose", "reveal", "display", "visible", "visibility", "vision", "preview", "read"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:c500f0796d490d9be6a51502cb79634fc22b21adde77a1a36b724f7db411525b"
+      "hash": "sha256:bec07643ddbab79f37112c3a0b8283ea1a2e219887a45bac816f11e65a2968bf"
     },
     {
       "name": "eye-closed",
@@ -6905,10 +6905,10 @@
       "categories": ["people"],
       "tags": ["smile", "happy", "happiness", "good", "positive", "friendly", "patronizing", "passive aggressive", "ironic", "emoji", "emotion"],
       "aliases": [{ "name": "smile", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:c0cef5f7b9afd22bfc208264723d15412f7d4c07571988bfbff6636ef0e361c1"
+      "hash": "sha256:f0f51370148b30682a77cd7f40a7e037773c8dc6f23cc65a26363678329a6dfc"
     },
     {
       "name": "face-slightly-smiling-plus",
@@ -7708,10 +7708,10 @@
       "categories": ["maps"],
       "tags": ["report", "marker", "notification", "warning", "milestone", "goal", "notice", "signal", "attention", "banner"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:41a8868289a815c2a4209016841b9194a2aa13875cfe779d26ab2c8cf53e1457"
+      "hash": "sha256:b4ce8fdb7f77e26257708435cba51f927c8e480e0a80f51d38b14088bebed451"
     },
     {
       "name": "flag-off",
@@ -7884,10 +7884,10 @@
       "categories": ["files"],
       "tags": ["directory"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:317185f563f70c454703ed32db90bb3ad78de493c34cb46106d87c97c1f0fbcc"
+      "hash": "sha256:c2ea91035970ca42995ff55476ab96ed34ea9b73cb730e63f031003703725432"
     },
     {
       "name": "folder-archive",
@@ -8401,10 +8401,10 @@
       "categories": ["layout"],
       "tags": ["carousel", "pictures", "images", "scroll", "swipe", "album", "portfolio", "history", "versions", "backup", "time machine"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:82c710640bedb197baf9be984104fb3264a0aa339874c9bc6b7524fe18a78b20"
+      "hash": "sha256:e6af7076ad779c88ef98019804b9ce0ed41376d70885e02a0a368b2017d2eb9d"
     },
     {
       "name": "gamepad",
@@ -8676,10 +8676,10 @@
       "categories": ["development"],
       "tags": ["code", "version control", "open"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:771377c57c898a87257a83ce618c11b4049219d62b42cc86af7b7672067e8eba"
+      "hash": "sha256:8b1c5de37ff5facfab92ff7bfa87637afaa53ab7dce98b86f77c27473c86e3b8"
     },
     {
       "name": "git-pull-request-arrow",
@@ -9347,10 +9347,10 @@
       "categories": ["health"],
       "tags": ["like", "love", "emotion", "suit", "playing", "cards"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:990eb573d1a457273279c5d527beebe5e00a782f89684d5d09dad5b597fdd878"
+      "hash": "sha256:c6292337e9f10c9a04400ad64ed2baa3c545b3f79383daa8bc5fcadccf66fb22"
     },
     {
       "name": "heart-crack",
@@ -9545,10 +9545,10 @@
       "categories": ["navigation", "home"],
       "tags": ["home", "living", "building", "residence", "architecture"],
       "aliases": [{ "name": "home", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:28e6ba6f5f35e7aa33030debfa6ba6162a24b8595644cc7685fd755d5bb825b4"
+      "hash": "sha256:dcafd932c360fdc776cba7eca3c3402a1652decfe1ce86303772fc1caf6e21cd"
     },
     {
       "name": "house-cog",
@@ -9809,10 +9809,10 @@
       "categories": ["status"],
       "tags": ["about", "advice", "clue", "details", "help", "hint", "indicator", "information", "knowledge", "notice", "status", "support", "tooltip"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:5d9475255e5b95089d563337ccf2870e305531161b97fbaf1f9ae2db175f4325"
+      "hash": "sha256:03a609b8f46e31fd8d3a01a76cc031b1233ae86093437dbcf08ac40b170ab9e5"
     },
     {
       "name": "inspection-panel",
@@ -9941,10 +9941,10 @@
       "categories": ["security"],
       "tags": ["password", "login", "authentication", "secure", "unlock"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:493d3ab75ae4e1cd46e87482508129f641af3d5c111be287e7a40f0f2a24c639"
+      "hash": "sha256:fae04a4ef86de38acfa4d9244ab4556c4d2060cf27f093516cf86099b72c6846"
     },
     {
       "name": "key-square",
@@ -10183,10 +10183,10 @@
       "categories": ["layout"],
       "tags": ["stack", "pile", "pages", "sheets", "paperwork", "copies", "copy"],
       "aliases": [{ "name": "layers-3", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:a92de78d4259f3ced82224e10c68b305b48ceb1657724a3def7fa2d1616e4539"
+      "hash": "sha256:5e8cd390e1f6796f4ef38080c434d08ea136a580a9d98e3cf45f455d58ff0d95"
     },
     {
       "name": "layers-2",
@@ -10271,10 +10271,10 @@
       "categories": ["layout"],
       "tags": ["masonry", "brick"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:2efe0abccdfca9d20a683568dbb5b047927efc817d1c085b8eeaaa6d1408cc1e"
+      "hash": "sha256:ec367ebde28b3454923dabfecffb9726e88e67294f67ddd7a761082755603f53"
     },
     {
       "name": "layout-freeform",
@@ -10931,10 +10931,10 @@
       "categories": ["security"],
       "tags": ["security", "password", "secure", "admin"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:0f2f693246fe0975d866da080a4bd9e717980a8b5b74b159da0dd15298ed7aba"
+      "hash": "sha256:f88b16523fd7d132e56df333ba7eaa01ea6e38837f70d40b013efdd11e0a44a3"
     },
     {
       "name": "lock-keyhole",
@@ -11041,10 +11041,10 @@
       "categories": ["communication"],
       "tags": ["email", "message", "letter", "unread"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:f2ee620fff971b47babb898c2014e6ef6ac120e0a01024cbfd3031ee90a1b4a2"
+      "hash": "sha256:fe6cd8bf9ca0b2f6480c5f3c2edaa0e1c194ec8ff9d64df2307b592433879fb2"
     },
     {
       "name": "mail-badge",
@@ -11195,10 +11195,10 @@
       "categories": ["maps"],
       "tags": ["location", "navigation", "travel"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:fb822aa85f02041207617ad812f5ba38784db721f10f4d1dbf069992a7afabc4"
+      "hash": "sha256:163052712c7b963de018a0c05dbee42284473fb35a5ff6fcc8a554ea5a919cea"
     },
     {
       "name": "map-minus",
@@ -12053,10 +12053,10 @@
       "categories": ["devices"],
       "tags": ["tv", "computer", "desktop", "screen", "display", "external display", "screen sharing", "virtual machine", "vm"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:62d700eb8c38cbbd874eb31f9fa4276ada4fb39a56edd6299ff958cca9cdf6b0"
+      "hash": "sha256:0e56a0179ca4e80bbf1604860624d41abbff34d619f7c6b1baf7436737fed614"
     },
     {
       "name": "monitor-check",
@@ -13120,10 +13120,10 @@
       "categories": ["navigation"],
       "tags": ["primary", "drawer"],
       "aliases": [{ "name": "sidebar", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:258b39e7d7617a96800d7eeb00fe74e2bcab82598805722c238e1316e935d62e"
+      "hash": "sha256:142e00a8cac51337070b0c111e6807895762d4a43a8c90bc18dc73919254ce69"
     },
     {
       "name": "panel-left-close",
@@ -13175,10 +13175,10 @@
       "categories": ["navigation"],
       "tags": ["sidebar", "secondary", "drawer"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:f9d682545ff7f056c7bb03045172ab114a8db3283f32a03e06c6d9a5a7ad8d04"
+      "hash": "sha256:3436b0fe0d2071bfd02cc3db5aafc64ed2893fa80d9edb8b7c8b8b1ddd9fc9ab"
     },
     {
       "name": "panel-right-close",
@@ -13384,10 +13384,10 @@
       "categories": ["media"],
       "tags": ["music", "stop"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:6ebc855a89d5bdfba4377752ce69378ffb6ee3cf3d3bc9cba3a6b8b40f2e30da"
+      "hash": "sha256:1fe0b8813c2be3a81be6157e6c50ff2977b099f150a873ba1ad6eaa99fb942bc"
     },
     {
       "name": "paw-print",
@@ -13857,10 +13857,10 @@
       "categories": ["media"],
       "tags": ["music", "audio", "video", "start", "run"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold"],
+      "variants": ["thin", "light", "regular", "bold", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:b8a872787e8510dda196359c6f2786d85847b7a4e097b78e5c5782bd725e8b67"
+      "hash": "sha256:5aea02797a31b081fd3971e0d053cd757bbbc3d4956e761296b38b0e1676a799"
     },
     {
       "name": "play-off",
@@ -14132,10 +14132,10 @@
       "categories": ["development"],
       "tags": ["component", "module", "part", "piece"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold"],
+      "variants": ["thin", "light", "regular", "bold", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:37baeb6d3d792cce0d52e5599b3797ad3188b66a9efbea79b1789feb4aebc7e3"
+      "hash": "sha256:ea0cf936aa34eb5cdd51b62b801cd20c675367c61ef22389d1dcea6b0153a8b7"
     },
     {
       "name": "pyramid",
@@ -15001,10 +15001,10 @@
       "categories": ["transport"],
       "tags": ["ship", "boat", "harbor", "harbour", "dock"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:e7b6bccb08eaa223d03054fd95e092e5ed317a410b937c29b3829f8ec68552ba"
+      "hash": "sha256:a591fcc6acd26adb6e14a36b564ddca87fca87307d001ecaf3f100adfd84bed3"
     },
     {
       "name": "salad",
@@ -15562,10 +15562,10 @@
       "categories": ["actions", "navigation"],
       "tags": ["cog", "edit", "gear", "preferences"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:9b5941cbaaff55c40d58f2ceb3148950efcafe6e5a2501364dccde704919cc3a"
+      "hash": "sha256:45e06d28a201a3e0935419592ef32b1bf0d825c4ac0e107c790a106d6cac4e70"
     },
     {
       "name": "settings-2",
@@ -15683,10 +15683,10 @@
       "categories": ["security", "status"],
       "tags": ["cybersecurity", "secured", "safety", "protection", "protected", "guardian", "guarded", "armored", "armoured", "defense", "defence", "defended", "blocked", "threat", "prevention"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:add4f095ff60957892fbe387c6fd7dd9d9120f26370a1217e6cbbf1326692413"
+      "hash": "sha256:f575dd1cdf8cc469d66a44b7264e697834d6f1878b9bb8c056bcc4d1dcde2222"
     },
     {
       "name": "shield-cog",
@@ -16200,10 +16200,10 @@
       "categories": ["devices"],
       "tags": ["phone", "cellphone", "device", "mobile", "screen", "display", "touchscreen", "portable", "responsive"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:7ef218f76f00aab134b3696d43db437c91668379a41eac38677c8eb190546d0f"
+      "hash": "sha256:986dc55aff1ca64b9b4464ce7f37773f7becc58b4332c4c7442cc41187ca1447"
     },
     {
       "name": "smartphone-charging",
@@ -16332,10 +16332,10 @@
       "categories": ["actions"],
       "tags": ["stars", "effect", "filter", "night", "magic"],
       "aliases": [{ "name": "stars", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:a76b3e462ac0a1f0d137f079499019a54563b2208de3f8edd7703cb392ae313e"
+      "hash": "sha256:eb7c48aeabb6d2fe7188d0e6cf840fd97f403b2a142dc96c874dc91ff4ed5f29"
     },
     {
       "name": "speaker",
@@ -17432,10 +17432,10 @@
       "categories": ["symbols", "actions"],
       "tags": ["bookmark", "favorite", "like", "review", "rating"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:9571e259097afa0e9f57a90971b9a04a879f1867f3181818e7f0e2a130a45b9d"
+      "hash": "sha256:4430bf0affd08eadead842271a9661739e42ef437ee6d76bea1f1054b8195e08"
     },
     {
       "name": "star-check",
@@ -17707,10 +17707,10 @@
       "categories": ["weather"],
       "tags": ["brightness", "weather", "light", "summer"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:c89661af9e8b4c81d03183bd22610ef0946c785980c1b818390780d290ada614"
+      "hash": "sha256:f6a7b3bd3870bf009f0822dbfd09edc098375c747f623fbed185c92871ab2de5"
     },
     {
       "name": "sun-dim",
@@ -17949,10 +17949,10 @@
       "categories": ["devices"],
       "tags": ["device", "mobile", "screen", "display", "touchscreen", "portable", "responsive"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:020f5e19cb1db7e462c4b6c2862baf1bdf27630506bef93ea40775d3c7fb0e53"
+      "hash": "sha256:383aa7cfdd879901b71deb300c0dc44705ee845ec03569897650cf3e73bb8b03"
     },
     {
       "name": "tablet-smartphone",
@@ -18785,10 +18785,10 @@
       "categories": ["actions"],
       "tags": ["empty", "deletion", "cleanup", "junk", "clear", "garbage", "delete", "remove", "bin", "waste", "recycle", "discard", "binoculars", "rubbish"],
       "aliases": [{ "name": "trash-2", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:b1e9b3657d126976486cd6a30a8de206d3d933401ce23832c9689687f603e216"
+      "hash": "sha256:7c3ce73bd1e3d5a24bd8453e1c4d55b91de26e86a16cf391a54d3e5f34e5ffca"
     },
     {
       "name": "trash-off",
@@ -18895,10 +18895,10 @@
       "categories": ["status"],
       "tags": ["warning", "alert", "danger", "exclamation mark", "linter"],
       "aliases": [{ "name": "alert-triangle", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold"],
+      "variants": ["thin", "light", "regular", "bold", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:5fd31865d8cc7f4c028443fd26c4c1b639dc1dc7b1e1a7d461ee1075ebd4237b"
+      "hash": "sha256:239b4d978f12e086bfb34c2e74963e058b903e203fa9e4003b0592326f934ac9"
     },
     {
       "name": "triangle-dashed",
@@ -19258,10 +19258,10 @@
       "categories": ["people"],
       "tags": ["person", "account", "contact"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:8846eaaa3ebea956f3d22d3eb5d9c27c11ac2a0d2597f1cbf6ce1bf3b3405de1"
+      "hash": "sha256:124b58acc3fe511b9317ef8cf926e41509d3b31d8da899141db00814fc39566f"
     },
     {
       "name": "user-check",
@@ -19522,10 +19522,10 @@
       "categories": ["people"],
       "tags": ["group", "people"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:8f47d8bffa666d51c504d30726e985af5be21c756c564b6cdcf9f760e2273c28"
+      "hash": "sha256:f712cf13729cb61be113381eaed796307e8554a8d048e33cccd57149e618b5f3"
     },
     {
       "name": "users-round",
@@ -19808,10 +19808,10 @@
       "categories": ["media"],
       "tags": ["music", "sound", "speaker"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:7df943a41a8bafc43baac216c7812399dace18eb528bbf436367950f1dbb3844"
+      "hash": "sha256:903e48d7abc3740be95422cbcc1df2901bfa2f34fb8f66466e92d36bb7b5d1d1"
     },
     {
       "name": "volume-off",
@@ -19830,10 +19830,10 @@
       "categories": ["media", "status"],
       "tags": ["music", "sound", "mute", "speaker"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:b2756601b948cb3e1cb78808ec2dd3745532542c230e97859e2a810499c8c5a8"
+      "hash": "sha256:2d8f426978ce339ae1bfbb2b6acf41650d848cd4006237e30378d4bf1f38d836"
     },
     {
       "name": "vote",
@@ -20336,10 +20336,10 @@
       "categories": ["weather", "symbols"],
       "tags": ["flash", "camera", "lightning", "electricity", "energy", "power", "quick"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "hash": "sha256:c9ab84a4b8c7a15f5e37401bd9b2f7320c842010e390b26884d8574182388cd9"
+      "hash": "sha256:600abd4d5e8d67ab996c4a7d233e31ec1a80f45d3edff3c1369c41bcab6e9736"
     },
     {
       "name": "zap-off",

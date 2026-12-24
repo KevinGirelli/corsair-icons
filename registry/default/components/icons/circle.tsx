@@ -4,5 +4,6 @@ import { createIcon } from "@/registry/default/components/icons/icon";
 export const Circle = /* @__PURE__ */ createIcon("circle", {
   regular: <circle cx="12" cy="12" r="10" />,
   sharp: true,
+  filled: <circle cx="12" cy="12" r="10" />,
 });
 export { Circle as CircleIcon };

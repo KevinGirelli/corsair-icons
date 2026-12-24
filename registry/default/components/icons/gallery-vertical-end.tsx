@@ -16,5 +16,12 @@ export const GalleryVerticalEnd = /* @__PURE__ */ createIcon("gallery-vertical-e
       <rect x="3" y="10" width="18" height="12" />
     </>
   ),
+  filled: (
+    <>
+      <path d="M7 2h10" />
+      <path d="M5 6h14" />
+      <rect x="3" y="10" width="18" height="12" rx="2" />
+    </>
+  ),
 });
 export { GalleryVerticalEnd as GalleryVerticalEndIcon };

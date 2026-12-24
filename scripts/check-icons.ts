@@ -12,6 +12,7 @@ import { parseArgs } from "node:util";
 import { Ajv } from "ajv";
 
 import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
+import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
 import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
 import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
@@ -27,6 +28,7 @@ function strayFiles(root: string): Problem[] {
     "manifest.schema.json",
     "exceptions.json",
     "pending.json",
+    "most-used.json",
     ...DRAWN_STYLES,
   ];
   const stray = readdirSync(folder)
@@ -100,6 +102,8 @@ function main() {
         squareEnds: withSquareEnds,
       })
     );
+    const mostUsed = readMostUsed(root);
+    if (mostUsed) problems = problems.concat(mostUsedProblems(mostUsed, manifest));
   }
 
   const byFile = new Map<string, Problem[]>();
