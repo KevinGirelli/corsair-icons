@@ -63,22 +63,22 @@ The archetype of each icon in `animated-<name>`. `pulse` is the default for icon
 | --- | --: | --: |
 | spin | 25 (1%) | 3 |
 | swing | 59 (3%) | 3 |
-| pulse | 1496 (80%) | 29 |
+| pulse | 1497 (80%) | 30 |
 | shift | 177 (9%) | 5 |
 | scale | 22 (1%) | 0 |
 | open | 14 (1%) | 4 |
 | appear | 22 (1%) | 1 |
-| custom | 50 (3%) | 50 |
+| custom | 49 (3%) | 49 |
 
 Most used, by archetype:
 
 - spin: `loader-circle`, `rotate-ccw`, `refresh-cw`
 - swing: `anchor`, `bell`, `key-round`
-- pulse: `zap`, `compass`, `info`, `map`, `at-sign`, `ban`, `bold`, `bookmark`, `bug`, `calculator`, `credit-card`, `flag`, `gallery-vertical-end`, `git-pull-request`, `italic`, `layout-dashboard`, `monitor`, `smartphone`, `face-slightly-smiling`, `sun`, `tablet`, `text-align-center`, `text-align-end`, `text-align-start`, `triangle-alert`, `underline`, `user`, `volume-x`, `waves-horizontal`
+- pulse: `file`, `zap`, `compass`, `info`, `map`, `at-sign`, `ban`, `bold`, `bookmark`, `bug`, `calculator`, `credit-card`, `flag`, `gallery-vertical-end`, `git-pull-request`, `italic`, `layout-dashboard`, `monitor`, `smartphone`, `face-slightly-smiling`, `sun`, `tablet`, `text-align-center`, `text-align-end`, `text-align-start`, `triangle-alert`, `underline`, `user`, `volume-x`, `waves-horizontal`
 - shift: `upload`, `move`, `ship`, `arrow-right-left`, `sailboat`
 - open: `external-link`, `lock`, `panel-right`, `trash`
 - appear: `volume-2`
-- custom: `check`, `chevron-right`, `chevron-down`, `x`, `minus`, `chevron-left`, `circle`, `play`, `plus`, `link`, `ellipsis`, `search`, `calendar`, `circle-check`, `mail`, `arrow-right`, `star`, `life-buoy`, `settings`, `users`, `badge-check`, `chevrons-up-down`, `circle-alert`, `clock`, `copy`, `download`, `folder`, `inbox`, `menu`, `pause`, `share`, `arrow-down`, `arrow-up`, `chart-column`, `chevron-up`, `command`, `eye`, `eye-off`, `file`, `gauge`, `grip-vertical`, `heart`, `house`, `layers`, `panel-left`, `puzzle`, `shield-check`, `sparkles`, `trending-down`, `trending-up`
+- custom: `check`, `chevron-right`, `chevron-down`, `x`, `minus`, `chevron-left`, `circle`, `play`, `plus`, `link`, `ellipsis`, `search`, `calendar`, `circle-check`, `mail`, `arrow-right`, `star`, `life-buoy`, `settings`, `users`, `badge-check`, `chevrons-up-down`, `circle-alert`, `clock`, `copy`, `download`, `folder`, `inbox`, `menu`, `pause`, `share`, `arrow-down`, `arrow-up`, `chart-column`, `chevron-up`, `command`, `eye`, `eye-off`, `gauge`, `grip-vertical`, `heart`, `house`, `layers`, `panel-left`, `puzzle`, `shield-check`, `sparkles`, `trending-down`, `trending-up`
 
 Every icon that is not `pulse`:
 
@@ -88,4 +88,4 @@ Every icon that is not `pulse`:
 - scale: `check-check`, `check-line`, `circle-check-big`, `circle-dashed-check`, `circle-fading-plus`, `circle-minus`, `circle-plus`, `circle-power`, `circle-x`, `power`, `power-off`, `square-check`, `square-check-big`, `square-dashed-plus`, `square-dashed-x`, `square-minus`, `square-plus`, `square-power`, `square-x`, `thumbs-down`, `thumbs-up`, `x-line-top`
 - open: `archive`, `external-link`, `lock`, `lock-open`, `panel-bottom`, `panel-right`, `panel-top`, `square-arrow-out-down-left`, `square-arrow-out-down-right`, `square-arrow-out-up-left`, `square-arrow-out-up-right`, `toggle-left`, `toggle-right`, `trash`
 - appear: `chart-bar`, `chart-bar-big`, `chart-column-increasing`, `file-braces-corner`, `file-check-corner`, `file-code-corner`, `file-minus-corner`, `file-plus-corner`, `file-search-corner`, `file-type-corner`, `file-x-corner`, `list`, `list-checks`, `list-ordered`, `list-todo`, `rss`, `shield-cog-corner`, `signal`, `square-dashed-x-corner`, `volume-1`, `volume-2`, `wifi`
-- custom: `arrow-down`, `arrow-right`, `arrow-up`, `badge-check`, `calendar`, `chart-column`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevrons-up-down`, `circle`, `circle-alert`, `circle-check`, `clock`, `command`, `copy`, `download`, `ellipsis`, `eye`, `eye-off`, `file`, `folder`, `gauge`, `grip-vertical`, `heart`, `house`, `inbox`, `layers`, `life-buoy`, `link`, `mail`, `menu`, `minus`, `panel-left`, `pause`, `play`, `plus`, `puzzle`, `search`, `settings`, `share`, `shield-check`, `sparkles`, `star`, `trending-down`, `trending-up`, `users`, `x`
+- custom: `arrow-down`, `arrow-right`, `arrow-up`, `badge-check`, `calendar`, `chart-column`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevrons-up-down`, `circle`, `circle-alert`, `circle-check`, `clock`, `command`, `copy`, `download`, `ellipsis`, `eye`, `eye-off`, `folder`, `gauge`, `grip-vertical`, `heart`, `house`, `inbox`, `layers`, `life-buoy`, `link`, `mail`, `menu`, `minus`, `panel-left`, `pause`, `play`, `plus`, `puzzle`, `search`, `settings`, `share`, `shield-check`, `sparkles`, `star`, `trending-down`, `trending-up`, `users`, `x`

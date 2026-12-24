@@ -48194,13 +48194,12 @@
       "name": "animated-file",
       "type": "registry:component",
       "title": "File, animated",
-      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "file",
-        "trigger": "hover"
+        "variantOf": "file"
       },
       "files": [
         {

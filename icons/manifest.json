@@ -7782,8 +7782,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "custom",
-      "partsHash": "sha256:bb600dc7fd811b2f6c5d3e853b160d03eb0741c2cefbbaa3054cb089663a457d",
+      "archetype": "pulse",
       "hash": "sha256:e7a11da3ff71d7465da02c712f1620c2e2afbfff104c3c65c9eea3ec0abeae70"
     },
     {

@@ -12,8 +12,8 @@ export const Eye = /* @__PURE__ */ createAnimatedIcon(EyeStatic, {
     {
       run: [
         { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1, 0.2)", opacity: 1, offset: 0.4 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1, 0.2)", opacity: 1, offset: 0.5 },
+        { transform: "translate(0%, 0%) rotate(0deg) scale(1, 0.3)", opacity: 1, offset: 0.4 },
+        { transform: "translate(0%, 0%) rotate(0deg) scale(1, 0.3)", opacity: 1, offset: 0.5 },
         { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
       ],
     },
