@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The swatches fan out to show their colors, then the strips fold back one after the other.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "7 17",
+      "spring": "lively",
+      "at": [0, 0.86],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "rotate": 6 },
+        { "offset": 0.62, "rotate": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "7 17",
+      "spring": "lively",
+      "at": [0, 1],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.27, "rotate": 11 },
+        { "offset": 0.36, "rotate": 11 },
+        { "offset": 0.66, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

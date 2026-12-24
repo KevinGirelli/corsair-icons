@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The knife lifts its blade and cuts two slices, the second one thinner.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "2 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "rotate": -8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.38, "x": 1, "rotate": 3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "x": 1, "rotate": -5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.7, "x": 1.6, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}

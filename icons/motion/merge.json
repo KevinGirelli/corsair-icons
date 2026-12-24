@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The branch on the right joins the trunk, and with the strength of both the arrow climbs.",
+  "family": "actions",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "15 17",
+      "spring": "lively",
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 0.9, "y": 0.9, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "x": -2.2, "y": -2.2 },
+        { "offset": 0.52, "x": -2.2, "y": -2.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "4 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": [1, 0.96] },
+        { "offset": 0.36, "scale": [1, 0.96], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "scale": [1, 1.08] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": 0.8 },
+        { "offset": 0.36, "y": 0.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "y": -1.6 },
+        {}
+      ]
+    }
+  ]
+}

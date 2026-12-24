@@ -1,0 +1,26 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It draws back, shoots straight ahead and brakes, stretched.",
+  "family": "actions",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "3 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.26,
+          "x": -1.6,
+          "scale": [0.9, 1.05],
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
+        },
+        { "offset": 0.5, "x": 1.1, "scale": [1.06, 0.93] },
+        {}
+      ]
+    }
+  ]
+}

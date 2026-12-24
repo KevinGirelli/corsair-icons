@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A mixing desk: the three faders ride up and down in a wave, each on its own channel.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [6],
+      "spring": "lively",
+      "at": [0, 0.84],
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "y": -3.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.58, "y": 2.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "at": [0.08, 0.92],
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "y": 3.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.58, "y": -2.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "lively",
+      "at": [0.16, 1],
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "y": -3.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.58, "y": 2.4 },
+        {}
+      ]
+    }
+  ]
+}
