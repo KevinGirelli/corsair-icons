@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The map folds on its two creases and opens at once.",
+  "family": "maps",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": [0.82, 1.02] },
+        { "offset": 0.38, "scale": [0.83, 1.02], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "scale": [1.06, 0.99] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": -1.05 },
+        { "offset": 0.38, "x": -1, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": 1.05 },
+        { "offset": 0.38, "x": 1, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "x": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

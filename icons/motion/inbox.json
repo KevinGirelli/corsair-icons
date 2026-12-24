@@ -1,21 +1,47 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 400,
-  "easing": "ease-in-out",
+  "intent": "A message drops into the tray; the tray gives and pushes back.",
+  "family": "communication",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M10 8h4\"/>"],
   "tracks": [
     {
+      "parts": ["e0"],
+      "origin": "12 8",
+      "touch": true,
+      "frames": [
+        { "y": -8, "opacity": 0, "easing": "linear" },
+        { "offset": 0.1, "y": -7, "opacity": 1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.36, "y": 4.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "y": 5 },
+        { "offset": 0.64, "y": 4, "easing": "linear" },
+        { "offset": 0.8, "y": 4, "scale": [0.3, 1], "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
       "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
       "frames": [
         {},
-        {
-          "y": 1.5,
-          "offset": 0.4
-        },
-        {
-          "y": -0.3,
-          "offset": 0.75
-        },
+        { "offset": 0.34, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "y": 1.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.64, "y": -0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        {},
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "scale": [1.03, 0.92] },
         {}
       ]
     }

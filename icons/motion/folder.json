@@ -1,22 +1,38 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 400,
-  "easing": "ease-in-out",
+  "intent": "The folder sinks, and a sheet peeks out from behind before it goes back.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M13.5 5.2v-2a1 1 0 0 1 1-1H18a1 1 0 0 1 1 1v2\"/>"],
   "tracks": [
     {
+      "parts": [0],
       "origin": "12 20",
+      "spring": "lively",
       "frames": [
-        {},
-        {
-          "scale": [1.04, 0.9],
-          "offset": 0.35
-        },
-        {
-          "scale": [0.98, 1.05],
-          "offset": 0.7
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "scale": [1.03, 0.88], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.42, "scale": [0.99, 1.03] },
+        { "offset": 0.66, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.8, "scale": [1.02, 0.93] },
         {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "16 6",
+      "touch": true,
+      "frames": [
+        { "y": 4, "opacity": 0, "easing": "linear" },
+        { "offset": 0.16, "y": 3.6, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "y": -0.6, "opacity": 1 },
+        { "offset": 0.5 },
+        { "offset": 0.62, "y": -0.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.8, "y": 3.8, "opacity": 0 },
+        { "opacity": 0 }
       ]
     }
   ]
