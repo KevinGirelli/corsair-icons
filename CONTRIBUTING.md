@@ -27,6 +27,7 @@ icons/exceptions.json      icons that break a drawing rule, and why
 icons/pending.json         icons that wait for a drawing by hand, generated
 icons/most-used.json       the icons apps use the most, and the ones without filled
 docs/coverage.md           how far each style covers them and each category, generated
+docs/drawing-guide.md      how an icon looks: sizes, corners, and the open identity decisions
 registry/default/…         web components, generated; icon.tsx is written by hand
 registry/native/…          React Native components, the same way
 registry.json              what the shadcn CLI installs, generated
@@ -64,6 +65,8 @@ Never edit a generated file: `pnpm icons:build` writes them from `icons/`, and C
 To rename an icon, keep the old name in `aliases` with the version of the change in `deprecatedIn`.
 
 ## Drawing rules
+
+How the drawings look beyond these rules, and the identity decisions that wait for approval, are in [docs/drawing-guide.md](./docs/drawing-guide.md).
 
 `pnpm icons:check` checks all of them. Only G2, G9, G10, N5 and W1 to W4 take exceptions, with a reason, in `icons/exceptions.json`.
 
