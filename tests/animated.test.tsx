@@ -1,11 +1,14 @@
-import { act, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import {
   createAnimatedIcon,
+  iconLoopsPaused,
+  setIconLoops,
   springEasing,
+  subscribeIconLoops,
   type IconMotion,
 } from "@/registry/default/components/icons/animated/icon";
 import { springPoints } from "../scripts/lib/choreography.ts";
@@ -100,6 +103,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  // Without vitest globals, Testing Library does not unmount by itself.
+  cleanup();
   delete (Element.prototype as Partial<Element>).animate;
   vi.unstubAllGlobals();
 });
@@ -367,6 +372,141 @@ test("reduced motion turned on with the page open stops a loop at once", () => {
     query.dispatchEvent(new Event("change"));
   });
   expect(animations[0]?.playState).toBe("idle");
+});
+
+test("setIconLoops stops every loop at the static icon and starts them again together", () => {
+  const heard: boolean[] = [];
+  const stop = subscribeIconLoops((paused) => heard.push(paused));
+  try {
+    render(
+      <>
+        <Bell animate="loop" />
+        <Bell animate={["loop", "click"]} />
+        <Bell animate="hover" />
+      </>
+    );
+    expect(animations).toHaveLength(2);
+    const [first, second] = animations;
+    act(() => setIconLoops(true));
+    expect(iconLoopsPaused()).toBe(true);
+    expect([first?.playState, second?.playState]).toEqual(["idle", "idle"]);
+    // Calling it again changes nothing, and tells no one.
+    act(() => setIconLoops(true));
+    expect(heard).toEqual([true]);
+
+    // An icon mounted while they are stopped does not start.
+    const later = render(<Bell animate="loop" />);
+    expect(animations).toHaveLength(2);
+    expect(svgOf(later.container).getAttribute("data-state")).toBe("idle");
+
+    act(() => setIconLoops(false));
+    expect(heard).toEqual([true, false]);
+    // Three loops, started again from the beginning, at once.
+    expect(animations.slice(2)).toHaveLength(3);
+    expect(
+      animations.slice(2).every((animation) => animation.options.iterations === Infinity)
+    ).toBe(true);
+  } finally {
+    act(() => setIconLoops(false));
+    stop();
+  }
+  act(() => setIconLoops(true));
+  expect(heard).toEqual([true, false]);
+  act(() => setIconLoops(false));
+});
+
+test("with the loops stopped, the other triggers still play", () => {
+  act(() => setIconLoops(true));
+  try {
+    const hover = render(<Bell animate="hover" />);
+    fireEvent.pointerEnter(svgOf(hover.container), { pointerType: "mouse" });
+    expect(animations).toHaveLength(1);
+    // The same icon, with its loop stopped, still answers the click with one run.
+    const click = render(<Bell animate={["loop", "click"]} />);
+    fireEvent.click(svgOf(click.container));
+    expect(animations).toHaveLength(2);
+    expect(animations.map(({ options }) => options.iterations)).toEqual([undefined, undefined]);
+    expect(animations.map(({ playState }) => playState)).toEqual(["running", "running"]);
+  } finally {
+    act(() => setIconLoops(false));
+  }
+});
+
+test("a listener removed or turned over by another one hears only what is true", () => {
+  const heard: string[] = [];
+  const stops = [
+    subscribeIconLoops((paused) => {
+      heard.push(`first ${paused}`);
+      stops[1]?.();
+      if (paused) setIconLoops(false);
+    }),
+    subscribeIconLoops((paused) => heard.push(`removed ${paused}`)),
+    subscribeIconLoops((paused) => heard.push(`last ${paused}`)),
+  ];
+  try {
+    setIconLoops(true);
+    expect(iconLoopsPaused()).toBe(false);
+    expect(heard).not.toContain("removed true");
+    expect(heard).not.toContain("removed false");
+    expect(heard).not.toContain("last true");
+    expect(heard.at(-1)).toBe("last false");
+  } finally {
+    for (const stop of stops) stop();
+    setIconLoops(false);
+  }
+});
+
+test("an icon with loop and active keeps its pose, and loops again when it comes back", async () => {
+  const live = () => animations.filter(({ playState }) => playState !== "idle");
+  const loops = () => live().filter(({ options }) => options.iterations === Infinity);
+  const { container, rerender } = render(<Bell animate={["loop", "active"]} active={false} />);
+  expect(loops()).toHaveLength(1);
+
+  rerender(<Bell animate={["loop", "active"]} active />);
+  // The loop gives way to the pose, and pausing or resuming the page leaves it there.
+  expect(loops()).toHaveLength(0);
+  const [hold] = live();
+  act(() => hold?.finish());
+  await settle();
+  act(() => setIconLoops(true));
+  act(() => setIconLoops(false));
+  expect(live()).toEqual([hold]);
+
+  rerender(<Bell animate={["loop", "active"]} active={false} />);
+  // Still on its way back: the loop waits for it.
+  act(() => setIconLoops(true));
+  act(() => setIconLoops(false));
+  expect(loops()).toHaveLength(0);
+  act(() => hold?.finish());
+  await settle();
+  expect(live()).toEqual(loops());
+  expect(loops()).toHaveLength(1);
+  expect(svgOf(container).getAttribute("data-state")).toBe("running");
+});
+
+test("mounted active, an icon with loop shows its pose and does not loop", () => {
+  const { container } = render(<Bell animate={["loop", "active"]} active />);
+  expect(animations.filter(({ playState }) => playState !== "idle")).toHaveLength(0);
+  expect(svgOf(container).style.transform).toBe(TILTED);
+  act(() => setIconLoops(true));
+  act(() => setIconLoops(false));
+  expect(animations.filter(({ playState }) => playState !== "idle")).toHaveLength(0);
+});
+
+test("with the loops stopped, reduced motion turned off does not start them", () => {
+  render(<Bell animate="loop" />);
+  query.matches = true;
+  act(() => {
+    query.dispatchEvent(new Event("change"));
+    setIconLoops(true);
+  });
+  query.matches = false;
+  act(() => {
+    query.dispatchEvent(new Event("change"));
+  });
+  expect(animations.filter((animation) => animation.playState !== "idle")).toHaveLength(0);
+  act(() => setIconLoops(false));
+  expect(animations.at(-1)?.playState).not.toBe("idle");
 });
 
 test("loop repeats only while it is on screen and the tab is shown", () => {
