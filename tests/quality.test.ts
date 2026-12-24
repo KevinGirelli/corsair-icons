@@ -22,9 +22,9 @@ import {
 } from "../scripts/lib/quality.ts";
 import { svg } from "./icon-files.ts";
 
-/** Two dots 4 apart, part 0 and part 1, and a line across the bottom, part 2. */
+/** Two solid dots 4 apart, part 0 and part 1, and a line across the bottom, part 2. */
 const dots = svg(
-  '<circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><path d="M4 20h16" />'
+  '<circle cx="9" cy="12" r="1" fill="currentColor" /><circle cx="15" cy="12" r="1" fill="currentColor" /><path d="M4 20h16" />'
 );
 
 const hop = (tracks: Choreography["tracks"], extra: Partial<Choreography> = {}): Choreography => ({
@@ -120,7 +120,7 @@ test("A8: parts that touch at rest, or that move together, are left alone", () =
   // What does not show touches nothing: an extra before it appears, or a part that faded.
   const passing = (opacity: number) =>
     moving(
-      hop([{ parts: ["x0"], frames: [{ y: 4, opacity: 0 }, { y: 1, opacity }, { opacity: 0 }] }], {
+      hop([{ parts: ["e0"], frames: [{ y: 4, opacity: 0 }, { y: 1, opacity }, { opacity: 0 }] }], {
         extras: ['<path d="M4 15h2" />'],
       })
     );
@@ -129,6 +129,29 @@ test("A8: parts that touch at rest, or that move together, are left alone", () =
   const faded = (opacity: number) =>
     moving(hop([{ parts: [0], frames: [{}, { x: 3, opacity }, { opacity: 0, offset: 0.9 }, {}] }]));
   expect(rules(collisionFindings(faded(1)))).toEqual(["A8"]);
+  // The whole icon goes to an extra, which stays where it is; its drawing keeps its distances.
+  const down = (tracks: Choreography["tracks"]) =>
+    rules(
+      collisionFindings(
+        moving(
+          hop(
+            [
+              ...tracks,
+              {
+                parts: ["e0"],
+                frames: [{ opacity: 0 }, { offset: 0.1 }, { offset: 0.9 }, { opacity: 0 }],
+              },
+            ],
+            { extras: ['<path d="M9 6v1" />'] }
+          )
+        )
+      )
+    );
+  expect(down([{ frames: [{}, { y: 2 }, {}] }])).toEqual([]);
+  expect(down([{ frames: [{}, { y: -4 }, {}] }])).toEqual(["A8"]);
+  expect(down([{ frames: [{}, { y: -4, opacity: 0.1 }, {}], easing: "steps(1, end)" }])).toEqual(
+    []
+  );
   // The whole icon moves as one.
   expect(collisionFindings(moving(hop([{ frames: [{}, { scale: 1.2 }, {}] }])))).toEqual([]);
 });
@@ -156,7 +179,7 @@ test("A9: every track moves enough to see at 24 px", () => {
     [
       { parts: [0], frames: [{}, { scale: 0.92 }, {}] },
       { parts: [1], frames: [{}, { opacity: 0.5 }, {}] },
-      { parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 0.5 }, { opacity: 0 }] },
+      { parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 0.5 }, { opacity: 0 }] },
     ],
     { extras: ['<path d="M12 4v2" />'] }
   );
@@ -165,7 +188,7 @@ test("A9: every track moves enough to see at 24 px", () => {
   const faint = hop(
     [
       { parts: [1], frames: [{}, { opacity: 0.6 }, {}] },
-      { parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 0.3 }, { opacity: 0 }] },
+      { parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 0.3 }, { opacity: 0 }] },
     ],
     { extras: ['<path d="M12 4v2" />'] }
   );
@@ -207,8 +230,8 @@ test("A10: the whole icon growing or fading alone is the pulse any icon could ha
       )
     )
   ).toEqual(["A10"]);
-  const pieces = hop([{ parts: [0, 1, "2:0", "2:1"], frames: grow }], {
-    split: [{ part: 2, at: [0.5] }],
+  const pieces = hop([{ parts: [0, 1, "2.0", "2.1"], frames: grow }], {
+    split: [{ part: 2, segments: ["M4 20h8", "M12 20h8"] }],
   });
   expect(rules(genericFindings(moving(pieces)))).toEqual(["A10"]);
   // Some of the parts, one after the other, or with an extra: the movement says something.
@@ -217,7 +240,7 @@ test("A10: the whole icon growing or fading alone is the pulse any icon could ha
     genericFindings(moving(hop([{ parts: [0, 1, 2], at: [0, 0.6], stagger: 0.2, frames: grow }])))
   ).toEqual([]);
   const spark = hop(
-    [{ frames: grow }, { parts: ["x0"], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
+    [{ frames: grow }, { parts: ["e0"], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
     { extras: ['<path d="M12 4v2" />'] }
   );
   expect(genericFindings(moving(spark))).toEqual([]);
@@ -233,6 +256,50 @@ test("A10: the whole icon growing or fading alone is the pulse any icon could ha
   ).toEqual([]);
 });
 
+test("A10: tracks that undo each other, or that move while nothing shows, are the pulse too", () => {
+  const grow = (scale: number) => [{}, { scale }, {}];
+  // A turn one way and the same turn back leave only the growth.
+  const undone = (part: number) =>
+    rules(
+      genericFindings(
+        moving(
+          hop([
+            { frames: [{}, { rotate: 40, scale: 1.2 }, {}] },
+            { parts: [0, 1, 2], frames: [{}, { rotate: part }, {}] },
+          ])
+        )
+      )
+    );
+  expect(undone(-40)).toEqual(["A10"]);
+  expect(undone(-10)).toEqual([]);
+  expect(
+    rules(
+      genericFindings(moving(hop([{ frames: grow(1.2) }, { parts: [0, 1, 2], frames: grow(1.1) }])))
+    )
+  ).toEqual(["A10"]);
+  // It hides, goes elsewhere and comes back: only the fade shows.
+  const away = hop([
+    {
+      frames: [
+        { easing: "steps(1, end)" },
+        { opacity: 0, easing: "steps(1, end)" },
+        { opacity: 0, x: 4, rotate: 90 },
+        { opacity: 0, easing: "steps(1, end)" },
+        {},
+      ],
+    },
+  ]);
+  expect(rules(genericFindings(moving(away)))).toEqual(["A10"]);
+  // In sight, the same trip says something.
+  const seen = hop([{ frames: [{}, { opacity: 0.5, x: 4, rotate: 90 }, {}] }]);
+  expect(genericFindings(moving(seen))).toEqual([]);
+  // Each part around its own middle is not the whole icon growing.
+  const own = hop([
+    { parts: [0, 1, 2], origin: "center", stagger: 0.1, at: [0, 0.6], frames: grow(1.2) },
+  ]);
+  expect(genericFindings(moving(own))).toEqual([]);
+});
+
 test("A10 warning: the shape of a movement leaves out which parts move", () => {
   const a = moving(hop([{ parts: [0], frames: [{}, { y: -2 }, {}] }]));
   const b = moving(hop([{ parts: [1], frames: [{}, { y: -2 }, {}] }]));
@@ -246,9 +313,10 @@ test("A11: a stretch may not thicken a line one way more than another", () => {
   expect(
     strokeFindings(moving(hop([{ parts: [2], frames: [{}, { scale: [0.4, 1] }, {}] }])))
   ).toEqual([]);
-  // A dot turns every way: a squash makes its line uneven.
+  // A ring turns every way: a squash makes its line uneven.
+  const ring = svg('<circle cx="12" cy="12" r="6" />');
   expect(
-    strokeFindings(moving(hop([{ parts: [0], frames: [{}, { scale: [1, 0.5] }, {}] }])))
+    strokeFindings(moving(hop([{ parts: [0], frames: [{}, { scale: [1, 0.5] }, {}] }]), ring))
   ).toEqual([
     {
       rule: "A11",
@@ -265,7 +333,7 @@ test("A11: a stretch may not thicken a line one way more than another", () => {
   ).toEqual([]);
   // An extra stretched while it does not show looks like nothing.
   const hidden = hop(
-    [{ parts: ["x0"], frames: [{ opacity: 0, scale: [1, 0.3] }, { opacity: 1 }, { opacity: 0 }] }],
+    [{ parts: ["e0"], frames: [{ opacity: 0, scale: [1, 0.3] }, { opacity: 1 }, { opacity: 0 }] }],
     { extras: ['<circle cx="12" cy="4" r="2" />'], easing: "linear" }
   );
   expect(strokeFindings(moving(hidden))).not.toContainEqual(
@@ -275,6 +343,38 @@ test("A11: a stretch may not thicken a line one way more than another", () => {
   expect(rules(strokeFindings(moving(hop([{ frames: [{}, { scale: [1, 0.5] }, {}] }]))))).toEqual([
     "A11",
   ]);
+});
+
+test("A11: a small solid dot has no line to thicken, and stretches up to 5/3", () => {
+  const squash = (scale: [number, number], drawing: string, parts = [0]) =>
+    strokeFindings(moving(hop([{ parts, frames: [{}, { scale }, {}] }]), svg(drawing)));
+  const dot = '<circle cx="12" cy="12" r="1" fill="currentColor" />';
+  // 1.24 over 0.76, as the pilot of `ellipsis`: 1.63.
+  expect(squash([1.24, 0.76], dot)).toEqual([]);
+  expect(squash([1.25, 0.75], dot)).toEqual([]);
+  expect(squash([1.7, 1], dot)).toEqual([
+    {
+      rule: "A11",
+      message: "track 0 stretches a dot 1.70 times one way more than the other; at most 1.67",
+    },
+  ]);
+  expect(squash([1, 0.5], dot)[0]?.message).toContain("2.00 times one way");
+  // A dot written as a stroke, which only runs across: along itself it is a dash too.
+  const mark = '<path d="M12 17h.01" />';
+  expect(squash([1.24, 0.76], mark)).toEqual([]);
+  expect(squash([2, 1], mark)[0]?.message).toContain("2.00 times one way");
+  // A hollow circle, a bigger one and a short line are lines.
+  expect(squash([1.24, 0.76], '<circle cx="12" cy="12" r="1" />')).toHaveLength(1);
+  expect(
+    squash([1.24, 0.76], '<circle cx="12" cy="12" r="1.5" fill="currentColor" />')
+  ).toHaveLength(1);
+  expect(squash([2, 1], '<path d="M12 17h2" />')).toEqual([]);
+  // In one track, each part has its own limit.
+  const both = `${dot}<circle cx="12" cy="12" r="6" />`;
+  expect(squash([1.24, 0.76], both, [0, 1]).map(({ message }) => message)).toEqual([
+    expect.stringMatching(/^track 0 stretches its lines 1\.63 /),
+  ]);
+  expect(squash([2, 1], both, [0, 1])).toHaveLength(2);
 });
 
 test("A12: in the second format, a style that stays still says so", () => {

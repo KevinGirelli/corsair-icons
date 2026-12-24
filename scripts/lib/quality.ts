@@ -14,19 +14,21 @@ import { Resvg } from "@resvg/resvg-js";
 
 import {
   choreographyMoments,
+  drawnAt,
   engineChoreography,
   movingDrawing,
   placedAt,
   resolveChoreography,
   styleMotion,
   type Choreography,
+  type Drawn,
   type EngineChoreography,
   type Movement,
   type Moving,
   type StyleMotion,
   type Values,
 } from "./choreography.ts";
-import { directionsOf } from "./split.ts";
+import { directionsOf, isDot } from "./split.ts";
 import { parseSvg } from "./svg.ts";
 
 export const QUALITY = {
@@ -44,6 +46,8 @@ export const QUALITY = {
   fade: 0.5,
   /** Most a stretch may thicken a line one way more than another. */
   stretch: 1.25,
+  /** Most a small solid dot may stretch one way more than another: 1.25 over 0.75. */
+  dot: 5 / 3,
 } as const;
 
 type Finding = { rule: string; message: string };
@@ -135,6 +139,8 @@ export function collisionFindings(moving: Moving): Finding[] {
   const rest = new Map(
     elements.map((index) => [index, inkOf(open, lines[index] ?? "", undefined)])
   );
+  // The extras stay where they are when the whole icon moves, so they can meet the drawing.
+  const isExtra = (index: number) => index >= lines.length - moving.extras;
   const pairs: [number, number][] = [];
   for (const a of elements) {
     for (const b of elements) {
@@ -150,22 +156,26 @@ export function collisionFindings(moving: Moving): Finding[] {
   const findings: Finding[] = [];
   const found = new Set<string>();
   for (const moment of choreographyMoments(moving)) {
-    const { each } = placedAt(moving, moment);
+    const { whole, each } = placedAt(moving, moment);
+    const drawn = drawnAt(moving, moment.values);
     const unseen = new Set(
       moving.tracks.flatMap((track, index) =>
         (moment.values[index]?.opacity ?? 1) < SHOWS ? (track.parts ?? []) : []
       )
     );
-    const ink = new Map<number, Uint8Array>();
-    const inkAt = (index: number) => {
-      let value = ink.get(index);
+    for (const [part, { opacity }] of drawn) if (opacity < SHOWS) unseen.add(part);
+    const ink = new Map<string, Uint8Array>();
+    const inkAt = (index: number, withWhole: boolean) => {
+      const transform = [withWhole && !isExtra(index) ? whole : undefined, each.get(index)]
+        .filter((text) => text !== undefined)
+        .join(" ");
+      const key = `${index} ${transform}`;
+      let value = ink.get(key);
       if (!value) {
-        const transform = each.get(index);
-        value =
-          transform === undefined
-            ? (rest.get(index) ?? new Uint8Array())
-            : inkOf(open, lines[index] ?? "", transform);
-        ink.set(index, value);
+        value = transform
+          ? inkOf(open, lines[index] ?? "", transform)
+          : (rest.get(index) ?? new Uint8Array());
+        ink.set(key, value);
       }
       return value;
     };
@@ -174,7 +184,9 @@ export function collisionFindings(moving: Moving): Finding[] {
       if (found.has(key)) continue;
       // What does not show cannot touch anything.
       if (unseen.has(a) || unseen.has(b)) continue;
-      if (shared(inkAt(a), inkAt(b)) <= TOUCHING) continue;
+      // Two drawn parts keep their distance as the whole icon moves; it only grows and shrinks.
+      const withWhole = isExtra(a) !== isExtra(b);
+      if (shared(inkAt(a, withWhole), inkAt(b, withWhole)) <= TOUCHING) continue;
       found.add(key);
       findings.push({
         rule: "A8",
@@ -223,20 +235,44 @@ export function perceptibleFindings(moving: Moving): Finding[] {
   );
 }
 
+/** Whether everything only grows and fades, all alike, each around a point that stays. */
+function growsInPlace(moments: readonly ReadonlyMap<number, Drawn>[]): boolean {
+  const pivots = new Map<number, [x: number, y: number]>();
+  const same = (a: number, b: number) => Math.abs(a - b) < 1e-3;
+  return moments.every((drawn) => {
+    const [first] = drawn.values();
+    return [...drawn].every(([part, { matrix, opacity }]) => {
+      const [a, b, c, d, e, f] = matrix;
+      if (!same(a, d) || !same(b, 0) || !same(c, 0)) return false;
+      if (!same(a, first?.matrix[0] ?? 1) || !same(opacity, first?.opacity ?? 1)) return false;
+      if (Math.abs(1 - a) < 0.01) return Math.hypot(e, f) < 0.25;
+      const pivot: [number, number] = [e / (1 - a), f / (1 - a)];
+      const [x, y] = pivots.get(part) ?? pivot;
+      pivots.set(part, [x, y]);
+      // What the point moved on the screen, not where the sum puts it.
+      return Math.hypot(pivot[0] - x, pivot[1] - y) * Math.abs(1 - a) < 0.05;
+    });
+  });
+}
+
 /**
  * A10: the movement is not only the whole icon growing and fading, the pulse
  * any icon could have. Tracks that name every element and move them all alike
- * are the whole icon too, however the file writes it.
+ * are the whole icon too, however the file writes it, and so are tracks that
+ * undo each other. A move while nothing shows is no movement.
  */
 export function genericFindings(moving: Moving): Finding[] {
   if (moving.tracks.length === 0 || moving.tracks.some((track) => track.extra)) return [];
   const drawn = Array.from({ length: moving.count + moving.add.length }, (_, index) => index)
     // Without the extras, and with the pieces of a split element in its place.
-    .filter((index) => index < moving.count || index >= moving.count + moving.extras)
+    .slice(0, moving.count + moving.add.length - moving.extras)
     .filter((index) => !moving.hide.includes(index));
   const moved = new Set(moving.tracks.flatMap((track) => track.parts ?? drawn));
   if (drawn.some((index) => !moved.has(index))) return [];
-  const pulse = choreographyMoments(moving).every(({ values }) => {
+  const seen = choreographyMoments(moving)
+    .map(({ values }) => ({ values, drawn: drawnAt(moving, values) }))
+    .filter(({ drawn }) => [...drawn.values()].some(({ opacity }) => opacity >= SHOWS));
+  const alike = seen.every(({ values }) => {
     const [first] = values;
     return values.every(
       ({ x, y, rotate, sx, sy, opacity }) =>
@@ -248,7 +284,7 @@ export function genericFindings(moving: Moving): Finding[] {
         Math.abs(opacity - (first?.opacity ?? 1)) < 1e-9
     );
   });
-  if (!pulse) return [];
+  if (!alike && !growsInPlace(seen.map(({ drawn }) => drawn))) return [];
   return [
     {
       rule: "A10",
@@ -291,7 +327,16 @@ function unevenness(directions: readonly (readonly [number, number])[], sx: numb
   return thick === 0 ? 1 : thin === 0 ? Infinity : thick / thin;
 }
 
-/** A11: a scale one way more than the other does not make a line thicker on one side than on another. */
+/** How much more a scale grows one way than the other: what a dot shows, which has no line. */
+function oval(sx: number, sy: number): number {
+  const [least, most] = [Math.abs(sx), Math.abs(sy)].sort((a, b) => a - b) as [number, number];
+  return most < 1e-9 ? 1 : least < 1e-9 ? Infinity : most / least;
+}
+
+/**
+ * A11: a scale one way more than the other does not make a line thicker on one
+ * side than on another, nor a small solid dot look like a dash.
+ */
 export function strokeFindings(moving: Moving): Finding[] {
   const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
   const directions = shapes.map((shape) => {
@@ -301,29 +346,42 @@ export function strokeFindings(moving: Moving): Finding[] {
       return [];
     }
   });
+  const dots = new Set(shapes.flatMap((shape, index) => (isDot(shape) ? [index] : [])));
   const hidden = new Set(moving.hide);
   const elements = (track: Moving["tracks"][number]) =>
     track.parts ?? shapes.map((_, index) => index).filter((index) => !hidden.has(index));
-  const most = moving.tracks.map(() => 1);
+  const lines = moving.tracks.map(() => 1);
+  const solid = moving.tracks.map(() => 1);
   for (const { values } of choreographyMoments(moving)) {
     values.forEach((value, index) => {
       const track = moving.tracks[index];
       if (!track || value.opacity < SHOWS) return;
-      const lines = elements(track).flatMap((part) => directions[part] ?? []);
-      if (lines.length === 0) return;
-      most[index] = Math.max(most[index] ?? 1, unevenness(lines, value.sx, value.sy));
+      const parts = elements(track);
+      if (parts.some((part) => dots.has(part))) {
+        solid[index] = Math.max(solid[index] ?? 1, oval(value.sx, value.sy));
+      }
+      const ways = parts.flatMap((part) => (dots.has(part) ? [] : (directions[part] ?? [])));
+      if (ways.length === 0) return;
+      lines[index] = Math.max(lines[index] ?? 1, unevenness(ways, value.sx, value.sy));
     });
   }
-  return most.flatMap((ratio, index) =>
-    ratio > QUALITY.stretch + 1e-9
-      ? [
-          {
-            rule: "A11",
-            message: `track ${index} stretches its lines ${Number.isFinite(ratio) ? ratio.toFixed(2) : "flat"} times thicker one way than the other; at most ${QUALITY.stretch}`,
-          },
-        ]
-      : []
-  );
+  const times = (ratio: number) => (Number.isFinite(ratio) ? ratio.toFixed(2) : "flat");
+  return moving.tracks.flatMap((_, index) => {
+    const [line = 1, dot = 1] = [lines[index], solid[index]];
+    const messages = [
+      ...(line > QUALITY.stretch + 1e-9
+        ? [
+            `track ${index} stretches its lines ${times(line)} times thicker one way than the other; at most ${QUALITY.stretch}`,
+          ]
+        : []),
+      ...(dot > QUALITY.dot + 1e-9
+        ? [
+            `track ${index} stretches a dot ${times(dot)} times one way more than the other; at most ${QUALITY.dot.toFixed(2)}`,
+          ]
+        : []),
+    ];
+    return messages.map((message) => ({ rule: "A11", message }));
+  });
 }
 
 /**

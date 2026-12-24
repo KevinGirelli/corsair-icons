@@ -82,13 +82,18 @@ export interface IconMotion {
   still?: readonly string[];
   /** The elements `duotone` paints behind the drawing, by index: each moves with its part. */
   tone?: readonly number[];
-  /** Shapes after the drawing, hidden at rest: extras and pieces of split lines. */
+  /** Shapes after the drawing, hidden at rest: pieces of split lines, then extras. */
   add?: readonly IconElement[];
+  /** How many of `add`, at its end, stay where they are when the whole icon moves: the extras. */
+  apart?: number;
   /** For a style whose drawing has its elements in another order: the index there of each part. */
   map?: Readonly<Partial<Record<string, readonly number[]>>>;
 }
 
-export interface AnimatedIconProps<Variant extends string> extends IconProps<Variant> {
+export interface AnimatedIconProps<Variant extends string> extends Omit<
+  IconProps<Variant>,
+  "wrap"
+> {
   /** When the movement runs. Without it, the icon is the same as the static one. */
   animate?: IconTrigger | readonly IconTrigger[] | false;
   /** With the `active` trigger: `true` goes to the end state, `false` comes back. */
@@ -199,27 +204,35 @@ interface Plan extends Pick<IconMotion, "duration" | "easing" | "cycle" | "rests
 }
 
 /**
- * The elements of a part, by its index in the regular drawing and then in
- * `add`: its own, and the copy of it `duotone` paints behind.
+ * What moves as the whole icon, and the elements of a part, by its index in the
+ * regular drawing and then in `add`: its own, and the copy of it `duotone`
+ * paints behind.
  */
-function elementsOf(svg: SVGSVGElement, variant: string, { map, tone = [] }: IconMotion) {
-  const drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
+function elementsOf(svg: SVGSVGElement, variant: string, { map, tone = [], apart }: IconMotion) {
+  let drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
+  // With extras apart, the rest is in a group of its own.
+  const group = apart ? drawing.shift() : undefined;
+  if (group) drawing = [...group.children, ...drawing];
   // `duotone` paints its tone first, in a group, then the regular drawing.
   const behind = variant === "duotone" ? drawing.shift() : undefined;
   const order = map?.[variant];
-  return (index: number) =>
-    [drawing[order?.[index] ?? index], behind?.children[tone.indexOf(index)]].flatMap(
-      (element) => element ?? []
-    );
+  return {
+    group,
+    elementsAt: (index: number) =>
+      [drawing[order?.[index] ?? index], behind?.children[tone.indexOf(index)]].flatMap(
+        (element) => element ?? []
+      ),
+  };
 }
 
 /** The whole icon, or the parts of its drawing, each with the frames of its track. */
 function place(
   svg: SVGSVGElement,
-  elementsAt: (index: number) => Element[],
+  { group, elementsAt }: ReturnType<typeof elementsOf>,
   { parts, origin = [12, 12], run, pose, easing }: IconTrack
 ): Target[] {
-  const whole = !parts;
+  // A group is inside the svg, so it moves in units of the grid, like a part.
+  const whole = !parts && !group;
   const frames = run.map((frame) => keyframe(frame, whole));
   const moves = {
     run: frames,
@@ -227,16 +240,15 @@ function place(
     rest: frames[frames.length - 1] ?? {},
     easing,
   };
-  const center = origin === "center";
-  if (!parts) {
-    const at = center ? "50% 50%" : `${(origin[0] / 24) * 100}% ${(origin[1] / 24) * 100}%`;
-    return [{ element: svg, origin: at, ...moves }];
+  const [x, y] = origin === "center" ? [12, 12] : origin;
+  if (whole) {
+    return [{ element: svg, origin: `${(x / 24) * 100}% ${(y / 24) * 100}%`, ...moves }];
   }
-  const at = center ? "center" : `${origin[0]}px ${origin[1]}px`;
-  return parts.flatMap(elementsAt).map((element) => ({
+  const own = parts && origin === "center";
+  return (parts?.flatMap(elementsAt) ?? [group ?? svg]).map((element) => ({
     element,
-    box: center ? "fill-box" : "view-box",
-    origin: at,
+    box: own ? "fill-box" : "view-box",
+    origin: own ? "center" : `${x}px ${y}px`,
     ...moves,
   }));
 }
@@ -247,8 +259,8 @@ function planFor(motion: IconMotion, variant: string): Plan | null {
   return {
     ...motion,
     targets: (svg) => {
-      const elementsAt = elementsOf(svg, variant, motion);
-      return motion.tracks.flatMap((track) => place(svg, elementsAt, track));
+      const elements = elementsOf(svg, variant, motion);
+      return motion.tracks.flatMap((track) => place(svg, elements, track));
     },
   };
 }
@@ -649,11 +661,29 @@ export function createAnimatedIcon<Variant extends string>(
     }
 
     const moving: CSSProperties = { overflow: "visible", ...style };
-    const still = motion.still?.includes(variant);
+    const { add = [], apart = 0 } = motion.still?.includes(variant) ? {} : motion;
+    // Right after the drawing, so the parts of a track count on from it.
+    const added = add.map(([Tag, shape], index) => <Tag key={index} {...shape} />);
+    const inside = added.splice(0, apart && added.length - apart);
     return (
-      <Icon ref={setRef} style={moving} data-animate={key} data-state="idle" {...props}>
-        {/* Right after the drawing, so the parts of a track count on from it. */}
-        {still ? null : motion.add?.map(([Tag, shape], index) => <Tag key={index} {...shape} />)}
+      <Icon
+        ref={setRef}
+        style={moving}
+        data-animate={key}
+        data-state="idle"
+        {...props}
+        wrap={
+          apart
+            ? (drawing) => (
+                <g>
+                  {drawing}
+                  {inside}
+                </g>
+              )
+            : undefined
+        }
+      >
+        {added}
         {children}
       </Icon>
     );

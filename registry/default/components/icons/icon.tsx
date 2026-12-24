@@ -45,6 +45,8 @@ export interface IconProps<Variant extends string = IconWeight> extends Omit<
   strokeWidth?: number | string;
   /** Names the icon for screen readers. Without a name it is hidden from them. */
   title?: string;
+  /** For the animated copies: puts the drawing in an element that moves as one. */
+  wrap?: (drawing: ReactNode) => ReactNode;
 }
 
 const STROKE_WIDTH: Partial<Record<string, number>> = { thin: 1, light: 1.5, bold: 2.5 };
@@ -66,7 +68,7 @@ export function createIcon<const Drawings extends IconDrawings>(
   };
 
   const Icon = forwardRef<SVGSVGElement, IconProps<IconVariantOf<Drawings>>>(function Icon(
-    { size = 24, variant = "regular", strokeWidth, title, children, ...props },
+    { size = 24, variant = "regular", strokeWidth, title, wrap, children, ...props },
     ref
   ) {
     const style = available[variant] ? variant : "regular";
@@ -76,6 +78,16 @@ export function createIcon<const Drawings extends IconDrawings>(
 
     const named = title || props["aria-label"] || props["aria-labelledby"];
     const square = style === "sharp";
+    const drawing = (
+      <>
+        {style === "duotone" ? (
+          <g fill="currentColor" stroke="none" style={{ opacity: "var(--icon-tone-opacity, 0.2)" }}>
+            {tone}
+          </g>
+        ) : null}
+        {style === "filled" ? filled : square && sharp !== true ? sharp : regular}
+      </>
+    );
 
     return (
       <svg
@@ -97,12 +109,7 @@ export function createIcon<const Drawings extends IconDrawings>(
         {...props}
       >
         {title ? <title>{title}</title> : null}
-        {style === "duotone" ? (
-          <g fill="currentColor" stroke="none" style={{ opacity: "var(--icon-tone-opacity, 0.2)" }}>
-            {tone}
-          </g>
-        ) : null}
-        {style === "filled" ? filled : square && sharp !== true ? sharp : regular}
+        {wrap ? wrap(drawing) : drawing}
         {children}
       </svg>
     );

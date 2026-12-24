@@ -2,7 +2,7 @@
 import { Resvg } from "@resvg/resvg-js";
 import { expect, test } from "vitest";
 
-import { directionsOf, splitShape } from "../scripts/lib/split.ts";
+import { directionsOf, isDot, piecesOf } from "../scripts/lib/split.ts";
 import { parseSvg, writeSvg, type Shape } from "../scripts/lib/svg.ts";
 
 const SIDE = 240;
@@ -32,73 +32,82 @@ function apart(a: Uint8Array, b: Uint8Array): number {
 }
 
 test.each([
-  ["a line", '<line x1="4" y1="12" x2="20" y2="12" />', [0.5]],
-  ["a polyline with corners", '<polyline points="4 17 10 11 13 14 20 7" />', [0.3, 0.7]],
-  ["a polygon, round the closing side", '<polygon points="12 3 21 20 3 20" />', [0.25, 0.5, 0.9]],
+  ["a line", '<line x1="4" y1="12" x2="20" y2="12" />', ["M4 12h8", "M12 12h8"]],
   [
-    "a path with a quad and a cubic",
-    '<path d="M3 18q4-12 9-6t9-6M3 6c6 0 6 12 18 12" />',
-    [0.2, 0.6],
+    "a polyline, cut at its corners",
+    '<polyline points="4 17 10 11 13 14 20 7" />',
+    ["M4 17l6-6", "M10 11l3 3", "M13 14 20 7"],
   ],
-  ["an arc, bigger than a quarter turn", '<path d="M5 12a7 7 0 1 1 7 7" />', [0.4]],
   [
-    "a closed path with its relative moves",
+    "a polygon, round the closing side",
+    '<polygon points="12 3 21 20 3 20" />',
+    ["M12 3 21 20", "M21 20H3L12 3"],
+  ],
+  [
+    "a circle written as a path",
+    '<path d="M5 12a7 7 0 1 1 7 7" />',
+    ["M5 12a7 7 0 0 1 7-7", "M12 5a7 7 0 0 1 0 14"],
+  ],
+  [
+    "a closed path, one line of it whole",
     '<path d="m6 6 12 0v12H6zm4 4h4" />',
-    [0.15, 0.55, 0.8],
+    ["M6 6h12v12H6z", "M10 10h4"],
   ],
-  ["an arc of an ellipse, turned", '<path d="M4 14A9 5 30 0 0 20 10" />', [0.5]],
-])("%s: the pieces paint what the shape painted", (_, text, at) => {
+  ["pieces drawn the other way", '<path d="M4 4v8h8" />', ["M12 12H4", "M4 12V4"]],
+])("%s: the pieces paint what the shape painted", (_, text, segments) => {
   const shape = shapeOf(text);
-  const pieces = splitShape(shape, at);
-  expect(pieces).toHaveLength(at.length + 1);
+  const pieces = piecesOf(shape, segments);
+  expect(pieces.map((piece) => piece.attributes.d)).toEqual(segments);
   for (const piece of pieces) expect(piece.tag).toBe("path");
   expect(apart(ink([shape]), ink(pieces))).toBeLessThanOrEqual(4);
   // The compare sees a missing piece.
   expect(apart(ink([shape]), ink(pieces.slice(1)))).toBeGreaterThan(50);
 });
 
-test("pieces are cut by length, not by segment", () => {
-  // Two sides of 4 and 12: half of it is 4 into the long side.
-  const [first, second] = splitShape(shapeOf('<polyline points="4 4 8 4 8 16" />'), [0.5]);
-  expect(first?.attributes.d).toBe("M4 4L8 4L8 8");
-  expect(second?.attributes.d).toBe("M8 8L8 16");
+test("pieces that do not draw the shape again are refused, and say where", () => {
+  const line = shapeOf('<path d="M4 12h16" />');
+  const pieces =
+    (...segments: string[]) =>
+    () =>
+      piecesOf(line, segments);
+  expect(pieces("M4 12h8", "M12 12h8")).not.toThrow();
+  // Rounding to three places is not off the line.
+  expect(pieces("M4 12.001h8", "M12 11.999h8")).not.toThrow();
+  expect(pieces("M4 12h8", "M12 12v2")).toThrow("segment 1 leaves the element at 12 12.1");
+  expect(pieces("M4 12h8", "M12 12h10")).toThrow("segment 1 leaves the element at 20.1 12");
+  expect(pieces("M4 12h8", "M13 12h7")).toThrow("no segment draws the element at 12.1 12");
+  expect(pieces("M4 12h10", "M10 12h10")).toThrow(
+    "the segments draw 20.00 units and the element has 16.00: two draw the same stretch"
+  );
+  expect(pieces("M4 12h16", "M4 12")).toThrow("segment 1 has no length");
 });
 
-test("a whole closed subpath keeps its Z; a cut one draws the closing side", () => {
-  const square = '<path d="M4 4h16v16H4z" />';
-  // A cut on the last subpath leaves the first whole.
-  const [whole] = splitShape(shapeOf(`<path d="M4 4h4v4H4zM12 12h8" />`), [0.9]);
-  expect(whole?.attributes.d).toMatch(/Z/);
-  const pieces = splitShape(shapeOf(square), [0.5]);
-  for (const piece of pieces) expect(piece.attributes.d).not.toMatch(/Z/);
-  expect(pieces[1]?.attributes.d).toMatch(/L4 4$/);
-});
-
-test("a filled shape and a shape with no length are not split", () => {
-  expect(() =>
-    splitShape(shapeOf('<path d="M4 4h16v16H4z" fill="currentColor" />'), [0.5])
-  ).toThrow(/filled/);
-  expect(() => splitShape(shapeOf('<path d="M4 4" />'), [0.5])).toThrow(/no length/);
+test("a filled shape and a circle are not split", () => {
+  const side = ["M4 4h16v16", "M20 20H4V4"];
+  expect(() => piecesOf(shapeOf('<path d="M4 4h16v16H4z" fill="currentColor" />'), side)).toThrow(
+    /filled/
+  );
+  expect(() => piecesOf(shapeOf('<circle cx="12" cy="12" r="8" />'), side)).toThrow(
+    /<circle> cannot be split/
+  );
 });
 
 test("the paint of the shape goes with its pieces", () => {
-  const pieces = splitShape(shapeOf('<path d="M4 4h16" fill="none" fill-rule="evenodd" />'), [0.5]);
-  expect(pieces.map((piece) => piece.attributes)).toEqual([
-    { d: "M4 4L12 4", fill: "none", "fill-rule": "evenodd" },
-    { d: "M12 4L20 4", fill: "none", "fill-rule": "evenodd" },
+  const shape = shapeOf('<path d="M4 4h16" fill="none" fill-rule="evenodd" />');
+  expect(piecesOf(shape, ["M4 4h8", "M12 4h8"]).map((piece) => piece.attributes)).toEqual([
+    { d: "M4 4h8", fill: "none", "fill-rule": "evenodd" },
+    { d: "M12 4h8", fill: "none", "fill-rule": "evenodd" },
   ]);
 });
 
-test("a cut where a line of the shape ends starts the next piece there, with no dot", () => {
-  // Two lines of 14: half of it is where the first one ends.
-  const cross = splitShape(shapeOf('<path d="M5 12h14M12 5v14" />'), [0.5]);
-  expect(cross.map((piece) => piece.attributes.d)).toEqual(["M5 12L19 12", "M12 5L12 19"]);
-  // On a corner, and on one that a share of 1/3 only gets near to.
-  const corner = splitShape(shapeOf('<polyline points="4 4 8 4 8 8 12 8" />'), [1 / 3, 2 / 3]);
-  expect(corner.map((piece) => piece.attributes.d)).toEqual(["M4 4L8 4", "M8 4L8 8", "M8 8L12 8"]);
-  // The closed line after the cut keeps its Z.
-  const [, closed] = splitShape(shapeOf('<path d="M4 4h16M4 8h4v4H4z" />'), [0.5]);
-  expect(closed?.attributes.d).toMatch(/Z$/);
+test("a dot is a small filled circle, or a stroke with no length to speak of", () => {
+  const dot = (text: string) => isDot(shapeOf(text));
+  expect(dot('<circle cx="5" cy="12" r="1" fill="currentColor" />')).toBe(true);
+  expect(dot('<path d="M12 17h.01" />')).toBe(true);
+  expect(dot('<line x1="12" y1="17" x2="12.01" y2="17" />')).toBe(true);
+  expect(dot('<circle cx="5" cy="12" r="1" />')).toBe(false);
+  expect(dot('<circle cx="5" cy="12" r="1.5" fill="currentColor" />')).toBe(false);
+  expect(dot('<path d="M12 2v2" />')).toBe(false);
 });
 
 test("the directions a line runs in, for a stretch to measure", () => {
