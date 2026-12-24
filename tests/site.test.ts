@@ -50,7 +50,8 @@ test("every style of an icon, as elements with the attribute names of JSX", () =
     tone: [["rect", { x: "3", y: "3", width: "18", height: "18" }]],
   });
   expect(box?.variants).toEqual(["thin", "light", "regular", "bold", "filled", "duotone"]);
-  expect(box?.motion).toEqual({ archetype: "pulse" });
+  // No animation by hand: no movement, and no animated copy.
+  expect(box).not.toHaveProperty("motion");
   expect(box?.trigger).toBeUndefined();
 });
 
@@ -58,10 +59,15 @@ test("a sharp made from the regular drawing, and an animation by hand with its t
   const ring = catalog().icons[1];
   expect(ring?.drawings.sharp).toBe(true);
   expect(ring?.trigger).toBe("click");
-  expect(ring?.motion).toMatchObject({ archetype: "custom", duration: 300, easing: "ease-out" });
+  expect(ring?.motion).toEqual({
+    duration: 300,
+    easing: "ease-out",
+    cycle: 900,
+    tracks: [{ run: [[0], [0.5, 0, 0, 0, 1.1], [1]] }],
+  });
 });
 
-test("an icon without an archetype has no movement", () => {
+test("an icon without an animation by hand has no movement", () => {
   const { manifestText } = checkInput({ ring }, (records) => {
     for (const record of records) delete record.archetype;
   });

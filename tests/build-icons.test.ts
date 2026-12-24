@@ -86,7 +86,7 @@ test.each([
     ...(animated ? ["animated-icon"] : []),
     "circle",
     "ring",
-    ...(animated ? ["animated-circle", "animated-ring"] : []),
+    // Neither has an animation by hand: no animated copy.
     "category-layout",
     "all",
   ]);
@@ -114,32 +114,9 @@ test.each([
   }
 });
 
-test("an animated component per icon on the web, from its record", () => {
-  const files = build(
-    checkInput({ ring, circle }, (records) => {
-      const record = records.find(({ name }) => name === "circle");
-      if (record) Object.assign(record, { archetype: "swing" });
-    }).manifestText
-  );
-  expect(files.get("registry/default/components/icons/animated/circle.tsx")).toMatchInlineSnapshot(`
-    ""use client";
-    // Generated from the record of "circle" in icons/manifest.json. Edit the record instead.
-    import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
-    import { Circle as CircleStatic } from "@/registry/default/components/icons/circle";
-
-    export const Circle = /* @__PURE__ */ createAnimatedIcon(CircleStatic, {
-      archetype: "swing",
-      origin: [12, 3],
-    });
-    export { Circle as CircleIcon };
-    "
-  `);
-  expect(files.get("registry/default/components/icons/animated/ring.tsx")).toContain(
-    'archetype: "pulse"'
-  );
-  expect([...files.keys()].some((name) => name.includes("native/components/icons/animated"))).toBe(
-    false
-  );
+test("an icon without an animation by hand has no animated copy", () => {
+  const files = build(checkInput({ ring, circle }).manifestText);
+  expect([...files.keys()].filter((name) => name.includes("/animated/"))).toEqual([]);
 });
 
 test("an animation by hand comes from icons/motion/<name>.json, with its trigger in the registry", () => {
@@ -169,7 +146,6 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
     import { Circle as CircleStatic } from "@/registry/default/components/icons/circle";
 
     export const Circle = /* @__PURE__ */ createAnimatedIcon(CircleStatic, {
-      archetype: "custom",
       duration: 300,
       easing: "ease-out",
       cycle: 900,
@@ -178,12 +154,13 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
           parts: [1],
           origin: "center",
           run: [
-            { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 1, offset: 0 },
-            { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+            [0, 0, 0, 0, 0.5],
+            [1],
           ],
-          pose: { transform: "translate(0px, 0px) rotate(0deg) scale(1.1)", opacity: 1 },
+          pose: [1, 0, 0, 0, 1.1],
         },
       ],
+      still: ["filled"],
     });
     export { Circle as CircleIcon };
     "
@@ -196,9 +173,11 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
   expect(item?.description).toBe(
     "Icon with its own animation, made for click. Also on hover, focus, loop or active."
   );
-  expect(registry.items.find(({ name }) => name === "animated-ring")?.meta).toEqual({
-    variantOf: "ring",
-  });
+  // The filled circle is one shape: the part it moves is not there.
+  expect(files.get("registry/default/components/icons/animated/circle.tsx")).toContain(
+    'still: ["filled"]'
+  );
+  expect(registry.items.some(({ name }) => name === "animated-ring")).toBe(false);
 
   rmSync(path.join(root, "icons/motion/circle.json"));
   expect(() => buildFiles(root)).toThrow("has no icons/motion/circle.json");

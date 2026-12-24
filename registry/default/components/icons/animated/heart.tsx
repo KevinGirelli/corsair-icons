@@ -4,16 +4,15 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { Heart as HeartStatic } from "@/registry/default/components/icons/heart";
 
 export const Heart = /* @__PURE__ */ createAnimatedIcon(HeartStatic, {
-  archetype: "custom",
   duration: 350,
   easing: "ease-in-out",
   cycle: 1050,
   tracks: [
     {
       run: [
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1.15)", opacity: 1, offset: 0.4 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.4, 0, 0, 0, 1.15],
+        [1],
       ],
     },
   ],

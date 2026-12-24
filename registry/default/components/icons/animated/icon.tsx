@@ -17,41 +17,34 @@ import type { IconProps } from "@/registry/default/components/icons/icon";
 /** When the movement runs. */
 export type IconTrigger = "hover" | "click" | "focus" | "loop" | "active";
 
-/** The movements every icon can have, one per icon. */
-export type IconArchetype = "spin" | "swing" | "pulse" | "shift" | "scale" | "open" | "appear";
+/**
+ * One moment of a track: where in the run, from 0 to 1, then the movement on
+ * the 24 grid. Values left out are at rest; `scaleY` defaults to `scaleX`.
+ */
+export type IconFrame = readonly [
+  offset: number,
+  x?: number,
+  y?: number,
+  rotate?: number,
+  scaleX?: number,
+  scaleY?: number,
+  opacity?: number,
+];
 
-export type IconDirection =
-  "up" | "down" | "left" | "right" | "up-right" | "up-left" | "down-right" | "down-left";
-
-/** How one icon moves with an archetype. The build writes it from the record of the icon. */
-export interface IconArchetypeMotion {
-  archetype: IconArchetype;
-  /**
-   * Where `shift` moves the icon, and `open` slides its parts, also on a
-   * diagonal. Defaults to `right` and `up`. A turning `open` takes `up`, `down`, `left` or `right`.
-   */
-  direction?: IconDirection;
-  /** The pivot of `swing` and of a turning `open`, on the 24 grid. Defaults to the center. */
-  origin?: readonly [x: number, y: number];
-  /** What `open` and `appear` move: elements of the regular drawing, by index. */
-  parts?: readonly number[];
-}
-
-/** One movement of an icon with its own animation: of the whole icon, or of some of its parts. */
+/** One movement of an icon: of the whole icon, or of some of its parts. */
 export interface IconTrack {
   /** Elements of the regular drawing, by index. Without them, the whole icon. */
   parts?: readonly number[];
   /** The pivot on the 24 grid, or `center`: each part turns on its own middle. Defaults to the center of the icon. */
   origin?: readonly [x: number, y: number] | "center";
   /** One run, from start to end of the icon's run. Ends where the static icon is. */
-  run: readonly Frame[];
-  /** Where `active` stays. */
-  pose?: Frame;
+  run: readonly IconFrame[];
+  /** Where `active` stays. Its offset is not used. */
+  pose?: IconFrame;
 }
 
-/** The animation of one icon, by hand (Nível 2). The build writes it from icons/motion/<name>.json. */
-export interface IconChoreography {
-  archetype: "custom";
+/** The animation of one icon. The build writes it from icons/motion/<name>.json. */
+export interface IconMotion {
   /** One run, in milliseconds, between 150 and 600. */
   duration: number;
   /** Between each two frames. */
@@ -59,9 +52,9 @@ export interface IconChoreography {
   /** One cycle of `loop`, between 800 and 2,000 ms. */
   cycle: number;
   tracks: readonly IconTrack[];
+  /** Styles whose drawing does not line up with the parts: there the icon stays still. */
+  still?: readonly string[];
 }
-
-export type IconMotion = IconArchetypeMotion | IconChoreography;
 
 export interface AnimatedIconProps<Variant extends string> extends IconProps<Variant> {
   /** When the movement runs. Without it, the icon is the same as the static one. */
@@ -72,138 +65,9 @@ export interface AnimatedIconProps<Variant extends string> extends IconProps<Var
   onAnimationComplete?: () => void;
 }
 
+/** A frame as the Web Animations API takes it. */
 export type Frame = { transform?: string; opacity?: number; offset?: number };
 
-/** How far things move, in the unit of what moves: percent of the icon or units of the grid. */
-export interface Measure {
-  distance: number;
-  unit: (grid: number) => string;
-  direction: IconDirection;
-  /** `open` turns its parts on a pivot when the icon has one, and slides them when not. */
-  pivot: boolean;
-}
-
-export interface Archetype {
-  /** One run, in milliseconds, between 150 and 600. */
-  duration: number;
-  easing: string;
-  /** One cycle of `loop`, between 800 and 2,000 ms. */
-  cycle: number;
-  /** Starts and ends where the static icon is. */
-  run: (measure: Measure) => Frame[];
-  /** Where `active` stays. Without it, `active` plays one run. */
-  pose?: (measure: Measure) => Frame;
-  /** Moves the parts of the drawing instead of the whole icon. */
-  parts?: boolean;
-}
-
-/** The largest tilt that keeps every drawing within 2 units of the box. */
-export const SWING_DEGREES = 8;
-export const OPEN_DEGREES = 20;
-export const PULSE_SCALE = 1.12;
-/** How far `shift` and a sliding `open` go, on the 24 grid, also on a diagonal. */
-export const DISTANCE = 2;
-
-const SIDE = Math.SQRT1_2;
-export const STEP: Record<IconDirection, readonly [number, number]> = {
-  up: [0, -1],
-  down: [0, 1],
-  left: [-1, 0],
-  right: [1, 0],
-  "up-right": [SIDE, -SIDE],
-  "up-left": [-SIDE, -SIDE],
-  "down-right": [SIDE, SIDE],
-  "down-left": [-SIDE, SIDE],
-};
-
-const vector = ({ direction, distance, unit }: Measure) => {
-  const [x, y] = STEP[direction];
-  return `translate(${unit(x * distance)}, ${unit(y * distance)})`;
-};
-const opened = (measure: Measure) => {
-  if (!measure.pivot) return vector(measure);
-  const back = measure.direction.startsWith("up") || measure.direction === "left";
-  return `rotate(${back ? -OPEN_DEGREES : OPEN_DEGREES}deg)`;
-};
-
-export const ARCHETYPES: Record<IconArchetype, Archetype> = {
-  spin: {
-    duration: 600,
-    easing: "ease-in-out",
-    cycle: 1000,
-    run: () => [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
-    pose: () => ({ transform: "rotate(180deg)" }),
-  },
-  swing: {
-    duration: 500,
-    easing: "ease-in-out",
-    cycle: 1200,
-    run: () => [
-      { transform: "rotate(0deg)" },
-      { transform: `rotate(${SWING_DEGREES}deg)`, offset: 0.2 },
-      { transform: `rotate(${-SWING_DEGREES}deg)`, offset: 0.5 },
-      { transform: `rotate(${SWING_DEGREES / 2}deg)`, offset: 0.8 },
-      { transform: "rotate(0deg)" },
-    ],
-    pose: () => ({ transform: `rotate(${SWING_DEGREES}deg)` }),
-  },
-  pulse: {
-    duration: 400,
-    easing: "ease-in-out",
-    cycle: 1200,
-    run: () => [
-      { transform: "scale(1)" },
-      { transform: `scale(${PULSE_SCALE})` },
-      { transform: "scale(1)" },
-    ],
-    pose: () => ({ transform: `scale(${PULSE_SCALE})` }),
-  },
-  shift: {
-    duration: 300,
-    easing: "ease-in-out",
-    cycle: 1000,
-    run: (measure) => [
-      { transform: "translate(0, 0)" },
-      { transform: vector(measure) },
-      { transform: "translate(0, 0)" },
-    ],
-    pose: (measure) => ({ transform: vector(measure) }),
-  },
-  scale: {
-    duration: 200,
-    easing: "ease-out",
-    cycle: 800,
-    run: () => [
-      { transform: "scale(1)" },
-      { transform: "scale(0.85)", offset: 0.3 },
-      { transform: "scale(1)" },
-    ],
-  },
-  open: {
-    duration: 300,
-    easing: "ease-in-out",
-    cycle: 1200,
-    parts: true,
-    run: (measure) => {
-      const still = measure.pivot ? "rotate(0deg)" : "translate(0, 0)";
-      return [{ transform: still }, { transform: opened(measure) }, { transform: still }];
-    },
-    pose: (measure) => ({ transform: opened(measure) }),
-  },
-  appear: {
-    duration: 400,
-    easing: "ease-out",
-    cycle: 1400,
-    parts: true,
-    run: () => [
-      { transform: "scale(0.6)", opacity: 0 },
-      { transform: "scale(1)", opacity: 1 },
-    ],
-  },
-};
-
-/** Styles that draw the whole icon the same way: their elements line up with `regular`. */
-const WEIGHTS = new Set(["thin", "light", "regular", "bold"]);
 /** What a control that contains an icon looks like. */
 const CONTROL = 'button, a, [role="button"], [role="menuitem"], [data-icon-trigger]';
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -219,11 +83,23 @@ function milliseconds(text: string): number | undefined {
 }
 
 /** A frame of `active`, without its place in a run. */
-const held = ({ transform, opacity }: Frame): Frame =>
-  opacity === undefined ? { transform } : { transform, opacity };
+const held = ({ transform, opacity }: Frame): Frame => ({ transform, opacity });
 
-const percent = (grid: number) => `${(grid / 24) * 100}%`;
-const pixels = (grid: number) => `${grid}px`;
+/**
+ * A frame of a track. The whole icon moves in percent of its size, so the
+ * distance follows `size`; a part moves in units of the grid, inside the svg.
+ */
+function keyframe(
+  [offset, x = 0, y = 0, rotate = 0, scaleX = 1, scaleY = scaleX, opacity = 1]: IconFrame,
+  whole: boolean
+): Frame {
+  const unit = (grid: number) => (whole ? `${(grid / 24) * 100}%` : `${grid}px`);
+  return {
+    transform: `translate(${unit(x)}, ${unit(y)}) rotate(${rotate}deg) scale(${scaleX}, ${scaleY})`,
+    opacity,
+    offset,
+  };
+}
 
 /** What moves, and how. */
 interface Target {
@@ -236,32 +112,35 @@ interface Target {
   origin: string;
 }
 
+/** The movement of one icon in one style. */
 interface Plan {
   duration: number;
   easing: string;
   cycle: number;
-  /** A loop of `spin` turns at one speed. */
-  linear: boolean;
-  /** `appear` shows its parts one after the other. */
-  stagger: boolean;
-  /** The easing goes between each two frames, not over the whole run. */
-  keyed: boolean;
   targets: (svg: SVGSVGElement) => Target[];
 }
 
-/** The whole icon, or the parts of its drawing, each with the same frames. */
+/** The whole icon, or the parts of its drawing, each with the frames of its track. */
 function place(
   svg: SVGSVGElement,
-  parts: readonly number[] | undefined,
-  origin: readonly [number, number] | "center",
-  moves: Pick<Target, "run" | "pose" | "rest">
+  variant: string,
+  { parts, origin = [12, 12], run, pose }: IconTrack
 ): Target[] {
+  const whole = !parts;
+  const frames = run.map((frame) => keyframe(frame, whole));
+  const moves = {
+    run: frames,
+    pose: pose && keyframe(pose, whole),
+    rest: frames[frames.length - 1] ?? {},
+  };
   const center = origin === "center";
   if (!parts) {
-    const at = center ? "50% 50%" : `${percent(origin[0])} ${percent(origin[1])}`;
+    const at = center ? "50% 50%" : `${(origin[0] / 24) * 100}% ${(origin[1] / 24) * 100}%`;
     return [{ element: svg, origin: at, ...moves }];
   }
   const drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
+  // `duotone` paints its tone first, in a group, then the regular drawing.
+  if (variant === "duotone") drawing.shift();
   return parts.flatMap((index) => {
     const element = drawing[index];
     if (!element) return [];
@@ -270,53 +149,14 @@ function place(
   });
 }
 
-/**
- * Parts only line up with the drawing in the weights: elsewhere, an icon that
- * moves parts pulses.
- */
-function planFor(motion: IconMotion, variant: string): Plan {
-  const lined = WEIGHTS.has(variant);
-  if (motion.archetype === "custom") {
-    const { tracks } = motion;
-    if (lined || tracks.every((track) => !track.parts)) {
-      return {
-        duration: motion.duration,
-        easing: motion.easing,
-        cycle: motion.cycle,
-        linear: false,
-        stagger: false,
-        keyed: true,
-        targets: (svg) =>
-          tracks.flatMap(({ parts, origin = [12, 12], run, pose }) =>
-            place(svg, parts, origin, { run: [...run], pose, rest: run[run.length - 1] ?? {} })
-          ),
-      };
-    }
-    return planFor({ archetype: "pulse" }, variant);
-  }
-  const usesParts = ARCHETYPES[motion.archetype].parts === true;
-  const parts = motion.parts ?? [];
-  const name = usesParts && (parts.length === 0 || !lined) ? "pulse" : motion.archetype;
-  const archetype = ARCHETYPES[name];
-  const direction = motion.direction ?? (motion.archetype === "open" ? "up" : "right");
-  const pivot = motion.origin !== undefined;
-  const origin = name === "appear" ? "center" : (motion.origin ?? [12, 12]);
+/** Nothing moves in a style the build marked as still. */
+function planFor(motion: IconMotion, variant: string): Plan | null {
+  if (motion.still?.includes(variant)) return null;
   return {
-    duration: archetype.duration,
-    easing: archetype.easing,
-    cycle: archetype.cycle,
-    linear: name === "spin",
-    stagger: name === "appear",
-    keyed: false,
-    targets: (svg) => {
-      const token = Number.parseFloat(getComputedStyle(svg).getPropertyValue("--icon-distance"));
-      const distance = clamp(Number.isFinite(token) ? token : DISTANCE, 0, DISTANCE);
-      const whole = !archetype.parts;
-      const measure = { distance, unit: whole ? percent : pixels, direction, pivot };
-      const run = archetype.run(measure);
-      const moves = { run, pose: archetype.pose?.(measure), rest: run[0] ?? {} };
-      return place(svg, whole ? undefined : parts, origin, moves);
-    },
+    duration: motion.duration,
+    easing: motion.easing,
+    cycle: motion.cycle,
+    targets: (svg) => motion.tracks.flatMap((track) => place(svg, variant, track)),
   };
 }
 
@@ -380,7 +220,7 @@ class Mover {
     const easing = style.getPropertyValue("--icon-ease").trim() || plan.easing;
     if (loop) {
       const cycle = token === undefined ? plan.cycle : token * 2;
-      return { duration: clamp(cycle, 800, 2000), easing: plan.linear ? "linear" : easing };
+      return { duration: clamp(cycle, 800, 2000), easing };
     }
     return { duration: clamp(token ?? plan.duration, 150, 600), easing };
   }
@@ -390,12 +230,11 @@ class Mover {
    * `--icon-ease`: then the icon moves with its own easing.
    */
   private animate(element: Element, frames: Frame[], options: KeyframeAnimationOptions) {
-    const { keyed } = this.plan;
     const play = (easing: string) =>
-      element.animate(keyed ? frames.map((frame) => ({ ...frame, easing })) : frames, {
-        ...options,
-        easing: keyed ? "linear" : easing,
-      });
+      element.animate(
+        frames.map((frame) => ({ ...frame, easing })),
+        { ...options, easing: "linear" }
+      );
     try {
       return play(options.easing ?? this.plan.easing);
     } catch {
@@ -412,16 +251,8 @@ class Mover {
     if (this.posed || this.busy() || this.loops.length > 0) return;
     if (Mover.reduced() || !this.supported()) return;
     const { duration, easing } = this.timing(false);
-    const targets = this.targets();
-    const stagger = this.plan.stagger && targets.length > 1;
-    const each = stagger ? duration / 2 : duration;
-    this.runs = targets.map(({ element, run }, index) =>
-      this.animate(element, run, {
-        duration: each,
-        delay: stagger ? (index * (duration - each)) / (targets.length - 1) : 0,
-        easing,
-        fill: "backwards",
-      })
+    this.runs = this.targets().map(({ element, run }) =>
+      this.animate(element, run, { duration, easing, fill: "backwards" })
     );
     this.onState(true);
     const runs = this.runs;
@@ -599,10 +430,12 @@ export function createAnimatedIcon<Variant extends string>(
     useEffect(() => {
       const svg = svgRef.current;
       if (!svg || key === "") return;
+      const plan = planFor(motion, variant);
+      if (!plan) return;
       const has = (trigger: IconTrigger) => key.split(" ").includes(trigger);
       const mover = new Mover(
         svg,
-        planFor(motion, variant),
+        plan,
         (running) => svg.setAttribute("data-state", running ? "running" : "idle"),
         () => completeRef.current?.()
       );

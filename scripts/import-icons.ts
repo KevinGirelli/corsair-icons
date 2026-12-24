@@ -17,7 +17,6 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { suggestCategories } from "./lib/categories.ts";
-import { suggestMotion } from "./lib/motion.ts";
 import {
   derivedFields,
   MAX_TAGS,
@@ -161,8 +160,6 @@ export function importIcons({ root, folder, tags, since }: ImportOptions): Impor
     if (suggested.cut.length > 0) report.tagsCut.push({ name, cut: suggested.cut });
     if (!old) report.added.push(name);
 
-    // A new icon gets the movement its name suggests; a person reviews it.
-    const motion = old?.archetype ? old : suggestMotion(name, svg);
     const record: IconRecord = {
       name,
       categories: old?.categories ?? suggestCategories(name),
@@ -170,8 +167,8 @@ export function importIcons({ root, folder, tags, since }: ImportOptions): Impor
       aliases: [...aliases, ...added],
       since: old?.since ?? since,
       source: old?.source ?? { kind: "imported" },
-      archetype: motion.archetype,
-      ...(motion.motion ? { motion: motion.motion } : {}),
+      // A new icon has no animation: a person makes one by hand.
+      ...(old?.archetype ? { archetype: old.archetype } : {}),
       ...(old?.partsHash ? { partsHash: old.partsHash } : {}),
       // Replaced below, once every drawing of the icon is on disk.
       component: "",

@@ -85,10 +85,10 @@ npx shadcn add @corsair-icons/animated-bell
 ```
 
 ```tsx
-import { Bell } from "@/components/icons/animated/bell";
+import { Search } from "@/components/icons/animated/search";
 
-<button type="button" aria-label="Notifications">
-  <Bell animate="hover" />
+<button type="button" aria-label="Search">
+  <Search animate="hover" />
 </button>;
 ```
 
@@ -103,9 +103,9 @@ They take the props of the icon and three more:
 - **What starts it.** The nearest `button`, `a`, `[role=button]`, `[role=menuitem]` or `[data-icon-trigger]` around the icon, or the icon itself. A touch does not count as hover, and focus counts only from the keyboard.
 - **Reduced motion.** When the system asks for less motion nothing moves, and `active` jumps to its end state.
 - **Loops.** A loop stops while the icon is off screen or the tab is hidden. Keep it for state that is happening now, such as loading: WCAG 2.2.2 asks for a way to stop anything that moves for more than 5 seconds.
-- **Tuning.** `--icon-duration` sets the length of a run, from 150 to 600 ms (a loop cycle is twice that, from 800 to 2000 ms). `--icon-ease` sets the easing, and `--icon-distance` how far a `shift` goes, up to 2 units of the 24 grid.
+- **Tuning.** `--icon-duration` sets the length of a run, from 150 to 600 ms (a loop cycle is twice that, from 800 to 2000 ms). `--icon-ease` sets the easing.
 
-Each icon moves in one of seven ways, picked for what it shows: a bell swings, a loader spins, an arrow goes where it points, a trash can lifts its lid. `docs/coverage.md` lists them.
+Only icons with their own animation, made by hand for what each one shows, have an animated copy: an arrow hops where it points, the three dots of `ellipsis` make a little wave. The others stay static, with no `animated-<name>`. `docs/coverage.md` lists the ones that have one. In a style whose drawing does not have the parts an animation moves, such as some `filled` icons, the icon stays still.
 
 Only `transform` and `opacity` move, with the Web Animations API, so nothing re-renders while an icon moves. React Native gets animated icons later.
 

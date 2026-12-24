@@ -4,17 +4,16 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { Circle as CircleStatic } from "@/registry/default/components/icons/circle";
 
 export const Circle = /* @__PURE__ */ createAnimatedIcon(CircleStatic, {
-  archetype: "custom",
   duration: 300,
   easing: "ease-out",
   cycle: 900,
   tracks: [
     {
       run: [
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(0.85)", opacity: 1, offset: 0.35 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1.05)", opacity: 1, offset: 0.7 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.35, 0, 0, 0, 0.85],
+        [0.7, 0, 0, 0, 1.05],
+        [1],
       ],
     },
   ],

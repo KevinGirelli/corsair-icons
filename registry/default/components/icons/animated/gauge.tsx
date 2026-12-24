@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { Gauge as GaugeStatic } from "@/registry/default/components/icons/gauge";
 
 export const Gauge = /* @__PURE__ */ createAnimatedIcon(GaugeStatic, {
-  archetype: "custom",
   duration: 600,
   easing: "ease-in-out",
   cycle: 1800,
@@ -13,10 +12,10 @@ export const Gauge = /* @__PURE__ */ createAnimatedIcon(GaugeStatic, {
       parts: [0],
       origin: [12, 14],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(-90deg) scale(1)", opacity: 1, offset: 0.35 },
-        { transform: "translate(0px, 0px) rotate(10deg) scale(1)", opacity: 1, offset: 0.8 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.35, 0, 0, -90],
+        [0.8, 0, 0, 10],
+        [1],
       ],
     },
   ],

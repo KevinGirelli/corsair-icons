@@ -7,16 +7,16 @@
 import {
   engineChoreography,
   readChoreographies,
+  stillStyles,
   type EngineChoreography,
   type Trigger,
 } from "./choreography.ts";
 import { toneShapes } from "./duotone.ts";
 import { readManifest, readSources, type Alias } from "./manifest.ts";
 import type { Category } from "./categories.ts";
-import { engineMotion, type EngineMotion } from "./motion.ts";
 import { orderedAttributes, parseSvg, type Shape, type ShapeTag } from "./svg.ts";
 
-export const SITE_CATALOG_VERSION = 1;
+export const SITE_CATALOG_VERSION = 2;
 
 /** One element of a drawing: its tag and its attributes, named as in JSX. */
 export type SiteElement = [tag: ShapeTag, attributes: Record<string, string>];
@@ -42,9 +42,9 @@ export interface SiteIcon {
   /** Changes with any drawing of the icon: the site dates its page by it. */
   hash: string;
   drawings: SiteDrawings;
-  /** What `animated-<name>` passes to the engine. Without it, the icon has no animated copy. */
-  motion?: EngineMotion | EngineChoreography;
-  /** What an animation by hand is made for. The others still work. */
+  /** What `animated-<name>` passes to the engine: its animation by hand. Without it, the icon has no animated copy. */
+  motion?: EngineChoreography;
+  /** What the animation is made for. The others still work. */
   trigger?: Trigger;
 }
 
@@ -88,12 +88,15 @@ export function siteCatalog(root: string): SiteCatalog {
     if (record.archetype === "custom" && !choreography) {
       throw new Error(`"${record.name}" says "archetype": "custom" and has no animation file`);
     }
-    const motion =
-      record.archetype === undefined
-        ? {}
-        : choreography
-          ? { motion: engineChoreography(choreography), trigger: choreography.trigger }
-          : { motion: engineMotion(record, regular) };
+    const motion = choreography
+      ? {
+          motion: engineChoreography(
+            choreography,
+            stillStyles(choreography, { ...files, regular })
+          ),
+          trigger: choreography.trigger,
+        }
+      : {};
 
     return [
       {

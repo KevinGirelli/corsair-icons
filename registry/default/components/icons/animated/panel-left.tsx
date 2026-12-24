@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { PanelLeft as PanelLeftStatic } from "@/registry/default/components/icons/panel-left";
 
 export const PanelLeft = /* @__PURE__ */ createAnimatedIcon(PanelLeftStatic, {
-  archetype: "custom",
   duration: 350,
   easing: "ease-in-out",
   cycle: 1050,
@@ -12,12 +11,13 @@ export const PanelLeft = /* @__PURE__ */ createAnimatedIcon(PanelLeftStatic, {
     {
       parts: [1],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(-2px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0.45 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.45, -2],
+        [1],
       ],
-      pose: { transform: "translate(-3px, 0px) rotate(0deg) scale(1)", opacity: 1 },
+      pose: [1, -3],
     },
   ],
+  still: ["filled"],
 });
 export { PanelLeft as PanelLeftIcon };

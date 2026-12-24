@@ -21,7 +21,6 @@ import {
 import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
 import { toneProblems } from "./lib/duotone.ts";
 import { manifestFile, readSources, type IconSources, type Manifest } from "./lib/manifest.ts";
-import { motionProblems } from "./lib/motion.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
 import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
 import { weightProblems } from "./lib/weights.ts";
@@ -113,7 +112,7 @@ function baseManifest(root: string, ref: string): Manifest | undefined {
 type Findings = { rule: string; message: string }[];
 
 /**
- * A1 to A3 for every icon, measured before the other rules. Each movement is
+ * A1 to A4 for every icon, measured before the other rules. Each movement is
  * drawn dozens of times, and Node 22 frees what resvg draws only when the event
  * loop turns: in one synchronous pass, an animation by hand holds about 27 MB
  * until the end, and a few dozen of them outgrow a CI runner.
@@ -128,12 +127,12 @@ async function motionFindings(
   for (const record of manifest.icons) {
     const regular = sources.get(record.name)?.regular;
     if (regular === undefined) continue;
-    findings.set(record.name, [
-      ...motionProblems(record, regular),
-      ...(invalid.has(record.name)
+    findings.set(
+      record.name,
+      invalid.has(record.name)
         ? []
-        : choreographyProblems(record, regular, choreographies.get(record.name))),
-    ]);
+        : choreographyProblems(record, regular, choreographies.get(record.name))
+    );
     await new Promise((settle) => setImmediate(settle));
   }
   return findings;

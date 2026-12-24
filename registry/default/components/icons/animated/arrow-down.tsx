@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ArrowDown as ArrowDownStatic } from "@/registry/default/components/icons/arrow-down";
 
 export const ArrowDown = /* @__PURE__ */ createAnimatedIcon(ArrowDownStatic, {
-  archetype: "custom",
   duration: 350,
   easing: "ease-in-out",
   cycle: 1050,
@@ -13,20 +12,20 @@ export const ArrowDown = /* @__PURE__ */ createAnimatedIcon(ArrowDownStatic, {
       parts: [0],
       origin: [12, 5],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1, 1.1429)", opacity: 1, offset: 0.4 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.4, 0, 0, 0, 1, 1.1429],
+        [1],
       ],
-      pose: { transform: "translate(0px, 0px) rotate(0deg) scale(1, 1.1429)", opacity: 1 },
+      pose: [1, 0, 0, 0, 1, 1.1429],
     },
     {
       parts: [1],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 2px) rotate(0deg) scale(1)", opacity: 1, offset: 0.4 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.4, 0, 2],
+        [1],
       ],
-      pose: { transform: "translate(0px, 2px) rotate(0deg) scale(1)", opacity: 1 },
+      pose: [1, 0, 2],
     },
   ],
 });

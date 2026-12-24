@@ -56,8 +56,9 @@ test("it cleans the drawings, joins the duplicates and reports what it left out"
     aliases: [{ name: "round-thing", deprecatedIn: null }],
     since: "0.1.0",
     source: { kind: "imported" },
-    archetype: "pulse",
   });
+  // A new icon has no animation: a person makes one by hand.
+  expect(ring).not.toHaveProperty("archetype");
 });
 
 test("running it again changes nothing, and keeps what a person edited", () => {
@@ -68,9 +69,8 @@ test("running it again changes nothing, and keeps what a person edited", () => {
   if (!icon) throw new Error("no icon came in");
   icon.tags = ["edited"];
   icon.categories = ["layout"];
-  // A movement a person picked is kept, with its parts.
-  icon.archetype = "appear";
-  icon.motion = { parts: [0] };
+  // An animation a person made is kept, with its parts.
+  icon.archetype = "custom";
   icon.partsHash = "sha256:picked";
   writeManifest(root, manifest);
   const read = () =>

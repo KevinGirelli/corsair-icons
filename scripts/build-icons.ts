@@ -14,6 +14,7 @@ import {
   engineChoreography,
   MOTION_FOLDER,
   readChoreographies,
+  stillStyles,
   type Trigger,
 } from "./lib/choreography.ts";
 import { animatedComponent, nativeComponent, webComponent } from "./lib/components.ts";
@@ -26,7 +27,6 @@ import {
   readManifest,
   readSources,
 } from "./lib/manifest.ts";
-import { engineMotion } from "./lib/motion.ts";
 import { buildRegistry, NATIVE, WEB } from "./lib/registry.ts";
 import { sharpStyle } from "./lib/sharp.ts";
 import { DRAWN_STYLES, parseSvg, writeSvg } from "./lib/svg.ts";
@@ -141,19 +141,19 @@ export function buildFiles(root: string): Map<string, string> {
     const options = { sharp: sharp.has(name), tone: record.tone };
     files.set(`${web}/${name}.tsx`, webComponent(name, drawings, options));
     files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings, options));
-    if (drawings.regular !== undefined && record.archetype !== undefined) {
+    if (drawings.regular !== undefined && record.archetype === "custom") {
       const choreography = choreographies.get(name);
-      if (record.archetype === "custom" && !choreography) {
+      if (!choreography) {
         throw new Error(
           `"${name}" says "archetype": "custom" and has no ${MOTION_FOLDER}/${name}.json`
         );
       }
-      const motion =
-        record.archetype === "custom" && choreography
-          ? engineChoreography(choreography)
-          : engineMotion(record, drawings.regular);
-      if (record.archetype === "custom" && choreography) triggers.set(name, choreography.trigger);
-      files.set(`${ANIMATED_FOLDER}/${name}.tsx`, animatedComponent(name, motion));
+      const still = stillStyles(choreography, { ...drawings, regular: drawings.regular });
+      triggers.set(name, choreography.trigger);
+      files.set(
+        `${ANIMATED_FOLDER}/${name}.tsx`,
+        animatedComponent(name, engineChoreography(choreography, still))
+      );
     }
   }
 

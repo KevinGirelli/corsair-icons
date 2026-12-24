@@ -4,11 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import {
-  ARCHETYPES,
   createAnimatedIcon,
-  SWING_DEGREES,
-  type IconArchetype,
-  type Measure,
+  type IconMotion,
 } from "@/registry/default/components/icons/animated/icon";
 import { Bell as StaticBell } from "@/registry/default/components/icons/bell";
 import { createIcon } from "@/registry/default/components/icons/icon";
@@ -108,7 +105,24 @@ afterEach(() => {
 /** Lets the promises of finished animations run. */
 const settle = () => act(async () => {});
 
-const Bell = createAnimatedIcon(StaticBell, { archetype: "swing", origin: [12, 3] });
+/** A bell that swings from the top: the whole icon, in frames of the grid. */
+const SWING: IconMotion = {
+  duration: 500,
+  easing: "ease-in-out",
+  cycle: 1500,
+  tracks: [
+    {
+      origin: [12, 3],
+      run: [[0], [0.25, 0, 0, 8], [0.75, 0, 0, -8], [1]],
+      pose: [1, 0, 0, 8],
+    },
+  ],
+};
+const Bell = createAnimatedIcon(StaticBell, SWING);
+/** Where the swing stays with `active`. */
+const TILT = "translate(0%, 0%) rotate(8deg) scale(1, 1)";
+/** The same, as the style of the element writes it back. */
+const TILTED = "translate(0%, 0%) rotate(8deg) scale(1)";
 
 const STATIC_BOX = createIcon("box", {
   regular: (
@@ -119,10 +133,30 @@ const STATIC_BOX = createIcon("box", {
     </>
   ),
   filled: <path d="M3 7h18v13H3z" />,
+  tone: <path data-testid="tone" d="M5 7v13h14V7z" />,
 });
-const Box = createAnimatedIcon(STATIC_BOX, { archetype: "open", origin: [3, 7], parts: [0] });
-const List = createAnimatedIcon(STATIC_BOX, { archetype: "appear", parts: [0, 1, 2] });
-const Arrow = createAnimatedIcon(StaticBell, { archetype: "shift", direction: "left" });
+
+const Stamp = createAnimatedIcon(STATIC_BOX, {
+  duration: 400,
+  easing: "ease-out",
+  cycle: 1200,
+  tracks: [
+    {
+      parts: [0],
+      origin: [3, 7],
+      run: [[0, 0, -2], [1]],
+      pose: [1, 0, -1, 0, 1, 1, 0.5],
+    },
+    {
+      parts: [2],
+      origin: "center",
+      run: [[0, 0, 0, 0, 0.5, 0.5, 0], [0.5, 0, 0, 0, 0.5, 0.5, 0], [1]],
+      pose: [1],
+    },
+  ],
+  // The filled box is one shape: the lid and the slot are not there.
+  still: ["filled"],
+});
 
 const svgOf = (container: HTMLElement) => {
   const svg = container.querySelector("svg");
@@ -130,59 +164,59 @@ const svgOf = (container: HTMLElement) => {
   return svg;
 };
 
-const MEASURES: Measure[] = [
-  { distance: 2, unit: (grid) => `${(grid / 24) * 100}%`, direction: "right", pivot: false },
-  { distance: 2, unit: (grid) => `${grid}px`, direction: "up", pivot: true },
-  { distance: 2, unit: (grid) => `${grid}px`, direction: "down", pivot: false },
-];
+/** One part of the drawing of this render, by its test id. */
+const partOf = (container: HTMLElement, id: string) => {
+  const element = container.querySelector<SVGElement>(`[data-testid="${id}"]`);
+  if (!element) throw new Error(`no ${id}`);
+  return element;
+};
 
-test("every archetype moves only transform and opacity, within the time limits", () => {
-  for (const [name, archetype] of Object.entries(ARCHETYPES)) {
-    expect(archetype.duration, name).toBeGreaterThanOrEqual(150);
-    expect(archetype.duration, name).toBeLessThanOrEqual(600);
-    expect(archetype.cycle, name).toBeGreaterThanOrEqual(800);
-    expect(archetype.cycle, name).toBeLessThanOrEqual(2000);
-    for (const measure of MEASURES) {
-      const frames = [
-        ...archetype.run(measure),
-        ...(archetype.pose ? [archetype.pose(measure)] : []),
-      ];
-      for (const frame of frames) {
-        const moved = Object.keys(frame).filter((key) => key !== "offset");
-        expect(
-          moved.every((key) => key === "transform" || key === "opacity"),
-          name
-        ).toBe(true);
-      }
-    }
+test("a frame is a transform and an opacity, with the values left out at rest", () => {
+  const { container } = render(<Bell animate="hover" />);
+  fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
+  expect(animations[0]?.keyframes).toEqual([
+    {
+      transform: "translate(0%, 0%) rotate(0deg) scale(1, 1)",
+      opacity: 1,
+      offset: 0,
+      easing: "ease-in-out",
+    },
+    { transform: TILT, opacity: 1, offset: 0.25, easing: "ease-in-out" },
+    {
+      transform: "translate(0%, 0%) rotate(-8deg) scale(1, 1)",
+      opacity: 1,
+      offset: 0.75,
+      easing: "ease-in-out",
+    },
+    {
+      transform: "translate(0%, 0%) rotate(0deg) scale(1, 1)",
+      opacity: 1,
+      offset: 1,
+      easing: "ease-in-out",
+    },
+  ]);
+  for (const frame of animations[0]?.keyframes ?? []) {
+    const moved = Object.keys(frame).filter((key) => key !== "offset" && key !== "easing");
+    expect(moved.sort()).toEqual(["opacity", "transform"]);
   }
 });
 
-test("a run starts and ends where the static icon is, except appear", () => {
-  // A full turn looks the same as no turn.
-  const still = /^(rotate\((0|360)deg\)|scale\(1\)|translate\(0, 0\))$/;
-  for (const name of Object.keys(ARCHETYPES) as IconArchetype[]) {
-    for (const measure of MEASURES) {
-      const frames = ARCHETYPES[name].run(measure);
-      const last = frames[frames.length - 1];
-      if (name === "appear") {
-        expect(last).toEqual({ transform: "scale(1)", opacity: 1 });
-        continue;
-      }
-      expect(frames[0]?.transform, name).toMatch(still);
-      expect(last?.transform, name).toMatch(still);
-    }
-  }
-});
-
-test("swing tilts 8 degrees and shift moves 2 units, the limits of the spec", () => {
-  expect(SWING_DEGREES).toBe(8);
-  const frames = ARCHETYPES.swing.run(MEASURES[0] as Measure).map((frame) => frame.transform);
-  expect(frames).toContain("rotate(8deg)");
-  expect(frames).toContain("rotate(-8deg)");
-  expect(ARCHETYPES.shift.pose?.(MEASURES[0] as Measure)).toEqual({
-    transform: "translate(8.333333333333332%, 0%)",
+test("the whole icon moves in percent of its size; a part moves on the grid", () => {
+  const Nudge = createAnimatedIcon(StaticBell, {
+    ...SWING,
+    tracks: [{ run: [[0], [0.5, 2, -1, 0, 1.1], [1]] }],
   });
+  const { container } = render(<Nudge animate="hover" />);
+  fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
+  expect(animations[0]?.keyframes[1]?.transform).toBe(
+    "translate(8.333333333333332%, -4.166666666666666%) rotate(0deg) scale(1.1, 1.1)"
+  );
+
+  const lid = render(<Stamp animate="click" />);
+  fireEvent.click(svgOf(lid.container));
+  expect(animations[1]?.keyframes[0]?.transform).toBe(
+    "translate(0px, -2px) rotate(0deg) scale(1, 1)"
+  );
 });
 
 test("without animate it is the static icon", () => {
@@ -312,7 +346,7 @@ test("with reduced motion nothing moves, and active shows its end state at once"
     </button>
   );
   expect(animations).toHaveLength(0);
-  expect(svg.style.transform).toBe(`rotate(${SWING_DEGREES}deg)`);
+  expect(svg.style.transform).toBe(TILTED);
   rerender(
     <button type="button" aria-label="Alerts">
       <Bell animate={["hover", "active"]} active={false} />
@@ -337,7 +371,7 @@ test("loop repeats only while it is on screen and the tab is shown", () => {
   render(<Bell animate="loop" onAnimationComplete={done} />);
   const [loop] = animations;
   expect(loop?.options.iterations).toBe(Infinity);
-  expect(loop?.options.duration).toBe(ARCHETYPES.swing.cycle);
+  expect(loop?.options.duration).toBe(SWING.cycle);
   // Nothing moves before the observer says where the icon is.
   expect(loop?.playState).toBe("paused");
 
@@ -370,7 +404,7 @@ test("active goes to the end state, and turns back from where it is", async () =
 
   rerender(<Bell animate="active" active onAnimationComplete={done} />);
   const [hold] = animations;
-  expect(hold?.keyframes.at(-1)).toEqual({ transform: `rotate(${SWING_DEGREES}deg)` });
+  expect(hold?.keyframes.at(-1)).toEqual({ transform: TILT, opacity: 1, easing: "ease-in-out" });
   expect(hold?.options.fill).toBe("both");
   expect(hold?.playbackRate).toBe(1);
 
@@ -388,79 +422,24 @@ test("held in the end state of active, hover does not jump back to the static ic
   const { container } = render(<Bell animate={["active", "hover"]} active />);
   fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
   expect(animations).toHaveLength(0);
-  expect(svgOf(container).style.transform).toBe(`rotate(${SWING_DEGREES}deg)`);
+  expect(svgOf(container).style.transform).toBe(TILTED);
 });
 
-test("an easing the browser does not know falls back to the easing of the archetype", () => {
+test("an easing the browser does not know falls back to the easing of the icon", () => {
   const style = { ["--icon-ease" as string]: "not-an-easing" };
   render(<Bell animate="loop" style={style} />);
-  expect(animations[0]?.options.easing).toBe(ARCHETYPES.swing.easing);
+  expect(animations[0]?.keyframes.every((frame) => frame.easing === SWING.easing)).toBe(true);
 
   const { container } = render(<Bell animate="hover" style={style} />);
   fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
   expect(animations).toHaveLength(2);
-  expect(animations[1]?.options.easing).toBe(ARCHETYPES.swing.easing);
+  expect(animations[1]?.keyframes.every((frame) => frame.easing === SWING.easing)).toBe(true);
 });
 
 test("already active when it mounts: the end state shows without movement", () => {
   const { container } = render(<Bell animate="active" active />);
   expect(animations).toHaveLength(0);
-  expect(svgOf(container).style.transform).toBe(`rotate(${SWING_DEGREES}deg)`);
-});
-
-test("open turns the marked part on its pivot", () => {
-  const { container, getByTestId } = render(
-    <button type="button" aria-label="Open">
-      <Box animate="click" />
-    </button>
-  );
-  const lid = getByTestId("lid");
-  expect(lid.style.transformBox).toBe("view-box");
-  expect(lid.style.transformOrigin).toBe("3px 7px");
-  fireEvent.click(container.querySelector("button") as HTMLElement);
-  expect(animations).toHaveLength(1);
-  expect(animations[0]?.target).toBe(lid);
-  expect(animations[0]?.keyframes[1]).toEqual({ transform: "rotate(-20deg)" });
-});
-
-test("open falls back to pulse where the parts do not line up", () => {
-  const { container } = render(
-    <button type="button" aria-label="Open">
-      <Box animate="click" variant="filled" />
-    </button>
-  );
-  fireEvent.click(container.querySelector("button") as HTMLElement);
-  expect(animations[0]?.target).toBe(svgOf(container));
-  expect(animations[0]?.keyframes[1]).toEqual({ transform: "scale(1.12)" });
-});
-
-test("appear brings the parts in one after another", () => {
-  const { container } = render(
-    <button type="button" aria-label="List">
-      <List animate="click" />
-    </button>
-  );
-  fireEvent.click(container.querySelector("button") as HTMLElement);
-  expect(animations.map((animation) => animation.options.delay)).toEqual([0, 100, 200]);
-  expect(animations.every((animation) => animation.options.fill === "backwards")).toBe(true);
-});
-
-test("shift moves toward the direction of the icon", () => {
-  const { container } = render(<Arrow animate="hover" />);
-  fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
-  expect(animations[0]?.keyframes[1]).toEqual({ transform: "translate(-8.333333333333332%, 0%)" });
-});
-
-test("a diagonal shift moves the same distance on both axes", () => {
-  const measure = { ...MEASURES[0], direction: "up-right" } as Measure;
-  const side = (2 * Math.SQRT1_2 * 100) / 24;
-  expect(ARCHETYPES.shift.pose?.(measure)).toEqual({
-    transform: `translate(${side}%, ${-side}%)`,
-  });
-  const parts = { ...MEASURES[2], direction: "down-left" } as Measure;
-  expect(ARCHETYPES.open.pose?.(parts)).toEqual({
-    transform: `translate(${-2 * Math.SQRT1_2}px, ${2 * Math.SQRT1_2}px)`,
-  });
+  expect(svgOf(container).style.transform).toBe(TILTED);
 });
 
 test("the duration token is read and kept within the limits", () => {
@@ -499,44 +478,9 @@ test("no scroll listeners, and nothing left after unmount", () => {
 test("the animated icon takes the same variants as the static one", () => {
   // Types only: the checker fails here if a prop is missing.
   const element = <Bell animate="hover" variant="duotone" strokeWidth={1.5} size="1em" />;
-  // @ts-expect-error The box has no duotone drawing.
-  const wrong = <Box animate="hover" variant="duotone" />;
+  // @ts-expect-error The box has no sharp drawing.
+  const wrong = <Stamp animate="hover" variant="sharp" />;
   expect([element, wrong]).toHaveLength(2);
-});
-
-/** One part of the drawing of this render, by its test id. */
-const partOf = (container: HTMLElement, id: string) => {
-  const element = container.querySelector<SVGElement>(`[data-testid="${id}"]`);
-  if (!element) throw new Error(`no ${id}`);
-  return element;
-};
-
-const Stamp = createAnimatedIcon(STATIC_BOX, {
-  archetype: "custom",
-  duration: 400,
-  easing: "ease-out",
-  cycle: 1200,
-  tracks: [
-    {
-      parts: [0],
-      origin: [3, 7],
-      run: [
-        { transform: "translate(0px, -2px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
-      ],
-      pose: { transform: "translate(0px, -1px) rotate(0deg) scale(1)", opacity: 0.5 },
-    },
-    {
-      parts: [2],
-      origin: "center",
-      run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 0, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 0, offset: 0.5 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
-      ],
-      pose: { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1 },
-    },
-  ],
 });
 
 test("custom: each track moves its parts on its pivot, with the easing between frames", () => {
@@ -552,7 +496,6 @@ test("custom: each track moves its parts on its pivot, with the easing between f
   expect(animations.map(({ target }) => target)).toEqual([lid, slot]);
   for (const animation of animations) {
     expect(animation.options).toMatchObject({ duration: 400, easing: "linear", fill: "backwards" });
-    expect(animation.options.delay).toBe(0);
     expect(animation.keyframes.every((frame) => frame.easing === "ease-out")).toBe(true);
   }
   expect(animations[1]?.keyframes.map(({ offset }) => offset)).toEqual([0, 0.5, 1]);
@@ -560,19 +503,10 @@ test("custom: each track moves its parts on its pivot, with the easing between f
 
 test("custom: a whole-icon track turns the svg on its pivot, in percent of the icon", () => {
   const Turn = createAnimatedIcon(StaticBell, {
-    archetype: "custom",
     duration: 300,
     easing: "ease-in-out",
     cycle: 900,
-    tracks: [
-      {
-        origin: [12, 3],
-        run: [
-          { transform: "translate(0%, 0%) rotate(-90deg) scale(1)", opacity: 1, offset: 0 },
-          { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
-        ],
-      },
-    ],
+    tracks: [{ origin: [12, 3], run: [[0, 0, 0, -90], [1]] }],
   });
   const { container } = render(<Turn animate="loop" />);
   const svg = svgOf(container);
@@ -580,19 +514,29 @@ test("custom: a whole-icon track turns the svg on its pivot, in percent of the i
   expect(animations).toHaveLength(1);
   expect(animations[0]?.target).toBe(svg);
   expect(animations[0]?.options).toMatchObject({ duration: 900, iterations: Infinity });
+  expect(animations[0]?.keyframes[0]?.transform).toBe(
+    "translate(0%, 0%) rotate(-90deg) scale(1, 1)"
+  );
 });
+
+/** A part at rest. */
+const REST = "translate(0px, 0px) rotate(0deg) scale(1, 1)";
 
 test("custom: active goes to the pose of each track, opacity too, and back", async () => {
   const { container, rerender } = render(<Stamp animate="active" active={false} />);
   rerender(<Stamp animate="active" active />);
   expect(animations.map(({ keyframes }) => keyframes)).toEqual([
     [
-      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, easing: "ease-out" },
-      { transform: "translate(0px, -1px) rotate(0deg) scale(1)", opacity: 0.5, easing: "ease-out" },
+      { transform: REST, opacity: 1, easing: "ease-out" },
+      {
+        transform: "translate(0px, -1px) rotate(0deg) scale(1, 1)",
+        opacity: 0.5,
+        easing: "ease-out",
+      },
     ],
     [
-      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, easing: "ease-out" },
-      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, easing: "ease-out" },
+      { transform: REST, opacity: 1, easing: "ease-out" },
+      { transform: REST, opacity: 1, easing: "ease-out" },
     ],
   ]);
   expect(svgOf(container).getAttribute("data-state")).toBe("running");
@@ -621,18 +565,33 @@ test("custom: a typo in --icon-ease falls back to the easing of the icon", () =>
   expect(animations[0]?.keyframes.every((frame) => frame.easing === "ease-out")).toBe(true);
 });
 
-test("custom: in a style whose parts do not line up, an icon that moves parts pulses", () => {
-  const { container } = render(<Stamp animate="click" variant="filled" />);
-  const svg = svgOf(container);
-  fireEvent.click(svg);
-  expect(animations).toHaveLength(1);
-  expect(animations[0]?.target).toBe(svg);
-  expect(animations[0]?.keyframes.map(({ transform }) => transform)).toContain("scale(1.12)");
-});
-
 test("custom: reduced motion moves nothing", () => {
   query.matches = true;
   const { container } = render(<Stamp animate={["click", "loop"]} />);
   fireEvent.click(svgOf(container));
   expect(animations).toHaveLength(0);
+});
+
+test("a style the build marked as still does not move, and the others do", () => {
+  const { container } = render(
+    <Stamp animate={["click", "loop", "active"]} variant="filled" active />
+  );
+  const svg = svgOf(container);
+  fireEvent.click(svg);
+  expect(animations).toHaveLength(0);
+  expect(svg.getAttribute("data-state")).toBe("idle");
+  expect(svg.style.transform).toBe("");
+
+  const bold = render(<Stamp animate="click" variant="bold" />);
+  fireEvent.click(svgOf(bold.container));
+  expect(animations).toHaveLength(2);
+});
+
+test("in duotone the parts are the regular drawing, not the tone painted behind it", () => {
+  const { container } = render(<Stamp animate="click" variant="duotone" />);
+  const lid = partOf(container, "lid");
+  const slot = partOf(container, "slot");
+  fireEvent.click(svgOf(container));
+  expect(animations.map(({ target }) => target)).toEqual([lid, slot]);
+  expect(partOf(container, "tone").style.transformOrigin).toBe("");
 });

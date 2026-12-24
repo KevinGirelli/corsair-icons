@@ -1,7 +1,6 @@
 /** Writes the file of one icon, for the web and for React Native. */
 import { componentName } from "./manifest.ts";
 import type { EngineChoreography } from "./choreography.ts";
-import type { EngineMotion } from "./motion.ts";
 import { toneShapes } from "./duotone.ts";
 import { orderedAttributes, parseSvg, type DrawnStyle, type Shape, type ShapeTag } from "./svg.ts";
 
@@ -129,17 +128,13 @@ function literal(value: unknown, indent: string): string {
  * The animated copy of an icon, for the web: the static component and its
  * movement. Its own file, so the static icon keeps costing no JavaScript.
  */
-export function animatedComponent(name: string, motion: EngineMotion | EngineChoreography): string {
+export function animatedComponent(name: string, motion: EngineChoreography): string {
   const component = componentName(name);
   const base = `${component}Static`;
   const fields = Object.entries(motion).map(([key, value]) => `${key}: ${literal(value, "  ")}`);
-  const source =
-    motion.archetype === "custom"
-      ? `// Generated from icons/motion/${name}.json, an animation by hand. Edit that file instead.`
-      : `// Generated from the record of "${name}" in icons/manifest.json. Edit the record instead.`;
   return [
     '"use client";',
-    source,
+    `// Generated from icons/motion/${name}.json, an animation by hand. Edit that file instead.`,
     'import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";',
     `import { ${component} as ${base} } from "@/registry/default/components/icons/${name}";`,
     "",

@@ -2,7 +2,7 @@
 import { version, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { Bell as AnimatedBell } from "@/components/icons/animated/bell";
+import { Check as AnimatedCheck } from "@/components/icons/animated/check";
 import { Bell, BellIcon } from "@/components/icons/bell";
 
 const modules = import.meta.glob<Record<string, ComponentType>>("./components/icons/*.tsx", {
@@ -23,12 +23,12 @@ const html = renderToStaticMarkup(
 );
 // The animated icon takes the props of the static one, plus `animate`.
 const animated = renderToStaticMarkup(
-  <AnimatedBell animate={["hover", "focus"]} variant="bold" title="Ringing" ref={() => {}} />
+  <AnimatedCheck animate={["hover", "focus"]} variant="bold" title="Done" ref={() => {}} />
 );
 for (const part of ['class="size-4"', 'stroke-width="2.5"', "<title>Alerts</title>"]) {
   if (!html.includes(part)) throw new Error(`${part} is missing in ${html}`);
 }
-for (const part of ['stroke-width="2.5"', "<title>Ringing</title>"]) {
+for (const part of ['stroke-width="2.5"', "<title>Done</title>"]) {
   if (!animated.includes(part)) throw new Error(`${part} is missing in ${animated}`);
 }
 console.log(`${files.length} icons rendered with React ${version}`);

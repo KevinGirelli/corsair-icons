@@ -69,7 +69,7 @@ const everything = { "virtual:all": [...components.keys()].map(exportLine).join(
 const base = await bundle(`export { createIcon } from "${FOLDER}/icon.tsx";`);
 const one = await bundle(exportLine("bell"));
 const engine = await bundle(`export { createAnimatedIcon } from "${FOLDER}/animated/icon.tsx";`);
-const moving = await bundle(`export { Bell } from "${FOLDER}/animated/bell.tsx";`);
+const moving = await bundle(`export { Check } from "${FOLDER}/animated/check.tsx";`);
 const shaken = await bundle('export { Bell } from "virtual:all";', everything);
 const set = await bundle(CORSAIR_UI.map(exportLine).join("\n"));
 const all = await bundle('export * from "virtual:all";', everything);
@@ -79,17 +79,18 @@ const rows: [label: string, bytes: number, limit?: number][] = [
   ["icon.tsx, shared by every icon", base, 700],
   ["one icon", one],
   ["one icon out of a file with all", shaken, one],
-  // Only apps with an animated icon pay it. 3.01 KB when it came: room for fixes, not features.
-  ["animated/icon.tsx, motion engine", engine, 3_500],
-  // The engine, the static icon and a few lines: nothing else per icon.
-  ["one animated icon, with the engine", moving, engine + one + 250],
+  // Only apps with an animated icon pay it. Plano v2: 3.75 KB, for springs,
+  // stagger, extras and the pause API on top of the frames.
+  ["animated/icon.tsx, motion engine", engine, 3_750],
+  // The engine, the static icon and its frames.
+  ["one animated icon, with the engine", moving, 4_750],
   [`the ${CORSAIR_UI.length} icons of corsair-ui`, set, 5_000],
   // About 15% above today: room for new icons, not for a style or a new field.
   // Raised from 120 KB with `sharp`, which made it 130.5 KB.
   [`all ${components.size} icons`, all, 150_000],
-  // 97.5 KB before the animated icons, 140.7 KB with their 1,865 items. The
-  // items need their title, `meta.variantOf` and the `motion` category (spec s3);
-  // without any of them it would still be 122 KB.
+  // 97.5 KB before the animated icons, 141.9 KB with an item for every icon,
+  // 98.9 KB with only the 49 animations by hand. The room is for the ones to
+  // come: each item needs its title, `meta.variantOf` and the `motion` category (spec s3).
   ["registry.json", registry, 160_000],
 ];
 
