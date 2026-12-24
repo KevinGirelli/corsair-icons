@@ -1,0 +1,24 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The signal arrives: the bars rise one after the other, from the shortest to the tallest.",
+  "family": "devices",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2, 3, 4],
+      "origin": "12 20",
+      "at": [0, 0.73],
+      "stagger": 0.09,
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "scale": [1, 0.22], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.48, "scale": [1, 1.12] },
+        {}
+      ]
+    }
+  ]
+}

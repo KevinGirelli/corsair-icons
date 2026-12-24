@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The dot bounces, and the question mark sprouts from it and uncurls.",
+  "family": "status",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -1.8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "scale": [1.25, 0.78] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "11.92 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.28, "rotate": 80, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.31,
+          "rotate": 70,
+          "scale": 0.22,
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.56, "rotate": -9, "scale": 1.1 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "rotate": -9 },
+        {}
+      ]
+    }
+  ]
+}

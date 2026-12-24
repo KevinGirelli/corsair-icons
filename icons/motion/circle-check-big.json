@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The ring turns, lines up its opening, and the check shoots out through it.",
+  "family": "status",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 1, "segments": ["M22 4 12 14", "m12 14-3-3"] }],
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.07, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "rotate": -75, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.1"],
+      "origin": "9 11",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.4, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.42, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.48 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.0"],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.47, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.49, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": 1.09 },
+        {}
+      ]
+    }
+  ]
+}

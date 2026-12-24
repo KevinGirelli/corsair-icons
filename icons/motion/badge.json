@@ -1,0 +1,42 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A gleam crosses the seal from corner to corner, and the seal tilts to catch the light.",
+  "family": "status",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M8 14.5 14.5 8\"/>", "<path d=\"M14 16.2 16.2 14\"/>"],
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": -11, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.54, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0", "e1"],
+      "origin": "12 12",
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.14, "x": -2.6, "y": -2.6, "scale": 0.5, "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.24,
+          "x": -1.6,
+          "y": -1.6,
+          "scale": 0.8,
+          "opacity": 1,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.5, "x": 0.7, "y": 0.7, "opacity": 1, "easing": "linear" },
+        { "offset": 0.6, "x": 1.1, "y": 1.1, "scale": 0.6, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    }
+  ]
+}

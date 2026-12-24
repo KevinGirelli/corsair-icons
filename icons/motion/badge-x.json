@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The seal strains one way and the other, and the X holds it back: no way through.",
+  "family": "status",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": 16 },
+        { "offset": 0.36, "rotate": -14 },
+        { "offset": 0.54, "rotate": 8 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": -9 },
+        { "offset": 0.38, "rotate": 8 },
+        { "offset": 0.56, "rotate": -5 },
+        {}
+      ]
+    }
+  ]
+}
