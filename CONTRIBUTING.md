@@ -63,6 +63,8 @@ Never edit a generated file: `pnpm icons:build` writes them from `icons/`, and C
    pnpm icons:sheet --icons anchor,ship --variants thin,regular,bold
    ```
 
+The docs site reads the icons from `pnpm site:export`, which writes `dist/site/icons.json` from the files of the checkout. It changes nothing: the site syncs it from a commit of main.
+
 To rename an icon, keep the old name in `aliases` with the version of the change in `deprecatedIn`.
 
 ## Drawing rules
