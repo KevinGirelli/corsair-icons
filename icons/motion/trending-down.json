@@ -1,22 +1,66 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 400,
-  "easing": "ease-in-out",
+  "intent": "The line is traced from start to end and the tip plunges.",
+  "family": "charts",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 1, "segments": ["M22 17L13.5 8.5", "M13.5 8.5L8.5 13.5", "M8.5 13.5L2 7"] }],
   "tracks": [
     {
+      "parts": ["1.2"],
+      "origin": "2 7",
       "frames": [
-        {},
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.13, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.15, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.27 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.1"],
+      "origin": "8.5 13.5",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.25, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.27, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.37 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.0"],
+      "origin": "13.5 8.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.35, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.37, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.54, "scale": 1.16 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "22 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
         {
-          "x": 1.5,
-          "y": 1.5,
-          "offset": 0.45
+          "offset": 0.46,
+          "x": -3.4,
+          "y": -3.4,
+          "scale": 0.5,
+          "opacity": 0,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
         },
-        {
-          "x": -0.3,
-          "y": -0.3,
-          "offset": 0.75
-        },
+        { "offset": 0.54, "x": 1.36, "y": 1.36, "opacity": 1 },
         {}
       ]
     }

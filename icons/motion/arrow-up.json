@@ -1,37 +1,45 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 350,
-  "easing": "ease-in-out",
+  "intent": "It crouches, leaps up and hangs in the air for a moment.",
+  "family": "arrows",
+  "duration": 640,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
   "tracks": [
     {
       "parts": [1],
       "origin": "12 19",
+      "spring": "loose",
       "frames": [
-        {},
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": 0.6, "scale": [1, 0.786], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
         {
-          "scale": [1, 1.1429],
-          "offset": 0.4
+          "offset": 0.36,
+          "y": -1,
+          "scale": [1, 1.186],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
         },
+        { "offset": 0.52, "y": -3.8, "scale": [1, 1.014] },
         {}
-      ],
-      "pose": {
-        "scale": [1, 1.1429]
-      }
+      ]
     },
     {
       "parts": [0],
+      "origin": "12 5",
+      "spring": "loose",
       "frames": [
-        {},
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": 3.6, "scale": [1.14, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
         {
-          "y": -2,
-          "offset": 0.4
+          "offset": 0.36,
+          "y": -3.6,
+          "scale": [0.82, 1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
         },
+        { "offset": 0.52, "y": -4, "scale": [0.9, 1] },
         {}
-      ],
-      "pose": {
-        "y": -2
-      }
+      ]
     }
   ]
 }

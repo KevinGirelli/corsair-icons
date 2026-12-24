@@ -4,18 +4,21 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { PanelLeft as PanelLeftStatic } from "@/registry/default/components/icons/panel-left";
 
 export const PanelLeft = /* @__PURE__ */ createAnimatedIcon(PanelLeftStatic, {
-  duration: 350,
-  easing: "ease-in-out",
-  cycle: 1050,
+  duration: 420,
+  easing: "cubic-bezier(0.3, 0, 0.2, 1)",
+  cycle: 1260,
+  rests: true,
   tracks: [
     {
       parts: [1],
       run: [
         [0],
-        [0.45, -2],
+        [0.16, 0.8],
+        [0.52, -3.4],
         [1],
       ],
       pose: [1, -3],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", 0.7],
     },
   ],
   still: ["filled"],

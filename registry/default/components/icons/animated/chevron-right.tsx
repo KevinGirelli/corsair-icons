@@ -4,18 +4,19 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ChevronRight as ChevronRightStatic } from "@/registry/default/components/icons/chevron-right";
 
 export const ChevronRight = /* @__PURE__ */ createAnimatedIcon(ChevronRightStatic, {
-  duration: 350,
-  easing: "ease-in-out",
-  cycle: 1050,
+  duration: 420,
+  easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+  cycle: 1260,
+  rests: true,
   tracks: [
     {
       run: [
         [0],
-        [0.4, 2],
-        [0.7, -0.5],
+        [0.26, -1.4, 0, 0, 0.86, 1.05],
+        [0.52, 2.4, 0, 0, 1.12, 0.92],
         [1],
       ],
-      pose: [1, 2],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", 0.5],
     },
   ],
 });

@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A swap: the top one goes, the bottom one answers right after.",
+  "family": "arrows",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "4 7",
+      "at": [0, 0.8],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 0.6, "scale": [0.763, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "x": 3, "scale": [1, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "20 7",
+      "at": [0, 0.8],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": -3.2, "scale": [1, 1.1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "x": 3, "scale": [1, 0.86] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "20 17",
+      "at": [0.2, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.22,
+          "x": -0.6,
+          "scale": [0.763, 1],
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
+        },
+        { "offset": 0.44, "x": -3, "scale": [1, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "4 17",
+      "at": [0.2, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 3.2, "scale": [1, 1.1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "x": -3, "scale": [1, 0.86] },
+        {}
+      ]
+    }
+  ]
+}

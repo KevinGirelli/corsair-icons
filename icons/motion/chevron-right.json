@@ -1,25 +1,25 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 350,
-  "easing": "ease-in-out",
+  "intent": "It pulls back, opens and gives a short push to the right.",
+  "family": "chevrons",
+  "duration": 420,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
   "tracks": [
     {
+      "spring": "lively",
       "frames": [
-        {},
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
         {
-          "x": 2,
-          "offset": 0.4
+          "offset": 0.26,
+          "x": -1.4,
+          "scale": [0.86, 1.05],
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
         },
-        {
-          "x": -0.5,
-          "offset": 0.7
-        },
+        { "offset": 0.52, "x": 2.4, "scale": [1.12, 0.92] },
         {}
-      ],
-      "pose": {
-        "x": 2
-      }
+      ]
     }
   ]
 }
