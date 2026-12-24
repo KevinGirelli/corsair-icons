@@ -40,6 +40,12 @@ export type IconElement = readonly [
   props: Readonly<Record<string, string>>,
 ];
 
+/**
+ * How one frame goes to the next: a CSS easing, `""` for the icon's own, or a
+ * spring that may go past and settle.
+ */
+export type IconEasing = string | readonly [stiffness: number, damping: number];
+
 /** One movement of an icon: of the whole icon, or of some of its parts. */
 export interface IconTrack {
   /**
@@ -53,20 +59,23 @@ export interface IconTrack {
   run: readonly IconFrame[];
   /** Where `active` stays. Its offset is not used. */
   pose?: IconFrame;
-  /** Between each two frames of this track, instead of the icon's easing. */
-  easing?: string;
-  /** A spring between each two frames, that may go past and settle. Wins over `easing`. */
-  spring?: readonly [stiffness: number, damping: number];
+  /** From each frame to the next, in order, instead of the icon's easing. The last one goes on to the end. */
+  easing?: readonly IconEasing[];
 }
 
 /** The animation of one icon. The build writes it from icons/motion/<name>.json. */
 export interface IconMotion {
-  /** One run, in milliseconds, between 150 and 600. */
+  /** One run, in milliseconds, between 150 and 1,600. */
   duration: number;
   /** Between each two frames. */
   easing: string;
-  /** One cycle of `loop`, between 800 and 2,000 ms. */
+  /** One cycle of `loop`, between 800 and 3,600 ms. */
   cycle: number;
+  /**
+   * `loop` plays a run as long as `duration`, then stands still until the cycle
+   * ends. Without it, the run stretches over the whole cycle.
+   */
+  rests?: true;
   tracks: readonly IconTrack[];
   /** Styles whose drawing does not line up with the parts: there the icon stays still. */
   still?: readonly string[];
@@ -190,15 +199,12 @@ interface Target {
   rest: Frame;
   box?: "fill-box" | "view-box";
   origin: string;
-  /** The easing of its track, when it has one. */
-  easing?: string;
+  /** The easing of each leg of its track, when it has its own. */
+  easing?: readonly IconEasing[];
 }
 
 /** The movement of one icon in one style. */
-interface Plan {
-  duration: number;
-  easing: string;
-  cycle: number;
+interface Plan extends Pick<IconMotion, "duration" | "easing" | "cycle" | "rests"> {
   targets: (svg: SVGSVGElement) => Target[];
 }
 
@@ -221,7 +227,7 @@ function elementsOf(svg: SVGSVGElement, variant: string, { map, tone = [] }: Ico
 function place(
   svg: SVGSVGElement,
   elementsAt: (index: number) => Element[],
-  { parts, origin = [12, 12], run, pose, easing, spring }: IconTrack
+  { parts, origin = [12, 12], run, pose, easing }: IconTrack
 ): Target[] {
   const whole = !parts;
   const frames = run.map((frame) => keyframe(frame, whole));
@@ -229,7 +235,7 @@ function place(
     run: frames,
     pose: pose && keyframe(pose, whole),
     rest: frames[frames.length - 1] ?? {},
-    easing: spring ? springEasing(spring) : easing,
+    easing,
   };
   const center = origin === "center";
   if (!parts) {
@@ -249,9 +255,7 @@ function place(
 function planFor(motion: IconMotion, variant: string): Plan | null {
   if (motion.still?.includes(variant)) return null;
   return {
-    duration: motion.duration,
-    easing: motion.easing,
-    cycle: motion.cycle,
+    ...motion,
     targets: (svg) => {
       const elementsAt = elementsOf(svg, variant, motion);
       return motion.tracks.flatMap((track) => place(svg, elementsAt, track));
@@ -314,38 +318,52 @@ class Mover {
     }
   }
 
-  private timing(loop: boolean): { duration: number; easing: string } {
+  /** `share` is how much of a cycle of `loop` the run takes, before the icon stands still. */
+  private timing(loop: boolean): { duration: number; easing: string; share: number } {
     const { plan } = this;
     const style = getComputedStyle(this.svg);
     const token = milliseconds(style.getPropertyValue("--icon-duration"));
     const easing = style.getPropertyValue("--icon-ease").trim() || plan.easing;
-    if (loop) {
-      const cycle = token === undefined ? plan.cycle : token * 2;
-      return { duration: clamp(cycle, 800, 2000), easing };
-    }
-    return { duration: clamp(token ?? plan.duration, 150, 600), easing };
+    const run = clamp(token ?? plan.duration, 150, 1600);
+    if (!loop) return { duration: run, easing, share: 1 };
+    // The rest grows and shrinks with the run.
+    const cycle = plan.rests
+      ? (run * plan.cycle) / plan.duration
+      : token === undefined
+        ? plan.cycle
+        : token * 2;
+    const duration = clamp(cycle, 800, 3600);
+    return { duration, easing, share: plan.rests ? run / duration : 1 };
   }
 
   /**
    * `element.animate` throws on an easing it does not know, such as a typo in
    * `--icon-ease`: then the icon moves with its own easing. A browser without
-   * `linear()` plays a spring as `ease-out`. The easing of a track wins over
+   * `linear()` plays a spring as `ease-out`. The easings of a track win over
    * `--icon-ease`, which tunes the icon's own.
    */
   private animate(
-    { element, easing: own }: Target,
+    { element, easing: own = [] }: Target,
     frames: Frame[],
     options: KeyframeAnimationOptions
   ) {
-    const play = (easing: string) =>
+    const play = (easing: string, spring: (own: readonly [number, number]) => string) =>
       element.animate(
-        frames.map((frame) => ({ ...frame, easing })),
+        frames.map((frame, index) => {
+          const leg = own[Math.min(index, own.length - 1)] || easing;
+          return { ...frame, easing: typeof leg === "string" ? leg : spring(leg) };
+        }),
         { ...options, easing: "linear" }
       );
+    const tuned = options.easing ?? this.plan.easing;
     try {
-      return play(own ?? options.easing ?? this.plan.easing);
+      return play(tuned, springEasing);
     } catch {
-      return play(own ? "ease-out" : this.plan.easing);
+      try {
+        return play(tuned, () => "ease-out");
+      } catch {
+        return play(this.plan.easing, () => "ease-out");
+      }
     }
   }
 
@@ -380,10 +398,12 @@ class Mover {
     if (!this.looping || this.posed || this.holds.length > 0 || this.loops.length > 0) return;
     if (loopsPaused || Mover.reduced() || !this.supported()) return;
     this.stopRuns();
-    const { duration, easing } = this.timing(true);
-    this.loops = this.targets().map((target) =>
-      this.animate(target, target.run, { duration, easing, iterations: Infinity })
-    );
+    const { duration, easing, share } = this.timing(true);
+    this.loops = this.targets().map((target) => {
+      const frames = target.run.map((frame) => ({ ...frame, offset: (frame.offset ?? 0) * share }));
+      if (share < 1) frames.push({ ...target.rest, offset: 1 });
+      return this.animate(target, frames, { duration, easing, iterations: Infinity });
+    });
     this.onState(true);
     this.syncLoop();
   }
@@ -450,7 +470,9 @@ class Mover {
           element.style.transform = "";
           element.style.opacity = "";
         }
-        const animation = this.animate(target, [held(rest), held(poses[index] ?? {})], {
+        // One leg, the last one of the run: a spring settles in the pose too.
+        const turn = { ...target, easing: target.easing?.slice(-1) };
+        const animation = this.animate(turn, [held(rest), held(poses[index] ?? {})], {
           duration,
           easing,
           fill: "both",

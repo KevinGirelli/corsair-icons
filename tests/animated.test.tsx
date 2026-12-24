@@ -600,7 +600,7 @@ test("the duration token is read and kept within the limits", () => {
 
   rerender(<Bell animate="click" style={{ ["--icon-duration" as string]: "5s" }} />);
   fireEvent.click(svgOf(container));
-  expect(animations.at(-1)?.options.duration).toBe(600);
+  expect(animations.at(-1)?.options.duration).toBe(1600);
 });
 
 test("no scroll listeners, and nothing left after unmount", () => {
@@ -817,25 +817,101 @@ test("a spring is the same curve the check measures, as linear()", () => {
   expect(Math.max(...points)).toBeGreaterThan(1.1);
 });
 
-/** The box with an easing and a spring of its own on two tracks. */
+/** The box with its own easings on two tracks: one goes back to rest on a spring, one is all alike. */
 const Hop = createAnimatedIcon(STATIC_BOX, {
   duration: 400,
   easing: "ease-out",
   cycle: 1200,
   tracks: [
-    { parts: [0], run: [[0], [0.4, 0, -2], [1]], spring: [320, 18] },
-    { parts: [2], run: [[0], [0.5, 1], [1]], easing: "ease-in" },
+    { parts: [0], run: [[0], [0.4, 0, -2], [1]], easing: ["ease-in-out", [320, 18]] },
+    { parts: [2], run: [[0], [0.5, 1], [1]], easing: ["ease-in"] },
     { parts: [1], run: [[0], [0.5, 0, 1], [1]] },
   ],
 });
 
-test("a track plays its own easing or spring; the others the icon's, which --icon-ease tunes", () => {
+test("a track plays its own easings, the spring only on the last leg; the others the icon's, which --icon-ease tunes", () => {
   const { container } = render(
     <Hop animate="click" style={{ ["--icon-ease" as string]: "linear" }} />
   );
   fireEvent.click(svgOf(container));
-  const easings = animations.map(({ keyframes }) => keyframes[0]?.easing);
-  expect(easings).toEqual([springEasing([320, 18]), "ease-in", "linear"]);
+  const easings = animations.map(({ keyframes }) =>
+    keyframes.slice(0, -1).map((frame) => frame.easing)
+  );
+  expect(easings).toEqual([
+    ["ease-in-out", springEasing([320, 18])],
+    ["ease-in", "ease-in"],
+    ["linear", "linear"],
+  ]);
+});
+
+/** A boat that rocks for longer than the first format allowed, then lies still. */
+const ROCK: IconMotion = {
+  duration: 1600,
+  easing: "ease-in-out",
+  cycle: 3200,
+  rests: true,
+  tracks: [
+    {
+      run: [[0], [0.25, 0, -2], [0.5, 0, 1], [1]],
+      easing: ["", "ease-in", [100, 10]],
+      pose: [1, 0, -2],
+    },
+  ],
+};
+const Boat = createAnimatedIcon(StaticBell, ROCK);
+
+test("a leg without an easing takes the icon's; active settles on the spring of the last one", () => {
+  const { container, unmount } = render(
+    <Boat animate="click" style={{ ["--icon-ease" as string]: "ease-out" }} />
+  );
+  fireEvent.click(svgOf(container));
+  expect(animations[0]?.options.duration).toBe(1600);
+  expect(animations[0]?.keyframes.slice(0, -1).map((frame) => frame.easing)).toEqual([
+    "ease-out",
+    "ease-in",
+    springEasing([100, 10]),
+  ]);
+  unmount();
+
+  const { rerender } = render(<Boat animate="active" active={false} />);
+  rerender(<Boat animate="active" active />);
+  expect(animations[1]?.keyframes[0]?.easing).toBe(springEasing([100, 10]));
+});
+
+test("a loop that rests plays the run at its own speed, then stands still until the cycle ends", () => {
+  render(<Boat animate="loop" />);
+  const [loop] = animations;
+  expect(loop?.options).toMatchObject({ duration: 3200, iterations: Infinity });
+  const frames = loop?.keyframes ?? [];
+  expect(frames.map(({ offset }) => offset)).toEqual([0, 0.125, 0.25, 0.5, 1]);
+  // It stands where the run ended, the static icon.
+  expect(frames.at(-1)?.transform).toBe(frames.at(-2)?.transform);
+  expect(frames.at(-1)?.transform).toBe(frames[0]?.transform);
+
+  // Paused, and with reduced motion, it does not play.
+  act(() => setIconLoops(true));
+  expect(loop?.playState).toBe("idle");
+  act(() => setIconLoops(false));
+  expect(animations).toHaveLength(2);
+  query.matches = true;
+  act(() => {
+    query.dispatchEvent(new Event("change"));
+  });
+  expect(animations.every((animation) => animation.playState === "idle")).toBe(true);
+});
+
+test.each([
+  // The rest keeps its part of the cycle.
+  ["800ms", 1600, 0.5],
+  ["400ms", 800, 0.5],
+  // Past the longest: the run and the cycle stop at 1,600 and 3,200 ms.
+  ["5s", 3200, 0.5],
+  // Under the shortest cycle the rest gets longer, the run does not get slower.
+  ["200ms", 800, 0.25],
+])("--icon-duration: %s in a loop that rests", (token, cycle, share) => {
+  render(<Boat animate="loop" style={{ ["--icon-duration" as string]: token }} />);
+  expect(animations[0]?.options.duration).toBe(cycle);
+  expect(animations[0]?.keyframes.at(-2)?.offset).toBeCloseTo(share);
 });
 
 test("a browser without linear() plays a spring as ease-out", () => {
@@ -849,7 +925,11 @@ test("a browser without linear() plays a spring as ease-out", () => {
   };
   const { container } = render(<Hop animate="click" />);
   fireEvent.click(svgOf(container));
-  expect(animations[0]?.keyframes.every((frame) => frame.easing === "ease-out")).toBe(true);
+  // Only the spring changes; the way out keeps its easing.
+  expect(animations[0]?.keyframes.slice(0, -1).map((frame) => frame.easing)).toEqual([
+    "ease-in-out",
+    "ease-out",
+  ]);
 });
 
 /** The box with a spark that only shows while it moves, and the slot drawn again in two pieces. */

@@ -4,7 +4,7 @@
  * frames the engine plays; the check measures them. An icon without one has no
  * animated copy.
  *
- * Format 2 adds, over the first one: an easing or a spring per track, a stagger
+ * Format 2 adds, over the first one: an easing per track or frame, a spring for the way back to rest, a stagger
  * the build spreads over the parts, extras that only show while the icon
  * moves, lines split into pieces, a rule per style, and a base icon to inherit
  * from. CONTRIBUTING.md explains the format and the rules (A1 to A5).
@@ -36,6 +36,12 @@ export interface Step {
   offset?: number;
 }
 
+/** A moment of `frames`, and how it goes to the next one. */
+export interface FrameStep extends Step {
+  /** From this frame to the next, instead of the track's easing. The last frame has none. */
+  easing?: string;
+}
+
 /** A spring from one frame to the next: it may go past and settle. Mass 1. */
 export interface Spring {
   stiffness: number;
@@ -56,12 +62,12 @@ export interface Track {
   /** When the track plays, as a share of the run: [start, end]. Defaults to [0, 1]. */
   at?: [number, number];
   /** Starts anywhere and ends at rest. */
-  frames: Step[];
+  frames: FrameStep[];
   /** Where `active` stays. */
   pose?: Step;
-  /** Between each two frames of this track, instead of the icon's easing. */
+  /** From each frame to the next, instead of the icon's easing; a frame may have its own. */
   easing?: string;
-  /** Between each two frames of this track, instead of an easing. */
+  /** From the last frame but one to the last, instead of an easing: the way back to rest. */
   spring?: Spring;
   /** Each part starts this share of the run after the one before it, in the order of `parts`. */
   stagger?: number;
@@ -103,7 +109,7 @@ export interface Choreography {
   duration?: number;
   /** A CSS easing between each two frames: a keyword or a `cubic-bezier` that does not overshoot. */
   easing?: string;
-  /** One cycle of `loop`, in ms. Defaults to three runs. */
+  /** One cycle of `loop`, in ms: in format 2, a run and then a rest. Defaults to three runs. */
   cycle?: number;
   tracks: Track[];
   /** Shapes the drawing does not have, on the 24 grid, hidden at rest: `<path d="…" />`. */
@@ -124,9 +130,12 @@ export interface EngineTrack {
   origin?: [number, number] | "center";
   run: EngineFrame[];
   pose?: EngineFrame;
-  easing?: string;
-  spring?: [stiffness: number, damping: number];
+  /** From each frame to the next: `""` for the icon's easing, a pair for a spring. The last one goes on. */
+  easing?: EngineEasing[];
 }
+
+/** `IconEasing` in animated/icon.tsx. */
+export type EngineEasing = string | [stiffness: number, damping: number];
 
 /** An element the animated copy adds after the drawing, with its attributes named as in JSX. */
 export type EngineElement = [tag: ShapeTag, props: Record<string, string>];
@@ -136,6 +145,8 @@ export interface EngineChoreography {
   duration: number;
   easing: string;
   cycle: number;
+  /** `loop` stands still from the end of the run to the end of the cycle. */
+  rests?: true;
   tracks: EngineTrack[];
   /** Styles whose drawing does not line up with the parts: there the icon stays still. */
   still?: string[];
@@ -147,8 +158,9 @@ export interface EngineChoreography {
   map?: Partial<Record<string, number[]>>;
 }
 
-export const DURATION = [150, 600] as const;
-export const CYCLE = [800, 2000] as const;
+/** The longest are for weight and balance to settle; each family of the motion guide has its own times. */
+export const DURATION = [150, 1600] as const;
+export const CYCLE = [800, 3600] as const;
 /** What the guide allows of a spring, until the guide says more. */
 export const STIFFNESS = [50, 1000] as const;
 export const DAMPING = [5, 100] as const;
@@ -295,6 +307,8 @@ export interface Moving {
   duration: number;
   easing: string;
   cycle: number;
+  /** A loop plays the run at its own speed, then rests: format 2, with a cycle longer than the run. */
+  rests: boolean;
   tracks: MovingTrack[];
   regular: string;
   /** Elements of the regular drawing. */
@@ -521,12 +535,14 @@ export function resolveChoreography(
     return { problems };
   }
   if (problems.length > 0) return { problems };
+  const cycle = cycleOf({ duration: choreography.duration, cycle: choreography.cycle });
   return {
     moving: {
       trigger: choreography.trigger,
       duration: choreography.duration,
       easing,
-      cycle: cycleOf({ duration: choreography.duration, cycle: choreography.cycle }),
+      cycle,
+      rests: choreography.version === 2 && cycle > choreography.duration,
       tracks,
       regular,
       count,
@@ -540,22 +556,48 @@ export function resolveChoreography(
   };
 }
 
+/** A step of a track with its place in the whole run, and how it goes to the next one. */
+interface Moved {
+  offset: number;
+  values: Values;
+  /** Without it, the icon's easing. */
+  easing?: string | Spring;
+}
+
 /** Each step of a track with its place in the whole run, held before and after the track. */
-function timeline(track: MovingTrack): { offset: number; values: Values }[] {
+function timeline(track: MovingTrack): Moved[] {
   const [start, end] = track.at ?? [0, 1];
   const places = offsets(track.frames);
-  const steps = track.frames.map((frame, index) => ({
+  // The way back to rest; a hold after it goes on with the same easing.
+  const back = track.frames.length - 2;
+  const easingOf = (index: number) => track.frames[index]?.easing ?? track.easing;
+  const steps = track.frames.map((frame, index): Moved => ({
     offset: start + (places[index] ?? 0) * (end - start),
     values: valuesOf(frame),
+    easing: index < back ? easingOf(index) : (track.spring ?? easingOf(back)),
   }));
   const first = steps[0];
   const last = steps.at(-1);
-  if (first && first.offset > 0) steps.unshift({ offset: 0, values: first.values });
-  if (last && last.offset < 1) steps.push({ offset: 1, values: last.values });
+  if (first && first.offset > 0) steps.unshift({ ...first, offset: 0 });
+  if (last && last.offset < 1) steps.push({ ...last, offset: 1 });
   return steps;
 }
 
 const round = (value: number) => Math.round(value * 10_000) / 10_000;
+
+/**
+ * The easing of each leg as the engine takes it, without the ones at the end
+ * that repeat the one before; none when every leg has the icon's.
+ */
+function engineEasings(steps: readonly Moved[]): EngineEasing[] | undefined {
+  const easings = steps
+    .slice(0, -1)
+    .map(({ easing = "" }): EngineEasing =>
+      typeof easing === "string" ? easing : [easing.stiffness, easing.damping]
+    );
+  while (easings.length > 1 && String(easings.at(-1)) === String(easings.at(-2))) easings.pop();
+  return easings.length === 1 && easings[0] === "" ? undefined : easings;
+}
 
 /** The values of a frame, with the ones at rest at the end left out. */
 export function compactFrame(offset: number, values: Values): EngineFrame {
@@ -625,22 +667,21 @@ export function engineChoreography(
   const map = Object.entries(styles.map);
   const tracks = moving.tracks.map((track): EngineTrack => {
     const origin = originOf(track.origin);
+    const steps = timeline(track);
+    const easing = engineEasings(steps);
     return {
       ...(track.parts ? { parts: track.parts } : {}),
       ...(origin ? { origin } : {}),
-      run: timeline(track).map(({ offset, values }) => compactFrame(offset, values)),
+      run: steps.map(({ offset, values }) => compactFrame(offset, values)),
       ...(track.pose ? { pose: compactFrame(1, valuesOf(track.pose)) } : {}),
-      ...(track.spring
-        ? { spring: [track.spring.stiffness, track.spring.damping] as [number, number] }
-        : track.easing
-          ? { easing: track.easing }
-          : {}),
+      ...(easing ? { easing } : {}),
     };
   });
   return {
     duration: moving.duration,
     easing: moving.easing,
     cycle: moving.cycle,
+    ...(moving.rests ? { rests: true as const } : {}),
     tracks: [...tracks, ...swapTracks(moving)],
     ...(styles.still.length > 0 ? { still: [...styles.still] } : {}),
     ...(styles.tone ? { tone: [...styles.tone] } : {}),
@@ -867,27 +908,28 @@ function along(points: readonly number[], t: number): number {
   return from + ((points[index + 1] ?? 1) - from) * (place - index);
 }
 
+/** A step the check follows, with the curve of the spring that starts at it. */
+interface Measured extends Moved {
+  curve?: readonly number[];
+}
+
 /**
  * A track at one moment of the run. A calm easing only goes between its
  * steps; a spring is followed on its curve, past them.
  */
-function valuesAt(
-  steps: { offset: number; values: Values }[],
-  time: number,
-  curve: readonly number[] | undefined
-): Values {
+function valuesAt(steps: readonly Measured[], time: number): Values {
   const after = steps.findIndex((step) => step.offset >= time);
   const next = steps[after];
   const previous = steps[after - 1];
   if (!next) return steps.at(-1)?.values ?? valuesOf({});
   if (!previous || next.offset === previous.offset) return next.values;
   const t = (time - previous.offset) / (next.offset - previous.offset);
-  return mix(previous.values, next.values, curve ? along(curve, t) : t);
+  return mix(previous.values, next.values, previous.curve ? along(previous.curve, t) : t);
 }
 
-/** How many moments of a run the check draws, besides the steps themselves; more with a spring. */
-const SAMPLES = 24;
-const SPRING_SAMPLES = 96;
+/** How far apart the moments the check draws are, in ms, besides the steps and the points of the springs. */
+const EVERY = 25;
+const LEAST_SAMPLES = 24;
 
 /** The regular drawing and the shapes the animated copy adds, with the split elements left out. */
 export function movingDrawing(moving: Moving): string {
@@ -914,20 +956,29 @@ export interface Moment {
 
 /** Every moment the check draws: even samples of the run, each step, and the pose when there is one. */
 export function choreographyMoments(moving: Moving): Moment[] {
-  const timelines = moving.tracks.map(timeline);
-  const curves = moving.tracks.map((track) =>
-    track.spring ? springPoints(track.spring) : undefined
+  const timelines = moving.tracks.map((track) =>
+    timeline(track).map((step): Measured =>
+      typeof step.easing === "object" ? { ...step, curve: springPoints(step.easing) } : step
+    )
   );
-  const samples = curves.some(Boolean) ? SPRING_SAMPLES : SAMPLES;
+  const samples = Math.max(LEAST_SAMPLES, Math.ceil(moving.duration / EVERY));
   const times = new Set<number>(Array.from({ length: samples + 1 }, (_, step) => step / samples));
-  for (const steps of timelines) for (const { offset } of steps) times.add(offset);
+  for (const steps of timelines) {
+    steps.forEach(({ offset, values, curve }, index) => {
+      times.add(offset);
+      const next = steps[index + 1];
+      // A hold has a curve too, and goes nowhere.
+      if (!curve || !next || next.values === values) return;
+      curve.forEach((_, point) =>
+        times.add(offset + ((next.offset - offset) * point) / (curve.length - 1))
+      );
+    });
+  }
   const moments: Moment[] = [...times]
     .sort((a, b) => a - b)
     .map((time) => ({
       time,
-      values: moving.tracks.map((_, index) =>
-        valuesAt(timelines[index] ?? [], time, curves[index])
-      ),
+      values: moving.tracks.map((_, index) => valuesAt(timelines[index] ?? [], time)),
     }));
   if (moving.tracks.every((track) => track.pose)) {
     moments.push({
@@ -1041,13 +1092,17 @@ export function choreographyProblems(
           : `${name} ends away from the static icon: its last frame is the icon at rest`
       );
     }
-    if (track.easing !== undefined && track.spring !== undefined) {
-      report("A4", `${name} has an easing and a spring: one of them`);
+    if (last?.easing !== undefined) {
+      report("A4", `${name} has an easing on its last frame, which goes nowhere: put it before`);
     }
-    if (track.easing !== undefined && !calmEasing(track.easing)) {
+    if (track.spring && track.frames.at(-2)?.easing !== undefined) {
+      report("A4", `${name} has an easing and a spring on the way to its last frame: one of them`);
+    }
+    for (const own of new Set([track.easing, ...track.frames.map((frame) => frame.easing)])) {
+      if (own === undefined || calmEasing(own)) continue;
       report(
         "A4",
-        `${name} easing "${track.easing}": a keyword or a cubic-bezier from 0 to 1; a spring may overshoot`
+        `${name} easing "${own}": a keyword or a cubic-bezier from 0 to 1; a spring may overshoot`
       );
     }
     if (track.spring) {
@@ -1061,7 +1116,7 @@ export function choreographyProblems(
         if (past > OVERSHOOT + 1e-9) {
           report(
             "A4",
-            `${name} spring goes ${Math.round(past * 100)}% past its frames; the limit is ${OVERSHOOT * 100}%: more damping`
+            `${name} spring goes ${Math.round(past * 100)}% past its last frame; the limit is ${OVERSHOOT * 100}%: more damping`
           );
         }
         if (Math.abs(1 - (springPoints(track.spring).at(-2) ?? 1)) > SETTLED) {
@@ -1133,6 +1188,12 @@ export function choreographyProblems(
   }
   if (cycle < CYCLE[0] || cycle > CYCLE[1]) {
     report("A4", `cycle ${cycle} ms: one loop takes ${CYCLE[0]} to ${CYCLE[1]} ms`);
+  }
+  if (choreography.version === 2 && cycle < duration) {
+    report(
+      "A4",
+      `cycle ${cycle} ms is shorter than the run of ${duration} ms: a loop plays it whole`
+    );
   }
   if (!calmEasing(easing)) {
     report(

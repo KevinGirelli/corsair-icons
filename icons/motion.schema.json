@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Corsair Icons animation by hand",
-  "description": "The movement of one icon with \"archetype\": \"custom\". Distances on the 24 grid, turns in degrees, times in ms. Without \"version\", the first format; \"version\": 2 adds an easing or a spring per track, stagger, extras, split, a rule per style and a base. CONTRIBUTING.md has the rules.",
+  "description": "The movement of one icon with \"archetype\": \"custom\". Distances on the 24 grid, turns in degrees, times in ms. Without \"version\", the first format; \"version\": 2 adds an easing per track or frame, a spring for the way back to rest, stagger, extras, split, a rule per style and a base. CONTRIBUTING.md has the rules.",
   "type": "object",
   "additionalProperties": false,
   "required": ["$schema", "tracks"],
@@ -27,13 +27,13 @@
       "description": "What the preview on the site uses and the docs recommend.",
       "enum": ["hover", "click", "focus", "loop", "active"]
     },
-    "duration": { "description": "One run, 150 to 600 ms.", "type": "integer" },
+    "duration": { "description": "One run, 150 to 1,600 ms.", "type": "integer" },
     "easing": {
       "description": "Between each two frames: a keyword or a cubic-bezier that does not overshoot. Format 2 defaults to ease-out.",
       "type": "string"
     },
     "cycle": {
-      "description": "One cycle of loop, 800 to 2,000 ms. Defaults to three runs.",
+      "description": "One cycle of loop, 800 to 3,600 ms: in version 2, a run and then a rest. Defaults to three runs.",
       "type": "integer"
     },
     "tracks": {
@@ -134,6 +134,23 @@
         "offset": { "type": "number", "minimum": 0, "maximum": 1 }
       }
     },
+    "frame": {
+      "description": "A moment of frames, and how it goes to the next one.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/definitions/step/properties/x" },
+        "y": { "$ref": "#/definitions/step/properties/y" },
+        "rotate": { "$ref": "#/definitions/step/properties/rotate" },
+        "scale": { "$ref": "#/definitions/step/properties/scale" },
+        "opacity": { "$ref": "#/definitions/step/properties/opacity" },
+        "offset": { "$ref": "#/definitions/step/properties/offset" },
+        "easing": {
+          "description": "From this frame to the next, instead of the track's easing. The last frame has none.",
+          "type": "string"
+        }
+      }
+    },
     "part": {
       "description": "An element of the regular drawing by index, an extra as \"x0\", or a piece of a split element as \"2:1\".",
       "oneOf": [
@@ -168,18 +185,18 @@
           "description": "Starts anywhere and ends at rest: an extra ends at opacity 0.",
           "type": "array",
           "minItems": 2,
-          "items": { "$ref": "#/definitions/step" }
+          "items": { "$ref": "#/definitions/frame" }
         },
         "pose": {
           "description": "Where active stays.",
           "$ref": "#/definitions/step"
         },
         "easing": {
-          "description": "Between each two frames of this track, instead of the icon's easing.",
+          "description": "From each frame to the next, instead of the icon's easing.",
           "type": "string"
         },
         "spring": {
-          "description": "Between each two frames of this track: a spring of mass 1, that may go past and settle.",
+          "description": "From the last frame but one to the last, the way back to rest: a spring of mass 1, that may go past and settle.",
           "type": "object",
           "additionalProperties": false,
           "required": ["stiffness", "damping"],
@@ -205,6 +222,7 @@
       "type": "object",
       "properties": {
         "parts": { "type": "array", "items": { "type": "integer" } },
+        "frames": { "type": "array", "items": { "$ref": "#/definitions/step" } },
         "easing": false,
         "spring": false,
         "stagger": false,
