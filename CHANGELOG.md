@@ -19,4 +19,5 @@ The first icons, to be released as 0.1.0:
 - Animations by hand for the icons people use the most: `"archetype": "custom"` and the movement in `icons/motion/<name>.json`, with tracks that move the whole icon or some of its parts, one after another, and the trigger each icon is made for. The check measures every moment of the run like any other movement.
 - The first 24 animations by hand, for the icons corsair-ui uses the most: `check`, the chevrons, `x`, `plus`, `minus`, `search`, `link`, `star`, `settings`, `clock` and others. `chevron-down` is made for `active` and turns over in its pose; `plus` turns into an `x`.
 - 25 more, for the next most used icons: `copy`, `download`, `menu`, `eye`, `heart`, `gauge`, `layers`, `sparkles` and others. `chevron-up` turns over like `chevron-down`, and `panel-left` closes its panel in its pose.
+- `pnpm site:export`, which writes the catalog the docs site reads to `dist/site/icons.json`: every icon, its drawings in each style and its movement, as the components draw and move them.
 - `docs/drawing-guide.md`: how the icons are drawn today, measured on the 95 most used, and the identity decisions that wait for approval.
