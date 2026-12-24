@@ -16,6 +16,21 @@
       ]
     },
     {
+      "name": "animated-icon",
+      "type": "registry:component",
+      "title": "Animated icon",
+      "description": "What every animated icon is made with: hover, click, focus, loop and active, with reduced motion respected.",
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/icon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/icon"
+      ]
+    },
+    {
       "name": "a-arrow-down",
       "type": "registry:component",
       "title": "A arrow down",

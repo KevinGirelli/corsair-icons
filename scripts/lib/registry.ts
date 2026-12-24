@@ -28,12 +28,15 @@ interface Platform {
   /** Where the component files are, from the root: the CLI reads them from there. */
   folder: string;
   docs?: string;
+  /** Has the engine of the animated icons. React Native gets it in F3, after the prototype on devices. */
+  animated?: boolean;
 }
 
 export const WEB: Platform = {
   name: "corsair-icons",
   namespace: "@corsair-icons",
   folder: `registry/default/${FOLDER}`,
+  animated: true,
 };
 
 export const NATIVE: Platform = {
@@ -85,6 +88,19 @@ export function buildRegistry(manifest: Manifest, platform: Platform): string {
       // install brings this one.
       ...(platform.docs ? { docs: platform.docs } : {}),
     },
+    ...(platform.animated
+      ? [
+          {
+            name: "animated-icon",
+            type: "registry:component" as const,
+            title: "Animated icon",
+            description:
+              "What every animated icon is made with: hover, click, focus, loop and active, with reduced motion respected.",
+            files: [file("animated/icon")],
+            ...base,
+          },
+        ]
+      : []),
     ...manifest.icons.map(single),
     ...CATEGORIES.flatMap((category) => {
       const icons = manifest.icons.filter((icon) => icon.categories.includes(category));
