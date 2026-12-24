@@ -13,5 +13,14 @@ export const Truck = /* @__PURE__ */ createIcon("truck", {
       <Circle cx="7" cy="18" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 18L14 4L2 4L2 18L5 18" />
+      <Path d="M15 18H9" />
+      <Path d="M19 18L22 18L22 13.001L17.999 8L14 8" />
+      <Circle cx="17" cy="18" r="2" />
+      <Circle cx="7" cy="18" r="2" />
+    </>
+  ),
 });
 export { Truck as TruckIcon };

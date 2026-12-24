@@ -10,5 +10,6 @@ export const LayoutGridCircles = /* @__PURE__ */ createIcon("layout-grid-circles
       <circle cx="6.5" cy="6.5" r="3.5" />
     </>
   ),
+  sharp: true,
 });
 export { LayoutGridCircles as LayoutGridCirclesIcon };

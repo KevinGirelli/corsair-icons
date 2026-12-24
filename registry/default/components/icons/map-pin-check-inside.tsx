@@ -8,5 +8,6 @@ export const MapPinCheckInside = /* @__PURE__ */ createIcon("map-pin-check-insid
       <path d="m9 10 2 2 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinCheckInside as MapPinCheckInsideIcon };

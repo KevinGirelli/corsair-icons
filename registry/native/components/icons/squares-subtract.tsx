@@ -14,5 +14,15 @@ export const SquaresSubtract = /* @__PURE__ */ createIcon("squares-subtract", {
       <Path d="M22 20a2 2 0 0 1-2 2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 22a2 2 0 0 1-2-2" />
+      <Path d="M16 22h-2" />
+      <Path d="M16 4L16 2L2 2L2 16L8 16L8 8L16 8L16 7Z" />
+      <Path d="M20 8a2 2 0 0 1 2 2" />
+      <Path d="M22 14v2" />
+      <Path d="M22 20a2 2 0 0 1-2 2" />
+    </>
+  ),
 });
 export { SquaresSubtract as SquaresSubtractIcon };

@@ -9,5 +9,6 @@ export const HandHelping = /* @__PURE__ */ createIcon("hand-helping", {
       <path d="m2 13 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { HandHelping as HandHelpingIcon };

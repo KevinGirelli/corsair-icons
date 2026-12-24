@@ -13,5 +13,6 @@ export const NutOff = /* @__PURE__ */ createIcon("nut-off", {
       <Path d="M8.356 2.7a10 10 0 019.974 1.56c.43.35.4.97-.12 1.17a10 10 0 01-1.363.417" />
     </>
   ),
+  sharp: true,
 });
 export { NutOff as NutOffIcon };

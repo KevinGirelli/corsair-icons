@@ -12,5 +12,6 @@ export const Tent = /* @__PURE__ */ createIcon("tent", {
       <Path d="M2 21h20" />
     </>
   ),
+  sharp: true,
 });
 export { Tent as TentIcon };

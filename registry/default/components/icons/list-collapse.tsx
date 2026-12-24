@@ -11,5 +11,6 @@ export const ListCollapse = /* @__PURE__ */ createIcon("list-collapse", {
       <path d="m3 20 3-3-3-3" />
     </>
   ),
+  sharp: true,
 });
 export { ListCollapse as ListCollapseIcon };

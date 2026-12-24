@@ -12,5 +12,13 @@ export const SquareChartGantt = /* @__PURE__ */ createIcon("square-chart-gantt",
       <Path d="M11 16h5" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M9 8h7" />
+      <Path d="M8 12h6" />
+      <Path d="M11 16h5" />
+    </>
+  ),
 });
 export { SquareChartGantt as SquareChartGanttIcon };

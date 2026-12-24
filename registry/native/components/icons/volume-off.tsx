@@ -13,5 +13,14 @@ export const VolumeOff = /* @__PURE__ */ createIcon("volume-off", {
       <Path d="M9.828 4.172A.686.686 0 0 1 11 4.657v.686" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M16 9a5 5 0 0 1 .95 2.293" />
+      <Path d="M19.364 5.636a9 9 0 0 1 1.889 9.96" />
+      <Path d="m2 2 20 20" />
+      <Path d="M7 7L6 8L2 8L2 16L6 16L11 21.001L11 11" />
+      <Path d="M9.828 4.172A.686.686 0 0 1 11 4.657v.686" />
+    </>
+  ),
 });
 export { VolumeOff as VolumeOffIcon };

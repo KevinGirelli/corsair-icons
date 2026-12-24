@@ -12,5 +12,13 @@ export const CalendarFold = /* @__PURE__ */ createIcon("calendar-fold", {
       <Path d="M8 2v3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M16 2v3" />
+      <Path d="M21 15L21 3L3 3L3 21L15 21L15 15L16 15ZA2.4 2.4 0 0 1 20.294 16.706L16.706 20.294A2.4 2.4 0 0 1 15 21" />
+      <Path d="M3 9h18" />
+      <Path d="M8 2v3" />
+    </>
+  ),
 });
 export { CalendarFold as CalendarFoldIcon };

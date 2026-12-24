@@ -12,5 +12,6 @@ export const FaceGrinning = /* @__PURE__ */ createIcon("face-grinning", {
       <Circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { FaceGrinning as FaceGrinningIcon };

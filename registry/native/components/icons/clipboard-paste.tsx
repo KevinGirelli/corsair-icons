@@ -13,5 +13,14 @@ export const ClipboardPaste = /* @__PURE__ */ createIcon("clipboard-paste", {
       <Rect x="8" y="2" width="8" height="4" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 14h10" />
+      <Path d="M16 4L20 4L20 7.344" />
+      <Path d="m17 18 4-4-4-4" />
+      <Path d="M8 4L4 4L4 22L18 22A2 2 0 0 0 19.793 20.887" />
+      <Rect x="8" y="2" width="8" height="4" />
+    </>
+  ),
 });
 export { ClipboardPaste as ClipboardPasteIcon };

@@ -18,5 +18,6 @@ export const ShipWheel = /* @__PURE__ */ createIcon("ship-wheel", {
       <Circle cx="12" cy="12" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { ShipWheel as ShipWheelIcon };

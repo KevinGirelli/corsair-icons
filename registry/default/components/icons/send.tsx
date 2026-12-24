@@ -8,5 +8,11 @@ export const Send = /* @__PURE__ */ createIcon("send", {
       <path d="m21.854 2.147-10.94 10.939" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14.536 21.686L15.037 22.936L22.303 1.697L1.064 8.963L11.039 12.963L11.356 13.754Z" strokeMiterlimit="2" />
+      <path d="m21.854 2.147-10.94 10.939" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { Send as SendIcon };

@@ -9,5 +9,12 @@ export const FolderRoot = /* @__PURE__ */ createIcon("folder-root", {
       <path d="M12 15v5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M4 20L22 20L22 6L11.025 6L8.975 3L2 3L2 18C2 19.1 2.9 20 4 20Z" />
+      <circle cx="12" cy="13" r="2" />
+      <path d="M12 15v5" />
+    </>
+  ),
 });
 export { FolderRoot as FolderRootIcon };

@@ -11,5 +11,6 @@ export const ShieldX = /* @__PURE__ */ createIcon("shield-x", {
       <Path d="m9.5 9.5 5 5" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldX as ShieldXIcon };

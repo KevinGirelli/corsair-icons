@@ -10,5 +10,11 @@ export const Toilet = /* @__PURE__ */ createIcon("toilet", {
       <Path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M7 12L20 12A1 1 0 0 1 21 13A5 5 0 0 1 16 18L14.5 18L17 22L4.5 22L7 18" />
+      <Path d="M8 18A5 5 0 0 1 3 13L3 2L15 2L15 12" />
+    </>
+  ),
 });
 export { Toilet as ToiletIcon };

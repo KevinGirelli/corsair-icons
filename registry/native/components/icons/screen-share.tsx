@@ -13,5 +13,14 @@ export const ScreenShare = /* @__PURE__ */ createIcon("screen-share", {
       <Path d="M17 3h5v5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13 3L2 3L2 17L22 17L22 12" />
+      <Path d="M8 21h8" />
+      <Path d="M12 17v4" />
+      <Path d="m17 8 5-5" />
+      <Path d="M17 3h5v5" />
+    </>
+  ),
 });
 export { ScreenShare as ScreenShareIcon };

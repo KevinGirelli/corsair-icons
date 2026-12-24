@@ -11,5 +11,14 @@ export const Summary = /* @__PURE__ */ createIcon("summary", {
       <path d="M7 9h12" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15 4H7" />
+      <path d="m18 16 3 3-3 3" />
+      <path d="M3 4L3 19L21 19" />
+      <path d="M7 14h7" />
+      <path d="M7 9h12" />
+    </>
+  ),
 });
 export { Summary as SummaryIcon };

@@ -10,5 +10,6 @@ export const ShieldCheck = /* @__PURE__ */ createIcon("shield-check", {
       <Path d="m9 12 2 2 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldCheck as ShieldCheckIcon };

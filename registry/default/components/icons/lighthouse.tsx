@@ -18,5 +18,6 @@ export const Lighthouse = /* @__PURE__ */ createIcon("lighthouse", {
       <path d="M8 7h8" />
     </>
   ),
+  sharp: true,
 });
 export { Lighthouse as LighthouseIcon };

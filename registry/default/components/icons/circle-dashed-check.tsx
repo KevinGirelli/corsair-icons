@@ -15,5 +15,6 @@ export const CircleDashedCheck = /* @__PURE__ */ createIcon("circle-dashed-check
       <path d="M6.391 20.279a10 10 0 01-2.69-2.7" />
     </>
   ),
+  sharp: true,
 });
 export { CircleDashedCheck as CircleDashedCheckIcon };

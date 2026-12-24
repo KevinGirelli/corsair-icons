@@ -9,5 +9,12 @@ export const Refrigerator = /* @__PURE__ */ createIcon("refrigerator", {
       <path d="M15 7v6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M5 6A4 4 0 0 1 9 2L15 2A4 4 0 0 1 19 6L19 22L5 22L5 6Z" />
+      <path d="M5 10h14" />
+      <path d="M15 7v6" />
+    </>
+  ),
 });
 export { Refrigerator as RefrigeratorIcon };

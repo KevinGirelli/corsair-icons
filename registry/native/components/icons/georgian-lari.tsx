@@ -12,5 +12,6 @@ export const GeorgianLari = /* @__PURE__ */ createIcon("georgian-lari", {
       <Path d="M9 12V3" />
     </>
   ),
+  sharp: true,
 });
 export { GeorgianLari as GeorgianLariIcon };

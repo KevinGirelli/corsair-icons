@@ -12,5 +12,6 @@ export const Wifi = /* @__PURE__ */ createIcon("wifi", {
       <Path d="M8.5 16.429a5 5 0 0 1 7 0" />
     </>
   ),
+  sharp: true,
 });
 export { Wifi as WifiIcon };

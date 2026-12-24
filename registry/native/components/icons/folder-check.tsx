@@ -10,5 +10,11 @@ export const FolderCheck = /* @__PURE__ */ createIcon("folder-check", {
       <Path d="m9 13 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M20 20L22 20L22 6L11.018 6L8.993 3L2 3L2 20L4 20Z" />
+      <Path d="m9 13 2 2 4-4" />
+    </>
+  ),
 });
 export { FolderCheck as FolderCheckIcon };

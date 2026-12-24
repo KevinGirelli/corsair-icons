@@ -12,5 +12,6 @@ export const MarsStroke = /* @__PURE__ */ createIcon("mars-stroke", {
       <Circle cx="9" cy="15" r="6" />
     </>
   ),
+  sharp: true,
 });
 export { MarsStroke as MarsStrokeIcon };

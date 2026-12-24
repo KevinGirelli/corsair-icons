@@ -11,5 +11,6 @@ export const DraftingCompass = /* @__PURE__ */ createIcon("drafting-compass", {
       <circle cx="12" cy="5" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { DraftingCompass as DraftingCompassIcon };

@@ -10,5 +10,6 @@ export const Anchor = /* @__PURE__ */ createIcon("anchor", {
       <circle cx="12" cy="4" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Anchor as AnchorIcon };

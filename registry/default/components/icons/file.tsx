@@ -8,5 +8,11 @@ export const File = /* @__PURE__ */ createIcon("file", {
       <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+    </>
+  ),
 });
 export { File as FileIcon };

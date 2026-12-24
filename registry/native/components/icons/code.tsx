@@ -10,5 +10,6 @@ export const Code = /* @__PURE__ */ createIcon("code", {
       <Path d="m8 6-6 6 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { Code as CodeIcon };

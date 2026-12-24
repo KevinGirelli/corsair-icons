@@ -11,5 +11,12 @@ export const GalleryHorizontal = /* @__PURE__ */ createIcon("gallery-horizontal"
       <Path d="M22 3v18" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 3v18" />
+      <Rect x="6" y="3" width="12" height="18" />
+      <Path d="M22 3v18" />
+    </>
+  ),
 });
 export { GalleryHorizontal as GalleryHorizontalIcon };

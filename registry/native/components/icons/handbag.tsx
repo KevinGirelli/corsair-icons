@@ -10,5 +10,11 @@ export const Handbag = /* @__PURE__ */ createIcon("handbag", {
       <Path d="M8 11V6a4 4 0 0 1 8 0v5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2.048 18.566L1.507 21L22.493 21L19.604 8L4.396 8L4.048 9.566Z" />
+      <Path d="M8 11V6a4 4 0 0 1 8 0v5" />
+    </>
+  ),
 });
 export { Handbag as HandbagIcon };

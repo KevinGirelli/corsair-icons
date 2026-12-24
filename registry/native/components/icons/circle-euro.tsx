@@ -11,5 +11,6 @@ export const CircleEuro = /* @__PURE__ */ createIcon("circle-euro", {
       <Circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { CircleEuro as CircleEuroIcon };

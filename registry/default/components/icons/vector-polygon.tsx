@@ -14,5 +14,6 @@ export const VectorPolygon = /* @__PURE__ */ createIcon("vector-polygon", {
       <circle cx="4" cy="13" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { VectorPolygon as VectorPolygonIcon };

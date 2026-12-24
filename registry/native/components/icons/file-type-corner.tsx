@@ -13,5 +13,14 @@ export const FileTypeCorner = /* @__PURE__ */ createIcon("file-type-corner", {
       <Path d="M7 14v8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 22L20 22L20 7L15 2L4 2L4 10" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M3 16L3 14L11 14L11 16" />
+      <Path d="M6 22h2" />
+      <Path d="M7 14v8" />
+    </>
+  ),
 });
 export { FileTypeCorner as FileTypeCornerIcon };

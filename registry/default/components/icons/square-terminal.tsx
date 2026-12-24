@@ -9,5 +9,12 @@ export const SquareTerminal = /* @__PURE__ */ createIcon("square-terminal", {
       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m7 11 2-2-2-2" />
+      <path d="M11 13h4" />
+      <rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { SquareTerminal as SquareTerminalIcon };

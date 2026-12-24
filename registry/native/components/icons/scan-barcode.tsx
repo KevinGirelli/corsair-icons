@@ -15,5 +15,16 @@ export const ScanBarcode = /* @__PURE__ */ createIcon("scan-barcode", {
       <Path d="M17 7v10" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 7L3 3L7 3" />
+      <Path d="M17 3L21 3L21 7" />
+      <Path d="M21 17L21 21L17 21" />
+      <Path d="M7 21L3 21L3 17" />
+      <Path d="M8 7v10" />
+      <Path d="M12 7v10" />
+      <Path d="M17 7v10" />
+    </>
+  ),
 });
 export { ScanBarcode as ScanBarcodeIcon };

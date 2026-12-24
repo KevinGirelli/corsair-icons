@@ -10,5 +10,13 @@ export const FileTerminal = /* @__PURE__ */ createIcon("file-terminal", {
       <path d="M12 18h4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="m8 16 2-2-2-2" />
+      <path d="M12 18h4" />
+    </>
+  ),
 });
 export { FileTerminal as FileTerminalIcon };

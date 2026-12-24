@@ -9,5 +9,6 @@ export const Divide = /* @__PURE__ */ createIcon("divide", {
       <circle cx="12" cy="18" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { Divide as DivideIcon };

@@ -17,5 +17,6 @@ export const SunSnow = /* @__PURE__ */ createIcon("sun-snow", {
       <path d="m4.34 6.34-.7-.7" />
     </>
   ),
+  sharp: true,
 });
 export { SunSnow as SunSnowIcon };

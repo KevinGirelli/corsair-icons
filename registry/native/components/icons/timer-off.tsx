@@ -13,5 +13,6 @@ export const TimerOff = /* @__PURE__ */ createIcon("timer-off", {
       <Path d="M12 12v-2" />
     </>
   ),
+  sharp: true,
 });
 export { TimerOff as TimerOffIcon };

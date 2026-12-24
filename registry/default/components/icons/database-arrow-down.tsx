@@ -12,5 +12,6 @@ export const DatabaseArrowDown = /* @__PURE__ */ createIcon("database-arrow-down
       <ellipse cx="12" cy="5" rx="9" ry="3" />
     </>
   ),
+  sharp: true,
 });
 export { DatabaseArrowDown as DatabaseArrowDownIcon };

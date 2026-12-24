@@ -12,5 +12,6 @@ export const TimerReset = /* @__PURE__ */ createIcon("timer-reset", {
       <Path d="M9 17H4v5" />
     </>
   ),
+  sharp: true,
 });
 export { TimerReset as TimerResetIcon };

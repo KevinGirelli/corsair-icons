@@ -13,5 +13,6 @@ export const Drum = /* @__PURE__ */ createIcon("drum", {
       <path d="M2 9v8a10 5 0 0 0 20 0V9" />
     </>
   ),
+  sharp: true,
 });
 export { Drum as DrumIcon };

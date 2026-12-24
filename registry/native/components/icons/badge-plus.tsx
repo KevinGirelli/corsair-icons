@@ -11,5 +11,6 @@ export const BadgePlus = /* @__PURE__ */ createIcon("badge-plus", {
       <Line x1="8" y1="12" x2="16" y2="12" />
     </>
   ),
+  sharp: true,
 });
 export { BadgePlus as BadgePlusIcon };

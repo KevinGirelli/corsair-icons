@@ -11,5 +11,12 @@ export const MapPinPen = /* @__PURE__ */ createIcon("map-pin-pen", {
       <Circle cx="10" cy="10" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M17.97 9.304A8 8 0 0 0 2 10c0 4.69 4.887 9.562 7.022 11.468" />
+      <Path d="M21.378 16.626A1 1 0 0 0 18.374 13.622L14.001 17.997L12.766 22.233L17.002 20.998L17.365 20.635Z" />
+      <Circle cx="10" cy="10" r="3" />
+    </>
+  ),
 });
 export { MapPinPen as MapPinPenIcon };

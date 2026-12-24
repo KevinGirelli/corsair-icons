@@ -11,5 +11,6 @@ export const ClefAlto = /* @__PURE__ */ createIcon("clef-alto", {
       <Path d="M6 4v16" />
     </>
   ),
+  sharp: true,
 });
 export { ClefAlto as ClefAltoIcon };

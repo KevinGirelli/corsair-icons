@@ -9,5 +9,12 @@ export const AlignStartVertical = /* @__PURE__ */ createIcon("align-start-vertic
       <path d="M2 2v20" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="6" y="14" width="9" height="6" />
+      <rect x="6" y="4" width="16" height="6" />
+      <path d="M2 2v20" />
+    </>
+  ),
 });
 export { AlignStartVertical as AlignStartVerticalIcon };

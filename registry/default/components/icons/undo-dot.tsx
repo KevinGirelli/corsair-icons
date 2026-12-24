@@ -9,5 +9,6 @@ export const UndoDot = /* @__PURE__ */ createIcon("undo-dot", {
       <circle cx="12" cy="17" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { UndoDot as UndoDotIcon };

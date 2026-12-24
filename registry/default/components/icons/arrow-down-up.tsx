@@ -10,5 +10,6 @@ export const ArrowDownUp = /* @__PURE__ */ createIcon("arrow-down-up", {
       <path d="M17 4v16" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowDownUp as ArrowDownUpIcon };

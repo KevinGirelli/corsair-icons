@@ -14,5 +14,17 @@ export const CalendarSync = /* @__PURE__ */ createIcon("calendar-sync", {
       <path d="M8 2v3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11 10v4h4" />
+      <path d="m11 14 1.535-1.605a5 5 0 018 1.5" />
+      <path d="M16 2v3" />
+      <path d="m21 18-1.535 1.605a5 5 0 01-8-1.5" />
+      <path d="M21 22v-4h-4" />
+      <path d="M21 8.517L21 3L3 3L3 21L8.517 21" />
+      <path d="M3 9h4" />
+      <path d="M8 2v3" />
+    </>
+  ),
 });
 export { CalendarSync as CalendarSyncIcon };

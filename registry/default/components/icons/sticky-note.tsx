@@ -8,5 +8,11 @@ export const StickyNote = /* @__PURE__ */ createIcon("sticky-note", {
       <path d="M15 3v5a1 1 0 0 0 1 1h5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M21 9L21 8L16 3L3 3L3 21L21 21L21 19Z" />
+      <path d="M15 3L15 9L21 9" />
+    </>
+  ),
 });
 export { StickyNote as StickyNoteIcon };

@@ -11,5 +11,6 @@ export const UserKey = /* @__PURE__ */ createIcon("user-key", {
       <circle cx="20" cy="19" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { UserKey as UserKeyIcon };

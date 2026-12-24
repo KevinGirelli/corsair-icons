@@ -10,5 +10,6 @@ export const BellOff = /* @__PURE__ */ createIcon("bell-off", {
       <path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05" />
     </>
   ),
+  sharp: true,
 });
 export { BellOff as BellOffIcon };

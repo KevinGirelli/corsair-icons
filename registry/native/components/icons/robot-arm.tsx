@@ -14,5 +14,6 @@ export const RobotArm = /* @__PURE__ */ createIcon("robot-arm", {
       <Circle cx="6" cy="7" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { RobotArm as RobotArmIcon };

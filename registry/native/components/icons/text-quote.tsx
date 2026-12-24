@@ -12,5 +12,6 @@ export const TextQuote = /* @__PURE__ */ createIcon("text-quote", {
       <Path d="M3 12v7" />
     </>
   ),
+  sharp: true,
 });
 export { TextQuote as TextQuoteIcon };

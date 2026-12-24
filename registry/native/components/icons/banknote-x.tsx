@@ -14,5 +14,15 @@ export const BanknoteX = /* @__PURE__ */ createIcon("banknote-x", {
       <Circle cx="12" cy="12" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13 18L2 18L2 6L22 6L22 13" />
+      <Path d="m17 17 5 5" />
+      <Path d="M18 12h.01" />
+      <Path d="m22 17-5 5" />
+      <Path d="M6 12h.01" />
+      <Circle cx="12" cy="12" r="2" />
+    </>
+  ),
 });
 export { BanknoteX as BanknoteXIcon };

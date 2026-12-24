@@ -15,5 +15,16 @@ export const Forklift = /* @__PURE__ */ createIcon("forklift", {
       <Circle cx="5" cy="19" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 12L3 12L3 19" />
+      <Path d="M15 19h7" />
+      <Path d="M16 19V2" />
+      <Path d="M6 12L6 5L11 5L15.414 9.414A2 2 0 0 1 16 10.828" />
+      <Path d="M7 19h4" />
+      <Circle cx="13" cy="19" r="2" />
+      <Circle cx="5" cy="19" r="2" />
+    </>
+  ),
 });
 export { Forklift as ForkliftIcon };

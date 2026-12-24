@@ -11,5 +11,6 @@ export const SpellCheck = /* @__PURE__ */ createIcon("spell-check", {
       <Path d="M6 12h8" />
     </>
   ),
+  sharp: true,
 });
 export { SpellCheck as SpellCheckIcon };

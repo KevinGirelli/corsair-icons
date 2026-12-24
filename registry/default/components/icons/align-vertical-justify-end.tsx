@@ -9,5 +9,12 @@ export const AlignVerticalJustifyEnd = /* @__PURE__ */ createIcon("align-vertica
       <path d="M2 22h20" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="5" y="12" width="14" height="6" />
+      <rect x="7" y="2" width="10" height="6" />
+      <path d="M2 22h20" />
+    </>
+  ),
 });
 export { AlignVerticalJustifyEnd as AlignVerticalJustifyEndIcon };

@@ -8,5 +8,6 @@ export const Reply = /* @__PURE__ */ createIcon("reply", {
       <path d="m9 17-5-5 5-5" />
     </>
   ),
+  sharp: true,
 });
 export { Reply as ReplyIcon };

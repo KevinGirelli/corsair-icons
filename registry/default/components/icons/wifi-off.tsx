@@ -13,5 +13,6 @@ export const WifiOff = /* @__PURE__ */ createIcon("wifi-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { WifiOff as WifiOffIcon };

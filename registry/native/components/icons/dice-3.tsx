@@ -12,5 +12,13 @@ export const Dice3 = /* @__PURE__ */ createIcon("dice-3", {
       <Path d="M8 16h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M16 8h.01" />
+      <Path d="M12 12h.01" />
+      <Path d="M8 16h.01" />
+    </>
+  ),
 });
 export { Dice3 as Dice3Icon };

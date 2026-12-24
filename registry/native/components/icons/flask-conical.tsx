@@ -11,5 +11,12 @@ export const FlaskConical = /* @__PURE__ */ createIcon("flask-conical", {
       <Path d="M8.5 2h7" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 2L14 8.512L21.373 22L2.627 22L10 8.512L10 2" />
+      <Path d="M6.453 15h11.094" />
+      <Path d="M8.5 2h7" />
+    </>
+  ),
 });
 export { FlaskConical as FlaskConicalIcon };

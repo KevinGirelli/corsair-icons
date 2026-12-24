@@ -11,5 +11,12 @@ export const FileSymlink = /* @__PURE__ */ createIcon("file-symlink", {
       <Path d="m10 18 3-3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 11L4 2L15 2L20 7L20 22L4 22L4 15L13 15" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="m10 18 3-3-3-3" />
+    </>
+  ),
 });
 export { FileSymlink as FileSymlinkIcon };

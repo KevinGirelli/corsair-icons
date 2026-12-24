@@ -10,5 +10,11 @@ export const PlayingCard = /* @__PURE__ */ createIcon("playing-card", {
       <Rect x="5" y="2" width="14" height="20" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.832 8.445A1 1 0 0 0 11.243 8.347L8.797 11.999L12 16.803L15.202 12L14.832 11.445Z" />
+      <Rect x="5" y="2" width="14" height="20" />
+    </>
+  ),
 });
 export { PlayingCard as PlayingCardIcon };

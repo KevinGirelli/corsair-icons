@@ -13,5 +13,6 @@ export const Crosshair = /* @__PURE__ */ createIcon("crosshair", {
       <Line x1="12" y1="22" x2="12" y2="18" />
     </>
   ),
+  sharp: true,
 });
 export { Crosshair as CrosshairIcon };

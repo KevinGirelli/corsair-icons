@@ -11,5 +11,12 @@ export const Shovel = /* @__PURE__ */ createIcon("shovel", {
       <Path d="m9 15 7.879-7.878" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M21.56 4.56L22.621 5.621L21.09 7.152A3 3 0 0 1 16.878 7.122A3 3 0 0 1 16.878 2.879L18.379 1.379L19.439 2.439Z" />
+      <Path d="M3 22L2 22L2 17L6.5 12.5L11.5 17.5L7 22L6.586 22Z" />
+      <Path d="m9 15 7.879-7.878" />
+    </>
+  ),
 });
 export { Shovel as ShovelIcon };

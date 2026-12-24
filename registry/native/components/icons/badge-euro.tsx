@@ -11,5 +11,6 @@ export const BadgeEuro = /* @__PURE__ */ createIcon("badge-euro", {
       <Path d="M15 9.4a4 4 0 1 0 0 5.2" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeEuro as BadgeEuroIcon };

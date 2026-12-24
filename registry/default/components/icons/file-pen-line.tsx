@@ -10,5 +10,13 @@ export const FilePenLine = /* @__PURE__ */ createIcon("file-pen-line", {
       <path d="M8 18h1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14.364 13.634L14.001 13.997L12.766 18.233L17.002 16.998L21.378 12.626A1 1 0 0 0 18.374 9.622Z" />
+      <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+      <path d="M20 19.645L20 22L4 22L4 2L14.998 2L18.22 5.222" />
+      <path d="M8 18h1" />
+    </>
+  ),
 });
 export { FilePenLine as FilePenLineIcon };

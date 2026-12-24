@@ -11,5 +11,12 @@ export const Printer = /* @__PURE__ */ createIcon("printer", {
       <Rect x="6" y="14" width="12" height="8" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 18L2 18L2 9L22 9L22 18L18 18" />
+      <Path d="M6 9L6 2L18 2L18 9" />
+      <Rect x="6" y="14" width="12" height="8" />
+    </>
+  ),
 });
 export { Printer as PrinterIcon };

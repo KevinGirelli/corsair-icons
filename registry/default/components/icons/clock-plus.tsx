@@ -10,5 +10,6 @@ export const ClockPlus = /* @__PURE__ */ createIcon("clock-plus", {
       <path d="M21.92 13.267a10 10 0 1 0-8.653 8.653" />
     </>
   ),
+  sharp: true,
 });
 export { ClockPlus as ClockPlusIcon };

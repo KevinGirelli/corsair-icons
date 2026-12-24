@@ -10,5 +10,13 @@ export const Ad = /* @__PURE__ */ createIcon("ad", {
       <rect x="2" y="5" width="20" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 13H6" />
+      <path d="M10 15v-4a2 2 0 0 0-4 0v4" />
+      <path d="M14 14.5L14 15L18 15L18 9L14 9L14 9.5Z" />
+      <rect x="2" y="5" width="20" height="14" />
+    </>
+  ),
 });
 export { Ad as AdIcon };

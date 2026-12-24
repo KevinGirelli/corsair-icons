@@ -9,5 +9,6 @@ export const Parasol = /* @__PURE__ */ createIcon("parasol", {
       <path d="M21 21H3" />
     </>
   ),
+  sharp: true,
 });
 export { Parasol as ParasolIcon };

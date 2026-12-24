@@ -8,5 +8,11 @@ export const Airplay = /* @__PURE__ */ createIcon("airplay", {
       <path d="m12 15 5 6H7Z" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M5 17L2 17L2 3L22 3L22 17L19 17" />
+      <path d="m12 15 5 6H7Z" />
+    </>
+  ),
 });
 export { Airplay as AirplayIcon };

@@ -13,5 +13,6 @@ export const GitPullRequestDraft = /* @__PURE__ */ createIcon("git-pull-request-
       <Line x1="6" y1="9" x2="6" y2="21" />
     </>
   ),
+  sharp: true,
 });
 export { GitPullRequestDraft as GitPullRequestDraftIcon };

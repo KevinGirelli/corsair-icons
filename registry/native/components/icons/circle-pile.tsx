@@ -14,5 +14,6 @@ export const CirclePile = /* @__PURE__ */ createIcon("circle-pile", {
       <Circle cx="8" cy="12" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { CirclePile as CirclePileIcon };

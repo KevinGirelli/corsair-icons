@@ -9,5 +9,12 @@ export const MousePointerBan = /* @__PURE__ */ createIcon("mouse-pointer-ban", {
       <path d="m11.8 11.8 8.4 8.4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2.034 2.681L1.622 1.622L13.017 6.054L7.7 7.701L6.054 13.018L5.534 11.681Z" strokeMiterlimit="2" />
+      <circle cx="16" cy="16" r="6" strokeMiterlimit="2" />
+      <path d="m11.8 11.8 8.4 8.4" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MousePointerBan as MousePointerBanIcon };

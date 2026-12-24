@@ -11,5 +11,12 @@ export const FilePlay = /* @__PURE__ */ createIcon("file-play", {
       <Path d="M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M15.033 13.44L16.001 14L10 17.472L10 10.529L10.967 11.088Z" />
+    </>
+  ),
 });
 export { FilePlay as FilePlayIcon };

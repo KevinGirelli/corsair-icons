@@ -10,5 +10,6 @@ export const BellRing = /* @__PURE__ */ createIcon("bell-ring", {
       <path d="M4 2C2.8 3.7 2 5.7 2 8" />
     </>
   ),
+  sharp: true,
 });
 export { BellRing as BellRingIcon };

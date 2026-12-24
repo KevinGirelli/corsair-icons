@@ -19,5 +19,20 @@ export const SquaresIntersect = /* @__PURE__ */ createIcon("squares-intersect", 
       <Path d="M8 2h2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 22a2 2 0 0 1-2-2" />
+      <Path d="M14 2a2 2 0 0 1 2 2" />
+      <Path d="M16 22h-2" />
+      <Path d="M2 10V8" />
+      <Path d="M2 4a2 2 0 0 1 2-2" />
+      <Path d="M20 8a2 2 0 0 1 2 2" />
+      <Path d="M22 14v2" />
+      <Path d="M22 20a2 2 0 0 1-2 2" />
+      <Path d="M4 16a2 2 0 0 1-2-2" />
+      <Path d="M8 10L8 8L16 8L16 16L8 16L8 15Z" />
+      <Path d="M8 2h2" />
+    </>
+  ),
 });
 export { SquaresIntersect as SquaresIntersectIcon };

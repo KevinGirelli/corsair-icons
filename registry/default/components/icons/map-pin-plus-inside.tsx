@@ -9,5 +9,6 @@ export const MapPinPlusInside = /* @__PURE__ */ createIcon("map-pin-plus-inside"
       <path d="M9 10h6" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinPlusInside as MapPinPlusInsideIcon };

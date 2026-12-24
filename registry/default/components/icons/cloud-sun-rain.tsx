@@ -14,5 +14,6 @@ export const CloudSunRain = /* @__PURE__ */ createIcon("cloud-sun-rain", {
       <path d="M7 19v2" />
     </>
   ),
+  sharp: true,
 });
 export { CloudSunRain as CloudSunRainIcon };

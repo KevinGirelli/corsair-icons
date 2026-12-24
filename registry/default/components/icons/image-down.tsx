@@ -10,5 +10,13 @@ export const ImageDown = /* @__PURE__ */ createIcon("image-down", {
       <circle cx="9" cy="9" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10.3 21L3 21L3 3L21 3L21 15L16.5 10.5L6 21" strokeMiterlimit="2" />
+      <path d="m14 19 3 3v-5.5" strokeMiterlimit="2" />
+      <path d="m17 22 3-3" strokeMiterlimit="2" />
+      <circle cx="9" cy="9" r="2" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { ImageDown as ImageDownIcon };

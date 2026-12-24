@@ -10,5 +10,6 @@ export const ZodiacLeo = /* @__PURE__ */ createIcon("zodiac-leo", {
       <Circle cx="7" cy="16" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacLeo as ZodiacLeoIcon };

@@ -9,5 +9,6 @@ export const IceCreamBowl = /* @__PURE__ */ createIcon("ice-cream-bowl", {
       <path d="M15.5 6.5a3.5 3.5 0 1 0-7 0" />
     </>
   ),
+  sharp: true,
 });
 export { IceCreamBowl as IceCreamBowlIcon };

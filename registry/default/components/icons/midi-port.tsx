@@ -13,5 +13,16 @@ export const MidiPort = /* @__PURE__ */ createIcon("midi-port", {
       <circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 18h.01" />
+      <path d="M15 2.458L15 6L9 6L9 2.458" />
+      <path d="M16 16h.01" />
+      <path d="M18 12h.01" />
+      <path d="M6 12h.01" />
+      <path d="M8 16h.01" />
+      <circle cx="12" cy="12" r="10" />
+    </>
+  ),
 });
 export { MidiPort as MidiPortIcon };

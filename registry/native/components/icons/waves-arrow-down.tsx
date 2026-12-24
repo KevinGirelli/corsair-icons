@@ -12,5 +12,6 @@ export const WavesArrowDown = /* @__PURE__ */ createIcon("waves-arrow-down", {
       <Path d="M2 21C2.6 21.5 3.2 22 4.5 22C7 22 7 20 9.5 20C12.1 20 11.9 22 14.5 22C17 22 17 20 19.5 20C20.8 20 21.4 20.5 22 21" />
     </>
   ),
+  sharp: true,
 });
 export { WavesArrowDown as WavesArrowDownIcon };

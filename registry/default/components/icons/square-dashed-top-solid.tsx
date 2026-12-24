@@ -15,5 +15,6 @@ export const SquareDashedTopSolid = /* @__PURE__ */ createIcon("square-dashed-to
       <path d="M9 21h1" />
     </>
   ),
+  sharp: true,
 });
 export { SquareDashedTopSolid as SquareDashedTopSolidIcon };

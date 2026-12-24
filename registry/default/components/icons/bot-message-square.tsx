@@ -12,5 +12,15 @@ export const BotMessageSquare = /* @__PURE__ */ createIcon("bot-message-square",
       <path d="M9 11v2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 6V2H8" strokeMiterlimit="2" />
+      <path d="M15 11v2" strokeMiterlimit="2" />
+      <path d="M2 12h2" strokeMiterlimit="2" />
+      <path d="M20 12h2" strokeMiterlimit="2" />
+      <path d="M20 16L20 18L8 18L4 22L4 6L20 6L20 8Z" strokeMiterlimit="2" />
+      <path d="M9 11v2" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { BotMessageSquare as BotMessageSquareIcon };

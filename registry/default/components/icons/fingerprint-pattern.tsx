@@ -15,5 +15,6 @@ export const FingerprintPattern = /* @__PURE__ */ createIcon("fingerprint-patter
       <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
     </>
   ),
+  sharp: true,
 });
 export { FingerprintPattern as FingerprintPatternIcon };

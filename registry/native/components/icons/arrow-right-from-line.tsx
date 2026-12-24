@@ -11,5 +11,6 @@ export const ArrowRightFromLine = /* @__PURE__ */ createIcon("arrow-right-from-l
       <Path d="m15 18 6-6-6-6" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowRightFromLine as ArrowRightFromLineIcon };

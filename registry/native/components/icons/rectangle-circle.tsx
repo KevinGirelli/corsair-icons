@@ -10,5 +10,11 @@ export const RectangleCircle = /* @__PURE__ */ createIcon("rectangle-circle", {
       <Circle cx="14" cy="12" r="8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 4L14 20L2 20L2 4L3 4Z" />
+      <Circle cx="14" cy="12" r="8" />
+    </>
+  ),
 });
 export { RectangleCircle as RectangleCircleIcon };

@@ -12,5 +12,6 @@ export const DatabasePlus = /* @__PURE__ */ createIcon("database-plus", {
       <ellipse cx="12" cy="5" rx="9" ry="3" />
     </>
   ),
+  sharp: true,
 });
 export { DatabasePlus as DatabasePlusIcon };

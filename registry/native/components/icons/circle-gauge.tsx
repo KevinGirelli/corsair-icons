@@ -11,5 +11,6 @@ export const CircleGauge = /* @__PURE__ */ createIcon("circle-gauge", {
       <Path d="M13.4 10.6 19 5" />
     </>
   ),
+  sharp: true,
 });
 export { CircleGauge as CircleGaugeIcon };

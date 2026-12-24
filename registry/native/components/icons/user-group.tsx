@@ -14,5 +14,15 @@ export const UserGroup = /* @__PURE__ */ createIcon("user-group", {
       <Circle cx="6" cy="4" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M17 21L17 18L7 18L7 21" />
+      <Path d="M19 10L22 10L22 13" />
+      <Path d="M5 10L2 10L2 13" />
+      <Circle cx="12" cy="11" r="3" />
+      <Circle cx="18" cy="4" r="2" />
+      <Circle cx="6" cy="4" r="2" />
+    </>
+  ),
 });
 export { UserGroup as UserGroupIcon };

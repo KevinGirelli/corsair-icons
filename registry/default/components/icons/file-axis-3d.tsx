@@ -10,5 +10,13 @@ export const FileAxis3d = /* @__PURE__ */ createIcon("file-axis-3d", {
       <path d="M8 10v8h8" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="m8 18 4-4" />
+      <path d="M8 10v8h8" />
+    </>
+  ),
 });
 export { FileAxis3d as FileAxis3dIcon };

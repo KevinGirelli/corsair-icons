@@ -11,5 +11,6 @@ export const CircleDollarSign = /* @__PURE__ */ createIcon("circle-dollar-sign",
       <Path d="M12 18V6" />
     </>
   ),
+  sharp: true,
 });
 export { CircleDollarSign as CircleDollarSignIcon };

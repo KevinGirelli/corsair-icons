@@ -8,5 +8,11 @@ export const Video = /* @__PURE__ */ createIcon("video", {
       <rect x="2" y="6" width="14" height="12" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 13L22 17L22 6.999L16 10.5" />
+      <rect x="2" y="6" width="14" height="12" />
+    </>
+  ),
 });
 export { Video as VideoIcon };

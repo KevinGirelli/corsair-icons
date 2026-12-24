@@ -9,5 +9,6 @@ export const MoveDiagonal2 = /* @__PURE__ */ createIcon("move-diagonal-2", {
       <path d="m5 5 14 14" />
     </>
   ),
+  sharp: true,
 });
 export { MoveDiagonal2 as MoveDiagonal2Icon };

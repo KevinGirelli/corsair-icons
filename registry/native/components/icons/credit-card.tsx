@@ -11,5 +11,12 @@ export const CreditCard = /* @__PURE__ */ createIcon("credit-card", {
       <Path d="M6 14h2" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="2" y="5" width="20" height="14" />
+      <Line x1="2" y1="10" x2="22" y2="10" />
+      <Path d="M6 14h2" />
+    </>
+  ),
 });
 export { CreditCard as CreditCardIcon };

@@ -12,5 +12,15 @@ export const AlignHorizontalDistributeCenter = /* @__PURE__ */ createIcon("align
       <path d="M7 5V2" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="4" y="5" width="6" height="14" />
+      <rect x="14" y="7" width="6" height="10" />
+      <path d="M17 22v-5" />
+      <path d="M17 7V2" />
+      <path d="M7 22v-3" />
+      <path d="M7 5V2" />
+    </>
+  ),
 });
 export { AlignHorizontalDistributeCenter as AlignHorizontalDistributeCenterIcon };

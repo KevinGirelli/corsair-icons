@@ -9,5 +9,6 @@ export const ArrowRightToLine = /* @__PURE__ */ createIcon("arrow-right-to-line"
       <path d="M21 5v14" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowRightToLine as ArrowRightToLineIcon };

@@ -11,5 +11,6 @@ export const ShieldPlus = /* @__PURE__ */ createIcon("shield-plus", {
       <Path d="M12 9v6" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldPlus as ShieldPlusIcon };

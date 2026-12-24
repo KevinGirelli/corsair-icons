@@ -11,5 +11,14 @@ export const Network = /* @__PURE__ */ createIcon("network", {
       <path d="M12 12V8" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="16" y="16" width="6" height="6" />
+      <rect x="2" y="16" width="6" height="6" />
+      <rect x="9" y="2" width="6" height="6" />
+      <path d="M5 16L5 12L19 12L19 16" />
+      <path d="M12 12V8" />
+    </>
+  ),
 });
 export { Network as NetworkIcon };

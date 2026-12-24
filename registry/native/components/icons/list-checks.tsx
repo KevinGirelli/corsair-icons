@@ -13,5 +13,6 @@ export const ListChecks = /* @__PURE__ */ createIcon("list-checks", {
       <Path d="m3 7 2 2 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { ListChecks as ListChecksIcon };

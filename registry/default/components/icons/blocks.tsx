@@ -8,5 +8,11 @@ export const Blocks = /* @__PURE__ */ createIcon("blocks", {
       <rect x="14" y="2" width="8" height="8" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 22L10 6L2 6L2 22L18 22L18 14L2 14" />
+      <rect x="14" y="2" width="8" height="8" />
+    </>
+  ),
 });
 export { Blocks as BlocksIcon };

@@ -9,5 +9,6 @@ export const ArrowDownFromLine = /* @__PURE__ */ createIcon("arrow-down-from-lin
       <path d="m6 15 6 6 6-6" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowDownFromLine as ArrowDownFromLineIcon };

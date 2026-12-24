@@ -9,5 +9,6 @@ export const XLineTop = /* @__PURE__ */ createIcon("x-line-top", {
       <path d="m6 8 12 12" />
     </>
   ),
+  sharp: true,
 });
 export { XLineTop as XLineTopIcon };

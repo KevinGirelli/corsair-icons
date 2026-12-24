@@ -10,5 +10,6 @@ export const ChevronFirst = /* @__PURE__ */ createIcon("chevron-first", {
       <Path d="M7 6v12" />
     </>
   ),
+  sharp: true,
 });
 export { ChevronFirst as ChevronFirstIcon };

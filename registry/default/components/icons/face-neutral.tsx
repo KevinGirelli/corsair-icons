@@ -10,5 +10,6 @@ export const FaceNeutral = /* @__PURE__ */ createIcon("face-neutral", {
       <circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { FaceNeutral as FaceNeutralIcon };

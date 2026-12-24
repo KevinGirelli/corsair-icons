@@ -9,5 +9,6 @@ export const CloudFog = /* @__PURE__ */ createIcon("cloud-fog", {
       <path d="M17 21H9" />
     </>
   ),
+  sharp: true,
 });
 export { CloudFog as CloudFogIcon };

@@ -10,5 +10,6 @@ export const HeartMinus = /* @__PURE__ */ createIcon("heart-minus", {
       <Path d="M15 15h6" />
     </>
   ),
+  sharp: true,
 });
 export { HeartMinus as HeartMinusIcon };

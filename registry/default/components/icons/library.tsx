@@ -10,5 +10,6 @@ export const Library = /* @__PURE__ */ createIcon("library", {
       <path d="M4 4v16" />
     </>
   ),
+  sharp: true,
 });
 export { Library as LibraryIcon };

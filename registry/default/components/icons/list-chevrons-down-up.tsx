@@ -11,5 +11,6 @@ export const ListChevronsDownUp = /* @__PURE__ */ createIcon("list-chevrons-down
       <path d="m15 19 3-3 3 3" />
     </>
   ),
+  sharp: true,
 });
 export { ListChevronsDownUp as ListChevronsDownUpIcon };

@@ -11,5 +11,6 @@ export const ListClock = /* @__PURE__ */ createIcon("list-clock", {
       <circle cx="16" cy="15" r="6" />
     </>
   ),
+  sharp: true,
 });
 export { ListClock as ListClockIcon };

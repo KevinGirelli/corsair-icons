@@ -14,5 +14,15 @@ export const CalendarSearch = /* @__PURE__ */ createIcon("calendar-search", {
       <Circle cx="18" cy="17" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M16 2v3" />
+      <Path d="M21 10.69L21 3L3 3L3 21L12.25 21" />
+      <Path d="m22 21-1.875-1.875" />
+      <Path d="M3 9h18" />
+      <Path d="M8 2v3" />
+      <Circle cx="18" cy="17" r="3" />
+    </>
+  ),
 });
 export { CalendarSearch as CalendarSearchIcon };

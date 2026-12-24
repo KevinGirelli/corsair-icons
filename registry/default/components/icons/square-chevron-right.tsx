@@ -8,5 +8,11 @@ export const SquareChevronRight = /* @__PURE__ */ createIcon("square-chevron-rig
       <path d="m10 8 4 4-4 4" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="m10 8 4 4-4 4" />
+    </>
+  ),
 });
 export { SquareChevronRight as SquareChevronRightIcon };

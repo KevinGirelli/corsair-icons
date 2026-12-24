@@ -9,5 +9,6 @@ export const ShieldOff = /* @__PURE__ */ createIcon("shield-off", {
       <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldOff as ShieldOffIcon };

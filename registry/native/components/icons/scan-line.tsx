@@ -13,5 +13,14 @@ export const ScanLine = /* @__PURE__ */ createIcon("scan-line", {
       <Path d="M7 12h10" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 7L3 3L7 3" />
+      <Path d="M17 3L21 3L21 7" />
+      <Path d="M21 17L21 21L17 21" />
+      <Path d="M7 21L3 21L3 17" />
+      <Path d="M7 12h10" />
+    </>
+  ),
 });
 export { ScanLine as ScanLineIcon };

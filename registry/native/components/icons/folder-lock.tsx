@@ -11,5 +11,12 @@ export const FolderLock = /* @__PURE__ */ createIcon("folder-lock", {
       <Path d="M20 17v-2a2 2 0 1 0-4 0v2" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="14" y="17" width="8" height="5" />
+      <Path d="M10 20L2 20L2 3L8.983 3L11.008 6L22 6L22 10.5" />
+      <Path d="M20 17v-2a2 2 0 1 0-4 0v2" />
+    </>
+  ),
 });
 export { FolderLock as FolderLockIcon };

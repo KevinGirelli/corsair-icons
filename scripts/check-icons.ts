@@ -14,6 +14,7 @@ import { Ajv } from "ajv";
 import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
 import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
+import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
 import { weightProblems } from "./lib/weights.ts";
 
 const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
@@ -21,7 +22,13 @@ const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"
 /** Files and folders under `icons/` that nothing would read. */
 function strayFiles(root: string): Problem[] {
   const folder = path.join(root, "icons");
-  const known = ["manifest.json", "manifest.schema.json", "exceptions.json", ...DRAWN_STYLES];
+  const known = [
+    "manifest.json",
+    "manifest.schema.json",
+    "exceptions.json",
+    "pending.json",
+    ...DRAWN_STYLES,
+  ];
   const stray = readdirSync(folder)
     .filter((name) => !known.includes(name) && name !== ".DS_Store")
     .map((name) => ({ file: `icons/${name}`, message: "is not a known file or style" }));
@@ -89,6 +96,8 @@ function main() {
         hasLicenses: existsSync(path.join(root, "LICENSES")),
         base: values.base ? baseManifest(root, values.base) : undefined,
         weights: weightProblems,
+        sharp: sharpProblems,
+        squareEnds: withSquareEnds,
       })
     );
   }

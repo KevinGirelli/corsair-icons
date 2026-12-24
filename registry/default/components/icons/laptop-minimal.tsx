@@ -8,5 +8,11 @@ export const LaptopMinimal = /* @__PURE__ */ createIcon("laptop-minimal", {
       <line x1="2" y1="20" x2="22" y2="20" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="4" width="18" height="12" />
+      <line x1="2" y1="20" x2="22" y2="20" />
+    </>
+  ),
 });
 export { LaptopMinimal as LaptopMinimalIcon };

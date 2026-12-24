@@ -11,5 +11,12 @@ export const PanelLeftClose = /* @__PURE__ */ createIcon("panel-left-close", {
       <Path d="m16 15-3-3 3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M9 3v18" />
+      <Path d="m16 15-3-3 3-3" />
+    </>
+  ),
 });
 export { PanelLeftClose as PanelLeftCloseIcon };

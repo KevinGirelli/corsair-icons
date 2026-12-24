@@ -17,5 +17,6 @@ export const SunMedium = /* @__PURE__ */ createIcon("sun-medium", {
       <Path d="m17.657 17.657.707.707" />
     </>
   ),
+  sharp: true,
 });
 export { SunMedium as SunMediumIcon };

@@ -8,5 +8,6 @@ export const Donut = /* @__PURE__ */ createIcon("donut", {
       <circle cx="12" cy="12" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { Donut as DonutIcon };

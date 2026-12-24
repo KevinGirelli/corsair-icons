@@ -10,5 +10,6 @@ export const Underline = /* @__PURE__ */ createIcon("underline", {
       <Line x1="4" y1="20" x2="20" y2="20" />
     </>
   ),
+  sharp: true,
 });
 export { Underline as UnderlineIcon };

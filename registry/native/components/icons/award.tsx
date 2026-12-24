@@ -10,5 +10,11 @@ export const Award = /* @__PURE__ */ createIcon("award", {
       <Circle cx="12" cy="8" r="6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15.477 12.89L16.992 21.416A0.5 0.5 0 0 1 16.182 21.886L12.004 18.75L7.819 21.885A0.5 0.5 0 0 1 7.009 21.416L8.523 12.89" />
+      <Circle cx="12" cy="8" r="6" />
+    </>
+  ),
 });
 export { Award as AwardIcon };

@@ -21,5 +21,6 @@ export const SquareDashedText = /* @__PURE__ */ createIcon("square-dashed-text",
       <path d="M9 3h1" />
     </>
   ),
+  sharp: true,
 });
 export { SquareDashedText as SquareDashedTextIcon };

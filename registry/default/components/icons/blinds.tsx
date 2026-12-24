@@ -13,5 +13,6 @@ export const Blinds = /* @__PURE__ */ createIcon("blinds", {
       <circle cx="4" cy="19" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Blinds as BlindsIcon };

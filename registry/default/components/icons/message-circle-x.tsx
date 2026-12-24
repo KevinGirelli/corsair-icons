@@ -9,5 +9,6 @@ export const MessageCircleX = /* @__PURE__ */ createIcon("message-circle-x", {
       <path d="m9 9 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleX as MessageCircleXIcon };

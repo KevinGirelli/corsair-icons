@@ -13,5 +13,14 @@ export const Tickets = /* @__PURE__ */ createIcon("tickets", {
       <Rect x="2" y="8" width="20" height="13" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3.173 8.18L15.992 2.353L18.56 8" />
+      <Path d="M6 10V8" />
+      <Path d="M6 14v1" />
+      <Path d="M6 19v2" />
+      <Rect x="2" y="8" width="20" height="13" />
+    </>
+  ),
 });
 export { Tickets as TicketsIcon };

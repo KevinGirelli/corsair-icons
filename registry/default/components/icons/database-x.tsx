@@ -13,5 +13,6 @@ export const DatabaseX = /* @__PURE__ */ createIcon("database-x", {
       <ellipse cx="12" cy="5" rx="9" ry="3" />
     </>
   ),
+  sharp: true,
 });
 export { DatabaseX as DatabaseXIcon };

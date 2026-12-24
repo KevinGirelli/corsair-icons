@@ -9,5 +9,12 @@ export const TowelRack = /* @__PURE__ */ createIcon("towel-rack", {
       <path d="M9 7H2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M22 7h-2" />
+      <path d="M6.5 3L20 3L20 21L9 21L9 5.5A1 1 0 0 0 4 5.5L4 18L9 18" />
+      <path d="M9 7H2" />
+    </>
+  ),
 });
 export { TowelRack as TowelRackIcon };

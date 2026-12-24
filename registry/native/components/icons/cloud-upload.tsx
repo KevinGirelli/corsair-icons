@@ -11,5 +11,6 @@ export const CloudUpload = /* @__PURE__ */ createIcon("cloud-upload", {
       <Path d="m8 17 4-4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { CloudUpload as CloudUploadIcon };

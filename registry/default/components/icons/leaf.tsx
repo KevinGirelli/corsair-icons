@@ -8,5 +8,6 @@ export const Leaf = /* @__PURE__ */ createIcon("leaf", {
       <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" />
     </>
   ),
+  sharp: true,
 });
 export { Leaf as LeafIcon };

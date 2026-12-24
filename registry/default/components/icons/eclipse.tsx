@@ -8,5 +8,6 @@ export const Eclipse = /* @__PURE__ */ createIcon("eclipse", {
       <path d="M12 2a7 7 0 1 0 10 10" />
     </>
   ),
+  sharp: true,
 });
 export { Eclipse as EclipseIcon };

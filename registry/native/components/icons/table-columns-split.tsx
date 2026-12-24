@@ -19,5 +19,20 @@ export const TableColumnsSplit = /* @__PURE__ */ createIcon("table-columns-split
       <Path d="M5 3v18" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M14 14v2" />
+      <Path d="M14 20v2" />
+      <Path d="M14 2v2" />
+      <Path d="M14 8v2" />
+      <Path d="M2 15h8" />
+      <Path d="M2 3L10 3L10 21L2 21" />
+      <Path d="M2 9h8" />
+      <Path d="M22 15h-4" />
+      <Path d="M22 3L18 3L18 21L22 21" />
+      <Path d="M22 9h-4" />
+      <Path d="M5 3v18" />
+    </>
+  ),
 });
 export { TableColumnsSplit as TableColumnsSplitIcon };

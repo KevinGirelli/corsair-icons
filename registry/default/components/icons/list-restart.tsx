@@ -11,5 +11,6 @@ export const ListRestart = /* @__PURE__ */ createIcon("list-restart", {
       <path d="M11 10v4h4" />
     </>
   ),
+  sharp: true,
 });
 export { ListRestart as ListRestartIcon };

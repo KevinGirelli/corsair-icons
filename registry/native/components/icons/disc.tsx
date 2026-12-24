@@ -10,5 +10,6 @@ export const Disc = /* @__PURE__ */ createIcon("disc", {
       <Circle cx="12" cy="12" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Disc as DiscIcon };

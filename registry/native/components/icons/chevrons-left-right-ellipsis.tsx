@@ -13,5 +13,6 @@ export const ChevronsLeftRightEllipsis = /* @__PURE__ */ createIcon("chevrons-le
       <Path d="M8 12h.01" />
     </>
   ),
+  sharp: true,
 });
 export { ChevronsLeftRightEllipsis as ChevronsLeftRightEllipsisIcon };

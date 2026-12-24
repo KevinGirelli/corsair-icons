@@ -16,5 +16,6 @@ export const FoldVertical = /* @__PURE__ */ createIcon("fold-vertical", {
       <Path d="m15 5-3 3-3-3" />
     </>
   ),
+  sharp: true,
 });
 export { FoldVertical as FoldVerticalIcon };

@@ -8,5 +8,6 @@ export const Ban = /* @__PURE__ */ createIcon("ban", {
       <path d="M4.929 4.929 19.07 19.071" />
     </>
   ),
+  sharp: true,
 });
 export { Ban as BanIcon };

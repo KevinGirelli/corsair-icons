@@ -10,5 +10,6 @@ export const Rocket = /* @__PURE__ */ createIcon("rocket", {
       <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
     </>
   ),
+  sharp: true,
 });
 export { Rocket as RocketIcon };

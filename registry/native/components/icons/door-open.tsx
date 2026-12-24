@@ -13,5 +13,14 @@ export const DoorOpen = /* @__PURE__ */ createIcon("door-open", {
       <Path d="M22 21h-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 21H2" />
+      <Path d="M10 3L5 3L5 21" />
+      <Path d="M14 12h.01" />
+      <Path d="M19 21L19 3.301L10 1.822L10 22.134L11.124 21.992Z" />
+      <Path d="M22 21h-3" />
+    </>
+  ),
 });
 export { DoorOpen as DoorOpenIcon };

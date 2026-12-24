@@ -10,5 +10,11 @@ export const Camera = /* @__PURE__ */ createIcon("camera", {
       <Circle cx="12" cy="13" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M13.997 4L15.19 4L16.81 7L22 7L22 20L2 20L2 7L7.189 7L8.812 4L10.004 4Z" />
+      <Circle cx="12" cy="13" r="3" />
+    </>
+  ),
 });
 export { Camera as CameraIcon };

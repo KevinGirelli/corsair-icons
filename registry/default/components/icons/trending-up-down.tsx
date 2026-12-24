@@ -10,5 +10,6 @@ export const TrendingUpDown = /* @__PURE__ */ createIcon("trending-up-down", {
       <path d="M21 8V3h-5" />
     </>
   ),
+  sharp: true,
 });
 export { TrendingUpDown as TrendingUpDownIcon };

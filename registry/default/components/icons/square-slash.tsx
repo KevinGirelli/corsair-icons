@@ -8,5 +8,11 @@ export const SquareSlash = /* @__PURE__ */ createIcon("square-slash", {
       <line x1="9" y1="15" x2="15" y2="9" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <line x1="9" y1="15" x2="15" y2="9" />
+    </>
+  ),
 });
 export { SquareSlash as SquareSlashIcon };

@@ -13,5 +13,6 @@ export const RefreshCwOff = /* @__PURE__ */ createIcon("refresh-cw-off", {
       <path d="M22 22 2 2" />
     </>
   ),
+  sharp: true,
 });
 export { RefreshCwOff as RefreshCwOffIcon };

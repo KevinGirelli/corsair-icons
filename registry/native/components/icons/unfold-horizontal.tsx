@@ -16,5 +16,6 @@ export const UnfoldHorizontal = /* @__PURE__ */ createIcon("unfold-horizontal", 
       <Path d="m5 9-3 3 3 3" />
     </>
   ),
+  sharp: true,
 });
 export { UnfoldHorizontal as UnfoldHorizontalIcon };

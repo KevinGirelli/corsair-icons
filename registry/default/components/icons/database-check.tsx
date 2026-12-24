@@ -11,5 +11,6 @@ export const DatabaseCheck = /* @__PURE__ */ createIcon("database-check", {
       <ellipse cx="12" cy="5" rx="9" ry="3" />
     </>
   ),
+  sharp: true,
 });
 export { DatabaseCheck as DatabaseCheckIcon };

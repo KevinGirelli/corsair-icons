@@ -12,5 +12,6 @@ export const SearchCode = /* @__PURE__ */ createIcon("search-code", {
       <Circle cx="11" cy="11" r="8" />
     </>
   ),
+  sharp: true,
 });
 export { SearchCode as SearchCodeIcon };

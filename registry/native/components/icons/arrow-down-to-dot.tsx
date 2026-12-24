@@ -11,5 +11,6 @@ export const ArrowDownToDot = /* @__PURE__ */ createIcon("arrow-down-to-dot", {
       <Circle cx="12" cy="21" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowDownToDot as ArrowDownToDotIcon };

@@ -12,5 +12,13 @@ export const TableProperties = /* @__PURE__ */ createIcon("table-properties", {
       <Path d="M21 15H3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M15 3v18" />
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M21 9H3" />
+      <Path d="M21 15H3" />
+    </>
+  ),
 });
 export { TableProperties as TablePropertiesIcon };

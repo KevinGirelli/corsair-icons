@@ -11,5 +11,6 @@ export const FlaskRound = /* @__PURE__ */ createIcon("flask-round", {
       <Path d="M8.5 2h7" />
     </>
   ),
+  sharp: true,
 });
 export { FlaskRound as FlaskRoundIcon };

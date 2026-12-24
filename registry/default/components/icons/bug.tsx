@@ -17,5 +17,6 @@ export const Bug = /* @__PURE__ */ createIcon("bug", {
       <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" />
     </>
   ),
+  sharp: true,
 });
 export { Bug as BugIcon };

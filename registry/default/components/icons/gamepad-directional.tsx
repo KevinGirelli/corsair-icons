@@ -10,5 +10,13 @@ export const GamepadDirectional = /* @__PURE__ */ createIcon("gamepad-directiona
       <path d="M9 3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.172a2 2 0 0 1-.586 1.414l-1.56 1.56a1.207 1.207 0 0 1-1.708 0l-1.56-1.56A2 2 0 0 1 9 5.172z" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11.146 15.854L12 15L15 18L15 22L9 22L9 18L9.586 17.414Z" />
+      <path d="M18.828 15L18 15L15 12L18 9L22 9L22 15L21 15Z" />
+      <path d="M6.586 14.414L6 15L2 15L2 9L6 9L9 12L8.146 12.854Z" />
+      <path d="M9 3L9 2L15 2L15 6L12 9L9 6L9 5.172Z" />
+    </>
+  ),
 });
 export { GamepadDirectional as GamepadDirectionalIcon };

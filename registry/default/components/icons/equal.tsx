@@ -8,5 +8,6 @@ export const Equal = /* @__PURE__ */ createIcon("equal", {
       <line x1="5" y1="15" x2="19" y2="15" />
     </>
   ),
+  sharp: true,
 });
 export { Equal as EqualIcon };

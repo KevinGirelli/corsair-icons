@@ -12,5 +12,6 @@ export const List = /* @__PURE__ */ createIcon("list", {
       <path d="M8 19h13" />
     </>
   ),
+  sharp: true,
 });
 export { List as ListIcon };

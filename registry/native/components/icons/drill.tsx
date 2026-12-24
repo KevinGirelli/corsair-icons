@@ -14,5 +14,15 @@ export const Drill = /* @__PURE__ */ createIcon("drill", {
       <Path d="m7 18 2-8" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 18L11 18L11 22L5 22A3 3 0 0 1 2 19A1 1 0 0 1 3 18Z" />
+      <Path d="M13 10L2 10L2 2L14 2L14 9A1 1 0 0 1 13 10L12.001 14L8 14" />
+      <Path d="M14 4L18 4L18 8L14 8" />
+      <Path d="M18 6h4" />
+      <Path d="m5 10-2 8" />
+      <Path d="m7 18 2-8" />
+    </>
+  ),
 });
 export { Drill as DrillIcon };

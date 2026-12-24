@@ -11,5 +11,14 @@ export const SwitchCamera = /* @__PURE__ */ createIcon("switch-camera", {
       <path d="m6 2 3 3-3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11 19L2 19L2 5L9 5" />
+      <path d="M13 5L22 5L22 19L15 19" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="m18 22-3-3 3-3" />
+      <path d="m6 2 3 3-3 3" />
+    </>
+  ),
 });
 export { SwitchCamera as SwitchCameraIcon };

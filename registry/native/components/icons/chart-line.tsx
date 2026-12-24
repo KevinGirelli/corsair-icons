@@ -10,5 +10,11 @@ export const ChartLine = /* @__PURE__ */ createIcon("chart-line", {
       <Path d="m19 9-5 5-4-4-3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M3 3L3 21L21 21" />
+      <Path d="m19 9-5 5-4-4-3 3" />
+    </>
+  ),
 });
 export { ChartLine as ChartLineIcon };

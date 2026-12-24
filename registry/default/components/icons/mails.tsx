@@ -9,5 +9,12 @@ export const Mails = /* @__PURE__ */ createIcon("mails", {
       <rect x="7" y="3" width="15" height="12" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M17 19A2 2 0 0 1 15 21L2 21L2 11A2 2 0 0 1 3 9.268" />
+      <path d="M22 5.5L14.5 10.383L7 5.5" />
+      <rect x="7" y="3" width="15" height="12" />
+    </>
+  ),
 });
 export { Mails as MailsIcon };

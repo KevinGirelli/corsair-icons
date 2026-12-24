@@ -10,5 +10,6 @@ export const UserX = /* @__PURE__ */ createIcon("user-x", {
       <line x1="22" y1="8" x2="17" y2="13" />
     </>
   ),
+  sharp: true,
 });
 export { UserX as UserXIcon };

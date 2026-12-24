@@ -8,5 +8,6 @@ export const CircleCheck = /* @__PURE__ */ createIcon("circle-check", {
       <path d="m16 9-5.5 5.5L8 12" />
     </>
   ),
+  sharp: true,
 });
 export { CircleCheck as CircleCheckIcon };

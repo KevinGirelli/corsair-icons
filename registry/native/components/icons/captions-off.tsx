@@ -14,5 +14,15 @@ export const CaptionsOff = /* @__PURE__ */ createIcon("captions-off", {
       <Path d="M7 15h2.5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10.5 5L21 5L21 15.5" />
+      <Path d="M17 11h-.5" />
+      <Path d="M19 19L3 19L3 7A2 2 0 0 1 5 5" />
+      <Path d="m2 2 20 20" />
+      <Path d="M7 11h4" />
+      <Path d="M7 15h2.5" />
+    </>
+  ),
 });
 export { CaptionsOff as CaptionsOffIcon };

@@ -12,5 +12,13 @@ export const FileLock = /* @__PURE__ */ createIcon("file-lock", {
       <Rect x="3" y="17" width="8" height="5" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 9.8L4 2L15 2L20 7L20 22L15 22" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M9 17v-2a2 2 0 0 0-4 0v2" />
+      <Rect x="3" y="17" width="8" height="5" />
+    </>
+  ),
 });
 export { FileLock as FileLockIcon };

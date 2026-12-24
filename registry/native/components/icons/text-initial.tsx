@@ -13,5 +13,6 @@ export const TextInitial = /* @__PURE__ */ createIcon("text-initial", {
       <Path d="M3.92 10h6.16" />
     </>
   ),
+  sharp: true,
 });
 export { TextInitial as TextInitialIcon };

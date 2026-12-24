@@ -11,5 +11,12 @@ export const ToyBrick = /* @__PURE__ */ createIcon("toy-brick", {
       <Path d="M19 8V5c0-.6-.4-1-1-1h-3a1 1 0 0 0-1 1v3" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="8" width="18" height="12" />
+      <Path d="M10 8L10 5C10 4.4 9.6 4 9 4L5 4L5 8" />
+      <Path d="M19 8L19 5C19 4.4 18.6 4 18 4L14 4L14 8" />
+    </>
+  ),
 });
 export { ToyBrick as ToyBrickIcon };

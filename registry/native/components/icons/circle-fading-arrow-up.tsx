@@ -15,5 +15,6 @@ export const CircleFadingArrowUp = /* @__PURE__ */ createIcon("circle-fading-arr
       <Path d="M8.644 21.42a10 10 0 0 0 7.631-.38" />
     </>
   ),
+  sharp: true,
 });
 export { CircleFadingArrowUp as CircleFadingArrowUpIcon };

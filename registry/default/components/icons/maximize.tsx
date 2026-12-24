@@ -10,5 +10,13 @@ export const Maximize = /* @__PURE__ */ createIcon("maximize", {
       <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M8 3L3 3L3 8" />
+      <path d="M21 8L21 3L16 3" />
+      <path d="M3 16L3 21L8 21" />
+      <path d="M16 21L21 21L21 16" />
+    </>
+  ),
 });
 export { Maximize as MaximizeIcon };

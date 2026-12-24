@@ -9,5 +9,12 @@ export const RotateCwSquare = /* @__PURE__ */ createIcon("rotate-cw-square", {
       <path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 5L4 5L4 10" />
+      <path d="m9 8 3-3-3-3" />
+      <path d="M4 14L4 20L20 20L20 5L16 5" />
+    </>
+  ),
 });
 export { RotateCwSquare as RotateCwSquareIcon };

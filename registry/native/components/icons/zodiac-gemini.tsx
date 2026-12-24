@@ -12,5 +12,6 @@ export const ZodiacGemini = /* @__PURE__ */ createIcon("zodiac-gemini", {
       <Path d="M8 4.525v14.948" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacGemini as ZodiacGeminiIcon };

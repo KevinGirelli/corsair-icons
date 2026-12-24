@@ -13,5 +13,6 @@ export const Scissors = /* @__PURE__ */ createIcon("scissors", {
       <Path d="M14.8 14.8 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { Scissors as ScissorsIcon };

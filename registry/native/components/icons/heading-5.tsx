@@ -13,5 +13,6 @@ export const Heading5 = /* @__PURE__ */ createIcon("heading-5", {
       <Path d="M17 17.7c.4.2.8.3 1.3.3 1.5 0 2.7-1.1 2.7-2.5S19.8 13 18.3 13H17" />
     </>
   ),
+  sharp: true,
 });
 export { Heading5 as Heading5Icon };

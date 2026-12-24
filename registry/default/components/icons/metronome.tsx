@@ -10,5 +10,13 @@ export const Metronome = /* @__PURE__ */ createIcon("metronome", {
       <circle cx="20" cy="9" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 11.4V9.1" />
+      <path d="m12 17 6.59-6.59" />
+      <path d="M15.05 5.7L14.832 5.009A3 3 0 0 0 9.169 5.009L3.996 21L19.996 21L18.45 16.2" />
+      <circle cx="20" cy="9" r="2" />
+    </>
+  ),
 });
 export { Metronome as MetronomeIcon };

@@ -10,5 +10,13 @@ export const FolderGit = /* @__PURE__ */ createIcon("folder-git", {
       <path d="M7 13h3" />
     </>
   ),
+  sharp: (
+    <>
+      <circle cx="12" cy="13" r="2" />
+      <path d="M20 20L22 20L22 6L11.018 6L8.993 3L2 3L2 20L4 20Z" />
+      <path d="M14 13h3" />
+      <path d="M7 13h3" />
+    </>
+  ),
 });
 export { FolderGit as FolderGitIcon };

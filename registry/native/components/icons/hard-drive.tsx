@@ -12,5 +12,13 @@ export const HardDrive = /* @__PURE__ */ createIcon("hard-drive", {
       <Path d="M6 16h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 16h.01" />
+      <Path d="M2.212 11.577L2 12L2 20L22 20L22 12L17.994 4L6.006 4L5.45 5.11Z" />
+      <Path d="M21.946 12.013H2.054" />
+      <Path d="M6 16h.01" />
+    </>
+  ),
 });
 export { HardDrive as HardDriveIcon };

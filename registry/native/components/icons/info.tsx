@@ -11,5 +11,6 @@ export const Info = /* @__PURE__ */ createIcon("info", {
       <Path d="M12 8h.01" />
     </>
   ),
+  sharp: true,
 });
 export { Info as InfoIcon };

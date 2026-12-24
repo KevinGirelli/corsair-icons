@@ -9,5 +9,6 @@ export const SeparatorVertical = /* @__PURE__ */ createIcon("separator-vertical"
       <path d="m8 8-4 4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { SeparatorVertical as SeparatorVerticalIcon };

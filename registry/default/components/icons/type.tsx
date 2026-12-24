@@ -9,5 +9,12 @@ export const Type = /* @__PURE__ */ createIcon("type", {
       <path d="M9 20h6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 4v16" />
+      <path d="M4 7L4 4L20 4L20 7" />
+      <path d="M9 20h6" />
+    </>
+  ),
 });
 export { Type as TypeIcon };

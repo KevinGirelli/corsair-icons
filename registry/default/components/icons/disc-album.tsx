@@ -9,5 +9,12 @@ export const DiscAlbum = /* @__PURE__ */ createIcon("disc-album", {
       <path d="M12 12h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <circle cx="12" cy="12" r="5" />
+      <path d="M12 12h.01" />
+    </>
+  ),
 });
 export { DiscAlbum as DiscAlbumIcon };

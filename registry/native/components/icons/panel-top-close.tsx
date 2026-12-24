@@ -11,5 +11,12 @@ export const PanelTopClose = /* @__PURE__ */ createIcon("panel-top-close", {
       <Path d="m9 16 3-3 3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="18" height="18" />
+      <Path d="M3 9h18" />
+      <Path d="m9 16 3-3 3 3" />
+    </>
+  ),
 });
 export { PanelTopClose as PanelTopCloseIcon };

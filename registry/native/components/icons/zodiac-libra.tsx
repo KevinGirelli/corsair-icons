@@ -10,5 +10,6 @@ export const ZodiacLibra = /* @__PURE__ */ createIcon("zodiac-libra", {
       <Path d="M3 20h18" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacLibra as ZodiacLibraIcon };

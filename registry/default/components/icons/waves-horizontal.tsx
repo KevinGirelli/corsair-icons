@@ -9,5 +9,6 @@ export const WavesHorizontal = /* @__PURE__ */ createIcon("waves-horizontal", {
       <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />
     </>
   ),
+  sharp: true,
 });
 export { WavesHorizontal as WavesHorizontalIcon };

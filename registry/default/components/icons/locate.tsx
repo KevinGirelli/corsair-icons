@@ -11,5 +11,6 @@ export const Locate = /* @__PURE__ */ createIcon("locate", {
       <circle cx="12" cy="12" r="7" />
     </>
   ),
+  sharp: true,
 });
 export { Locate as LocateIcon };

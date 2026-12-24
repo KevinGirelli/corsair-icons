@@ -11,5 +11,6 @@ export const CircleX = /* @__PURE__ */ createIcon("circle-x", {
       <Path d="m9 9 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { CircleX as CircleXIcon };

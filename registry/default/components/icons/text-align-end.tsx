@@ -9,5 +9,6 @@ export const TextAlignEnd = /* @__PURE__ */ createIcon("text-align-end", {
       <path d="M21 19H7" />
     </>
   ),
+  sharp: true,
 });
 export { TextAlignEnd as TextAlignEndIcon };

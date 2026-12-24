@@ -13,5 +13,14 @@ export const MegaphoneOff = /* @__PURE__ */ createIcon("megaphone-off", {
       <Path d="M8 8v6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11.636 6A13 13 0 0 0 19.4 3.2 1 1 0 0 1 21 4v11.344" />
+      <Path d="M14.378 14.357A13 13 0 0 0 11 14L3 14L3 6L6 6" />
+      <Path d="m2 2 20 20" />
+      <Path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
+      <Path d="M8 8v6" />
+    </>
+  ),
 });
 export { MegaphoneOff as MegaphoneOffIcon };

@@ -14,5 +14,6 @@ export const GripVertical = /* @__PURE__ */ createIcon("grip-vertical", {
       <Circle cx="15" cy="19" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { GripVertical as GripVerticalIcon };

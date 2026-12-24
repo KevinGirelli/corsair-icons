@@ -13,5 +13,16 @@ export const NotebookDot = /* @__PURE__ */ createIcon("notebook-dot", {
       <circle cx="18" cy="5" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 11.75V22" />
+      <path d="M2 10h4" />
+      <path d="M2 14h4" />
+      <path d="M2 18h4" />
+      <path d="M2 6h4" />
+      <path d="M20 11.75L20 22L4 22L4 2L11.65 2" />
+      <circle cx="18" cy="5" r="3" />
+    </>
+  ),
 });
 export { NotebookDot as NotebookDotIcon };

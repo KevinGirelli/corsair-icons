@@ -10,5 +10,6 @@ export const Blend = /* @__PURE__ */ createIcon("blend", {
       <Circle cx="9" cy="15" r="7" />
     </>
   ),
+  sharp: true,
 });
 export { Blend as BlendIcon };

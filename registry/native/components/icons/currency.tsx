@@ -13,5 +13,6 @@ export const Currency = /* @__PURE__ */ createIcon("currency", {
       <Line x1="21" y1="21" x2="18" y2="18" />
     </>
   ),
+  sharp: true,
 });
 export { Currency as CurrencyIcon };

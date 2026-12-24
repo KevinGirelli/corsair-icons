@@ -15,5 +15,6 @@ export const RepeatOff = /* @__PURE__ */ createIcon("repeat-off", {
       <Path d="m7 22-4-4" />
     </>
   ),
+  sharp: true,
 });
 export { RepeatOff as RepeatOffIcon };

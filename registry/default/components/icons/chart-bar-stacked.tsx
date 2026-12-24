@@ -11,5 +11,14 @@ export const ChartBarStacked = /* @__PURE__ */ createIcon("chart-bar-stacked", {
       <rect x="7" y="5" width="12" height="4" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11 13v4" />
+      <path d="M15 5v4" />
+      <path d="M3 3L3 21L21 21" />
+      <rect x="7" y="13" width="9" height="4" />
+      <rect x="7" y="5" width="12" height="4" />
+    </>
+  ),
 });
 export { ChartBarStacked as ChartBarStackedIcon };

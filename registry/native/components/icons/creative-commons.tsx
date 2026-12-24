@@ -11,5 +11,6 @@ export const CreativeCommons = /* @__PURE__ */ createIcon("creative-commons", {
       <Path d="M17 9.3a2.8 2.8 0 0 0-3.5 1 3.1 3.1 0 0 0 0 3.4 2.7 2.7 0 0 0 3.5 1" />
     </>
   ),
+  sharp: true,
 });
 export { CreativeCommons as CreativeCommonsIcon };

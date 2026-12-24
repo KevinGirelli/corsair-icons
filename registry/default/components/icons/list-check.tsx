@@ -10,5 +10,6 @@ export const ListCheck = /* @__PURE__ */ createIcon("list-check", {
       <path d="m15 18 2 2 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { ListCheck as ListCheckIcon };

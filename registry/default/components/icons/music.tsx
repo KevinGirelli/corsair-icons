@@ -9,5 +9,6 @@ export const Music = /* @__PURE__ */ createIcon("music", {
       <circle cx="18" cy="16" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { Music as MusicIcon };

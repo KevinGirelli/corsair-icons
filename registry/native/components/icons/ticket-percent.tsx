@@ -12,5 +12,13 @@ export const TicketPercent = /* @__PURE__ */ createIcon("ticket-percent", {
       <Path d="M15 15h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 9A3 3 0 1 1 2 15L2 19L22 19L22 15A3 3 0 1 1 22 9L22 5L2 5L2 7Z" />
+      <Path d="M9 9h.01" />
+      <Path d="m15 9-6 6" />
+      <Path d="M15 15h.01" />
+    </>
+  ),
 });
 export { TicketPercent as TicketPercentIcon };

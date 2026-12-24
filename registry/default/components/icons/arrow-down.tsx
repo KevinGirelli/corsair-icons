@@ -8,5 +8,6 @@ export const ArrowDown = /* @__PURE__ */ createIcon("arrow-down", {
       <path d="m19 12-7 7-7-7" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowDown as ArrowDownIcon };

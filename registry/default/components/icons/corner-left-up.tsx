@@ -8,5 +8,6 @@ export const CornerLeftUp = /* @__PURE__ */ createIcon("corner-left-up", {
       <path d="M20 20h-7a4 4 0 0 1-4-4V4" />
     </>
   ),
+  sharp: true,
 });
 export { CornerLeftUp as CornerLeftUpIcon };

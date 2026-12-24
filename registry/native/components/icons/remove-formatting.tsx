@@ -13,5 +13,6 @@ export const RemoveFormatting = /* @__PURE__ */ createIcon("remove-formatting", 
       <Path d="m20 15-5 5" />
     </>
   ),
+  sharp: true,
 });
 export { RemoveFormatting as RemoveFormattingIcon };

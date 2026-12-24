@@ -9,5 +9,6 @@ export const MessageCircleQuestionMark = /* @__PURE__ */ createIcon("message-cir
       <path d="M12 17h.01" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleQuestionMark as MessageCircleQuestionMarkIcon };

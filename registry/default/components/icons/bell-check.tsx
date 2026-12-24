@@ -10,5 +10,6 @@ export const BellCheck = /* @__PURE__ */ createIcon("bell-check", {
       <path d="M3.262 15.326A1 1 0 0 0 4 17H20A1 1 0 0 0 20.74 15.327C20.209 14.779 19.665 14.218 19.203 13.454" />
     </>
   ),
+  sharp: true,
 });
 export { BellCheck as BellCheckIcon };

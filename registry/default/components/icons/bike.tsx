@@ -10,5 +10,6 @@ export const Bike = /* @__PURE__ */ createIcon("bike", {
       <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
     </>
   ),
+  sharp: true,
 });
 export { Bike as BikeIcon };

@@ -10,5 +10,11 @@ export const TicketCheck = /* @__PURE__ */ createIcon("ticket-check", {
       <Path d="m9 12 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 9A3 3 0 0 1 2 15L2 19L22 19L22 15A3 3 0 0 1 22 9L22 5L2 5L2 7Z" />
+      <Path d="m9 12 2 2 4-4" />
+    </>
+  ),
 });
 export { TicketCheck as TicketCheckIcon };

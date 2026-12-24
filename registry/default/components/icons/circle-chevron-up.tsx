@@ -8,5 +8,6 @@ export const CircleChevronUp = /* @__PURE__ */ createIcon("circle-chevron-up", {
       <path d="m8 14 4-4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { CircleChevronUp as CircleChevronUpIcon };

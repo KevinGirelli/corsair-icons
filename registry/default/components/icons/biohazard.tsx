@@ -16,5 +16,6 @@ export const Biohazard = /* @__PURE__ */ createIcon("biohazard", {
       <path d="M5.5 13.9c.3.9.8 1.8 1.5 2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Biohazard as BiohazardIcon };

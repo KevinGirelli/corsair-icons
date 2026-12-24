@@ -12,5 +12,13 @@ export const RadioReceiver = /* @__PURE__ */ createIcon("radio-receiver", {
       <Path d="M18 12h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M5 16v2" />
+      <Path d="M19 16v2" />
+      <Rect x="2" y="8" width="20" height="8" />
+      <Path d="M18 12h.01" />
+    </>
+  ),
 });
 export { RadioReceiver as RadioReceiverIcon };

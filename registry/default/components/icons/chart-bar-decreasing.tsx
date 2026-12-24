@@ -10,5 +10,13 @@ export const ChartBarDecreasing = /* @__PURE__ */ createIcon("chart-bar-decreasi
       <path d="M7 6h12" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3 3L3 21L21 21" />
+      <path d="M7 11h8" />
+      <path d="M7 16h3" />
+      <path d="M7 6h12" />
+    </>
+  ),
 });
 export { ChartBarDecreasing as ChartBarDecreasingIcon };

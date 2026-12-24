@@ -17,5 +17,6 @@ export const AudioLinesOff = /* @__PURE__ */ createIcon("audio-lines-off", {
       <Path d="M6 6v11" />
     </>
   ),
+  sharp: true,
 });
 export { AudioLinesOff as AudioLinesOffIcon };

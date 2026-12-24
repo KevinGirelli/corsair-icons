@@ -14,5 +14,6 @@ export const Volleyball = /* @__PURE__ */ createIcon("volleyball", {
       <Circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { Volleyball as VolleyballIcon };

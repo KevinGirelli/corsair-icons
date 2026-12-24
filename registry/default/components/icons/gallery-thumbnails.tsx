@@ -11,5 +11,14 @@ export const GalleryThumbnails = /* @__PURE__ */ createIcon("gallery-thumbnails"
       <path d="M19 21h1" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="14" />
+      <path d="M4 21h1" />
+      <path d="M9 21h1" />
+      <path d="M14 21h1" />
+      <path d="M19 21h1" />
+    </>
+  ),
 });
 export { GalleryThumbnails as GalleryThumbnailsIcon };

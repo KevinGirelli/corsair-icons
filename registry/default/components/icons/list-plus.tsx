@@ -11,5 +11,6 @@ export const ListPlus = /* @__PURE__ */ createIcon("list-plus", {
       <path d="M21 12h-6" />
     </>
   ),
+  sharp: true,
 });
 export { ListPlus as ListPlusIcon };

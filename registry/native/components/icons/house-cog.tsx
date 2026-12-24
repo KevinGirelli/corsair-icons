@@ -19,5 +19,20 @@ export const HouseCog = /* @__PURE__ */ createIcon("house-cog", {
       <Circle cx="18" cy="18" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10.584 21L3 21L3 9.081L12 1.366L21 9.081L21 10.584" />
+      <Path d="M14 12L9 12L9 21" />
+      <Path d="m14.305 19.53.923-.382" />
+      <Path d="m15.229 16.852-.924-.383" />
+      <Path d="m16.852 15.228-.383-.923" />
+      <Path d="m16.852 20.773-.383.924" />
+      <Path d="m19.148 15.228.383-.923" />
+      <Path d="m19.53 21.697-.382-.924" />
+      <Path d="m20.773 16.852.922-.383" />
+      <Path d="m20.773 19.148.922.383" />
+      <Circle cx="18" cy="18" r="3" />
+    </>
+  ),
 });
 export { HouseCog as HouseCogIcon };

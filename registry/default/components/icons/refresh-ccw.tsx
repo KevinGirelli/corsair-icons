@@ -10,5 +10,6 @@ export const RefreshCcw = /* @__PURE__ */ createIcon("refresh-ccw", {
       <path d="M16 16h5v5" />
     </>
   ),
+  sharp: true,
 });
 export { RefreshCcw as RefreshCcwIcon };

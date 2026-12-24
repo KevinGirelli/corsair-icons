@@ -9,5 +9,6 @@ export const Webhook = /* @__PURE__ */ createIcon("webhook", {
       <path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" />
     </>
   ),
+  sharp: true,
 });
 export { Webhook as WebhookIcon };

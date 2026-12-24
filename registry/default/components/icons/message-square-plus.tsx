@@ -9,5 +9,12 @@ export const MessageSquarePlus = /* @__PURE__ */ createIcon("message-square-plus
       <path d="M9 11h6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M22 17L22 19L6 19L2 23L2 3L22 3L22 5Z" strokeMiterlimit="2" />
+      <path d="M12 8v6" strokeMiterlimit="2" />
+      <path d="M9 11h6" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquarePlus as MessageSquarePlusIcon };

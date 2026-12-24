@@ -13,5 +13,16 @@ export const ChessRook = /* @__PURE__ */ createIcon("chess-rook", {
       <path d="m7 18 1-9" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M5 20L5 18L19 18L19 22L5 22L5 21Z" />
+      <path d="M10 2v2" />
+      <path d="M14 2v2" />
+      <path d="m17 18-1-9" />
+      <path d="M6 2L6 9L18 9L18 2" />
+      <path d="M6 4h12" />
+      <path d="m7 18 1-9" />
+    </>
+  ),
 });
 export { ChessRook as ChessRookIcon };

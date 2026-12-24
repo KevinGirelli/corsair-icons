@@ -13,5 +13,6 @@ export const WebhookOff = /* @__PURE__ */ createIcon("webhook-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { WebhookOff as WebhookOffIcon };

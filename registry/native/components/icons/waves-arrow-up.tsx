@@ -12,5 +12,6 @@ export const WavesArrowUp = /* @__PURE__ */ createIcon("waves-arrow-up", {
       <Path d="m8 6 4-4 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { WavesArrowUp as WavesArrowUpIcon };

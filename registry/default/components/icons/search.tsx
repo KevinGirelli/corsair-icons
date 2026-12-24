@@ -8,5 +8,6 @@ export const Search = /* @__PURE__ */ createIcon("search", {
       <circle cx="11" cy="11" r="8" />
     </>
   ),
+  sharp: true,
 });
 export { Search as SearchIcon };

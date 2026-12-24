@@ -8,5 +8,6 @@ export const Copyleft = /* @__PURE__ */ createIcon("copyleft", {
       <path d="M9.17 14.83a4 4 0 1 0 0-5.66" />
     </>
   ),
+  sharp: true,
 });
 export { Copyleft as CopyleftIcon };

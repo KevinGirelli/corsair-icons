@@ -22,5 +22,6 @@ export const SquareDashedX = /* @__PURE__ */ createIcon("square-dashed-x", {
       <Path d="m9 9 6 6" />
     </>
   ),
+  sharp: true,
 });
 export { SquareDashedX as SquareDashedXIcon };

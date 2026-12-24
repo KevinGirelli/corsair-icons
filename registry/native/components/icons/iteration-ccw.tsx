@@ -10,5 +10,6 @@ export const IterationCcw = /* @__PURE__ */ createIcon("iteration-ccw", {
       <Path d="M20 10a8 8 0 1 0-8 8h8" />
     </>
   ),
+  sharp: true,
 });
 export { IterationCcw as IterationCcwIcon };

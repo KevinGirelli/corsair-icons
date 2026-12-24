@@ -10,5 +10,6 @@ export const SignpostBig = /* @__PURE__ */ createIcon("signpost-big", {
       <path d="M8 22h8" />
     </>
   ),
+  sharp: true,
 });
 export { SignpostBig as SignpostBigIcon };

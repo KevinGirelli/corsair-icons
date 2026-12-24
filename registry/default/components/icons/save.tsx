@@ -9,5 +9,12 @@ export const Save = /* @__PURE__ */ createIcon("save", {
       <path d="M7 3v4a1 1 0 0 0 1 1h7" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15.2 3L16 3L21 8L21 21L3 21L3 3L5 3Z" />
+      <path d="M17 21L17 13L7 13L7 21" />
+      <path d="M7 3L7 8L15 8" />
+    </>
+  ),
 });
 export { Save as SaveIcon };

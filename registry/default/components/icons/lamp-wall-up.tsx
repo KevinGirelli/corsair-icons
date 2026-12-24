@@ -9,5 +9,12 @@ export const LampWallUp = /* @__PURE__ */ createIcon("lamp-wall-up", {
       <path d="M8 18h4a2 2 0 0 0 2-2v-5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M19.929 9.629L20.478 11L7.524 11L10.324 4L17.676 4L17.928 4.629Z" />
+      <path d="M6 15L8 15L8 21L4 21L4 15L5 15Z" />
+      <path d="M8 18L14 18L14 11" />
+    </>
+  ),
 });
 export { LampWallUp as LampWallUpIcon };

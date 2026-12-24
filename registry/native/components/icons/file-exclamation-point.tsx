@@ -11,5 +11,12 @@ export const FileExclamationPoint = /* @__PURE__ */ createIcon("file-exclamation
       <Path d="M12 17h.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M12 9v4" />
+      <Path d="M12 17h.01" />
+    </>
+  ),
 });
 export { FileExclamationPoint as FileExclamationPointIcon };

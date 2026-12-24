@@ -12,5 +12,6 @@ export const Ham = /* @__PURE__ */ createIcon("ham", {
       <Path d="m8.5 16.5-1-1" />
     </>
   ),
+  sharp: true,
 });
 export { Ham as HamIcon };

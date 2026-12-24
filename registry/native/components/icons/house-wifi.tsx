@@ -12,5 +12,13 @@ export const HouseWifi = /* @__PURE__ */ createIcon("house-wifi", {
       <Path d="M7 10.754a8 8 0 0 1 10 0" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M9.5 13.866a4 4 0 0 1 5 .01" />
+      <Path d="M12 17h.01" />
+      <Path d="M3 10L3 9.08L12 1.365L21 9.08L21 21L3 21L3 19Z" />
+      <Path d="M7 10.754a8 8 0 0 1 10 0" />
+    </>
+  ),
 });
 export { HouseWifi as HouseWifiIcon };

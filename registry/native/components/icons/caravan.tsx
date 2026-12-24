@@ -12,5 +12,13 @@ export const Caravan = /* @__PURE__ */ createIcon("caravan", {
       <Circle cx="8" cy="19" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M18 19L18 9A4 4 0 0 0 14 5L6 5A4 4 0 0 0 2 9L2 19L6 19" />
+      <Path d="M2 9L6 9L6 13L2 13" />
+      <Path d="M22 17L22 19L10 19L10 9L14 9L14 19" />
+      <Circle cx="8" cy="19" r="2" />
+    </>
+  ),
 });
 export { Caravan as CaravanIcon };

@@ -10,5 +10,13 @@ export const AlignHorizontalDistributeEnd = /* @__PURE__ */ createIcon("align-ho
       <path d="M20 2v20" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="4" y="5" width="6" height="14" />
+      <rect x="14" y="7" width="6" height="10" />
+      <path d="M10 2v20" />
+      <path d="M20 2v20" />
+    </>
+  ),
 });
 export { AlignHorizontalDistributeEnd as AlignHorizontalDistributeEndIcon };

@@ -8,5 +8,6 @@ export const TrendingUp = /* @__PURE__ */ createIcon("trending-up", {
       <path d="m22 7-8.5 8.5-5-5L2 17" />
     </>
   ),
+  sharp: true,
 });
 export { TrendingUp as TrendingUpIcon };

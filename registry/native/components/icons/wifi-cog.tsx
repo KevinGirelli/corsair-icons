@@ -20,5 +20,6 @@ export const WifiCog = /* @__PURE__ */ createIcon("wifi-cog", {
       <Circle cx="18" cy="18" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { WifiCog as WifiCogIcon };

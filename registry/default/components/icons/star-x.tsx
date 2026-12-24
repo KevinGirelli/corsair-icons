@@ -9,5 +9,12 @@ export const StarX = /* @__PURE__ */ createIcon("star-x", {
       <path d="m20.5 15.5-5 5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m15.5 15.5 5 5" strokeMiterlimit="2" />
+      <path d="M20.063 11.525L22.609 9.044L15.278 7.973L12 1.332L8.723 7.973L1.389 9.045L6.695 14.21L5.446 21.51L11.013 18.582A2.1 2.1 0 0 1 12 18.339A2 2 0 0 1 12.132 18.343" strokeMiterlimit="2" />
+      <path d="m20.5 15.5-5 5" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { StarX as StarXIcon };

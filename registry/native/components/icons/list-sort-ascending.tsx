@@ -11,5 +11,6 @@ export const ListSortAscending = /* @__PURE__ */ createIcon("list-sort-ascending
       <Path d="M9 5H3" />
     </>
   ),
+  sharp: true,
 });
 export { ListSortAscending as ListSortAscendingIcon };

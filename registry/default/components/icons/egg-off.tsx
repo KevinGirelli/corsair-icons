@@ -9,5 +9,6 @@ export const EggOff = /* @__PURE__ */ createIcon("egg-off", {
       <path d="M6.206 6.21C4.871 8.4 4 11.2 4 14a8 8 0 0 0 14.568 4.568" />
     </>
   ),
+  sharp: true,
 });
 export { EggOff as EggOffIcon };

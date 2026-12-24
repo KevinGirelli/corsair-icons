@@ -16,5 +16,6 @@ export const Expand = /* @__PURE__ */ createIcon("expand", {
       <Path d="M9 9 3 3" />
     </>
   ),
+  sharp: true,
 });
 export { Expand as ExpandIcon };

@@ -16,5 +16,6 @@ export const Drama = /* @__PURE__ */ createIcon("drama", {
       <Path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4" />
     </>
   ),
+  sharp: true,
 });
 export { Drama as DramaIcon };

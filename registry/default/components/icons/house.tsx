@@ -8,5 +8,11 @@ export const House = /* @__PURE__ */ createIcon("house", {
       <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15 21L15 12L9 12L9 21" />
+      <path d="M3 10L3 9.08L12 1.365L21 9.08L21 21L3 21L3 19Z" />
+    </>
+  ),
 });
 export { House as HouseIcon };

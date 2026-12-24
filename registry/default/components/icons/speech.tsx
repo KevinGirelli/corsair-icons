@@ -9,5 +9,6 @@ export const Speech = /* @__PURE__ */ createIcon("speech", {
       <path d="M17 15a3.5 3.5 0 0 0-.025-4.975" />
     </>
   ),
+  sharp: true,
 });
 export { Speech as SpeechIcon };

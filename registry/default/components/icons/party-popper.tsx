@@ -15,5 +15,6 @@ export const PartyPopper = /* @__PURE__ */ createIcon("party-popper", {
       <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" />
     </>
   ),
+  sharp: true,
 });
 export { PartyPopper as PartyPopperIcon };

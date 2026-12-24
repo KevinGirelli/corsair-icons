@@ -11,5 +11,6 @@ export const MessageCircleOff = /* @__PURE__ */ createIcon("message-circle-off",
       <Path d="M8.35 2.69A10 10 0 0 1 21.3 15.65" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleOff as MessageCircleOffIcon };

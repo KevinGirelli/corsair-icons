@@ -11,5 +11,6 @@ export const Scale = /* @__PURE__ */ createIcon("scale", {
       <path d="M7 21h10" />
     </>
   ),
+  sharp: true,
 });
 export { Scale as ScaleIcon };

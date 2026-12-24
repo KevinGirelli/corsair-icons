@@ -10,5 +10,6 @@ export const CircleSlash = /* @__PURE__ */ createIcon("circle-slash", {
       <Line x1="9" y1="15" x2="15" y2="9" />
     </>
   ),
+  sharp: true,
 });
 export { CircleSlash as CircleSlashIcon };

@@ -17,5 +17,20 @@ export const TableRowsSplit = /* @__PURE__ */ createIcon("table-rows-split", {
       <path d="M9 2v4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14 10h2" />
+      <path d="M15 22v-8" />
+      <path d="M15 2v4" />
+      <path d="M2 10h2" />
+      <path d="M20 10h2" />
+      <path d="M3 19h18" />
+      <path d="M3 22L3 14L21 14L21 22" />
+      <path d="M3 2L3 6L21 6L21 2" />
+      <path d="M8 10h2" />
+      <path d="M9 22v-8" />
+      <path d="M9 2v4" />
+    </>
+  ),
 });
 export { TableRowsSplit as TableRowsSplitIcon };

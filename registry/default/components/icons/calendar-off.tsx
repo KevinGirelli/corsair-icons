@@ -12,5 +12,15 @@ export const CalendarOff = /* @__PURE__ */ createIcon("calendar-off", {
       <path d="M8.656 3H19a2 2 0 012 2v10.344" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 2v3" />
+      <path d="m2 2 20 20" />
+      <path d="M21 9h-5.5" />
+      <path d="M3 9h6" />
+      <path d="M3.586 3.586A2 2 0 0 0 3 5L3 21L19 21A2 2 0 0 0 20.414 20.414" />
+      <path d="M8.656 3L21 3L21 15.344" />
+    </>
+  ),
 });
 export { CalendarOff as CalendarOffIcon };

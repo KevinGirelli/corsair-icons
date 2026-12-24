@@ -8,5 +8,11 @@ export const Captions = /* @__PURE__ */ createIcon("captions", {
       <path d="M7 15h4M15 15h2M7 11h2M13 11h4" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="5" width="18" height="14" />
+      <path d="M7 15h4M15 15h2M7 11h2M13 11h4" />
+    </>
+  ),
 });
 export { Captions as CaptionsIcon };

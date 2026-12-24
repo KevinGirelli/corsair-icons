@@ -12,5 +12,13 @@ export const CardSim = /* @__PURE__ */ createIcon("card-sim", {
       <Rect x="8" y="10" width="8" height="8" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 14v4" />
+      <Path d="M14.172 2L15 2L20 7L20 22L4 22L4 2L6 2Z" />
+      <Path d="M8 14h8" />
+      <Rect x="8" y="10" width="8" height="8" />
+    </>
+  ),
 });
 export { CardSim as CardSimIcon };

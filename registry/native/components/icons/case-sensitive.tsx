@@ -12,5 +12,13 @@ export const CaseSensitive = /* @__PURE__ */ createIcon("case-sensitive", {
       <Circle cx="18.5" cy="12.5" r="3.5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 16L6.501 5.203L11 16" />
+      <Path d="M22 9v7" />
+      <Path d="M3.304 13h6.392" />
+      <Circle cx="18.5" cy="12.5" r="3.5" />
+    </>
+  ),
 });
 export { CaseSensitive as CaseSensitiveIcon };

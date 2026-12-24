@@ -10,5 +10,6 @@ export const Copyright = /* @__PURE__ */ createIcon("copyright", {
       <Path d="M14.83 14.83a4 4 0 1 1 0-5.66" />
     </>
   ),
+  sharp: true,
 });
 export { Copyright as CopyrightIcon };

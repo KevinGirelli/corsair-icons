@@ -8,5 +8,11 @@ export const TicketMinus = /* @__PURE__ */ createIcon("ticket-minus", {
       <path d="M9 12h6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2 9A3 3 0 0 1 2 15L2 19L22 19L22 15A3 3 0 0 1 22 9L22 5L2 5L2 7Z" />
+      <path d="M9 12h6" />
+    </>
+  ),
 });
 export { TicketMinus as TicketMinusIcon };

@@ -11,5 +11,12 @@ export const LaptopMinimalCheck = /* @__PURE__ */ createIcon("laptop-minimal-che
       <Rect x="3" y="4" width="18" height="12" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 20h20" />
+      <Path d="m9 10 2 2 4-4" />
+      <Rect x="3" y="4" width="18" height="12" />
+    </>
+  ),
 });
 export { LaptopMinimalCheck as LaptopMinimalCheckIcon };

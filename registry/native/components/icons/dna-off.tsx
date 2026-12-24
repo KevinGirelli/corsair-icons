@@ -18,5 +18,6 @@ export const DnaOff = /* @__PURE__ */ createIcon("dna-off", {
       <Path d="M9 22c1.35-1.5 2.092-3 2.5-4.5L10 16" />
     </>
   ),
+  sharp: true,
 });
 export { DnaOff as DnaOffIcon };

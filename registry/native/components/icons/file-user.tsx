@@ -12,5 +12,13 @@ export const FileUser = /* @__PURE__ */ createIcon("file-user", {
       <Circle cx="12" cy="15" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M16 22a4 4 0 0 0-8 0" />
+      <Circle cx="12" cy="15" r="3" />
+    </>
+  ),
 });
 export { FileUser as FileUserIcon };

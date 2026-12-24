@@ -11,5 +11,14 @@ export const ClipboardCopy = /* @__PURE__ */ createIcon("clipboard-copy", {
       <path d="m15 10-4 4 4 4" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="8" y="2" width="8" height="4" />
+      <path d="M8 4L4 4L4 22L20 22L20 18" />
+      <path d="M16 4L20 4L20 10" />
+      <path d="M21 14H11" />
+      <path d="m15 10-4 4 4 4" />
+    </>
+  ),
 });
 export { ClipboardCopy as ClipboardCopyIcon };

@@ -9,5 +9,12 @@ export const SquareOff = /* @__PURE__ */ createIcon("square-off", {
       <path d="M22 22 2 2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M20.4 20.4A2 2 0 0 1 19 21L3 21L3 5A2 2 0 0 1 3.59 3.59" />
+      <path d="M21 15.3L21 3L8.7 3" />
+      <path d="M22 22 2 2" />
+    </>
+  ),
 });
 export { SquareOff as SquareOffIcon };

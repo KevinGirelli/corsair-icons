@@ -10,5 +10,11 @@ export const MessageSquareCheck = /* @__PURE__ */ createIcon("message-square-che
       <Path d="m9 11 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 17L22 19L6 19L3.212 21.788A0.7 0.7 0 0 1 2 21.286L2 3L22 3L22 5Z" />
+      <Path d="m9 11 2 2 4-4" />
+    </>
+  ),
 });
 export { MessageSquareCheck as MessageSquareCheckIcon };

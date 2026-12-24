@@ -11,5 +11,12 @@ export const SquareUserRound = /* @__PURE__ */ createIcon("square-user-round", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M18 21a6 6 0 0 0-12 0" />
+      <Circle cx="12" cy="11" r="4" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { SquareUserRound as SquareUserRoundIcon };

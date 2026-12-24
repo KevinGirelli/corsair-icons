@@ -11,5 +11,6 @@ export const HeartOff = /* @__PURE__ */ createIcon("heart-off", {
       <Path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { HeartOff as HeartOffIcon };

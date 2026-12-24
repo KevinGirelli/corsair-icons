@@ -9,5 +9,6 @@ export const BadgeInfo = /* @__PURE__ */ createIcon("badge-info", {
       <line x1="12" y1="8" x2="12.01" y2="8" />
     </>
   ),
+  sharp: true,
 });
 export { BadgeInfo as BadgeInfoIcon };

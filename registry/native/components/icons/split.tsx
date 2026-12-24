@@ -12,5 +12,6 @@ export const Split = /* @__PURE__ */ createIcon("split", {
       <Path d="m15 9 6-6" />
     </>
   ),
+  sharp: true,
 });
 export { Split as SplitIcon };

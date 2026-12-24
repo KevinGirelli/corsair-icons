@@ -13,5 +13,14 @@ export const Calendar1 = /* @__PURE__ */ createIcon("calendar-1", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 13h1v4" />
+      <Path d="M16 2v3" />
+      <Path d="M3 9h18" />
+      <Path d="M8 2v3" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { Calendar1 as Calendar1Icon };

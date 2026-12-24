@@ -11,5 +11,6 @@ export const Signal = /* @__PURE__ */ createIcon("signal", {
       <path d="M22 4v16" />
     </>
   ),
+  sharp: true,
 });
 export { Signal as SignalIcon };

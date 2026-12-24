@@ -13,5 +13,16 @@ export const Ambulance = /* @__PURE__ */ createIcon("ambulance", {
       <circle cx="7" cy="18" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 10H6" />
+      <path d="M14 18L14 4L2 4L2 18L5 18" />
+      <path d="M19 18L22 18L22 13L19.001 12L16.999 8L14 8" />
+      <path d="M8 8v4" />
+      <path d="M9 18h6" />
+      <circle cx="17" cy="18" r="2" />
+      <circle cx="7" cy="18" r="2" />
+    </>
+  ),
 });
 export { Ambulance as AmbulanceIcon };

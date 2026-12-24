@@ -8,5 +8,6 @@ export const Popsicle = /* @__PURE__ */ createIcon("popsicle", {
       <path d="m22 22-5.5-5.5" />
     </>
   ),
+  sharp: true,
 });
 export { Popsicle as PopsicleIcon };

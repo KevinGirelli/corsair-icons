@@ -13,5 +13,14 @@ export const Wallpaper = /* @__PURE__ */ createIcon("wallpaper", {
       <Rect x="2" y="3" width="20" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 17v4" />
+      <Path d="M8 21h8" />
+      <Path d="M9 17L16.5 9.5L22 15" />
+      <Circle cx="8" cy="9" r="2" />
+      <Rect x="2" y="3" width="20" height="14" />
+    </>
+  ),
 });
 export { Wallpaper as WallpaperIcon };

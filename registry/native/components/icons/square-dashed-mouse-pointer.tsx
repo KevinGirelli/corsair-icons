@@ -18,5 +18,19 @@ export const SquareDashedMousePointer = /* @__PURE__ */ createIcon("square-dashe
       <Path d="M3 14v1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.034 12.681L11.622 11.622L23.015 16.053L17.7 17.701L16.053 23.016L15.534 21.681Z" strokeMiterlimit="2" />
+      <Path d="M5 3a2 2 0 0 0-2 2" strokeMiterlimit="2" />
+      <Path d="M19 3a2 2 0 0 1 2 2" strokeMiterlimit="2" />
+      <Path d="M5 21a2 2 0 0 1-2-2" strokeMiterlimit="2" />
+      <Path d="M9 3h1" strokeMiterlimit="2" />
+      <Path d="M9 21h2" strokeMiterlimit="2" />
+      <Path d="M14 3h1" strokeMiterlimit="2" />
+      <Path d="M3 9v1" strokeMiterlimit="2" />
+      <Path d="M21 9v2" strokeMiterlimit="2" />
+      <Path d="M3 14v1" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { SquareDashedMousePointer as SquareDashedMousePointerIcon };

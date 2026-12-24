@@ -21,5 +21,6 @@ export const SquareDashedKanban = /* @__PURE__ */ createIcon("square-dashed-kanb
       <path d="M3 9v1" />
     </>
   ),
+  sharp: true,
 });
 export { SquareDashedKanban as SquareDashedKanbanIcon };

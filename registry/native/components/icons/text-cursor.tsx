@@ -11,5 +11,6 @@ export const TextCursor = /* @__PURE__ */ createIcon("text-cursor", {
       <Path d="M7 2h1a4 4 0 0 1 4 4" />
     </>
   ),
+  sharp: true,
 });
 export { TextCursor as TextCursorIcon };

@@ -10,5 +10,6 @@ export const LoaderPinwheel = /* @__PURE__ */ createIcon("loader-pinwheel", {
       <circle cx="12" cy="12" r="10" />
     </>
   ),
+  sharp: true,
 });
 export { LoaderPinwheel as LoaderPinwheelIcon };

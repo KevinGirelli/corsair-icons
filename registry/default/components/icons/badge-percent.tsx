@@ -10,5 +10,6 @@ export const BadgePercent = /* @__PURE__ */ createIcon("badge-percent", {
       <path d="M15 15h.01" />
     </>
   ),
+  sharp: true,
 });
 export { BadgePercent as BadgePercentIcon };

@@ -12,5 +12,15 @@ export const ChartNoAxesCombined = /* @__PURE__ */ createIcon("chart-no-axes-com
       <path d="M8 14.656V21" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 16v5" />
+      <path d="M16 14.639V21" />
+      <path d="M20 10.656V21" />
+      <path d="M22 3L13 12L9.001 8.001L2 15" />
+      <path d="M4 18.463V21" />
+      <path d="M8 14.656V21" />
+    </>
+  ),
 });
 export { ChartNoAxesCombined as ChartNoAxesCombinedIcon };

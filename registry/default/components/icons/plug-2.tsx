@@ -11,5 +11,6 @@ export const Plug2 = /* @__PURE__ */ createIcon("plug-2", {
       <path d="M6 11V8h12v3a6 6 0 1 1-12 0Z" />
     </>
   ),
+  sharp: true,
 });
 export { Plug2 as Plug2Icon };

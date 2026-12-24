@@ -10,5 +10,6 @@ export const TreePine = /* @__PURE__ */ createIcon("tree-pine", {
       <Path d="M12 22v-3" />
     </>
   ),
+  sharp: true,
 });
 export { TreePine as TreePineIcon };

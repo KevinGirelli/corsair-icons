@@ -15,5 +15,6 @@ export const SlidersHorizontal = /* @__PURE__ */ createIcon("sliders-horizontal"
       <path d="M8 12H3" />
     </>
   ),
+  sharp: true,
 });
 export { SlidersHorizontal as SlidersHorizontalIcon };

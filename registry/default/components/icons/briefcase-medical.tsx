@@ -12,5 +12,15 @@ export const BriefcaseMedical = /* @__PURE__ */ createIcon("briefcase-medical", 
       <rect x="2" y="6" width="20" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 11v4" />
+      <path d="M14 13h-4" />
+      <path d="M16 6L16 2L8 2L8 6" />
+      <path d="M18 6v14" />
+      <path d="M6 6v14" />
+      <rect x="2" y="6" width="20" height="14" />
+    </>
+  ),
 });
 export { BriefcaseMedical as BriefcaseMedicalIcon };

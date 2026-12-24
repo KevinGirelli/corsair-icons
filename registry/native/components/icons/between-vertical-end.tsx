@@ -11,5 +11,12 @@ export const BetweenVerticalEnd = /* @__PURE__ */ createIcon("between-vertical-e
       <Rect x="14" y="3" width="7" height="13" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="3" width="7" height="13" />
+      <Path d="m9 22 3-3 3 3" />
+      <Rect x="14" y="3" width="7" height="13" />
+    </>
+  ),
 });
 export { BetweenVerticalEnd as BetweenVerticalEndIcon };

@@ -15,5 +15,16 @@ export const Telescope = /* @__PURE__ */ createIcon("telescope", {
       <Circle cx="12" cy="13" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10.065 12.493L3 14L2 10L16.435 5.254" />
+      <Path d="m13.56 11.747 4.332-.924" />
+      <Path d="m16 21-3.105-6.21" />
+      <Path d="M16.485 5.94L16 3.999L20 3.001L22 11.001L18 11.999L17.515 10.06Z" />
+      <Path d="m6.158 8.633 1.114 4.456" />
+      <Path d="m8 21 3.105-6.21" />
+      <Circle cx="12" cy="13" r="2" />
+    </>
+  ),
 });
 export { Telescope as TelescopeIcon };

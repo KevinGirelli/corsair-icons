@@ -8,5 +8,6 @@ export const LeafyGreen = /* @__PURE__ */ createIcon("leafy-green", {
       <path d="M2 22 17 7" />
     </>
   ),
+  sharp: true,
 });
 export { LeafyGreen as LeafyGreenIcon };

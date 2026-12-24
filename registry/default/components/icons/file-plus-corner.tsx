@@ -10,5 +10,13 @@ export const FilePlusCorner = /* @__PURE__ */ createIcon("file-plus-corner", {
       <path d="M17 16v6" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11.35 22L4 22L4 2L15 2L20 7L20 13.35" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M14 19h6" />
+      <path d="M17 16v6" />
+    </>
+  ),
 });
 export { FilePlusCorner as FilePlusCornerIcon };

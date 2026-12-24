@@ -20,31 +20,35 @@ export const SHAPES = {
 
 export type ShapeTag = keyof typeof SHAPES;
 
-const PAINT = ["fill", "fill-rule"];
+const PAINT = ["fill", "fill-rule", "stroke-miterlimit"];
 
 export interface Shape {
   tag: ShapeTag;
   attributes: Record<string, string>;
 }
 
-/** The styles that have a drawing of their own, one folder each. */
-export const DRAWN_STYLES = ["regular", "filled"] as const;
+/**
+ * The styles that have a drawing of their own, one folder each. `sharp` is
+ * written by `pnpm icons:build` from the regular drawing; the others by hand.
+ */
+export const DRAWN_STYLES = ["regular", "sharp", "filled"] as const;
 export type DrawnStyle = (typeof DRAWN_STYLES)[number];
 
 export const ROOT_ATTRIBUTES: Record<DrawnStyle, Record<string, string>> = {
   regular: root("none"),
+  sharp: root("none", "square", "miter"),
   filled: root("currentColor"),
 };
 
-function root(fill: string) {
+function root(fill: string, linecap = "round", linejoin = "round") {
   return {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 24 24",
     fill,
     stroke: "currentColor",
     "stroke-width": "2",
-    "stroke-linecap": "round",
-    "stroke-linejoin": "round",
+    "stroke-linecap": linecap,
+    "stroke-linejoin": linejoin,
   };
 }
 

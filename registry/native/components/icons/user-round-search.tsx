@@ -12,5 +12,6 @@ export const UserRoundSearch = /* @__PURE__ */ createIcon("user-round-search", {
       <Path d="m22 22-1.9-1.9" />
     </>
   ),
+  sharp: true,
 });
 export { UserRoundSearch as UserRoundSearchIcon };

@@ -9,5 +9,6 @@ export const Globe = /* @__PURE__ */ createIcon("globe", {
       <path d="M2 12h20" />
     </>
   ),
+  sharp: true,
 });
 export { Globe as GlobeIcon };

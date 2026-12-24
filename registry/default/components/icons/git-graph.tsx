@@ -12,5 +12,6 @@ export const GitGraph = /* @__PURE__ */ createIcon("git-graph", {
       <path d="M16 15.7A9 9 0 0 0 19 9" />
     </>
   ),
+  sharp: true,
 });
 export { GitGraph as GitGraphIcon };

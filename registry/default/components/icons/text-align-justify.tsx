@@ -9,5 +9,6 @@ export const TextAlignJustify = /* @__PURE__ */ createIcon("text-align-justify",
       <path d="M3 19h18" />
     </>
   ),
+  sharp: true,
 });
 export { TextAlignJustify as TextAlignJustifyIcon };

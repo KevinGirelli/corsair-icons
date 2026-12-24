@@ -10,5 +10,11 @@ export const Crop = /* @__PURE__ */ createIcon("crop", {
       <Path d="M18 22V8a2 2 0 0 0-2-2H2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 2L6 18L22 18" />
+      <Path d="M18 22L18 6L2 6" />
+    </>
+  ),
 });
 export { Crop as CropIcon };

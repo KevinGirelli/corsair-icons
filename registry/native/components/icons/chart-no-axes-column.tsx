@@ -11,5 +11,6 @@ export const ChartNoAxesColumn = /* @__PURE__ */ createIcon("chart-no-axes-colum
       <Path d="M19 21V9" />
     </>
   ),
+  sharp: true,
 });
 export { ChartNoAxesColumn as ChartNoAxesColumnIcon };

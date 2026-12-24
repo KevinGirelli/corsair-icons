@@ -10,5 +10,11 @@ export const SquareBookmark = /* @__PURE__ */ createIcon("square-bookmark", {
       <Rect x="3" y="3" width="18" height="18" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 3L11 11.273L14 8.86L17 11.273L17 3" />
+      <Rect x="3" y="3" width="18" height="18" />
+    </>
+  ),
 });
 export { SquareBookmark as SquareBookmarkIcon };

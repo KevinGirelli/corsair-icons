@@ -9,5 +9,12 @@ export const MessageSquareOff = /* @__PURE__ */ createIcon("message-square-off",
       <path d="M8.656 3H20a2 2 0 0 1 2 2v11.344" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M19 19L6 19L3.212 21.788A0.7 0.7 0 0 1 2 21.286L2 5A2 2 0 0 1 3.184 3.174" />
+      <path d="m2 2 20 20" />
+      <path d="M8.656 3L22 3L22 16.344" />
+    </>
+  ),
 });
 export { MessageSquareOff as MessageSquareOffIcon };

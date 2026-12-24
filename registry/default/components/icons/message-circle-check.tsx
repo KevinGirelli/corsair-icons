@@ -8,5 +8,6 @@ export const MessageCircleCheck = /* @__PURE__ */ createIcon("message-circle-che
       <path d="m16 9-5.5 5.5L8 12" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleCheck as MessageCircleCheckIcon };

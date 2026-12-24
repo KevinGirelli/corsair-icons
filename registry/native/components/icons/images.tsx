@@ -12,5 +12,13 @@ export const Images = /* @__PURE__ */ createIcon("images", {
       <Rect x="8" y="2" width="14" height="14" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 11L19 8L11 16" />
+      <Path d="M4 8A2 2 0 0 0 2 10L2 22L14 22A2 2 0 0 0 16 20" />
+      <Circle cx="13" cy="7" r="1" fill="currentColor" />
+      <Rect x="8" y="2" width="14" height="14" />
+    </>
+  ),
 });
 export { Images as ImagesIcon };

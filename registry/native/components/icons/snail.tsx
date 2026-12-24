@@ -13,5 +13,6 @@ export const Snail = /* @__PURE__ */ createIcon("snail", {
       <Path d="M22 3 20.9 5.2" />
     </>
   ),
+  sharp: true,
 });
 export { Snail as SnailIcon };

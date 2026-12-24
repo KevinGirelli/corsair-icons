@@ -8,5 +8,6 @@ export const HeartPulse = /* @__PURE__ */ createIcon("heart-pulse", {
       <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
     </>
   ),
+  sharp: true,
 });
 export { HeartPulse as HeartPulseIcon };

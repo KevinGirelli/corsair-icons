@@ -13,5 +13,14 @@ export const Sticker = /* @__PURE__ */ createIcon("sticker", {
       <Path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M21 9L21 8L16 3L3 3L3 21L21 21L21 19Z" />
+      <Path d="M15 3L15 9L21 9" />
+      <Path d="M8 13h.01" />
+      <Path d="M16 13h.01" />
+      <Path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" />
+    </>
+  ),
 });
 export { Sticker as StickerIcon };

@@ -9,5 +9,12 @@ export const MessageSquareWarning = /* @__PURE__ */ createIcon("message-square-w
       <path d="M12 7v4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M22 17L22 19L6 19L2 23L2 3L22 3L22 5Z" strokeMiterlimit="2" />
+      <path d="M12 15h.01" strokeMiterlimit="2" />
+      <path d="M12 7v4" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareWarning as MessageSquareWarningIcon };

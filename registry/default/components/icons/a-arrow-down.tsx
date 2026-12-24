@@ -10,5 +10,13 @@ export const AArrowDown = /* @__PURE__ */ createIcon("a-arrow-down", {
       <path d="M3.304 13h6.392" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m14 12 4 4 4-4" />
+      <path d="M18 16V7" />
+      <path d="M2 16L6.501 5.203L11 16" />
+      <path d="M3.304 13h6.392" />
+    </>
+  ),
 });
 export { AArrowDown as AArrowDownIcon };

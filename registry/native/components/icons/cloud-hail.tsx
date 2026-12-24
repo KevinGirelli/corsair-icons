@@ -15,5 +15,6 @@ export const CloudHail = /* @__PURE__ */ createIcon("cloud-hail", {
       <Path d="M12 22h.01" />
     </>
   ),
+  sharp: true,
 });
 export { CloudHail as CloudHailIcon };

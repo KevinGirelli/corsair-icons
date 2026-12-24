@@ -13,5 +13,14 @@ export const Backpack = /* @__PURE__ */ createIcon("backpack", {
       <Path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 10A4 4 0 0 1 8 6L16 6A4 4 0 0 1 20 10L20 22L4 22L4 20Z" />
+      <Path d="M8 10h8" />
+      <Path d="M8 18h8" />
+      <Path d="M8 22L8 14L16 14L16 22" />
+      <Path d="M9 6L9 2L15 2L15 6" />
+    </>
+  ),
 });
 export { Backpack as BackpackIcon };

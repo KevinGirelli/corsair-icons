@@ -10,5 +10,6 @@ export const SatelliteDish = /* @__PURE__ */ createIcon("satellite-dish", {
       <path d="m9 15 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { SatelliteDish as SatelliteDishIcon };

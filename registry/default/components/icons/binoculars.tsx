@@ -12,5 +12,15 @@ export const Binoculars = /* @__PURE__ */ createIcon("binoculars", {
       <path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 10h4" />
+      <path d="M19 7L19 3L15 3L15 7" />
+      <path d="M20 21L22 21L22 15.149C22 13.759 20 12.187 20 10.32L20 7L14 7L14 21L16 21Z" />
+      <path d="M 22 16 L 2 16" />
+      <path d="M4 21L2 21L2 15.149C2 13.759 4 12.187 4 10.32L4 7L10 7L10 21L8 21Z" />
+      <path d="M9 7L9 3L5 3L5 7" />
+    </>
+  ),
 });
 export { Binoculars as BinocularsIcon };

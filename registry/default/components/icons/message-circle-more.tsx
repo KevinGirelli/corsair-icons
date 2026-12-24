@@ -10,5 +10,6 @@ export const MessageCircleMore = /* @__PURE__ */ createIcon("message-circle-more
       <path d="M16 12h.01" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleMore as MessageCircleMoreIcon };

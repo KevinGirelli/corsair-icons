@@ -8,5 +8,6 @@ export const Mouse = /* @__PURE__ */ createIcon("mouse", {
       <path d="M12 6v4" />
     </>
   ),
+  sharp: true,
 });
 export { Mouse as MouseIcon };

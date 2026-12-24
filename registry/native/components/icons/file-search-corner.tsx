@@ -12,5 +12,13 @@ export const FileSearchCorner = /* @__PURE__ */ createIcon("file-search-corner",
       <Circle cx="16" cy="17" r="3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11.1 22L4 22L4 2L15 2L20 6.999L20 11.25" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="m21 22-2.88-2.88" />
+      <Circle cx="16" cy="17" r="3" />
+    </>
+  ),
 });
 export { FileSearchCorner as FileSearchCornerIcon };

@@ -9,5 +9,6 @@ export const CircleOff = /* @__PURE__ */ createIcon("circle-off", {
       <path d="M19.08 19.08A10 10 0 1 1 4.92 4.92" />
     </>
   ),
+  sharp: true,
 });
 export { CircleOff as CircleOffIcon };

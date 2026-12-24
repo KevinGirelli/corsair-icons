@@ -12,5 +12,6 @@ export const TableOfContents = /* @__PURE__ */ createIcon("table-of-contents", {
       <path d="M21 19h.01" />
     </>
   ),
+  sharp: true,
 });
 export { TableOfContents as TableOfContentsIcon };

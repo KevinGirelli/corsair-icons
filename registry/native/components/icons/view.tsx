@@ -12,5 +12,13 @@ export const View = /* @__PURE__ */ createIcon("view", {
       <Path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M21 17L21 21L3 21L3 17" />
+      <Path d="M21 7L21 3L3 3L3 7" />
+      <Circle cx="12" cy="12" r="1" fill="currentColor" />
+      <Path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+    </>
+  ),
 });
 export { View as ViewIcon };

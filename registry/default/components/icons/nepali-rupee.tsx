@@ -11,5 +11,6 @@ export const NepaliRupee = /* @__PURE__ */ createIcon("nepali-rupee", {
       <path d="M8 13 C15.5 13 14.667 3 8 3" />
     </>
   ),
+  sharp: true,
 });
 export { NepaliRupee as NepaliRupeeIcon };

@@ -12,5 +12,15 @@ export const Medal = /* @__PURE__ */ createIcon("medal", {
       <path d="M12 18v-2h-.5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M7.21 15L1.997 5.994L5.002 2L19.002 2L21.997 6.006L16.79 15" />
+      <path d="M11 12 5.12 2.2" />
+      <path d="m13 12 5.88-9.8" />
+      <path d="M8 7h8" />
+      <circle cx="12" cy="17" r="5" />
+      <path d="M12 18v-2h-.5" />
+    </>
+  ),
 });
 export { Medal as MedalIcon };

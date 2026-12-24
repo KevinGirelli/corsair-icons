@@ -11,5 +11,6 @@ export const Radio = /* @__PURE__ */ createIcon("radio", {
       <circle cx="12" cy="12" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { Radio as RadioIcon };

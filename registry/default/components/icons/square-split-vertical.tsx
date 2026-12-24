@@ -9,5 +9,12 @@ export const SquareSplitVertical = /* @__PURE__ */ createIcon("square-split-vert
       <path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2 12h20" />
+      <path d="M21 16L21 21L3 21L3 16" />
+      <path d="M3 8L3 3L21 3L21 8" />
+    </>
+  ),
 });
 export { SquareSplitVertical as SquareSplitVerticalIcon };

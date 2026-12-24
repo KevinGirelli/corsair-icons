@@ -11,5 +11,6 @@ export const SunMoon = /* @__PURE__ */ createIcon("sun-moon", {
       <path d="M20 12h2" />
     </>
   ),
+  sharp: true,
 });
 export { SunMoon as SunMoonIcon };

@@ -11,5 +11,12 @@ export const Presentation = /* @__PURE__ */ createIcon("presentation", {
       <Path d="m7 21 5-5 5 5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 3h20" />
+      <Path d="M21 3L21 16L3 16L3 3" />
+      <Path d="m7 21 5-5 5 5" />
+    </>
+  ),
 });
 export { Presentation as PresentationIcon };

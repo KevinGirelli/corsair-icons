@@ -11,5 +11,6 @@ export const PocketKnife = /* @__PURE__ */ createIcon("pocket-knife", {
       <path d="M18 11.66V22a4 4 0 0 0 4-4V6" />
     </>
   ),
+  sharp: true,
 });
 export { PocketKnife as PocketKnifeIcon };

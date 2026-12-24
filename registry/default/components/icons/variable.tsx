@@ -10,5 +10,6 @@ export const Variable = /* @__PURE__ */ createIcon("variable", {
       <line x1="9" y1="9" x2="15" y2="15" />
     </>
   ),
+  sharp: true,
 });
 export { Variable as VariableIcon };

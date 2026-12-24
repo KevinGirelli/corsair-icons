@@ -8,5 +8,6 @@ export const MapPin = /* @__PURE__ */ createIcon("map-pin", {
       <circle cx="12" cy="10" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { MapPin as MapPinIcon };

@@ -10,5 +10,6 @@ export const Can = /* @__PURE__ */ createIcon("can", {
       <path d="M9 16.858a31 31 0 006 0" />
     </>
   ),
+  sharp: true,
 });
 export { Can as CanIcon };

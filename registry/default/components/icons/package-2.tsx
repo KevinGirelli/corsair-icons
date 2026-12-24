@@ -9,5 +9,12 @@ export const Package2 = /* @__PURE__ */ createIcon("package-2", {
       <path d="M3.054 9.013h17.893" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 3v6" />
+      <path d="M16.76 3L18.012 3L21 9.001L21 21L3 21L3 9L6 3L7.24 3Z" />
+      <path d="M3.054 9.013h17.893" />
+    </>
+  ),
 });
 export { Package2 as Package2Icon };

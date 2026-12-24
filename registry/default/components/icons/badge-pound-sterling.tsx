@@ -10,5 +10,6 @@ export const BadgePoundSterling = /* @__PURE__ */ createIcon("badge-pound-sterli
       <path d="M8 16h7" />
     </>
   ),
+  sharp: true,
 });
 export { BadgePoundSterling as BadgePoundSterlingIcon };

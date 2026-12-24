@@ -10,5 +10,13 @@ export const AlignHorizontalDistributeStart = /* @__PURE__ */ createIcon("align-
       <path d="M14 2v20" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="4" y="5" width="6" height="14" />
+      <rect x="14" y="7" width="6" height="10" />
+      <path d="M4 2v20" />
+      <path d="M14 2v20" />
+    </>
+  ),
 });
 export { AlignHorizontalDistributeStart as AlignHorizontalDistributeStartIcon };

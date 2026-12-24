@@ -12,5 +12,13 @@ export const MailQuestionMark = /* @__PURE__ */ createIcon("mail-question-mark",
       <Path d="M20 22v.01" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 10.5L22 4L2 4L2 18C2 19.1 2.9 20 4 20L16.5 20" />
+      <Path d="M22 7L12 13.355L2 7" />
+      <Path d="M18 15.28c.2-.4.5-.8.9-1a2.1 2.1 0 0 1 2.6.4c.3.4.5.8.5 1.3 0 1.3-2 2-2 2" />
+      <Path d="M20 22v.01" />
+    </>
+  ),
 });
 export { MailQuestionMark as MailQuestionMarkIcon };

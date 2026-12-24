@@ -12,5 +12,6 @@ export const UserSearch = /* @__PURE__ */ createIcon("user-search", {
       <Path d="m21 21-1.9-1.9" />
     </>
   ),
+  sharp: true,
 });
 export { UserSearch as UserSearchIcon };

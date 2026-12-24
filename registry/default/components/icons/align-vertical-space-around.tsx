@@ -9,5 +9,12 @@ export const AlignVerticalSpaceAround = /* @__PURE__ */ createIcon("align-vertic
       <path d="M22 4H2" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="7" y="9" width="10" height="6" />
+      <path d="M22 20H2" />
+      <path d="M22 4H2" />
+    </>
+  ),
 });
 export { AlignVerticalSpaceAround as AlignVerticalSpaceAroundIcon };

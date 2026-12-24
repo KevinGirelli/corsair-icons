@@ -11,5 +11,6 @@ export const Pilcrow = /* @__PURE__ */ createIcon("pilcrow", {
       <Path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13" />
     </>
   ),
+  sharp: true,
 });
 export { Pilcrow as PilcrowIcon };

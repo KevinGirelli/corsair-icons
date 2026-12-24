@@ -8,5 +8,11 @@ export const Carton = /* @__PURE__ */ createIcon("carton", {
       <path d="M5 10h8" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M13 22L13 9.21L16 6L8 6L5 9.21L5 22L19 22L19 9.21L16 6L16 2L8 2L8 6" />
+      <path d="M5 10h8" />
+    </>
+  ),
 });
 export { Carton as CartonIcon };

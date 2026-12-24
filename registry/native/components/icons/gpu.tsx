@@ -13,5 +13,14 @@ export const Gpu = /* @__PURE__ */ createIcon("gpu", {
       <Circle cx="8" cy="11" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 17L22 17L22 5L2 5" />
+      <Path d="M2 21V3" />
+      <Path d="M7 17L7 21L14 21L14 17" />
+      <Circle cx="16" cy="11" r="2" />
+      <Circle cx="8" cy="11" r="2" />
+    </>
+  ),
 });
 export { Gpu as GpuIcon };

@@ -11,5 +11,6 @@ export const ReplyAll = /* @__PURE__ */ createIcon("reply-all", {
       <Path d="m7 17-5-5 5-5" />
     </>
   ),
+  sharp: true,
 });
 export { ReplyAll as ReplyAllIcon };

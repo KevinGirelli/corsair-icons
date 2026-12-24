@@ -11,5 +11,12 @@ export const Flashlight = /* @__PURE__ */ createIcon("flashlight", {
       <Path d="M6 6h12" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 13v1" />
+      <Path d="M17 2L18 2L18 8L16.8 9.6A4 4 0 0 0 16 12L16 22L8 22L8 12A4 4 0 0 0 7.2 9.6L6 8L6 2L7 2Z" />
+      <Path d="M6 6h12" />
+    </>
+  ),
 });
 export { Flashlight as FlashlightIcon };

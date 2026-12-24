@@ -11,5 +11,6 @@ export const EyeClosed = /* @__PURE__ */ createIcon("eye-closed", {
       <path d="m9 18 .722-3.25" />
     </>
   ),
+  sharp: true,
 });
 export { EyeClosed as EyeClosedIcon };

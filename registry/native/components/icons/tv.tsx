@@ -10,5 +10,11 @@ export const Tv = /* @__PURE__ */ createIcon("tv", {
       <Rect x="2" y="7" width="20" height="15" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="m17 2-5 5-5-5" />
+      <Rect x="2" y="7" width="20" height="15" />
+    </>
+  ),
 });
 export { Tv as TvIcon };

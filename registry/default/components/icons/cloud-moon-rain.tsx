@@ -10,5 +10,6 @@ export const CloudMoonRain = /* @__PURE__ */ createIcon("cloud-moon-rain", {
       <path d="M7 19v2" />
     </>
   ),
+  sharp: true,
 });
 export { CloudMoonRain as CloudMoonRainIcon };

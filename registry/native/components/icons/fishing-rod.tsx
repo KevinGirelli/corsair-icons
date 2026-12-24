@@ -11,5 +11,12 @@ export const FishingRod = /* @__PURE__ */ createIcon("fishing-rod", {
       <Circle cx="18" cy="18" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 11h1" />
+      <Path d="M8 15A2 2 0 0 1 4 15L4 2L5.5 2C14 2 20 9 20 18L20 22" />
+      <Circle cx="18" cy="18" r="2" />
+    </>
+  ),
 });
 export { FishingRod as FishingRodIcon };

@@ -12,5 +12,13 @@ export const PencilOff = /* @__PURE__ */ createIcon("pencil-off", {
       <Path d="m2 2 20 20" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 10L3.488 16.518L1.75 22.25L7.475 20.512L14 13.982" />
+      <Path d="m12.829 7.172 4.359-4.346a1 1 0 1 1 3.986 3.986l-4.353 4.353" />
+      <Path d="m15 5 4 4" />
+      <Path d="m2 2 20 20" />
+    </>
+  ),
 });
 export { PencilOff as PencilOffIcon };

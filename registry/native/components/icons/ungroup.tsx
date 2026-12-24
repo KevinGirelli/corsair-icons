@@ -10,5 +10,11 @@ export const Ungroup = /* @__PURE__ */ createIcon("ungroup", {
       <Rect x="3" y="3" width="10" height="7" rx="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="11" y="14" width="10" height="7" />
+      <Rect x="3" y="3" width="10" height="7" />
+    </>
+  ),
 });
 export { Ungroup as UngroupIcon };

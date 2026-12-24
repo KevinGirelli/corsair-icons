@@ -13,5 +13,6 @@ export const ArrowUpWideNarrow = /* @__PURE__ */ createIcon("arrow-up-wide-narro
       <Path d="M11 20h4" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowUpWideNarrow as ArrowUpWideNarrowIcon };

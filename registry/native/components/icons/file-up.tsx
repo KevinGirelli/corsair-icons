@@ -12,5 +12,13 @@ export const FileUp = /* @__PURE__ */ createIcon("file-up", {
       <Path d="m15 15-3-3-3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M12 12v6" />
+      <Path d="m15 15-3-3-3 3" />
+    </>
+  ),
 });
 export { FileUp as FileUpIcon };

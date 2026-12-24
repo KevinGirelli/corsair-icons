@@ -11,5 +11,6 @@ export const Ligature = /* @__PURE__ */ createIcon("ligature", {
       <path d="M8 20V8a4 4 0 0 1 7.464-2" />
     </>
   ),
+  sharp: true,
 });
 export { Ligature as LigatureIcon };

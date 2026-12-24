@@ -8,5 +8,6 @@ export const X = /* @__PURE__ */ createIcon("x", {
       <path d="m6 6 12 12" />
     </>
   ),
+  sharp: true,
 });
 export { X as XIcon };

@@ -11,5 +11,12 @@ export const FileChartLine = /* @__PURE__ */ createIcon("file-chart-line", {
       <Path d="m16 13-3.5 3.5-2-2L8 17" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M6 22L4 22L4 2L14.998 2L20 7.002L20 22L18 22Z" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="m16 13-3.5 3.5-2-2L8 17" />
+    </>
+  ),
 });
 export { FileChartLine as FileChartLineIcon };

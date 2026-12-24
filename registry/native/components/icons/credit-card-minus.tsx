@@ -12,5 +12,13 @@ export const CreditCardMinus = /* @__PURE__ */ createIcon("credit-card-minus", {
       <Path d="M16 17h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 13L22 5L2 5L2 19L12.536 19" />
+      <Path d="M22 10H2" />
+      <Path d="M6 14h2" />
+      <Path d="M16 17h6" />
+    </>
+  ),
 });
 export { CreditCardMinus as CreditCardMinusIcon };

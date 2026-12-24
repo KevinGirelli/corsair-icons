@@ -15,5 +15,6 @@ export const CloudCog = /* @__PURE__ */ createIcon("cloud-cog", {
       <path d="m9.228 18.148-.923.383" />
     </>
   ),
+  sharp: true,
 });
 export { CloudCog as CloudCogIcon };

@@ -11,5 +11,6 @@ export const CloudAlert = /* @__PURE__ */ createIcon("cloud-alert", {
       <Path d="M8.128 16.949A7 7 0 1 1 15.71 8h1.79a1 1 0 0 1 0 9h-1.642" />
     </>
   ),
+  sharp: true,
 });
 export { CloudAlert as CloudAlertIcon };

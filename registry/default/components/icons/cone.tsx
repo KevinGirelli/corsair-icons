@@ -8,5 +8,11 @@ export const Cone = /* @__PURE__ */ createIcon("cone", {
       <ellipse cx="12" cy="19" rx="9" ry="3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M20.9 18.55L12 0.772L3.1 18.55" strokeMiterlimit="2" />
+      <ellipse cx="12" cy="19" rx="9" ry="3" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { Cone as ConeIcon };

@@ -8,5 +8,6 @@ export const ZodiacAries = /* @__PURE__ */ createIcon("zodiac-aries", {
       <path d="M7 12a4.5 4.5 0 1 1 5-4.5V21" />
     </>
   ),
+  sharp: true,
 });
 export { ZodiacAries as ZodiacAriesIcon };

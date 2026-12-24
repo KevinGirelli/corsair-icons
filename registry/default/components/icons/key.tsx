@@ -9,5 +9,12 @@ export const Key = /* @__PURE__ */ createIcon("key", {
       <circle cx="15.5" cy="7.5" r="5.5" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="m2 21 9.6-9.6" />
+      <path d="M7.5 15.5L10.5 18.5L7 22L4 19" />
+      <circle cx="15.5" cy="7.5" r="5.5" />
+    </>
+  ),
 });
 export { Key as KeyIcon };

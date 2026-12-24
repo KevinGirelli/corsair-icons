@@ -9,5 +9,6 @@ export const RotateCwClock = /* @__PURE__ */ createIcon("rotate-cw-clock", {
       <path d="m21 8-2.3-2.3A9.7 9.7 0 0012 3a9 9 0 109 9" />
     </>
   ),
+  sharp: true,
 });
 export { RotateCwClock as RotateCwClockIcon };

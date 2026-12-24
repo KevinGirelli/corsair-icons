@@ -13,5 +13,6 @@ export const Dumbbell = /* @__PURE__ */ createIcon("dumbbell", {
       <Path d="m9.6 14.4 4.8-4.8" />
     </>
   ),
+  sharp: true,
 });
 export { Dumbbell as DumbbellIcon };

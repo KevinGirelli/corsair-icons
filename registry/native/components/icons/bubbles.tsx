@@ -12,5 +12,6 @@ export const Bubbles = /* @__PURE__ */ createIcon("bubbles", {
       <Circle cx="7.5" cy="4.5" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Bubbles as BubblesIcon };

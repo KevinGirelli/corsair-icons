@@ -11,5 +11,12 @@ export const MailMinus = /* @__PURE__ */ createIcon("mail-minus", {
       <Path d="M16 19h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 15L22 4L2 4L2 18C2 19.1 2.9 20 4 20L12 20" />
+      <Path d="M22 7L12 13.355L2 7" />
+      <Path d="M16 19h6" />
+    </>
+  ),
 });
 export { MailMinus as MailMinusIcon };

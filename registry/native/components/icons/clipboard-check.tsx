@@ -11,5 +11,12 @@ export const ClipboardCheck = /* @__PURE__ */ createIcon("clipboard-check", {
       <Path d="m9 14 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="8" y="2" width="8" height="4" />
+      <Path d="M16 4L20 4L20 22L4 22L4 4L8 4" />
+      <Path d="m9 14 2 2 4-4" />
+    </>
+  ),
 });
 export { ClipboardCheck as ClipboardCheckIcon };

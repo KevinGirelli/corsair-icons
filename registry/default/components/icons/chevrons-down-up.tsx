@@ -8,5 +8,6 @@ export const ChevronsDownUp = /* @__PURE__ */ createIcon("chevrons-down-up", {
       <path d="m7 4 5 5 5-5" />
     </>
   ),
+  sharp: true,
 });
 export { ChevronsDownUp as ChevronsDownUpIcon };

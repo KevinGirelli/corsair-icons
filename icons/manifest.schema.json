@@ -102,7 +102,7 @@
         "variants": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["thin", "light", "regular", "bold", "filled"] }
+          "items": { "enum": ["thin", "light", "regular", "bold", "sharp", "filled"] }
         },
         "since": { "$ref": "#/definitions/version" },
         "source": {
@@ -111,6 +111,10 @@
           "additionalProperties": false,
           "required": ["kind"],
           "properties": { "kind": { "enum": ["imported", "original"] } }
+        },
+        "generated": {
+          "description": "false: icons/sharp/<name>.svg is drawn by hand, and pnpm icons:build keeps it.",
+          "const": false
         },
         "hash": {
           "description": "SHA-256 of the icon's SVG files.",

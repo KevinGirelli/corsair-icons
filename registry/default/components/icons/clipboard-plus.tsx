@@ -10,5 +10,13 @@ export const ClipboardPlus = /* @__PURE__ */ createIcon("clipboard-plus", {
       <path d="M12 17v-6" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="8" y="2" width="8" height="4" />
+      <path d="M16 4L20 4L20 22L4 22L4 4L8 4" />
+      <path d="M9 14h6" />
+      <path d="M12 17v-6" />
+    </>
+  ),
 });
 export { ClipboardPlus as ClipboardPlusIcon };

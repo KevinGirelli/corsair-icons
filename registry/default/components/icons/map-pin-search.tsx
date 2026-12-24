@@ -10,5 +10,6 @@ export const MapPinSearch = /* @__PURE__ */ createIcon("map-pin-search", {
       <circle cx="18" cy="18" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { MapPinSearch as MapPinSearchIcon };

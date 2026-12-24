@@ -13,5 +13,6 @@ export const Rat = /* @__PURE__ */ createIcon("rat", {
       <Path d="M17 4.988a3 3 0 1 0-5.2 2.052A7 7 0 0 0 4 14.015 4 4 0 0 0 8 18" />
     </>
   ),
+  sharp: true,
 });
 export { Rat as RatIcon };

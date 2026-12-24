@@ -12,5 +12,6 @@ export const DatabaseSearch = /* @__PURE__ */ createIcon("database-search", {
       <ellipse cx="12" cy="5" rx="9" ry="3" />
     </>
   ),
+  sharp: true,
 });
 export { DatabaseSearch as DatabaseSearchIcon };

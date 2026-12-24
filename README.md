@@ -54,13 +54,13 @@ import { Bell } from "@/components/icons/bell";
 
 Every file also exports the component with an `Icon` suffix, such as `BellIcon`, for when the short name is taken.
 
-| Prop          | Default        | What it does                                                                     |
-| ------------- | -------------- | -------------------------------------------------------------------------------- |
-| `size`        | `24`           | Width and height. A class such as `size-4` wins over it.                         |
-| `variant`     | `"regular"`    | `thin`, `light`, `regular` or `bold`: the stroke is 1, 1.5, 2 or 2.5.            |
-| `strokeWidth` | from `variant` | Any other stroke width.                                                          |
-| `title`       |                | A name for screen readers.                                                       |
-| …             |                | Anything an `<svg>` takes: `className`, `style`, `color`, `onClick`, `ref`, etc. |
+| Prop          | Default        | What it does                                                                                                                       |
+| ------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `size`        | `24`           | Width and height. A class such as `size-4` wins over it.                                                                           |
+| `variant`     | `"regular"`    | `thin`, `light`, `regular` or `bold`: the stroke is 1, 1.5, 2 or 2.5. `sharp`: square ends and corners, on the icons that have it. |
+| `strokeWidth` | from `variant` | Any other stroke width.                                                                                                            |
+| `title`       |                | A name for screen readers.                                                                                                         |
+| …             |                | Anything an `<svg>` takes: `className`, `style`, `color`, `onClick`, `ref`, etc.                                                   |
 
 The icon has the colour of the text around it. It works with React 18 and 19, with Tailwind CSS 3.4 and 4, and without Tailwind.
 

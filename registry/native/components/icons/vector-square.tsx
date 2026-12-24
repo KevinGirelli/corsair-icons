@@ -16,5 +16,6 @@ export const VectorSquare = /* @__PURE__ */ createIcon("vector-square", {
       <Circle cx="5" cy="5" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { VectorSquare as VectorSquareIcon };

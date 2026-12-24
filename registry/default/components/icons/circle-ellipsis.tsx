@@ -10,5 +10,6 @@ export const CircleEllipsis = /* @__PURE__ */ createIcon("circle-ellipsis", {
       <path d="M7 12h.01" />
     </>
   ),
+  sharp: true,
 });
 export { CircleEllipsis as CircleEllipsisIcon };

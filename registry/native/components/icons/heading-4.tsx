@@ -13,5 +13,14 @@ export const Heading4 = /* @__PURE__ */ createIcon("heading-4", {
       <Path d="M4 18V6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 18V6" />
+      <Path d="M17 10L17 14L21 14" />
+      <Path d="M21 10v8" />
+      <Path d="M4 12h8" />
+      <Path d="M4 18V6" />
+    </>
+  ),
 });
 export { Heading4 as Heading4Icon };

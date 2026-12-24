@@ -10,5 +10,13 @@ export const LayoutArrowDown = /* @__PURE__ */ createIcon("layout-arrow-down", {
       <path d="m21 18-3 3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="7" height="7" />
+      <rect x="3" y="14" width="7" height="7" />
+      <path d="M18 3v18" />
+      <path d="m21 18-3 3-3-3" />
+    </>
+  ),
 });
 export { LayoutArrowDown as LayoutArrowDownIcon };

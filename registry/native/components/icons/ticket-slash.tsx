@@ -10,5 +10,11 @@ export const TicketSlash = /* @__PURE__ */ createIcon("ticket-slash", {
       <Path d="m9.5 14.5 5-5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 9A3 3 0 0 1 2 15L2 19L22 19L22 15A3 3 0 0 1 22 9L22 5L2 5L2 7Z" />
+      <Path d="m9.5 14.5 5-5" />
+    </>
+  ),
 });
 export { TicketSlash as TicketSlashIcon };

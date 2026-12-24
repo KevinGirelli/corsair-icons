@@ -12,5 +12,13 @@ export const MessageSquareDiff = /* @__PURE__ */ createIcon("message-square-diff
       <Path d="M12 7v4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M22 17L22 19L6 19L2 23L2 3L22 3L22 5Z" strokeMiterlimit="2" />
+      <Path d="M10 15h4" strokeMiterlimit="2" />
+      <Path d="M10 9h4" strokeMiterlimit="2" />
+      <Path d="M12 7v4" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { MessageSquareDiff as MessageSquareDiffIcon };

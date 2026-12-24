@@ -10,5 +10,6 @@ export const EyeOff = /* @__PURE__ */ createIcon("eye-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: true,
 });
 export { EyeOff as EyeOffIcon };

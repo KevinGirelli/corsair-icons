@@ -18,5 +18,6 @@ export const RotateCwFadingClock = /* @__PURE__ */ createIcon("rotate-cw-fading-
       <Path d="M21 8h-5" />
     </>
   ),
+  sharp: true,
 });
 export { RotateCwFadingClock as RotateCwFadingClockIcon };

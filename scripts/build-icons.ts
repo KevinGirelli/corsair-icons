@@ -1,7 +1,7 @@
 /**
- * Writes everything that comes from the SVGs and the manifest: the components
- * for the web and for React Native, both registries, and the fields of the
- * manifest that follow from the drawings.
+ * Writes everything that comes from the SVGs and the manifest: the `sharp`
+ * drawings, the components for the web and for React Native, both registries,
+ * and the fields of the manifest that follow from the drawings.
  *
  *   pnpm icons:build            writes what changed and deletes what is left over
  *   pnpm icons:build --check    writes nothing; fails when a file is out of date
@@ -11,45 +11,111 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { nativeComponent, webComponent } from "./lib/components.ts";
-import { derivedFields, formatManifest, readManifest, readSources } from "./lib/manifest.ts";
+import {
+  byName,
+  derivedFields,
+  formatManifest,
+  readManifest,
+  readSources,
+} from "./lib/manifest.ts";
 import { buildRegistry, NATIVE, WEB } from "./lib/registry.ts";
+import { sharpStyle } from "./lib/sharp.ts";
 import { DRAWN_STYLES, parseSvg, writeSvg } from "./lib/svg.ts";
 
 const COMPONENT_FOLDERS = ["registry/default/components/icons", "registry/native/components/icons"];
+/** Written from the regular drawings, never by hand. */
+const SHARP_FOLDER = "icons/sharp";
 /** Written by hand, next to the generated files. */
 const HANDWRITTEN = "icon.tsx";
+/** The icons that wait for a drawing by hand, written by the build. */
+const PENDING = "icons/pending.json";
+
+const PENDING_REASONS = {
+  outside: "square corners paint past the canvas, even at a miter limit of 2",
+  shape: "square ends or corners change the shape (W4)",
+};
+
+/** One icon per line, so a diff shows which ones came and went. */
+function formatPending(sharp: { icon: string; reason: string }[]): string {
+  const lines = [...sharp]
+    .sort((a, b) => byName({ name: a.icon }, { name: b.icon }))
+    .map(
+      ({ icon, reason }) =>
+        `    { "icon": ${JSON.stringify(icon)}, "reason": ${JSON.stringify(reason)} }`
+    );
+  const list = lines.length > 0 ? `[\n${lines.join(",\n")}\n  ]` : "[]";
+  return `{\n  "sharp": ${list}\n}\n`;
+}
 
 /** Every generated file and its text, by path from the root. */
 export function buildFiles(root: string): Map<string, string> {
   const files = new Map<string, string>();
   const sources = readSources(root);
+  const exceptionsFile = path.join(root, "icons", "exceptions.json");
+  const exceptions = existsSync(exceptionsFile)
+    ? (JSON.parse(readFileSync(exceptionsFile, "utf8")) as { icon: string; rule: string }[])
+    : [];
+  /** A W4 exception says the shape of the icon may change in `sharp`. */
+  const reshaped = new Set(exceptions.filter(({ rule }) => rule === "W4").map(({ icon }) => icon));
 
+  const manifest = readManifest(root);
+  /** Their `sharp` drawing is made by hand: the build keeps it. */
+  const handDrawn = new Set(
+    manifest.icons.filter((icon) => icon.generated === false).map((icon) => icon.name)
+  );
+
+  /** Icons that have `sharp`, with or without a drawing of it. */
+  const sharp = new Set<string>();
+  /** Icons that need a `sharp` drawing by hand, and why. */
+  const pending: { icon: string; reason: string }[] = [];
   for (const [name, drawings] of sources) {
     for (const style of DRAWN_STYLES) {
       const source = drawings[style];
-      if (source === undefined) continue;
+      if (source === undefined || (style === "sharp" && !handDrawn.has(name))) continue;
       const formatted = writeSvg(style, parseSvg(source).shapes);
       drawings[style] = formatted;
       files.set(`icons/${style}/${name}.svg`, formatted);
     }
-  }
 
-  const manifest = readManifest(root);
+    if (handDrawn.has(name)) {
+      if (drawings.sharp === undefined) {
+        throw new Error(`"${name}" says "generated": false and has no icons/sharp/${name}.svg`);
+      }
+      sharp.add(name);
+      continue;
+    }
+    delete drawings.sharp;
+    if (drawings.regular === undefined) continue;
+    const style = sharpStyle(drawings.regular, reshaped.has(name));
+    if (style.kind === "none") {
+      pending.push({ icon: name, reason: PENDING_REASONS[style.reason] });
+      continue;
+    }
+    sharp.add(name);
+    if (style.kind === "drawn") {
+      drawings.sharp = style.source;
+      files.set(`icons/sharp/${name}.svg`, style.source);
+    }
+  }
+  files.set(PENDING, formatPending(pending));
+
   manifest.icons = manifest.icons.map((icon) => {
     const drawings = sources.get(icon.name);
     if (!drawings) throw new Error(`"${icon.name}" is in the manifest and has no SVG`);
-    return { ...icon, ...derivedFields(icon.name, drawings) };
+    return { ...icon, ...derivedFields(icon.name, drawings, sharp.has(icon.name)) };
   });
   files.set("icons/manifest.json", formatManifest(manifest));
 
   const known = new Set(manifest.icons.map((icon) => icon.name));
   for (const [name, drawings] of sources) {
+    // Only a `sharp` file is left of the icon: it goes with the leftovers.
+    if (drawings.regular === undefined && drawings.filled === undefined) continue;
     if (!known.has(name)) {
       throw new Error(`"${name}" has an SVG and no record in icons/manifest.json`);
     }
     const [web, native] = COMPONENT_FOLDERS;
-    files.set(`${web}/${name}.tsx`, webComponent(name, drawings));
-    files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings));
+    files.set(`${web}/${name}.tsx`, webComponent(name, drawings, sharp.has(name)));
+    files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings, sharp.has(name)));
   }
 
   // Sorted like the manifest on disk.
@@ -59,12 +125,12 @@ export function buildFiles(root: string): Map<string, string> {
   return files;
 }
 
-/** Components of icons that no longer exist. */
+/** Generated files of icons, or of styles, that no longer exist. */
 function leftovers(root: string, files: Map<string, string>): string[] {
-  return COMPONENT_FOLDERS.flatMap((folder) => {
+  return [...COMPONENT_FOLDERS, SHARP_FOLDER].flatMap((folder) => {
     if (!existsSync(path.join(root, folder))) return [];
     return readdirSync(path.join(root, folder))
-      .filter((name) => name.endsWith(".tsx") && name !== HANDWRITTEN)
+      .filter((name) => /\.(tsx|svg)$/.test(name) && name !== HANDWRITTEN)
       .map((name) => `${folder}/${name}`)
       .filter((file) => !files.has(file));
   });

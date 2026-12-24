@@ -8,5 +8,11 @@ export const PanelRight = /* @__PURE__ */ createIcon("panel-right", {
       <path d="M15 3v18" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M15 3v18" />
+    </>
+  ),
 });
 export { PanelRight as PanelRightIcon };

@@ -17,5 +17,6 @@ export const SunDim = /* @__PURE__ */ createIcon("sun-dim", {
       <Path d="M6.343 6.343h.01" />
     </>
   ),
+  sharp: true,
 });
 export { SunDim as SunDimIcon };

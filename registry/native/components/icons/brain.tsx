@@ -16,5 +16,6 @@ export const Brain = /* @__PURE__ */ createIcon("brain", {
       <Path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
     </>
   ),
+  sharp: true,
 });
 export { Brain as BrainIcon };

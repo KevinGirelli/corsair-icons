@@ -12,5 +12,13 @@ export const CreditCardCheck = /* @__PURE__ */ createIcon("credit-card-check", {
       <Path d="m16 17 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12.5 19L2 19L2 5L22 5L22 11" />
+      <Path d="M2 10h20" />
+      <Path d="M6 14h2" />
+      <Path d="m16 17 2 2 4-4" />
+    </>
+  ),
 });
 export { CreditCardCheck as CreditCardCheckIcon };

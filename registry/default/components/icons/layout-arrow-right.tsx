@@ -10,5 +10,13 @@ export const LayoutArrowRight = /* @__PURE__ */ createIcon("layout-arrow-right",
       <path d="m18 21 3-3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="7" height="7" />
+      <rect x="14" y="3" width="7" height="7" />
+      <path d="M3 18h18" />
+      <path d="m18 21 3-3-3-3" />
+    </>
+  ),
 });
 export { LayoutArrowRight as LayoutArrowRightIcon };

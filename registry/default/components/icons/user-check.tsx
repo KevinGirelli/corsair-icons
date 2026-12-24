@@ -9,5 +9,6 @@ export const UserCheck = /* @__PURE__ */ createIcon("user-check", {
       <circle cx="9" cy="7" r="4" />
     </>
   ),
+  sharp: true,
 });
 export { UserCheck as UserCheckIcon };

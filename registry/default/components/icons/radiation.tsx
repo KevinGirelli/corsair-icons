@@ -10,5 +10,6 @@ export const Radiation = /* @__PURE__ */ createIcon("radiation", {
       <path d="M8 12a4 4 0 0 1 2-3.464L7.528 4.254a1 1 0 0 0-1.46-.305 10 10 0 0 0-4.006 6.94A1 1 0 0 0 3 12z" />
     </>
   ),
+  sharp: true,
 });
 export { Radiation as RadiationIcon };

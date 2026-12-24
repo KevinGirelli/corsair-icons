@@ -9,5 +9,6 @@ export const ArmenianDram = /* @__PURE__ */ createIcon("armenian-dram", {
       <path d="M17 20V10a6 6 0 0 0-12 0" />
     </>
   ),
+  sharp: true,
 });
 export { ArmenianDram as ArmenianDramIcon };

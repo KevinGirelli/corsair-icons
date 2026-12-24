@@ -12,5 +12,13 @@ export const ImageUp = /* @__PURE__ */ createIcon("image-up", {
       <Circle cx="9" cy="9" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10.3 21L3 21L3 3L21 3L21 15L16.5 10.5L6 21" />
+      <Path d="m14 19.5 3-3 3 3" />
+      <Path d="M17 22v-5.5" />
+      <Circle cx="9" cy="9" r="2" />
+    </>
+  ),
 });
 export { ImageUp as ImageUpIcon };

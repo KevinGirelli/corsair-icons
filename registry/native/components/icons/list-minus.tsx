@@ -12,5 +12,6 @@ export const ListMinus = /* @__PURE__ */ createIcon("list-minus", {
       <Path d="M21 12h-6" />
     </>
   ),
+  sharp: true,
 });
 export { ListMinus as ListMinusIcon };

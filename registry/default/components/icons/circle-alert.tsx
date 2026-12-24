@@ -9,5 +9,6 @@ export const CircleAlert = /* @__PURE__ */ createIcon("circle-alert", {
       <line x1="12" y1="16" x2="12.01" y2="16" />
     </>
   ),
+  sharp: true,
 });
 export { CircleAlert as CircleAlertIcon };

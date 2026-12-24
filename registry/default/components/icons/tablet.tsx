@@ -8,5 +8,11 @@ export const Tablet = /* @__PURE__ */ createIcon("tablet", {
       <line x1="12" y1="18" x2="12.01" y2="18" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="4" y="2" width="16" height="20" />
+      <line x1="12" y1="18" x2="12.01" y2="18" />
+    </>
+  ),
 });
 export { Tablet as TabletIcon };

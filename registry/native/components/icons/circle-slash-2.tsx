@@ -10,5 +10,6 @@ export const CircleSlash2 = /* @__PURE__ */ createIcon("circle-slash-2", {
       <Path d="M22 2 2 22" />
     </>
   ),
+  sharp: true,
 });
 export { CircleSlash2 as CircleSlash2Icon };

@@ -18,5 +18,6 @@ export const ShowerHead = /* @__PURE__ */ createIcon("shower-head", {
       <Path d="M20 11v.01" />
     </>
   ),
+  sharp: true,
 });
 export { ShowerHead as ShowerHeadIcon };

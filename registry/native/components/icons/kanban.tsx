@@ -11,5 +11,6 @@ export const Kanban = /* @__PURE__ */ createIcon("kanban", {
       <Path d="M19 3v18" />
     </>
   ),
+  sharp: true,
 });
 export { Kanban as KanbanIcon };

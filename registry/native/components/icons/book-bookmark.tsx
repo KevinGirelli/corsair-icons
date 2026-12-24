@@ -10,5 +10,11 @@ export const BookBookmark = /* @__PURE__ */ createIcon("book-bookmark", {
       <Path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M10 2L10 10.273L13 7.86L16 10.273L16 2" />
+      <Path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+    </>
+  ),
 });
 export { BookBookmark as BookBookmarkIcon };

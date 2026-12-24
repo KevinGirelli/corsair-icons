@@ -10,5 +10,6 @@ export const MoveRight = /* @__PURE__ */ createIcon("move-right", {
       <Path d="M2 12H22" />
     </>
   ),
+  sharp: true,
 });
 export { MoveRight as MoveRightIcon };

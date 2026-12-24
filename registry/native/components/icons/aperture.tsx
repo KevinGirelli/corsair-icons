@@ -15,5 +15,6 @@ export const Aperture = /* @__PURE__ */ createIcon("aperture", {
       <Path d="m16.62 12-5.74 9.94" />
     </>
   ),
+  sharp: true,
 });
 export { Aperture as ApertureIcon };

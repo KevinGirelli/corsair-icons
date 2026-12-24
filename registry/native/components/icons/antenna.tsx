@@ -14,5 +14,6 @@ export const Antenna = /* @__PURE__ */ createIcon("antenna", {
       <Path d="M12 16v6" />
     </>
   ),
+  sharp: true,
 });
 export { Antenna as AntennaIcon };

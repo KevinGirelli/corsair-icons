@@ -12,5 +12,6 @@ export const Move3d = /* @__PURE__ */ createIcon("move-3d", {
       <Path d="m18 16 3 3-3 3" />
     </>
   ),
+  sharp: true,
 });
 export { Move3d as Move3dIcon };

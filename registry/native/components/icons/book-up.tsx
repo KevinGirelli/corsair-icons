@@ -11,5 +11,12 @@ export const BookUp = /* @__PURE__ */ createIcon("book-up", {
       <Path d="m9 10 3-3 3 3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 13V7" />
+      <Path d="M4 19.5L4 2L20 2L20 22L6.5 22A1 1 0 0 1 6.5 17L20 17" />
+      <Path d="m9 10 3-3 3 3" />
+    </>
+  ),
 });
 export { BookUp as BookUpIcon };

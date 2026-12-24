@@ -12,5 +12,6 @@ export const WindArrowDown = /* @__PURE__ */ createIcon("wind-arrow-down", {
       <Path d="m6 6 4 4 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { WindArrowDown as WindArrowDownIcon };

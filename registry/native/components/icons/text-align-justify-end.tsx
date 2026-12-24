@@ -11,5 +11,6 @@ export const TextAlignJustifyEnd = /* @__PURE__ */ createIcon("text-align-justif
       <Path d="M11 19h10" />
     </>
   ),
+  sharp: true,
 });
 export { TextAlignJustifyEnd as TextAlignJustifyEndIcon };

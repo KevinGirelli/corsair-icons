@@ -11,5 +11,12 @@ export const FolderInput = /* @__PURE__ */ createIcon("folder-input", {
       <Path d="m9 16 3-3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M2 9L2 3L8.983 3L11.008 6L22 6L22 20L2 20L2 17" />
+      <Path d="M2 13h10" />
+      <Path d="m9 16 3-3-3-3" />
+    </>
+  ),
 });
 export { FolderInput as FolderInputIcon };

@@ -10,5 +10,11 @@ export const Eject = /* @__PURE__ */ createIcon("eject", {
       <Rect x="3" y="17" width="18" height="4" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 13L1.676 13L12 2.091L22.323 13L20 13Z" strokeMiterlimit="2" />
+      <Rect x="3" y="17" width="18" height="4" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { Eject as EjectIcon };

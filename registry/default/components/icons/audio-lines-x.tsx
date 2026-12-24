@@ -14,5 +14,6 @@ export const AudioLinesX = /* @__PURE__ */ createIcon("audio-lines-x", {
       <path d="M6 6v11" />
     </>
   ),
+  sharp: true,
 });
 export { AudioLinesX as AudioLinesXIcon };

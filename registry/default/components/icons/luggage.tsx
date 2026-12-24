@@ -11,5 +11,14 @@ export const Luggage = /* @__PURE__ */ createIcon("luggage", {
       <circle cx="8" cy="20" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M6 20A2 2 0 0 1 4 18L4 6L20 6L20 18A2 2 0 0 1 18 20" />
+      <path d="M8 18L8 2L16 2L16 18" />
+      <path d="M10 20h4" />
+      <circle cx="16" cy="20" r="2" />
+      <circle cx="8" cy="20" r="2" />
+    </>
+  ),
 });
 export { Luggage as LuggageIcon };

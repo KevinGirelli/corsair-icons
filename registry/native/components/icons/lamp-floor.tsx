@@ -11,5 +11,12 @@ export const LampFloor = /* @__PURE__ */ createIcon("lamp-floor", {
       <Path d="M9 22h6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 10v12" />
+      <Path d="M17.929 7.629L18.478 9L5.524 9L8.324 2L15.676 2L15.928 2.629Z" />
+      <Path d="M9 22h6" />
+    </>
+  ),
 });
 export { LampFloor as LampFloorIcon };

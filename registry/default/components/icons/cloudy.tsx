@@ -8,5 +8,6 @@ export const Cloudy = /* @__PURE__ */ createIcon("cloudy", {
       <path d="M21.832 9A3 3 0 0 0 19 7h-2.207a5.5 5.5 0 0 0-10.72.61" />
     </>
   ),
+  sharp: true,
 });
 export { Cloudy as CloudyIcon };

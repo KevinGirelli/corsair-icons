@@ -10,5 +10,6 @@ export const CirclePoundSterling = /* @__PURE__ */ createIcon("circle-pound-ster
       <path d="M8 16h7" />
     </>
   ),
+  sharp: true,
 });
 export { CirclePoundSterling as CirclePoundSterlingIcon };

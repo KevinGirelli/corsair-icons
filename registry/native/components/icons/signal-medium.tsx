@@ -11,5 +11,6 @@ export const SignalMedium = /* @__PURE__ */ createIcon("signal-medium", {
       <Path d="M12 20v-8" />
     </>
   ),
+  sharp: true,
 });
 export { SignalMedium as SignalMediumIcon };

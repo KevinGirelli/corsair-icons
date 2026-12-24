@@ -11,5 +11,6 @@ export const EarOff = /* @__PURE__ */ createIcon("ear-off", {
       <line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
+  sharp: true,
 });
 export { EarOff as EarOffIcon };

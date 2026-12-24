@@ -15,5 +15,16 @@ export const BoomBox = /* @__PURE__ */ createIcon("boom-box", {
       <Circle cx="16" cy="15" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 9L4 3L20 3L20 9" />
+      <Path d="M8 8v1" />
+      <Path d="M12 8v1" />
+      <Path d="M16 8v1" />
+      <Rect x="2" y="9" width="20" height="12" />
+      <Circle cx="8" cy="15" r="2" />
+      <Circle cx="16" cy="15" r="2" />
+    </>
+  ),
 });
 export { BoomBox as BoomBoxIcon };

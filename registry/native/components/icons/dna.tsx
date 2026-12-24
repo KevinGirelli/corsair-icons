@@ -19,5 +19,6 @@ export const Dna = /* @__PURE__ */ createIcon("dna", {
       <Path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
     </>
   ),
+  sharp: true,
 });
 export { Dna as DnaIcon };

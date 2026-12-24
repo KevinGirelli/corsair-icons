@@ -14,5 +14,6 @@ export const FaceSlightlySmilingPlus = /* @__PURE__ */ createIcon("face-slightly
       <Path d="M9 10V9" />
     </>
   ),
+  sharp: true,
 });
 export { FaceSlightlySmilingPlus as FaceSlightlySmilingPlusIcon };

@@ -13,5 +13,6 @@ export const DatabaseZap = /* @__PURE__ */ createIcon("database-zap", {
       <Path d="M3 12A9 3 0 0 0 14.59 14.87" />
     </>
   ),
+  sharp: true,
 });
 export { DatabaseZap as DatabaseZapIcon };

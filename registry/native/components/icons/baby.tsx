@@ -12,5 +12,6 @@ export const Baby = /* @__PURE__ */ createIcon("baby", {
       <Path d="M9 12h.01" />
     </>
   ),
+  sharp: true,
 });
 export { Baby as BabyIcon };

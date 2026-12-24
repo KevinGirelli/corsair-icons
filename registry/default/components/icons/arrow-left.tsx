@@ -8,5 +8,6 @@ export const ArrowLeft = /* @__PURE__ */ createIcon("arrow-left", {
       <path d="M19 12H5" />
     </>
   ),
+  sharp: true,
 });
 export { ArrowLeft as ArrowLeftIcon };

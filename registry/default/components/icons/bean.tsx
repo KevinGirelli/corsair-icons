@@ -8,5 +8,6 @@ export const Bean = /* @__PURE__ */ createIcon("bean", {
       <path d="M5.341 10.62a4 4 0 1 0 5.279-5.28" />
     </>
   ),
+  sharp: true,
 });
 export { Bean as BeanIcon };

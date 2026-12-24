@@ -12,5 +12,13 @@ export const Sparkles = /* @__PURE__ */ createIcon("sparkles", {
       <Circle cx="4" cy="20" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11.017 2.814A1 1 0 0 1 12.983 2.814L14.287 9.713L21.186 11.017A1 1 0 0 1 21.186 12.983L14.287 14.287L12.983 21.186A1 1 0 0 1 11.017 21.186L9.713 14.287L2.814 12.983A1 1 0 0 1 2.814 11.017L9.713 9.713L9.966 8.372Z" />
+      <Path d="M20 2v4" />
+      <Path d="M22 4h-4" />
+      <Circle cx="4" cy="20" r="2" />
+    </>
+  ),
 });
 export { Sparkles as SparklesIcon };

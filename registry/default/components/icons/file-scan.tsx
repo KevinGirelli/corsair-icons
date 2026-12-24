@@ -12,5 +12,15 @@ export const FileScan = /* @__PURE__ */ createIcon("file-scan", {
       <path d="M20 22a2 2 0 0 0 2-2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M20 10L20 7.002L14.998 2L4 2L4 22L10.35 22" />
+      <path d="M14 2L14 8L20 8" />
+      <path d="M16 14a2 2 0 0 0-2 2" />
+      <path d="M16 22a2 2 0 0 1-2-2" />
+      <path d="M20 14a2 2 0 0 1 2 2" />
+      <path d="M20 22a2 2 0 0 0 2-2" />
+    </>
+  ),
 });
 export { FileScan as FileScanIcon };

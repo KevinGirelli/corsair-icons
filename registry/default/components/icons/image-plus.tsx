@@ -11,5 +11,14 @@ export const ImagePlus = /* @__PURE__ */ createIcon("image-plus", {
       <circle cx="9" cy="9" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M16 5h6" />
+      <path d="M19 2v6" />
+      <path d="M21 11.5L21 21L3 21L3 3L12.5 3" />
+      <path d="M21 15L16.5 10.5L6 21" />
+      <circle cx="9" cy="9" r="2" />
+    </>
+  ),
 });
 export { ImagePlus as ImagePlusIcon };

@@ -14,5 +14,6 @@ export const CloudSun = /* @__PURE__ */ createIcon("cloud-sun", {
       <Path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
     </>
   ),
+  sharp: true,
 });
 export { CloudSun as CloudSunIcon };

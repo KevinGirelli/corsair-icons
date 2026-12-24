@@ -17,5 +17,6 @@ export const UserRoundCog = /* @__PURE__ */ createIcon("user-round-cog", {
       <circle cx="18" cy="18" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { UserRoundCog as UserRoundCogIcon };

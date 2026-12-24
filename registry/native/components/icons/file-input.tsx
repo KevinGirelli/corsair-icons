@@ -12,5 +12,13 @@ export const FileInput = /* @__PURE__ */ createIcon("file-input", {
       <Path d="m9 18 3-3-3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 11L4 2L15 2L20 7L20 22L4 22L4 19" />
+      <Path d="M14 2L14 8L20 8" />
+      <Path d="M2 15h10" />
+      <Path d="m9 18 3-3-3-3" />
+    </>
+  ),
 });
 export { FileInput as FileInputIcon };

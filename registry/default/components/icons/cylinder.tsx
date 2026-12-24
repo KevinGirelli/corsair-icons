@@ -8,5 +8,6 @@ export const Cylinder = /* @__PURE__ */ createIcon("cylinder", {
       <path d="M3 5v14a9 3 0 0 0 18 0V5" />
     </>
   ),
+  sharp: true,
 });
 export { Cylinder as CylinderIcon };

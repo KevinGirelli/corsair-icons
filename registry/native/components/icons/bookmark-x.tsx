@@ -11,5 +11,12 @@ export const BookmarkX = /* @__PURE__ */ createIcon("bookmark-x", {
       <Path d="m9.5 7.5 5 5" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="m14.5 7.5-5 5" />
+      <Path d="M17 3L19 3L19 21.723L12 17.723L5 21.723L5 3L7 3Z" />
+      <Path d="m9.5 7.5 5 5" />
+    </>
+  ),
 });
 export { BookmarkX as BookmarkXIcon };

@@ -11,5 +11,14 @@ export const SquareParkingOff = /* @__PURE__ */ createIcon("square-parking-off",
       <path d="M9 17v-2.3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M3.6 3.6A2 2 0 0 1 5 3L21 3L21 19A2 2 0 0 1 20.41 20.41" />
+      <path d="M3 8.7L3 21L15.3 21" />
+      <path d="m2 2 20 20" />
+      <path d="M13 13a3 3 0 1 0 0-6H9v2" />
+      <path d="M9 17v-2.3" />
+    </>
+  ),
 });
 export { SquareParkingOff as SquareParkingOffIcon };

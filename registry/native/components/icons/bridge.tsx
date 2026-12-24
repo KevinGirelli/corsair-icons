@@ -14,5 +14,6 @@ export const Bridge = /* @__PURE__ */ createIcon("bridge", {
       <Path d="M6 20V4" />
     </>
   ),
+  sharp: true,
 });
 export { Bridge as BridgeIcon };

@@ -12,5 +12,6 @@ export const Scooter = /* @__PURE__ */ createIcon("scooter", {
       <Circle cx="4.5" cy="17.5" r="2.5" />
     </>
   ),
+  sharp: true,
 });
 export { Scooter as ScooterIcon };

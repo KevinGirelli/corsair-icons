@@ -13,5 +13,14 @@ export const ArrowDown01 = /* @__PURE__ */ createIcon("arrow-down-0-1", {
       <Path d="M15 20h4" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="m3 16 4 4 4-4" />
+      <Path d="M7 20V4" />
+      <Rect x="15" y="4" width="4" height="6" />
+      <Path d="M17 20v-6h-2" />
+      <Path d="M15 20h4" />
+    </>
+  ),
 });
 export { ArrowDown01 as ArrowDown01Icon };

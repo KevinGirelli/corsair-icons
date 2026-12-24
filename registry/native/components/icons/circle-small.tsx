@@ -5,5 +5,6 @@ import { createIcon } from "@/registry/native/components/icons/icon";
 
 export const CircleSmall = /* @__PURE__ */ createIcon("circle-small", {
   regular: <Circle cx="12" cy="12" r="6" />,
+  sharp: true,
 });
 export { CircleSmall as CircleSmallIcon };

@@ -9,5 +9,6 @@ export const TestTubeDiagonal = /* @__PURE__ */ createIcon("test-tube-diagonal",
       <path d="M12 16H4" />
     </>
   ),
+  sharp: true,
 });
 export { TestTubeDiagonal as TestTubeDiagonalIcon };

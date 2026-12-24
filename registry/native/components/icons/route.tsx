@@ -11,5 +11,6 @@ export const Route = /* @__PURE__ */ createIcon("route", {
       <Circle cx="18" cy="5" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { Route as RouteIcon };

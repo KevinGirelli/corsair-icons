@@ -12,5 +12,6 @@ export const ClefBass = /* @__PURE__ */ createIcon("clef-bass", {
       <Circle cx="7" cy="8" r="2" />
     </>
   ),
+  sharp: true,
 });
 export { ClefBass as ClefBassIcon };

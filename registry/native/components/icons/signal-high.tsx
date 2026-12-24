@@ -12,5 +12,6 @@ export const SignalHigh = /* @__PURE__ */ createIcon("signal-high", {
       <Path d="M17 20V8" />
     </>
   ),
+  sharp: true,
 });
 export { SignalHigh as SignalHighIcon };

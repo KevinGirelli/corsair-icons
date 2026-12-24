@@ -9,5 +9,6 @@ export const ClockCheck = /* @__PURE__ */ createIcon("clock-check", {
       <path d="m16 19 2 2 4-4" />
     </>
   ),
+  sharp: true,
 });
 export { ClockCheck as ClockCheckIcon };

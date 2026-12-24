@@ -11,5 +11,6 @@ export const Barcode = /* @__PURE__ */ createIcon("barcode", {
       <path d="M21 5v14" />
     </>
   ),
+  sharp: true,
 });
 export { Barcode as BarcodeIcon };

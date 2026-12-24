@@ -11,5 +11,14 @@ export const DoorStairwell = /* @__PURE__ */ createIcon("door-stairwell", {
       <path d="M22 21H2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M12 17L12 13L19 13" />
+      <path d="M19 17L9 17L9 21" />
+      <path d="M19 21L19 3L5 3L5 21" />
+      <path d="M19 9L15 9L15 13" />
+      <path d="M22 21H2" />
+    </>
+  ),
 });
 export { DoorStairwell as DoorStairwellIcon };

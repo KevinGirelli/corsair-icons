@@ -10,5 +10,13 @@ export const Armchair = /* @__PURE__ */ createIcon("armchair", {
       <path d="M19 18v2" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M19 9L19 4L5 4L5 9" />
+      <path d="M3 16L3 18L21 18L21 11A2 2 0 0 0 17 11L17 13L7 13L7 11A2 2 0 0 0 3 11Z" />
+      <path d="M5 18v2" />
+      <path d="M19 18v2" />
+    </>
+  ),
 });
 export { Armchair as ArmchairIcon };

@@ -12,5 +12,13 @@ export const FolderKanban = /* @__PURE__ */ createIcon("folder-kanban", {
       <Path d="M16 10v6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4 20L22 20L22 6L11.025 6L8.975 3L2 3L2 18C2 19.1 2.9 20 4 20Z" />
+      <Path d="M8 10v4" />
+      <Path d="M12 10v2" />
+      <Path d="M16 10v6" />
+    </>
+  ),
 });
 export { FolderKanban as FolderKanbanIcon };

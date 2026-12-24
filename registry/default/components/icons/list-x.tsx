@@ -11,5 +11,6 @@ export const ListX = /* @__PURE__ */ createIcon("list-x", {
       <path d="m20.5 9.5-5 5" />
     </>
   ),
+  sharp: true,
 });
 export { ListX as ListXIcon };

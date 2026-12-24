@@ -10,5 +10,6 @@ export const Users = /* @__PURE__ */ createIcon("users", {
       <circle cx="9" cy="7" r="4" />
     </>
   ),
+  sharp: true,
 });
 export { Users as UsersIcon };

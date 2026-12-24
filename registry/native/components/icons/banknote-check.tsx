@@ -13,5 +13,14 @@ export const BanknoteCheck = /* @__PURE__ */ createIcon("banknote-check", {
       <Circle cx="12" cy="12" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11.748 18L2 18L2 6L22 6L22 12.875" />
+      <Path d="m16 19 2 2 4-4" />
+      <Path d="M18 12h.01" />
+      <Path d="M6 12h.01" />
+      <Circle cx="12" cy="12" r="2" />
+    </>
+  ),
 });
 export { BanknoteCheck as BanknoteCheckIcon };

@@ -12,5 +12,15 @@ export const Trophy = /* @__PURE__ */ createIcon("trophy", {
       <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+      <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+      <path d="M17.916 10L22 10L22 4L18 4" />
+      <path d="M4 22h16" />
+      <path d="M6 9A6 6 0 0 0 18 9L18 2L6 2L6 3Z" />
+      <path d="M6.084 10L2 10L2 4L6 4" />
+    </>
+  ),
 });
 export { Trophy as TrophyIcon };

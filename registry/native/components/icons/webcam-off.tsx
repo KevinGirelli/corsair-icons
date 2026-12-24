@@ -15,5 +15,6 @@ export const WebcamOff = /* @__PURE__ */ createIcon("webcam-off", {
       <Path d="M8.478 2.817a8 8 0 0 1 10.705 10.705" />
     </>
   ),
+  sharp: true,
 });
 export { WebcamOff as WebcamOffIcon };

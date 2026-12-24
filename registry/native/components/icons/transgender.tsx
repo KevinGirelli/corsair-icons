@@ -16,5 +16,6 @@ export const Transgender = /* @__PURE__ */ createIcon("transgender", {
       <Circle cx="12" cy="12" r="4" />
     </>
   ),
+  sharp: true,
 });
 export { Transgender as TransgenderIcon };

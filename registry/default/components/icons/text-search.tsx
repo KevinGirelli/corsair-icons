@@ -11,5 +11,6 @@ export const TextSearch = /* @__PURE__ */ createIcon("text-search", {
       <path d="m21 19-1.9-1.9" />
     </>
   ),
+  sharp: true,
 });
 export { TextSearch as TextSearchIcon };

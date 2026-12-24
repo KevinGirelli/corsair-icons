@@ -8,5 +8,11 @@ export const OctagonMinus = /* @__PURE__ */ createIcon("octagon-minus", {
       <path d="M8 12h8" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2.586 16.726L2 16.14L2 7.86L7.86 2L16.14 2L22 7.86L22 16.14L16.14 22L7.86 22L7.274 21.414Z" />
+      <path d="M8 12h8" />
+    </>
+  ),
 });
 export { OctagonMinus as OctagonMinusIcon };

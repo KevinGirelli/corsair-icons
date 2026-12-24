@@ -8,5 +8,11 @@ export const Crown = /* @__PURE__ */ createIcon("crown", {
       <path d="M5 21h14" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M11.562 3.266L12 2.434L15.968 9.967L21.183 5.5A0.5 0.5 0 0 1 21.981 6.019L18.944 16.999L5.056 16.999L2.02 6.02A0.5 0.5 0 0 1 2.818 5.501L8.032 9.969L8.61 8.871Z" />
+      <path d="M5 21h14" />
+    </>
+  ),
 });
 export { Crown as CrownIcon };

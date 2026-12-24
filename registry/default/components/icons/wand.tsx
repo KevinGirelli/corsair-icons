@@ -15,5 +15,6 @@ export const Wand = /* @__PURE__ */ createIcon("wand", {
       <path d="M12.2 6.2 11 5" />
     </>
   ),
+  sharp: true,
 });
 export { Wand as WandIcon };

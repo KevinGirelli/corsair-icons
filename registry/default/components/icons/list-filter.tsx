@@ -9,5 +9,6 @@ export const ListFilter = /* @__PURE__ */ createIcon("list-filter", {
       <path d="M9 19h6" />
     </>
   ),
+  sharp: true,
 });
 export { ListFilter as ListFilterIcon };

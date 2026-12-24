@@ -11,5 +11,14 @@ export const Sandwich = /* @__PURE__ */ createIcon("sandwich", {
       <rect x="2" y="11" width="20" height="4" rx="1" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M2.37 11.223L12 3.428L21.629 11.223" />
+      <path d="M21 15A1 1 0 0 1 22 16L22 19L15.75 19" />
+      <path d="M3 15A1 1 0 0 0 2 16L2 19L12 19" />
+      <path d="M6.67 15L14.4 20.8L18.75 15" />
+      <rect x="2" y="11" width="20" height="4" />
+    </>
+  ),
 });
 export { Sandwich as SandwichIcon };

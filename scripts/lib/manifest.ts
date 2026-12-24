@@ -20,6 +20,8 @@ export interface IconRecord {
   variants: string[];
   since: string;
   source: { kind: "imported" | "original" };
+  /** `false`: `icons/sharp/<name>.svg` is drawn by hand, and `pnpm icons:build` keeps it. */
+  generated?: false;
   hash: string;
 }
 
@@ -71,6 +73,7 @@ export function formatManifest(manifest: Manifest): string {
       ["variants", icon.variants],
       ["since", icon.since],
       ["source", icon.source],
+      ...(icon.generated === false ? [["generated", false]] : []),
       ["hash", icon.hash],
     ];
     const lines = fields.map(([name, value]) => `      "${String(name)}": ${inline(value)}`);
@@ -107,11 +110,23 @@ export function readSources(root: string): IconSources {
   return sources;
 }
 
-/** The fields of a record that follow from the name and the files. */
-export function derivedFields(name: string, files: Partial<Record<DrawnStyle, string>>) {
+/**
+ * The fields of a record that follow from the name and the files. An icon can
+ * have `sharp` without a file of it: when its corners are already square, the
+ * component draws the regular shapes with square ends.
+ */
+export function derivedFields(
+  name: string,
+  files: Partial<Record<DrawnStyle, string>>,
+  sharp = files.sharp !== undefined
+) {
   return {
     component: componentName(name),
-    variants: [...WEIGHTS, ...(files.filled === undefined ? [] : ["filled"])],
+    variants: [
+      ...WEIGHTS,
+      ...(sharp ? ["sharp"] : []),
+      ...(files.filled === undefined ? [] : ["filled"]),
+    ],
     hash: hashDrawings(DRAWN_STYLES.flatMap((style) => files[style] ?? [])),
   };
 }

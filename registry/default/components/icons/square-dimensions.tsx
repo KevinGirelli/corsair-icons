@@ -9,5 +9,12 @@ export const SquareDimensions = /* @__PURE__ */ createIcon("square-dimensions", 
       <path d="M12 17h5v-5" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <path d="M12 7H7v5" />
+      <path d="M12 17h5v-5" />
+    </>
+  ),
 });
 export { SquareDimensions as SquareDimensionsIcon };

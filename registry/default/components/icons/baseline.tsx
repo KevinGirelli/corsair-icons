@@ -9,5 +9,6 @@ export const Baseline = /* @__PURE__ */ createIcon("baseline", {
       <path d="M8 12h8" />
     </>
   ),
+  sharp: true,
 });
 export { Baseline as BaselineIcon };

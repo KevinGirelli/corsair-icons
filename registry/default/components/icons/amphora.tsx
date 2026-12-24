@@ -12,5 +12,6 @@ export const Amphora = /* @__PURE__ */ createIcon("amphora", {
       <path d="M9 2h6" />
     </>
   ),
+  sharp: true,
 });
 export { Amphora as AmphoraIcon };

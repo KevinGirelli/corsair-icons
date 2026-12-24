@@ -9,5 +9,12 @@ export const CaseUpper = /* @__PURE__ */ createIcon("case-upper", {
       <path d="M3.304 13h6.392" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M15 11L19.5 11A1 1 0 0 1 19.5 16L15 16L15 6L18.5 6A1 1 0 0 1 18.5 11" />
+      <path d="M2 16L6.501 5.203L11 16" />
+      <path d="M3.304 13h6.392" />
+    </>
+  ),
 });
 export { CaseUpper as CaseUpperIcon };

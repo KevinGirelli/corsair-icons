@@ -12,5 +12,13 @@ export const AlignHorizontalSpaceBetween = /* @__PURE__ */ createIcon("align-hor
       <Path d="M21 2v20" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="3" y="5" width="6" height="14" />
+      <Rect x="15" y="7" width="6" height="10" />
+      <Path d="M3 2v20" />
+      <Path d="M21 2v20" />
+    </>
+  ),
 });
 export { AlignHorizontalSpaceBetween as AlignHorizontalSpaceBetweenIcon };

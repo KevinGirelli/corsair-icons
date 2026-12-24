@@ -8,5 +8,6 @@ export const Torus = /* @__PURE__ */ createIcon("torus", {
       <ellipse cx="12" cy="12.5" rx="10" ry="8.5" />
     </>
   ),
+  sharp: true,
 });
 export { Torus as TorusIcon };

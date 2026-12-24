@@ -12,5 +12,6 @@ export const CirclePercent = /* @__PURE__ */ createIcon("circle-percent", {
       <Path d="M15 15h.01" />
     </>
   ),
+  sharp: true,
 });
 export { CirclePercent as CirclePercentIcon };

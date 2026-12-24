@@ -10,5 +10,11 @@ export const Volume1 = /* @__PURE__ */ createIcon("volume-1", {
       <Path d="M16 9a5 5 0 0 1 0 6" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M11 4.702L11 3.001L6 8L2 8L2 16L6 16L11 21.001L11 19.298Z" />
+      <Path d="M16 9a5 5 0 0 1 0 6" />
+    </>
+  ),
 });
 export { Volume1 as Volume1Icon };

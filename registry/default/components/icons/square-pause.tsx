@@ -9,5 +9,12 @@ export const SquarePause = /* @__PURE__ */ createIcon("square-pause", {
       <line x1="14" y1="15" x2="14" y2="9" />
     </>
   ),
+  sharp: (
+    <>
+      <rect x="3" y="3" width="18" height="18" />
+      <line x1="10" y1="15" x2="10" y2="9" />
+      <line x1="14" y1="15" x2="14" y2="9" />
+    </>
+  ),
 });
 export { SquarePause as SquarePauseIcon };

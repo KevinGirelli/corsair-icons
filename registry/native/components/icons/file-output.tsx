@@ -12,5 +12,13 @@ export const FileOutput = /* @__PURE__ */ createIcon("file-output", {
       <Path d="m5 17-3-3h10" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M4.226 20.925A2 2 0 0 0 6 22L20 22L20 7L15 2L4 2L4 7.127" strokeMiterlimit="2" />
+      <Path d="M14 2L14 8L20 8" strokeMiterlimit="2" />
+      <Path d="m5 11-3 3" strokeMiterlimit="2" />
+      <Path d="m5 17-3-3h10" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { FileOutput as FileOutputIcon };

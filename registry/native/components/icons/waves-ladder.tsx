@@ -13,5 +13,6 @@ export const WavesLadder = /* @__PURE__ */ createIcon("waves-ladder", {
       <Path d="M9 5a2 2 0 0 0-2 2v11" />
     </>
   ),
+  sharp: true,
 });
 export { WavesLadder as WavesLadderIcon };

@@ -9,5 +9,6 @@ export const ChartNoAxesGantt = /* @__PURE__ */ createIcon("chart-no-axes-gantt"
       <path d="M12 19h8" />
     </>
   ),
+  sharp: true,
 });
 export { ChartNoAxesGantt as ChartNoAxesGanttIcon };

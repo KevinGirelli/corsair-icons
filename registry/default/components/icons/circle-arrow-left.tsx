@@ -9,5 +9,6 @@ export const CircleArrowLeft = /* @__PURE__ */ createIcon("circle-arrow-left", {
       <path d="M16 12H8" />
     </>
   ),
+  sharp: true,
 });
 export { CircleArrowLeft as CircleArrowLeftIcon };

@@ -13,5 +13,14 @@ export const ClipboardType = /* @__PURE__ */ createIcon("clipboard-type", {
       <Path d="M12 11v6" />
     </>
   ),
+  sharp: (
+    <>
+      <Rect x="8" y="2" width="8" height="4" />
+      <Path d="M16 4L20 4L20 22L4 22L4 4L8 4" />
+      <Path d="M9 12v-1h6v1" />
+      <Path d="M11 17h2" />
+      <Path d="M12 11v6" />
+    </>
+  ),
 });
 export { ClipboardType as ClipboardTypeIcon };

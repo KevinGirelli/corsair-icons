@@ -11,5 +11,6 @@ export const HandCoins = /* @__PURE__ */ createIcon("hand-coins", {
       <circle cx="6" cy="5" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { HandCoins as HandCoinsIcon };

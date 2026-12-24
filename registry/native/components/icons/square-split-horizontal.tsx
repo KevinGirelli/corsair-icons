@@ -11,5 +11,12 @@ export const SquareSplitHorizontal = /* @__PURE__ */ createIcon("square-split-ho
       <Path d="M8 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 2v20" />
+      <Path d="M16 3L21 3L21 21L16 21" />
+      <Path d="M8 21L3 21L3 3L8 3" />
+    </>
+  ),
 });
 export { SquareSplitHorizontal as SquareSplitHorizontalIcon };

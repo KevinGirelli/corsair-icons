@@ -11,5 +11,6 @@ export const Heading = /* @__PURE__ */ createIcon("heading", {
       <Path d="M18 20V4" />
     </>
   ),
+  sharp: true,
 });
 export { Heading as HeadingIcon };

@@ -12,5 +12,6 @@ export const TrainFront = /* @__PURE__ */ createIcon("train-front", {
       <path d="m16 19 2 3" />
     </>
   ),
+  sharp: true,
 });
 export { TrainFront as TrainFrontIcon };

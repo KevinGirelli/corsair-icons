@@ -12,5 +12,13 @@ export const LayerArrowDown = /* @__PURE__ */ createIcon("layer-arrow-down", {
       <Path d="m9 17 3 3 3-3" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 10v10" />
+      <Path d="M22 10a1 1 0 01-.59.92l-5.077 2.308" />
+      <Path d="M22.017 10.005A1 1 0 0 0 21.42 9.089L12.001 4.802L2.6 9.08A1 1 0 0 0 2.58 10.911L7.673 13.227" />
+      <Path d="m9 17 3 3 3-3" />
+    </>
+  ),
 });
 export { LayerArrowDown as LayerArrowDownIcon };

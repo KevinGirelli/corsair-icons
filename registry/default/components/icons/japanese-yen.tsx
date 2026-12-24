@@ -9,5 +9,6 @@ export const JapaneseYen = /* @__PURE__ */ createIcon("japanese-yen", {
       <path d="M6 11h12" />
     </>
   ),
+  sharp: true,
 });
 export { JapaneseYen as JapaneseYenIcon };

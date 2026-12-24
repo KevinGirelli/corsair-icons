@@ -9,5 +9,6 @@ export const ShieldAlert = /* @__PURE__ */ createIcon("shield-alert", {
       <path d="M12 16h.01" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldAlert as ShieldAlertIcon };

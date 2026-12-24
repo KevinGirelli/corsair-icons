@@ -17,5 +17,6 @@ export const EyeDashed = /* @__PURE__ */ createIcon("eye-dashed", {
       <Circle cx="12" cy="12" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { EyeDashed as EyeDashedIcon };

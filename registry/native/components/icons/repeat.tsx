@@ -12,5 +12,6 @@ export const Repeat = /* @__PURE__ */ createIcon("repeat", {
       <Path d="M21 13v1a4 4 0 0 1-4 4H3" />
     </>
   ),
+  sharp: true,
 });
 export { Repeat as RepeatIcon };

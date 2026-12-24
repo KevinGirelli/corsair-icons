@@ -10,5 +10,6 @@ export const HandHeart = /* @__PURE__ */ createIcon("hand-heart", {
       <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" />
     </>
   ),
+  sharp: true,
 });
 export { HandHeart as HandHeartIcon };

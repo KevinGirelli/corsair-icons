@@ -11,5 +11,6 @@ export const ShieldQuestionMark = /* @__PURE__ */ createIcon("shield-question-ma
       <Path d="M12 17h.01" />
     </>
   ),
+  sharp: true,
 });
 export { ShieldQuestionMark as ShieldQuestionMarkIcon };

@@ -10,5 +10,13 @@ export const Fuel = /* @__PURE__ */ createIcon("fuel", {
       <path d="M3 9h11" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M14 13L18 13L18 17A2 2 0 0 0 22 17L22 10.002A2 2 0 0 0 21.41 8.582L18 5" />
+      <path d="M14 21L14 3L3 3L3 21" />
+      <path d="M2 21h13" />
+      <path d="M3 9h11" />
+    </>
+  ),
 });
 export { Fuel as FuelIcon };

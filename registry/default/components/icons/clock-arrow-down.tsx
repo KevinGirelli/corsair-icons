@@ -10,5 +10,6 @@ export const ClockArrowDown = /* @__PURE__ */ createIcon("clock-arrow-down", {
       <path d="M18 14v8" />
     </>
   ),
+  sharp: true,
 });
 export { ClockArrowDown as ClockArrowDownIcon };

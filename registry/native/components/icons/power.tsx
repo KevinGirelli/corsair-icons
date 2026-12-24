@@ -10,5 +10,6 @@ export const Power = /* @__PURE__ */ createIcon("power", {
       <Path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
     </>
   ),
+  sharp: true,
 });
 export { Power as PowerIcon };

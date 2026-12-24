@@ -14,5 +14,15 @@ export const BanknoteArrowUp = /* @__PURE__ */ createIcon("banknote-arrow-up", {
       <Circle cx="12" cy="12" r="2" />
     </>
   ),
+  sharp: (
+    <>
+      <Path d="M12 18L2 18L2 6L22 6L22 13" />
+      <Path d="M18 12h.01" />
+      <Path d="M19 22v-6" />
+      <Path d="m22 19-3-3-3 3" />
+      <Path d="M6 12h.01" />
+      <Circle cx="12" cy="12" r="2" />
+    </>
+  ),
 });
 export { BanknoteArrowUp as BanknoteArrowUpIcon };

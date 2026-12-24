@@ -11,5 +11,6 @@ export const Flower2 = /* @__PURE__ */ createIcon("flower-2", {
       <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" />
     </>
   ),
+  sharp: true,
 });
 export { Flower2 as Flower2Icon };

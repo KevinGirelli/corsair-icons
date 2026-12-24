@@ -12,5 +12,6 @@ export const UserRoundPlus = /* @__PURE__ */ createIcon("user-round-plus", {
       <Path d="M22 19h-6" />
     </>
   ),
+  sharp: true,
 });
 export { UserRoundPlus as UserRoundPlusIcon };

@@ -10,5 +10,6 @@ export const BangladeshiTaka = /* @__PURE__ */ createIcon("bangladeshi-taka", {
       <Path d="M6 9h12" />
     </>
   ),
+  sharp: true,
 });
 export { BangladeshiTaka as BangladeshiTakaIcon };

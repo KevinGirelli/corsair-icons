@@ -15,5 +15,6 @@ export const Grip = /* @__PURE__ */ createIcon("grip", {
       <circle cx="5" cy="19" r="1" fill="currentColor" />
     </>
   ),
+  sharp: true,
 });
 export { Grip as GripIcon };

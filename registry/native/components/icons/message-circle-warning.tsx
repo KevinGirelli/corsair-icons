@@ -11,5 +11,6 @@ export const MessageCircleWarning = /* @__PURE__ */ createIcon("message-circle-w
       <Path d="M12 16h.01" />
     </>
   ),
+  sharp: true,
 });
 export { MessageCircleWarning as MessageCircleWarningIcon };

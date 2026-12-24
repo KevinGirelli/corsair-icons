@@ -20,5 +20,6 @@ export const BugOff = /* @__PURE__ */ createIcon("bug-off", {
       <Path d="M9.712 4.06A3 3 0 0 1 15 6v1.13" />
     </>
   ),
+  sharp: true,
 });
 export { BugOff as BugOffIcon };

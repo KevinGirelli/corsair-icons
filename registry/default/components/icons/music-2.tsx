@@ -8,5 +8,6 @@ export const Music2 = /* @__PURE__ */ createIcon("music-2", {
       <path d="M12 18V2l7 4" />
     </>
   ),
+  sharp: true,
 });
 export { Music2 as Music2Icon };

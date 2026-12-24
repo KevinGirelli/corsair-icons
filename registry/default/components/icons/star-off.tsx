@@ -9,5 +9,12 @@ export const StarOff = /* @__PURE__ */ createIcon("star-off", {
       <path d="m2 2 20 20" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M10.344 4.688L12 1.333L15.278 7.973L22.609 9.046L18.603 12.946" strokeMiterlimit="2" />
+      <path d="M17.945 17.945L18.557 21.511L11.999 18.063L5.444 21.511L6.696 14.21L1.389 9.045L7.619 8.134A8 8 0 0 0 8.019 8.035" strokeMiterlimit="2" />
+      <path d="m2 2 20 20" strokeMiterlimit="2" />
+    </>
+  ),
 });
 export { StarOff as StarOffIcon };

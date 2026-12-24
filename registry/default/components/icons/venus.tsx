@@ -9,5 +9,6 @@ export const Venus = /* @__PURE__ */ createIcon("venus", {
       <circle cx="12" cy="9" r="6" />
     </>
   ),
+  sharp: true,
 });
 export { Venus as VenusIcon };

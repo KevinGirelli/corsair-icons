@@ -10,5 +10,6 @@ export const Settings2 = /* @__PURE__ */ createIcon("settings-2", {
       <circle cx="7" cy="7" r="3" />
     </>
   ),
+  sharp: true,
 });
 export { Settings2 as Settings2Icon };

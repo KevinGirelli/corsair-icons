@@ -11,5 +11,6 @@ export const Shuffle = /* @__PURE__ */ createIcon("shuffle", {
       <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
     </>
   ),
+  sharp: true,
 });
 export { Shuffle as ShuffleIcon };

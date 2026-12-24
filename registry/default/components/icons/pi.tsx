@@ -9,5 +9,6 @@ export const Pi = /* @__PURE__ */ createIcon("pi", {
       <path d="M18 20c-1.7 0-3-1.3-3-3V4" />
     </>
   ),
+  sharp: true,
 });
 export { Pi as PiIcon };

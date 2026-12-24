@@ -8,5 +8,11 @@ export const BookmarkCheck = /* @__PURE__ */ createIcon("bookmark-check", {
       <path d="m9 10 2 2 4-4" />
     </>
   ),
+  sharp: (
+    <>
+      <path d="M17 3L19 3L19 21.723L12 17.723L5 21.723L5 3L7 3Z" />
+      <path d="m9 10 2 2 4-4" />
+    </>
+  ),
 });
 export { BookmarkCheck as BookmarkCheckIcon };

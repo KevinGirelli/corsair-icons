@@ -18,5 +18,6 @@ export const SquareDashed = /* @__PURE__ */ createIcon("square-dashed", {
       <path d="M21 14v1" />
     </>
   ),
+  sharp: true,
 });
 export { SquareDashed as SquareDashedIcon };
