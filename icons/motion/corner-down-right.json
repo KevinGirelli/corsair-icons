@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It draws back into the bend, drops and shoots right.",
+  "family": "arrows",
+  "duration": 640,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "4 15",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "scale": [0.86, 1.05], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        {
+          "offset": 0.38,
+          "x": 1.4,
+          "scale": [1.1, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.5, "x": 1.9, "scale": [1.08, 0.94] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "20 15",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -2.24, "scale": [1, 1.12], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "x": 3, "scale": [1, 0.84], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "x": 3.18, "scale": [1, 0.92] },
+        {}
+      ]
+    }
+  ]
+}
