@@ -1,0 +1,33 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Back in time: it winds up one way and undoes a full turn.",
+  "family": "arrows",
+  "duration": 850,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "rotate": 360, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": 378 },
+        { "offset": 0.62, "rotate": -16 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "3 8",
+      "spring": "loose",
+      "frames": [
+        {},
+        { "offset": 0.2, "rotate": -10 },
+        { "offset": 0.42, "rotate": 22, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "rotate": -20 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "active",
+  "intent": "The divider runs to the right edge and the panel folds away.",
+  "family": "layout",
+  "duration": 420,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "variants": { "filled": "static" },
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": -0.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.52, "x": 3.4 },
+        {}
+      ],
+      "pose": { "x": 3 }
+    }
+  ]
+}

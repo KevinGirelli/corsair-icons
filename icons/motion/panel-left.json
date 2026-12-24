@@ -1,22 +1,23 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "active",
-  "duration": 350,
-  "easing": "ease-in-out",
+  "intent": "The divider runs to the edge and the panel folds away.",
+  "family": "layout",
+  "duration": 420,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "variants": { "filled": "static" },
   "tracks": [
     {
       "parts": [1],
+      "spring": "firm",
       "frames": [
-        {},
-        {
-          "x": -2,
-          "offset": 0.45
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 0.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.52, "x": -3.4 },
         {}
       ],
-      "pose": {
-        "x": -3
-      }
+      "pose": { "x": -3 }
     }
   ]
 }
