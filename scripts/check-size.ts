@@ -68,6 +68,7 @@ async function bundle(entry: string, modules: Record<string, string> = {}): Prom
 const everything = { "virtual:all": [...components.keys()].map(exportLine).join("\n") };
 const base = await bundle(`export { createIcon } from "${FOLDER}/icon.tsx";`);
 const one = await bundle(exportLine("bell"));
+const engine = await bundle(`export { createAnimatedIcon } from "${FOLDER}/animated/icon.tsx";`);
 const shaken = await bundle('export { Bell } from "virtual:all";', everything);
 const set = await bundle(CORSAIR_UI.map(exportLine).join("\n"));
 const all = await bundle('export * from "virtual:all";', everything);
@@ -77,6 +78,8 @@ const rows: [label: string, bytes: number, limit?: number][] = [
   ["icon.tsx, shared by every icon", base, 700],
   ["one icon", one],
   ["one icon out of a file with all", shaken, one],
+  // Only apps with an animated icon pay it. 3.01 KB when it came: room for fixes, not features.
+  ["animated/icon.tsx, motion engine", engine, 3_500],
   [`the ${CORSAIR_UI.length} icons of corsair-ui`, set, 5_000],
   // About 15% above today: room for new icons, not for a style or a new field.
   // Raised from 120 KB with `sharp`, which made it 130.5 KB.

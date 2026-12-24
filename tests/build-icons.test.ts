@@ -67,14 +67,16 @@ test("one component per icon and platform", () => {
 });
 
 test.each([
-  ["registry.json", "registry/default", "@corsair-icons/icon"],
-  ["registry/native/registry.json", "registry/native", "@corsair-icons-native/icon"],
-])("%s has the icons, the categories and everything", (file, folder, base) => {
+  ["registry.json", "registry/default", "@corsair-icons/icon", ["animated-icon"]],
+  // React Native gets the animated icons after a prototype on devices.
+  ["registry/native/registry.json", "registry/native", "@corsair-icons-native/icon", []],
+])("%s has the icons, the categories and everything", (file, folder, base, animated) => {
   const { items } = JSON.parse(build().get(file) ?? "") as {
     items: { name: string; files: { path: string }[]; registryDependencies?: string[] }[];
   };
   expect(items.map(({ name }) => name)).toEqual([
     "icon",
+    ...animated,
     "circle",
     "ring",
     "category-layout",
@@ -84,6 +86,10 @@ test.each([
     `${folder}/components/icons/circle.tsx`,
     `${folder}/components/icons/ring.tsx`,
   ]);
+  const engine = items.find(({ name }) => name === "animated-icon");
+  expect(engine?.files.map(({ path }) => path)).toEqual(
+    animated.length > 0 ? [`${folder}/components/icons/animated/icon.tsx`] : undefined
+  );
   for (const { name, registryDependencies } of items) {
     expect(registryDependencies).toEqual(name === "icon" ? undefined : [base]);
   }

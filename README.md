@@ -76,6 +76,29 @@ An icon is hidden from screen readers unless you give it a name. Next to text, l
 
 When the icon says something by itself, name the icon: `<Bell title="New notifications" />`.
 
+## Animated icons
+
+An animated icon is a copy of the icon that moves, in its own file and item: `animated-bell` next to `bell`. Without `animate` it renders the same markup as the static one. The first ones are on the way; `animated-icon` already brings the engine they share:
+
+```bash
+npx shadcn add @corsair-icons/animated-icon
+```
+
+They take the props of the icon and three more:
+
+| Prop                  | What it does                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `animate`             | `"hover"`, `"click"`, `"focus"`, `"loop"` or `"active"`, or a list of them. Hover, click and focus run it once; a trigger during a run is ignored. |
+| `active`              | With `animate="active"`, `true` holds the icon in its end state and `false` brings it back, from wherever it is.                                   |
+| `onAnimationComplete` | Called when a run ends.                                                                                                                            |
+
+- **What starts it.** The nearest `button`, `a`, `[role=button]`, `[role=menuitem]` or `[data-icon-trigger]` around the icon, or the icon itself. A touch does not count as hover, and focus counts only from the keyboard.
+- **Reduced motion.** When the system asks for less motion nothing moves, and `active` jumps to its end state.
+- **Loops.** A loop stops while the icon is off screen or the tab is hidden. Keep it for state that is happening now, such as loading: WCAG 2.2.2 asks for a way to stop anything that moves for more than 5 seconds.
+- **Tuning.** `--icon-duration` sets the length of a run, from 150 to 600 ms (a loop cycle is twice that, from 800 to 2000 ms). `--icon-ease` sets the easing, and `--icon-distance` how far a `shift` goes, up to 2 units of the 24 grid.
+
+Only `transform` and `opacity` move, with the Web Animations API, so nothing re-renders while an icon moves. React Native gets animated icons later.
+
 ## React Native
 
 The same icons and the same props, drawn with `react-native-svg`. In an Expo app with a `components.json`:

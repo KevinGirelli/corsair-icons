@@ -109,6 +109,13 @@ async function verify(fixture: string, url: string) {
   await add(ICON, ["icon", ICON]);
   await add(`category-${CATEGORY}`, ["icon", ICON, ...weather.map(({ name }) => name)]);
   await add("all", ["icon", ...icons.map(({ name }) => name)]);
+  if (!native) {
+    // The engine of the animated icons goes to its own folder; React 18 has to typecheck it too.
+    await run(SHADCN, ["add", `${namespace}/animated-icon`, "--yes"], workdir);
+    if (!existsSync(path.join(installed, "animated", "icon.tsx"))) {
+      throw new Error('"animated-icon" did not leave animated/icon.tsx');
+    }
+  }
 
   if (native) {
     // Metro only bundles what the app imports.

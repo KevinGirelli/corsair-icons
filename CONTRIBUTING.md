@@ -28,7 +28,7 @@ icons/pending.json         icons that wait for a drawing by hand, generated
 icons/most-used.json       the icons apps use the most, and the ones without filled
 docs/coverage.md           how far each style covers them and each category, generated
 docs/drawing-guide.md      how an icon looks: sizes, corners, and the open identity decisions
-registry/default/…         web components, generated; icon.tsx is written by hand
+registry/default/…         web components, generated; icon.tsx and animated/icon.tsx are written by hand
 registry/native/…          React Native components, the same way
 registry.json              what the shadcn CLI installs, generated
 ```
@@ -158,6 +158,17 @@ N2 to N4 and the category need judgement, so a reviewer checks them. The others 
 | N9   | `icon`, `all`, and names that start with `category-` or `animated-` are reserved for the registry. |
 
 The checker also reports tags that repeat the name or are not lowercase (T1), unknown categories (T2), files without a record or the other way around (M1), generated fields out of date (M2), exceptions that are no longer needed (E1), a manifest that does not match its schema (S1) and missing license texts (L1).
+
+## Animated icons
+
+`animated/icon.tsx` is the engine. Each icon has one movement, an archetype: `spin`, `swing`, `pulse`, `shift`, `scale`, `open` or `appear`. `open` and `appear` move parts of the drawing, picked by their index; without parts, or in `sharp`, `filled` and `duotone`, they fall back to `pulse`.
+
+- Only `transform` and `opacity` move. A run lasts 150 to 600 ms and a loop cycle 800 to 2000 ms; a run starts and ends where the static icon is.
+- Nothing goes more than 2 units out of the 24 grid, and `swing` turns 8° each way.
+- With reduced motion nothing moves. Test it, and test that a loop stops off screen.
+- `tests/animated.test.tsx` checks these rules for every archetype. Add a case there when you add one.
+
+The registry item of an animated icon is `animated-<name>`, the only names that do not follow N1 to N4: the prefix keeps it next to the static icon in the CLI, and N9 reserves it.
 
 ## Import a folder of SVGs
 
