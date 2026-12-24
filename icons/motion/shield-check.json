@@ -1,0 +1,32 @@
+{
+  "$schema": "../motion.schema.json",
+  "trigger": "click",
+  "duration": 500,
+  "easing": "ease-out",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "center",
+      "frames": [
+        {},
+        {
+          "scale": 0.9,
+          "offset": 0.3
+        },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "center",
+      "at": [0.3, 1],
+      "frames": [
+        {
+          "scale": 0.5,
+          "opacity": 0
+        },
+        {}
+      ]
+    }
+  ]
+}

@@ -20,7 +20,7 @@ import {
 } from "./lib/choreography.ts";
 import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
 import { toneProblems } from "./lib/duotone.ts";
-import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
+import { manifestFile, readSources, type IconSources, type Manifest } from "./lib/manifest.ts";
 import { motionProblems } from "./lib/motion.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
 import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
@@ -110,7 +110,36 @@ function baseManifest(root: string, ref: string): Manifest | undefined {
   }
 }
 
-function main() {
+type Findings = { rule: string; message: string }[];
+
+/**
+ * A1 to A3 for every icon, measured before the other rules. Each movement is
+ * drawn dozens of times, and Node 22 frees what resvg draws only when the event
+ * loop turns: in one synchronous pass, an animation by hand holds about 27 MB
+ * until the end, and a few dozen of them outgrow a CI runner.
+ */
+async function motionFindings(
+  manifest: Manifest,
+  sources: IconSources,
+  choreographies: Map<string, Choreography>,
+  invalid: Set<string>
+): Promise<Map<string, Findings>> {
+  const findings = new Map<string, Findings>();
+  for (const record of manifest.icons) {
+    const regular = sources.get(record.name)?.regular;
+    if (regular === undefined) continue;
+    findings.set(record.name, [
+      ...motionProblems(record, regular),
+      ...(invalid.has(record.name)
+        ? []
+        : choreographyProblems(record, regular, choreographies.get(record.name))),
+    ]);
+    await new Promise((settle) => setImmediate(settle));
+  }
+  return findings;
+}
+
+async function main() {
   const started = performance.now();
   const { values } = parseArgs({ options: { base: { type: "string" } } });
   const root = process.cwd();
@@ -136,6 +165,7 @@ function main() {
   const validManifest = problems.length === 0 || !problems.some(({ rule }) => rule === "S1");
   problems = problems.concat(invalidFiles);
   if (validManifest) {
+    const motion = await motionFindings(manifest, sources, choreographies, invalid);
     problems = problems.concat(
       checkIcons({
         manifest,
@@ -148,12 +178,7 @@ function main() {
         sharp: sharpProblems,
         squareEnds: withSquareEnds,
         tone: toneProblems,
-        motion: (record, regular) => [
-          ...motionProblems(record, regular),
-          ...(invalid.has(record.name)
-            ? []
-            : choreographyProblems(record, regular, choreographies.get(record.name))),
-        ],
+        motion: (record) => motion.get(record.name) ?? [],
       })
     );
     const names = new Set(manifest.icons.map((icon) => icon.name));
@@ -187,4 +212,4 @@ function main() {
   console.log(`✓ ${sources.size} icons follow the rules, ${seconds}s`);
 }
 
-main();
+await main();

@@ -1,0 +1,22 @@
+{
+  "$schema": "../motion.schema.json",
+  "trigger": "active",
+  "duration": 350,
+  "easing": "ease-in-out",
+  "tracks": [
+    {
+      "parts": [1],
+      "frames": [
+        {},
+        {
+          "x": -2,
+          "offset": 0.45
+        },
+        {}
+      ],
+      "pose": {
+        "x": -3
+      }
+    }
+  ]
+}

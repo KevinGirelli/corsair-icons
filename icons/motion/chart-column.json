@@ -1,0 +1,44 @@
+{
+  "$schema": "../motion.schema.json",
+  "trigger": "hover",
+  "duration": 500,
+  "easing": "ease-in-out",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "12 17",
+      "at": [0, 0.6],
+      "frames": [
+        {},
+        {
+          "scale": [1, 0.3]
+        },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 17",
+      "at": [0.2, 0.8],
+      "frames": [
+        {},
+        {
+          "scale": [1, 0.3]
+        },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 17",
+      "at": [0.4, 1],
+      "frames": [
+        {},
+        {
+          "scale": [1, 0.3]
+        },
+        {}
+      ]
+    }
+  ]
+}
