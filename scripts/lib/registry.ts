@@ -50,7 +50,22 @@ export const NATIVE: Platform = {
 
 const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export function buildRegistry(manifest: Manifest, platform: Platform): string {
+/**
+ * `triggers`: what each animation by hand is made for, which the site previews
+ * and the docs recommend.
+ */
+const TRIGGERS = ["hover", "click", "focus", "loop", "active"];
+/** The triggers besides the one an icon is made for, in words. */
+const others = (trigger: string) => {
+  const rest = TRIGGERS.filter((item) => item !== trigger);
+  return `${rest.slice(0, -1).join(", ")} or ${rest.at(-1) ?? ""}`;
+};
+
+export function buildRegistry(
+  manifest: Manifest,
+  platform: Platform,
+  triggers: ReadonlyMap<string, string> = new Map()
+): string {
   const file = (name: string): RegistryFile => ({
     path: `${platform.folder}/${name}.tsx`,
     type: "registry:component",
@@ -70,19 +85,24 @@ export function buildRegistry(manifest: Manifest, platform: Platform): string {
   // The rule of corsair-ui names a moving copy after its effect; here the
   // effect is a field of the record that may change, so the name is
   // `animated-<icon>` (spec s3, CONTRIBUTING.md).
-  const animated = (icon: IconRecord): RegistryItem => ({
-    name: `animated-${icon.name}`,
-    type: "registry:component",
-    title: `${sentenceCase(icon.name.replaceAll("-", " "))}, animated`,
-    description: `Icon that moves (${icon.archetype ?? "pulse"}) on hover, click, focus, loop or active.`,
-    categories: ["motion"],
-    meta: { variantOf: icon.name },
-    files: [file(`animated/${icon.name}`)],
-    registryDependencies: [
-      `${platform.namespace}/animated-icon`,
-      `${platform.namespace}/${icon.name}`,
-    ],
-  });
+  const animated = (icon: IconRecord): RegistryItem => {
+    const trigger = triggers.get(icon.name);
+    return {
+      name: `animated-${icon.name}`,
+      type: "registry:component",
+      title: `${sentenceCase(icon.name.replaceAll("-", " "))}, animated`,
+      description: trigger
+        ? `Icon with its own animation, made for ${trigger}. Also on ${others(trigger)}.`
+        : `Icon that moves (${icon.archetype ?? "pulse"}) on hover, click, focus, loop or active.`,
+      categories: ["motion"],
+      meta: trigger ? { variantOf: icon.name, trigger } : { variantOf: icon.name },
+      files: [file(`animated/${icon.name}`)],
+      registryDependencies: [
+        `${platform.namespace}/animated-icon`,
+        `${platform.namespace}/${icon.name}`,
+      ],
+    };
+  };
 
   // These carry their files instead of depending on each icon: installing
   // everything through dependencies would take one request per icon.

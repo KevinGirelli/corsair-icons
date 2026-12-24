@@ -68,6 +68,7 @@ The archetype of each icon in `animated-<name>`. `pulse` is the default for icon
 | scale | 27 (1%) | 5 |
 | open | 16 (1%) | 6 |
 | appear | 23 (1%) | 2 |
+| custom | 0 (0%) | 0 |
 
 Most used, by archetype:
 
@@ -87,3 +88,4 @@ Every icon that is not `pulse`:
 - scale: `check`, `check-check`, `check-line`, `circle-check`, `circle-check-big`, `circle-dashed-check`, `circle-fading-plus`, `circle-minus`, `circle-plus`, `circle-power`, `circle-x`, `minus`, `plus`, `power`, `power-off`, `square-check`, `square-check-big`, `square-dashed-plus`, `square-dashed-x`, `square-minus`, `square-plus`, `square-power`, `square-x`, `thumbs-down`, `thumbs-up`, `x`, `x-line-top`
 - open: `archive`, `external-link`, `lock`, `lock-open`, `mail`, `panel-bottom`, `panel-left`, `panel-right`, `panel-top`, `square-arrow-out-down-left`, `square-arrow-out-down-right`, `square-arrow-out-up-left`, `square-arrow-out-up-right`, `toggle-left`, `toggle-right`, `trash`
 - appear: `chart-bar`, `chart-bar-big`, `chart-column`, `chart-column-increasing`, `file-braces-corner`, `file-check-corner`, `file-code-corner`, `file-minus-corner`, `file-plus-corner`, `file-search-corner`, `file-type-corner`, `file-x-corner`, `list`, `list-checks`, `list-ordered`, `list-todo`, `rss`, `shield-cog-corner`, `signal`, `square-dashed-x-corner`, `volume-1`, `volume-2`, `wifi`
+- custom: none

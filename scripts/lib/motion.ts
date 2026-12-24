@@ -10,8 +10,20 @@ import { Resvg } from "@resvg/resvg-js";
 import type { IconRecord } from "./manifest.ts";
 import { paintedBox, parseSvg } from "./svg.ts";
 
-export const ARCHETYPES = ["spin", "swing", "pulse", "shift", "scale", "open", "appear"] as const;
+/** `custom` is an animation by hand, in icons/motion/<name>.json (Nível 2, choreography.ts). */
+export const ARCHETYPES = [
+  "spin",
+  "swing",
+  "pulse",
+  "shift",
+  "scale",
+  "open",
+  "appear",
+  "custom",
+] as const;
 export type Archetype = (typeof ARCHETYPES)[number];
+/** The archetypes the engine moves by itself. */
+export type EngineArchetype = Exclude<Archetype, "custom">;
 
 export const DIRECTIONS = [
   "up",
@@ -37,7 +49,7 @@ export interface Motion {
 
 /** What the generated component passes to the engine. */
 export interface EngineMotion {
-  archetype: Archetype;
+  archetype: EngineArchetype;
   direction?: Direction;
   origin?: [number, number];
   parts?: number[];
@@ -257,7 +269,7 @@ export const parseOrigin = (origin: string): [number, number] => {
 };
 
 /** The element lines of a drawing in the standard format, one per element. */
-const elementLines = (regular: string) => regular.trim().split("\n").slice(1, -1);
+export const elementLines = (regular: string) => regular.trim().split("\n").slice(1, -1);
 
 /** A summary of the parts, so a reordered drawing does not move the wrong ones (A2). */
 export function partsHash(regular: string, parts: readonly number[]): string {
@@ -272,7 +284,9 @@ export function partsHash(regular: string, parts: readonly number[]): string {
  * lines; the engine itself would turn it on the center.
  */
 export function engineMotion(record: IconRecord, regular: string): EngineMotion {
-  const { archetype = "pulse", motion = {} } = record;
+  const { motion = {} } = record;
+  const archetype =
+    record.archetype === undefined || record.archetype === "custom" ? "pulse" : record.archetype;
   const origin = motion.origin ?? (archetype === "swing" ? edgeOrigin(regular, "top") : undefined);
   return {
     archetype,
@@ -288,7 +302,7 @@ const PAD = 5;
 const SIDE = (24 + 2 * PAD) * SCALE_UP;
 
 /** How far the ink of a drawing goes past the 24 × 24 box, in units. */
-function reach(svg: string): number {
+export function reach(svg: string): number {
   const pixels = new Resvg(svg, {
     fitTo: { mode: "width", value: SIDE },
     font: { loadSystemFonts: false },
@@ -313,20 +327,33 @@ function reach(svg: string): number {
   return past / SCALE_UP;
 }
 
-/** The regular drawing with `transform` on the whole of it, or on some elements. */
-function moved(regular: string, transform: string, parts?: readonly number[]): string {
+/**
+ * The regular drawing with SVG transforms: one on the whole of it, and one on
+ * each element that has its own.
+ */
+export function posed(
+  regular: string,
+  whole: string | undefined,
+  each: ReadonlyMap<number, string> = new Map()
+): string {
   const lines = regular.trim().split("\n");
   const [open = "", ...rest] = lines;
   const close = rest.pop() ?? "</svg>";
   const header = open
     .replace('viewBox="0 0 24 24"', `viewBox="${-PAD} ${-PAD} ${24 + 2 * PAD} ${24 + 2 * PAD}"`)
     .replaceAll("currentColor", "#000");
-  const body = parts
-    ? rest.map((line, index) =>
-        parts.includes(index) ? `<g transform="${transform}">${line}</g>` : line
-      )
-    : [`<g transform="${transform}">`, ...rest, "</g>"];
-  return [header, ...body, close].join("\n");
+  const body = rest.map((line, index) => {
+    const transform = each.get(index);
+    return transform ? `<g transform="${transform}">${line}</g>` : line;
+  });
+  const all = whole ? [`<g transform="${whole}">`, ...body, "</g>"] : body;
+  return [header, ...all, close].join("\n");
+}
+
+/** The regular drawing with `transform` on the whole of it, or on some elements. */
+function moved(regular: string, transform: string, parts?: readonly number[]): string {
+  if (!parts) return posed(regular, transform);
+  return posed(regular, undefined, new Map(parts.map((index) => [index, transform])));
 }
 
 /** The transforms at the extremes of a movement, in SVG terms. */
@@ -380,6 +407,8 @@ export function motionProblems(
     report("A1", "has no archetype: pick one, see CONTRIBUTING.md");
     return problems;
   }
+  // choreographyProblems checks the animation by hand.
+  if (archetype === "custom") return problems;
 
   const count = elementLines(regular).length;
   const { parts, origin, direction } = motion;

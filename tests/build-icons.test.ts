@@ -142,6 +142,68 @@ test("an animated component per icon on the web, from its record", () => {
   );
 });
 
+test("an animation by hand comes from icons/motion/<name>.json, with its trigger in the registry", () => {
+  const text = checkInput({ ring, circle }, (records) => {
+    const record = records.find(({ name }) => name === "circle");
+    if (record) Object.assign(record, { archetype: "custom" });
+  }).manifestText;
+  const motion = {
+    $schema: "../motion.schema.json",
+    trigger: "click",
+    duration: 300,
+    easing: "ease-out",
+    tracks: [{ parts: [1], origin: "center", frames: [{ scale: 0.5 }, {}], pose: { scale: 1.1 } }],
+  };
+  const root = tempFolder({
+    "icons/manifest.json": text,
+    "icons/regular/ring.svg": ring.regular,
+    "icons/regular/circle.svg": circle.regular,
+    "icons/filled/circle.svg": circle.filled,
+    "icons/motion/circle.json": JSON.stringify(motion),
+  });
+  const files = buildFiles(root);
+  expect(files.get("registry/default/components/icons/animated/circle.tsx")).toMatchInlineSnapshot(`
+    ""use client";
+    // Generated from icons/motion/circle.json, an animation by hand. Edit that file instead.
+    import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
+    import { Circle as CircleStatic } from "@/registry/default/components/icons/circle";
+
+    export const Circle = /* @__PURE__ */ createAnimatedIcon(CircleStatic, {
+      archetype: "custom",
+      duration: 300,
+      easing: "ease-out",
+      cycle: 900,
+      tracks: [
+        {
+          parts: [1],
+          origin: "center",
+          run: [
+            { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 1, offset: 0 },
+            { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+          ],
+          pose: { transform: "translate(0px, 0px) rotate(0deg) scale(1.1)", opacity: 1 },
+        },
+      ],
+    });
+    export { Circle as CircleIcon };
+    "
+  `);
+  const registry = JSON.parse(files.get("registry.json") ?? "{}") as {
+    items: { name: string; meta?: object; description: string }[];
+  };
+  const item = registry.items.find(({ name }) => name === "animated-circle");
+  expect(item?.meta).toEqual({ variantOf: "circle", trigger: "click" });
+  expect(item?.description).toBe(
+    "Icon with its own animation, made for click. Also on hover, focus, loop or active."
+  );
+  expect(registry.items.find(({ name }) => name === "animated-ring")?.meta).toEqual({
+    variantOf: "ring",
+  });
+
+  rmSync(path.join(root, "icons/motion/circle.json"));
+  expect(() => buildFiles(root)).toThrow("has no icons/motion/circle.json");
+});
+
 test("it fills in what follows from the drawings, and is stable", () => {
   const { manifest } = checkInput({ ring, circle });
   for (const icon of manifest.icons) Object.assign(icon, { component: "", variants: [], hash: "" });

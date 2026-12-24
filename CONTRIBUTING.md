@@ -173,7 +173,7 @@ The registry item of an animated icon is `animated-<name>`, the only names that 
 
 ### Pick the movement
 
-Every record has an `archetype`. `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files. Pick the movement that says what the object does:
+Every record has an `archetype`, or `custom` for an [animation by hand](#an-animation-by-hand). `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files. Pick the movement that says what the object does:
 
 | Archetype | For                                                       | Examples                                  |
 | --------- | --------------------------------------------------------- | ----------------------------------------- |
@@ -208,6 +208,48 @@ The importer suggests one from the name (`scripts/lib/motion.ts`); it never sugg
 | A1   | An archetype, and `motion` fields it uses: parts that exist, each once, and not all of them; an origin on the grid. |
 | A2   | `partsHash` matches the parts of the drawing.                                                                       |
 | A3   | At its farthest, the movement takes the ink at most 2 units past the box. `pnpm icons:check` draws it to measure.   |
+
+### An animation by hand
+
+The icons people use the most get their own animation, which no archetype gives (Nível 2 of spec s3). The record says `"archetype": "custom"`, and the movement goes in `icons/motion/<name>.json`. The build writes the component from it, like any other; the API and the rules above stay the same, and the check measures it the same way.
+
+```json
+{
+  "$schema": "../motion.schema.json",
+  "trigger": "hover",
+  "duration": 350,
+  "easing": "ease-in-out",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "5 12",
+      "frames": [{}, { "x": 2, "scale": [1.15, 1], "offset": 0.4 }, {}],
+      "pose": { "x": 2 }
+    },
+    { "parts": [0], "at": [0.3, 1], "frames": [{ "opacity": 0, "scale": 0.6 }, {}], "pose": {} }
+  ]
+}
+```
+
+- `trigger`: the one the icon is made for. The site previews it, and the registry item says it; people can still pick any other.
+- `duration`: one run, 150 to 600 ms. `cycle`: one loop, 800 to 2000 ms; three runs when it is not there. `easing`: between each two frames, a keyword or a `cubic-bezier` that does not overshoot, so the check sees every place a part goes.
+- `tracks`: each one moves the whole icon, or the `parts` of the regular drawing. Each part is in one track at most, and one track at most moves the whole icon.
+- `origin`: where the track turns and grows from, as `"x y"` on the 24 grid, or `"center"` for the middle of each part. The middle of the icon when it is not there.
+- `at`: when the track plays, as a share of the run, like `[0.3, 1]`. Before it, the track holds its first frame; after, its last.
+- `frames`: `x` and `y` in units of the grid, `rotate` in degrees, `scale` as one number or across and down, `opacity`, and `offset` from 0 to 1. A field that is not there is at rest. The first frame may be anywhere; the last one is the icon at rest, or a full turn of it. A turn that starts at an angle where the drawing looks the same, like 90° for `x` or 72° for `star`, does not jump.
+- `pose`: where `active` stays. Give one to every track, `{}` for the ones that stay, or to none: then `active` plays a run.
+- `partsHash` in the record sums up every part the tracks move, as for `open`.
+- `--icon-distance` does not change an animation by hand; `--icon-duration` and `--icon-ease` do.
+- In `sharp`, `filled` and `duotone` the parts do not line up, so an icon whose tracks move parts falls back to `pulse` there.
+
+Each icon goes through a design review before it lands: a person approves how it moves and when, with a preview.
+
+| Rule | What it checks for `custom`                                                                                 |
+| ---- | ----------------------------------------------------------------------------------------------------------- |
+| A1   | The record and `icons/motion/<name>.json` come together, with parts that exist and tracks that end at rest. |
+| A2   | `partsHash` matches the parts the tracks move.                                                              |
+| A3   | At every moment of the run, and in the pose, the ink stays at most 2 units past the box.                    |
+| A4   | The run, the loop and the easing are ones the engine plays as written.                                      |
 
 ## Import a folder of SVGs
 
