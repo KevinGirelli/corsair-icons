@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Approved animations by hand",
+  "description": "For each animation by hand in icons/motion, a summary of the movement the design review approved, who approved it and where. pnpm motion:approve writes an entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["icons"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "icons": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hash", "by", "ref"],
+        "properties": {
+          "hash": {
+            "description": "The summary of the file, and of its base, when it was approved.",
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "by": {
+            "description": "Who approved it in the design review.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "ref": {
+            "description": "Where it was approved: a pull request such as #19, or a task.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

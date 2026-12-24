@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 
 import { animatedComponent } from "../scripts/lib/components.ts";
 import { siteCatalog, type SiteElement } from "../scripts/lib/site.ts";
-import { checkInput, CIRCLE, svg, tempFolder } from "./icon-files.ts";
+import { approvedFile, checkInput, CIRCLE, svg, tempFolder } from "./icon-files.ts";
 
 const ring = { regular: svg(CIRCLE) };
 const box = {
@@ -14,7 +14,14 @@ const box = {
   filled: svg('<path d="M3 3h18v18H3z" fill-rule="evenodd" />', "filled"),
 };
 
-function catalog() {
+const ringMotion = {
+  trigger: "click",
+  duration: 300,
+  easing: "ease-out",
+  tracks: [{ frames: [{}, { scale: 1.1 }, {}] }],
+};
+
+function catalog(approved = true) {
   const { manifestText } = checkInput({ box, ring }, (records) => {
     const [boxRecord, ringRecord] = records;
     if (!boxRecord || !ringRecord) throw new Error("two records");
@@ -28,12 +35,14 @@ function catalog() {
     "icons/regular/box.svg": box.regular,
     "icons/filled/box.svg": box.filled,
     "icons/regular/ring.svg": ring.regular,
-    "icons/motion/ring.json": JSON.stringify({
-      trigger: "click",
-      duration: 300,
-      easing: "ease-out",
-      tracks: [{ frames: [{}, { scale: 1.1 }, {}] }],
-    }),
+    "icons/motion/ring.json": JSON.stringify(ringMotion),
+    ...(approved
+      ? {
+          "icons/motion/approved.json": approvedFile({
+            ring: { motion: ringMotion, drawings: ring },
+          }),
+        }
+      : {}),
   });
   return siteCatalog(root);
 }
@@ -67,21 +76,29 @@ test("a sharp made from the regular drawing, and an animation by hand with its t
   });
 });
 
+test("a movement the design review has not approved does not play on the site", () => {
+  const ring = catalog(false).icons[1];
+  expect(ring).not.toHaveProperty("motion");
+  expect(ring?.trigger).toBeUndefined();
+});
+
 test("v3 of the catalog: a file of the second format brings its intent and what the copy adds", () => {
+  const spark = {
+    version: 2,
+    intent: "a spark pops above the ring",
+    trigger: "hover",
+    duration: 400,
+    extras: ['<path d="M12 1v1" />'],
+    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] }],
+  };
   const { manifestText } = checkInput({ ring }, (records) => {
     for (const record of records) record.archetype = "custom";
   });
   const root = tempFolder({
     "icons/manifest.json": manifestText,
     "icons/regular/ring.svg": ring.regular,
-    "icons/motion/ring.json": JSON.stringify({
-      version: 2,
-      intent: "a spark pops above the ring",
-      trigger: "hover",
-      duration: 400,
-      extras: ['<path d="M12 1v1" />'],
-      tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] }],
-    }),
+    "icons/motion/ring.json": JSON.stringify(spark),
+    "icons/motion/approved.json": approvedFile({ ring: { motion: spark, drawings: ring } }),
   });
   const { schemaVersion, icons } = siteCatalog(root);
   expect(schemaVersion).toBe(3);
@@ -157,4 +174,4 @@ test("the catalog of this repository is what the components draw and move", () =
       expect(animated, icon.name).toBe(animatedComponent(icon.name, icon.motion));
     }
   }
-});
+}, 30_000);

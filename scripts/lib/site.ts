@@ -5,12 +5,13 @@
  * what it shows is what `shadcn add` installs.
  */
 import {
-  baseOf,
   buildMotion,
+  movementOf,
   readChoreographies,
   type EngineChoreography,
   type Trigger,
 } from "./choreography.ts";
+import { isApproved, readApprovals } from "./approval.ts";
 import { toneShapes } from "./duotone.ts";
 import { readManifest, readSources, type Alias } from "./manifest.ts";
 import type { Category } from "./categories.ts";
@@ -72,6 +73,7 @@ export function siteCatalog(root: string): SiteCatalog {
   const manifest = readManifest(root);
   const sources = readSources(root);
   const choreographies = readChoreographies(root);
+  const approvals = readApprovals(root);
 
   const icons = manifest.icons.flatMap((record): SiteIcon[] => {
     const files = sources.get(record.name);
@@ -90,13 +92,12 @@ export function siteCatalog(root: string): SiteCatalog {
     if (record.archetype === "custom" && !choreography) {
       throw new Error(`"${record.name}" says "archetype": "custom" and has no animation file`);
     }
-    const built = choreography
-      ? buildMotion(
-          choreography,
-          { ...files, regular, tone: record.tone },
-          baseOf(choreography, choreographies, sources)
-        )
-      : undefined;
+    const movement = movementOf(record, choreographies, sources);
+    // Only a movement approved as it is plays on the site, as in the build (A6).
+    const built =
+      choreography && movement && isApproved(approvals, record.name, movement)
+        ? buildMotion(movement.choreography, movement.drawings, movement.base)
+        : undefined;
     const motion = built
       ? {
           motion: built.engine,

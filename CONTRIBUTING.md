@@ -70,7 +70,7 @@ To rename an icon, keep the old name in `aliases` with the version of the change
 
 How the drawings look beyond these rules, and the identity decisions that wait for approval, are in [docs/drawing-guide.md](./docs/drawing-guide.md).
 
-`pnpm icons:check` checks all of them. Only G2, G9, G10, N5 and W1 to W4 take exceptions, with a reason, in `icons/exceptions.json`.
+`pnpm icons:check` checks all of them. Only G2, G9, G10, N5, W1 to W4, and A7, A8, A10 and A11 of the animations, take exceptions, with a reason, in `icons/exceptions.json`.
 
 | Rule | What it asks for                                                                                               |
 | ---- | -------------------------------------------------------------------------------------------------------------- |
@@ -147,17 +147,17 @@ When the regular drawing changes, check that `tone` still points at the right sh
 
 N2 to N4 and the category need judgement, so a reviewer checks them. The others are automatic.
 
-| Rule | What it asks for                                                                                   |
-| ---- | -------------------------------------------------------------------------------------------------- |
-| N1   | Kebab-case, starting with a letter: `arrow-right`.                                                 |
-| N2   | The object in the drawing, in English and singular: `trash`, not `delete-item`.                    |
-| N3   | The object, then what changes it: `bell-off`, `user-plus`.                                         |
-| N4   | The shape around it comes first: `circle-check`.                                                   |
-| N5   | No style and no animation in a name: those are the `variant` and `animate` props.                  |
-| N6   | A name or an alias belongs to one icon.                                                            |
-| N7   | One drawing, one name. The same drawing under another name is an alias.                            |
-| N8   | A published name never goes away: a rename leaves an alias.                                        |
-| N9   | `icon`, `all`, and names that start with `category-` or `animated-` are reserved for the registry. |
+| Rule | What it asks for                                                                                               |
+| ---- | -------------------------------------------------------------------------------------------------------------- |
+| N1   | Kebab-case, starting with a letter: `arrow-right`.                                                             |
+| N2   | The object in the drawing, in English and singular: `trash`, not `delete-item`.                                |
+| N3   | The object, then what changes it: `bell-off`, `user-plus`.                                                     |
+| N4   | The shape around it comes first: `circle-check`.                                                               |
+| N5   | No style and no animation in a name: those are the `variant` and `animate` props.                              |
+| N6   | A name or an alias belongs to one icon.                                                                        |
+| N7   | One drawing, one name. The same drawing under another name is an alias.                                        |
+| N8   | A published name never goes away: a rename leaves an alias.                                                    |
+| N9   | `icon`, `all`, `approved`, and names that start with `category-` or `animated-` are reserved for the registry. |
 
 The checker also reports tags that repeat the name or are not lowercase (T1), unknown categories (T2), files without a record or the other way around (M1), generated fields out of date (M2), exceptions that are no longer needed (E1), a manifest that does not match its schema (S1) and missing license texts (L1).
 
@@ -215,6 +215,7 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
 - `stagger`: the track's parts start one after the other, each this share of the run later, all moving as long. It needs two parts or more, and time left to move.
 - `extras`: shapes the animated copy draws after the drawing, one element each, like a spark or a motion line. They rest hidden, at opacity 0, and only show while a track moves them: a track of extras moves no drawn parts, and ends at opacity 0. In `pose`, `{}` shows them; `{ "opacity": 0 }` keeps them hidden.
 - `split`: cuts an element of the regular drawing into pieces by length, at shares from 0 to 1 in order, so each piece moves on its own. The pieces paint what the element painted. They only show while the icon moves, in place of the element, so the icon stands still as the static one. Where two pieces meet their round ends overlap: in a colour with alpha, a darker dot shows there during the movement, so keep the cuts where the pieces come apart. Lines, polylines, polygons and paths without fill can be split.
+- `touch`: `true` on a track whose parts are meant to meet another part, like the two halves of a clasp, so A8 lets them.
 - `pose`: where `active` stays. Give one to every track, `{}` for the ones that stay, or to none: then `active` plays a run.
 - `partsHash` in the record sums up every element of the regular drawing the tracks move, the split ones included. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
 - `--icon-duration` and `--icon-ease` tune it; a track with its own easing or spring keeps it.
@@ -223,15 +224,32 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
 
 The first format, without `version`, still builds: it needs `easing`, and has none of the fields above from `intent` on, nor parts other than numbers.
 
-Each icon goes through a design review before it lands: a person approves how it moves and when, with a preview.
+### The design review
 
-| Rule | What it checks for `custom`                                                                                 |
-| ---- | ----------------------------------------------------------------------------------------------------------- |
-| A1   | The record and `icons/motion/<name>.json` come together, with parts that exist and tracks that end at rest. |
-| A2   | `partsHash` matches the parts the tracks move.                                                              |
-| A3   | At every moment of the run, and in the pose, the ink stays at most 2 units past the box.                    |
-| A4   | The run, the loop, the easings and the springs are ones the engine plays as written.                        |
-| A5   | Extras, pieces, the base and the order of each style are found, and extras rest hidden.                     |
+Each movement goes through a design review before it lands: a person approves how it moves and when, on a sheet that plays it.
+
+1. `pnpm motion:sheet heart star bell` writes `dist/motion-sheet.html`: each icon in each of its styles, at 24 and 64 px, with its trigger and in a loop, on light and on dark, with the real engine. It has a button that stops the loops and a link that turns on reduced motion. `--video` also records `dist/motion-sheet-video/motion-sheet.webm` in Chromium (`pnpm exec playwright-core install chromium` once). The sheet plays a movement whether it is approved or not, and says which.
+2. The reviewer approves it, in the pull request or its task.
+3. `pnpm motion:approve heart star bell --by "Mary Read" --ref "#30"` writes their approval in `icons/motion/approved.json`, with a summary of each movement as it is. Commas between the names work too.
+
+The build makes an animated copy, and the site a preview, only of a movement approved as it is now. Any change to its file, to the file of its base, or to a drawing it moves (regular, sharp, filled or its duotone tones) needs a new review: until then, the icon stays static and the check says so (A6). The layout of the files and `$schema` do not count.
+
+| Rule | What it checks for `custom`                                                                                                                                                                                                       |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1   | The record and `icons/motion/<name>.json` come together, with parts that exist and tracks that end at rest.                                                                                                                       |
+| A2   | `partsHash` matches the parts the tracks move.                                                                                                                                                                                    |
+| A3   | At every moment of the run, and in the pose, the ink stays at most 2 units past the box.                                                                                                                                          |
+| A4   | The run, the loop, the easings and the springs are ones the engine plays as written.                                                                                                                                              |
+| A5   | Extras, pieces, the base and the order of each style are found, and extras rest hidden.                                                                                                                                           |
+| A6   | `approved.json` approves the movement and its drawings as they are, and lists only icons with a movement, in order.                                                                                                               |
+| A7   | The movement takes at most 0.60 KB with gzip, 6 tracks as written and 8 frames a track.                                                                                                                                           |
+| A8   | Parts apart at rest stay at least 0.5 apart at every moment, unless a track says `touch`. A part that does not show, under 0.2 of opacity, touches nothing.                                                                       |
+| A9   | Each track moves enough to see at 24 px: 1 unit, 6°, 8% of its size, or half its opacity.                                                                                                                                         |
+| A10  | The movement is more than the whole icon growing or fading, the pulse any icon could have. Tracks that name every part and move them alike are the whole icon too. Two icons of different families that move alike get a warning. |
+| A11  | A stretch thickens a line at most 1.25 times more one way than another: a line along the stretch keeps its width, a curve does not.                                                                                               |
+| A12  | In the second format, a style the icon has plays the movement, or says `"static"` in `variants`.                                                                                                                                  |
+
+A7 to A12 are measured only when A1 to A5 pass. Their numbers come from the movement plan and may change with the motion guide. The movements approved before these rules take exceptions with a reason, until they are redone.
 
 ## Import a folder of SVGs
 

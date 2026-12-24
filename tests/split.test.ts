@@ -2,7 +2,7 @@
 import { Resvg } from "@resvg/resvg-js";
 import { expect, test } from "vitest";
 
-import { splitShape } from "../scripts/lib/split.ts";
+import { directionsOf, splitShape } from "../scripts/lib/split.ts";
 import { parseSvg, writeSvg, type Shape } from "../scripts/lib/svg.ts";
 
 const SIDE = 240;
@@ -99,4 +99,24 @@ test("a cut where a line of the shape ends starts the next piece there, with no 
   // The closed line after the cut keeps its Z.
   const [, closed] = splitShape(shapeOf('<path d="M4 4h16M4 8h4v4H4z" />'), [0.5]);
   expect(closed?.attributes.d).toMatch(/Z$/);
+});
+
+test("the directions a line runs in, for a stretch to measure", () => {
+  const round = (points: [number, number][]) =>
+    points.map(([x, y]) => [Math.round(x * 100) / 100 + 0, Math.round(y * 100) / 100 + 0]);
+  expect(round(directionsOf(shapeOf('<path d="M4 12h16" />')))).toEqual([[1, 0]]);
+  expect(round(directionsOf(shapeOf('<line x1="4" y1="4" x2="4" y2="20" />')))).toEqual([[0, 1]]);
+  expect(round(directionsOf(shapeOf('<rect x="3" y="3" width="18" height="18" />')))).toEqual([
+    [1, 0],
+    [0, 1],
+  ]);
+  // Round shapes turn every way.
+  expect(directionsOf(shapeOf('<circle cx="12" cy="12" r="9" />')).length).toBe(16);
+  expect(directionsOf(shapeOf('<rect x="3" y="3" width="18" height="18" rx="2" />')).length).toBe(
+    16
+  );
+  // A curve gives a direction at a few points along it: here from down to right.
+  const arc = round(directionsOf(shapeOf('<path d="M4 4c0 8 8 8 16 8" />')));
+  expect(arc[0]).toEqual([0, 1]);
+  expect(arc.at(-1)).toEqual([1, 0]);
 });

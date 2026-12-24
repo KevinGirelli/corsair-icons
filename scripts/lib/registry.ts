@@ -50,10 +50,6 @@ export const NATIVE: Platform = {
 
 const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/**
- * `triggers`: what each animation by hand is made for, which the site previews
- * and the docs recommend.
- */
 const TRIGGERS = ["hover", "click", "focus", "loop", "active"];
 /** The triggers besides the one an icon is made for, in words. */
 const others = (trigger: string) => {
@@ -61,6 +57,11 @@ const others = (trigger: string) => {
   return `${rest.slice(0, -1).join(", ")} or ${rest.at(-1) ?? ""}`;
 };
 
+/**
+ * `triggers`: what each animation by hand the build made a copy of is made
+ * for, which the site previews and the docs recommend. Only those have an
+ * animated item: a movement not approved as it is has no copy (A6).
+ */
 export function buildRegistry(
   manifest: Manifest,
   platform: Platform,
@@ -85,18 +86,16 @@ export function buildRegistry(
   // The rule of corsair-ui names a moving copy after its effect; here each
   // icon has its own animation, which may change, so the name is
   // `animated-<icon>` (spec s3, CONTRIBUTING.md). Only an icon with an
-  // animation by hand has one.
+  // animation by hand, approved, has one.
   const animated = (icon: IconRecord): RegistryItem => {
-    const trigger = triggers.get(icon.name);
+    const trigger = triggers.get(icon.name) ?? "";
     return {
       name: `animated-${icon.name}`,
       type: "registry:component",
       title: `${sentenceCase(icon.name.replaceAll("-", " "))}, animated`,
-      description: trigger
-        ? `Icon with its own animation, made for ${trigger}. Also on ${others(trigger)}.`
-        : "Icon with its own animation, on hover, click, focus, loop or active.",
+      description: `Icon with its own animation, made for ${trigger}. Also on ${others(trigger)}.`,
       categories: ["motion"],
-      meta: trigger ? { variantOf: icon.name, trigger } : { variantOf: icon.name },
+      meta: { variantOf: icon.name, trigger },
       files: [file(`animated/${icon.name}`)],
       registryDependencies: [
         `${platform.namespace}/animated-icon`,
@@ -142,7 +141,7 @@ export function buildRegistry(
       : []),
     ...manifest.icons.map(single),
     ...(platform.animated
-      ? manifest.icons.filter((icon) => icon.archetype === "custom").map(animated)
+      ? manifest.icons.filter((icon) => triggers.has(icon.name)).map(animated)
       : []),
     ...CATEGORIES.flatMap((category) => {
       const icons = manifest.icons.filter((icon) => icon.categories.includes(category));

@@ -685,6 +685,14 @@ test("the schema takes v2, needs its intent, and keeps the first format as it wa
     })
   ).toBe(true);
   expect(validate({ ...lift, trigger: undefined })).toBe(false);
+  // Parts meant to meet say so, in v2; the first format has no such field.
+  expect(validate({ ...lift, tracks: [{ parts: [0, 1], touch: true, frames: [{}, {}] }] })).toBe(
+    true
+  );
+  expect(validate({ ...lift, tracks: [{ parts: [0, 1], touch: false, frames: [{}, {}] }] })).toBe(
+    false
+  );
+  expect(validate({ ...nudge, tracks: [{ ...track, touch: true }] })).toBe(false);
   expect(validate({ ...lift, extras: ["<g />"] })).toBe(false);
   expect(validate({ ...nudge, intent: "a first format with an intent" })).toBe(false);
   expect(validate({ ...nudge, tracks: [{ ...track, parts: ["x0"] }] })).toBe(false);

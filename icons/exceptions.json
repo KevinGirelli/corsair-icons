@@ -100,6 +100,11 @@
     "reason": "At 16 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
   },
   {
+    "icon": "circle",
+    "rule": "A10",
+    "reason": "Movement approved in #19 before the motion guide; it is redone after the pilot. Only the whole icon changes size or fades."
+  },
+  {
     "icon": "circle-parking-off",
     "rule": "W3",
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
@@ -123,6 +128,21 @@
     "icon": "dumbbell",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
+  },
+  {
+    "icon": "eye",
+    "rule": "A11",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The blink squashes the eye to 30% of its height, which thins its lines where they run across."
+  },
+  {
+    "icon": "eye-off",
+    "rule": "A11",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The blink squashes the eye to 60% of its height, which thins its lines where they run across."
+  },
+  {
+    "icon": "eye-off",
+    "rule": "A8",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. As the eye closes, its top line comes within 0.5 of the slash."
   },
   {
     "icon": "eye-off",
@@ -160,6 +180,11 @@
     "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
   },
   {
+    "icon": "grip-vertical",
+    "rule": "A8",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The two columns of dots meet in the middle at the peak of the move."
+  },
+  {
     "icon": "ham",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.31 past the safe area, inside the hard limit."
@@ -185,6 +210,11 @@
     "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
   },
   {
+    "icon": "heart",
+    "rule": "A10",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. Only the whole icon changes size or fades."
+  },
+  {
     "icon": "hop-off",
     "rule": "W3",
     "reason": "At 24 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
@@ -193,6 +223,11 @@
     "icon": "hourglass-cog",
     "rule": "G9",
     "reason": "One element per tooth of the gear."
+  },
+  {
+    "icon": "house",
+    "rule": "A11",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The door narrows to 40% of its width, which thins its sides."
   },
   {
     "icon": "image-off",
@@ -223,6 +258,11 @@
     "icon": "lightbulb-off",
     "rule": "W3",
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "link",
+    "rule": "A8",
+    "reason": "Movement approved in #19 before the motion guide; it is redone after the pilot. The two halves pull apart along the diagonal, and their inner ends pass within 0.5 of each other."
   },
   {
     "icon": "map-pin-off",
@@ -305,6 +345,11 @@
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
   },
   {
+    "icon": "search",
+    "rule": "A7",
+    "reason": "Movement approved in #19 before the motion guide; it is redone after the pilot. The lens circles in 11 steps."
+  },
+  {
     "icon": "signal-low",
     "rule": "G10",
     "reason": "Lines up with the other signal icons, which have more bars."
@@ -318,6 +363,11 @@
     "icon": "signal-zero",
     "rule": "G10",
     "reason": "Lines up with the other signal icons, which have more bars."
+  },
+  {
+    "icon": "sparkles",
+    "rule": "A8",
+    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The large spark turns, and its points pass within 0.5 of the small ones."
   },
   {
     "icon": "square-bottom-dashed-scissors",

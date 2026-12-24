@@ -325,3 +325,46 @@ export function splitShape(shape: Shape, at: readonly number[]): Shape[] {
   );
   return pieces.map((piece) => ({ tag: "path", attributes: { d: pathOf(piece), ...paint } }));
 }
+
+/** Every direction around: a circle, an ellipse or a round corner turns through all of them. */
+const AROUND: Point[] = Array.from({ length: 16 }, (_, index) => {
+  const angle = (index * Math.PI) / 16;
+  return [Math.cos(angle), Math.sin(angle)];
+});
+
+/**
+ * The directions a shape's line runs in, as unit vectors: a stretch of the
+ * shape thickens its line where it runs across the stretch. Curves give a
+ * direction at each of a few points.
+ */
+export function directionsOf(shape: Shape): Point[] {
+  const { tag, attributes } = shape;
+  if (tag === "circle" || tag === "ellipse") return AROUND;
+  if (tag === "rect") {
+    const round = Number(attributes.rx ?? attributes.ry ?? 0) > 0;
+    return round
+      ? AROUND
+      : [
+          [1, 0],
+          [0, 1],
+        ];
+  }
+  const unit = ([x, y]: Point): Point[] => {
+    const length = Math.hypot(x, y);
+    return length > 1e-9 ? [[x / length, y / length]] : [];
+  };
+  return segmentsOf(shape).flatMap((segment): Point[] => {
+    if (segment.kind === "line") {
+      const [from, to] = segment.points;
+      return unit([to[0] - from[0], to[1] - from[1]]);
+    }
+    const [p0, p1, p2, p3] = segment.points;
+    return [0, 0.25, 0.5, 0.75, 1].flatMap((t) => {
+      const u = 1 - t;
+      return unit([
+        3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]),
+        3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]),
+      ]);
+    });
+  });
+}
