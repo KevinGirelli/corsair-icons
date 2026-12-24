@@ -16,5 +16,6 @@ export const File = /* @__PURE__ */ createIcon("file", {
       <Path d="M14 2L14 8L20 8" />
     </>
   ),
+  tone: <Path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />,
 });
 export { File as FileIcon };

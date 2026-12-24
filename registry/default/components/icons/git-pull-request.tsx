@@ -26,5 +26,11 @@ export const GitPullRequest = /* @__PURE__ */ createIcon("git-pull-request", {
       <line x1="6" y1="9" x2="6" y2="21" />
     </>
   ),
+  tone: (
+    <>
+      <circle cx="18" cy="18" r="3" />
+      <circle cx="6" cy="6" r="3" />
+    </>
+  ),
 });
 export { GitPullRequest as GitPullRequestIcon };

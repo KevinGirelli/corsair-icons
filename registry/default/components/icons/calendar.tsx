@@ -18,5 +18,6 @@ export const Calendar = /* @__PURE__ */ createIcon("calendar", {
       <path d="M3 9h18" />
     </>
   ),
+  tone: <rect x="3" y="3" width="18" height="18" rx="2" />,
 });
 export { Calendar as CalendarIcon };

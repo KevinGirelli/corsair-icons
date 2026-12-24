@@ -29,5 +29,6 @@ export const Sun = /* @__PURE__ */ createIcon("sun", {
       <path d="m19.07 4.93-1.41 1.41" />
     </>
   ),
+  tone: <circle cx="12" cy="12" r="4" />,
 });
 export { Sun as SunIcon };

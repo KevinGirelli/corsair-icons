@@ -25,10 +25,13 @@ test("M3: the most used icons are icons, once, and lines only means no filled", 
 });
 
 test("the report counts each style in the most used icons and in each category", () => {
-  const report = coverageReport(manifest, { icons: ["line", "ring", "dash"], linesOnly: ["line"] });
+  const mostUsed = { icons: ["line", "ring", "dash"], linesOnly: ["line"] };
+  const report = coverageReport(manifest, mostUsed, ["line", "dash"]);
   expect(report).toContain("| filled | 1 (33%) | 1 | 1 |");
   expect(report).toContain("- filled: `dash`");
-  expect(report).toContain("Lines only, without `filled`: `line`");
-  expect(report).toContain("| layout | 3 | 0 (0%) | 1 (33%) |");
-  expect(report).toContain("| **all** | 3 | 0 (0%) | 1 (33%) |");
+  expect(report).toContain("| duotone | 0 (0%) | 2 | 1 |");
+  expect(report).toContain("- filled, lines only: `line`");
+  expect(report).toContain("- duotone, nothing closed to paint: `dash`, `line`");
+  expect(report).toContain("| layout | 3 | 0 (0%) | 1 (33%) | 0 (0%) |");
+  expect(report).toContain("| **all** | 3 | 0 (0%) | 1 (33%) | 0 (0%) |");
 });

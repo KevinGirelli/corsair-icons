@@ -22,7 +22,7 @@ pnpm verify:native    # the same for Expo SDK 54 and 57; takes a few minutes
 icons/regular/*.svg        the drawings: the only place to edit one
 icons/sharp/*.svg          the sharp style, generated from the regular drawing
 icons/filled/*.svg         drawings of the filled style, when an icon has it
-icons/manifest.json        categories, tags and aliases of each icon
+icons/manifest.json        categories, tags, aliases and duotone shapes of each icon
 icons/exceptions.json      icons that break a drawing rule, and why
 icons/pending.json         icons that wait for a drawing by hand, generated
 icons/most-used.json       the icons apps use the most, and the ones without filled
@@ -125,6 +125,18 @@ Compare it with `pnpm icons:sheet --icons <name> --variants regular,sharp`. An e
 | M3   | `icons/most-used.json` lists icons once, and an icon in `linesOnly` has no `filled`.   |
 
 An icon made only of lines, like `check` or `arrow-right`, would look the same filled. It goes in `linesOnly` and has no `filled`. `docs/coverage.md` shows what is done and what waits. Compare a drawing with `pnpm icons:sheet --icons <name> --variants regular,filled`, at 16 px and on dark too.
+
+## Duotone
+
+`duotone` paints some shapes of the regular drawing behind it, in the same colour at 20% opacity. There is no file for it: the `tone` field of the icon's record lists the shapes by their place in `icons/regular/<name>.svg`, from 0. `"tone": [0]` paints the first one. Pick the shape that reads as the body of the object, like the circle of `circle-check` or the house of `house`, and leave out details and dots.
+
+| Rule | What it asks for                                                                                |
+| ---- | ----------------------------------------------------------------------------------------------- |
+| D1   | `tone` lists shapes that exist, each once and in order.                                         |
+| D2   | Each one is closed, ends where it starts, and has room inside: a line would get a new edge.     |
+| D3   | They do not overlap: React Native fades each shape on its own, so an overlap would show darker. |
+
+When the regular drawing changes, check that `tone` still points at the right shapes. Compare with `pnpm icons:sheet --icons <name> --variants regular,duotone`.
 
 ## Naming rules
 

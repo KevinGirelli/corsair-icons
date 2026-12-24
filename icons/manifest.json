@@ -1240,9 +1240,10 @@
       "categories": ["status"],
       "tags": ["verified", "check"],
       "aliases": [{ "name": "verified", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:c24264b74bddc48b1d74a3c289788014e35b538ebc01431a1f859a219548cc2f"
     },
     {
@@ -1427,9 +1428,10 @@
       "categories": ["actions"],
       "tags": ["cancel", "no", "stop", "forbidden", "prohibited", "error", "incorrect", "mistake", "wrong", "failure", "circle", "slash", "null", "void"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:9d6ff635ecb8a341d21a8f60f885d15e6d8b42d40e8639ce01819716cd47e037"
     },
     {
@@ -1757,9 +1759,10 @@
       "categories": ["status", "communication"],
       "tags": ["alarm", "notification", "sound", "reminder"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1],
       "hash": "sha256:13998ddce5f54c2cee803181207063f8d792a9f53f220a234bac27e494dd6658"
     },
     {
@@ -2406,9 +2409,10 @@
       "categories": ["actions", "navigation"],
       "tags": ["save", "favorite", "mark", "label", "attachment", "file", "stick", "pin", "read", "clip", "marker", "tag"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:8dd096a329733ca369fb4810759af78b62bb5e382ad123fd03c8e49fba02fe32"
     },
     {
@@ -2791,9 +2795,10 @@
       "categories": ["development"],
       "tags": ["issue", "error", "defect", "testing", "troubleshoot", "problem", "report", "debug", "code", "insect", "beetle"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1],
       "hash": "sha256:1347d21cb02286563cd09455a3e9908788a10955d910c834ec32c62a42f0aa69"
     },
     {
@@ -2923,9 +2928,10 @@
       "categories": ["devices"],
       "tags": ["count", "calculating machine"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:e84a396e19af3aa972fab476a9e8c07b4773f05cf0409ace4777f2eb2062474e"
     },
     {
@@ -2934,9 +2940,10 @@
       "categories": ["time"],
       "tags": ["date", "month", "year", "event", "birthday", "birthdate"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [2],
       "hash": "sha256:721aea9ca5a94f7e49dedca041518b82317a6f6569d87a99ac5b1c4889c9a9b7"
     },
     {
@@ -4078,9 +4085,10 @@
       "categories": ["symbols"],
       "tags": ["off", "zero", "record", "shape"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:2bfb3b1a89cda6f66a79661c9ed976653f6b059671f3ee915b54696ede08d5d0"
     },
     {
@@ -4089,9 +4097,10 @@
       "categories": ["status"],
       "tags": ["warning", "alert", "danger", "exclamation mark"],
       "aliases": [{ "name": "alert-circle", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:3fc617a2157cb8f835853ece80188451918f9f5d10769bb274fafc0e90fbe5be"
     },
     {
@@ -4188,9 +4197,10 @@
       "categories": ["status"],
       "tags": ["done", "todo", "tick", "complete", "task"],
       "aliases": [{ "name": "check-circle-2", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:291fad26e81c0a39bd9e80c7750e4e20c89110aa383b52fbfa0a5ebaf193a009"
     },
     {
@@ -4804,9 +4814,10 @@
       "categories": ["time"],
       "tags": ["time", "watch", "alarm"],
       "aliases": [{ "name": "clock-4", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:2ebe44ae4663ce50c5ab55fc3fd7e871f2aa9ac87b125fef11c4f1c52b64649f"
     },
     {
@@ -5409,9 +5420,10 @@
       "categories": ["maps"],
       "tags": ["direction", "north", "east", "south", "west", "browser"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:471109ce7a7c4af7ec34b014721480e3d7f2b4481613abda81fa58a35a78c420"
     },
     {
@@ -5541,9 +5553,10 @@
       "categories": ["actions"],
       "tags": ["clone", "duplicate", "multiple"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:59b81f8a31c190f7168cd24dfad4b77d5aa6d8751c2228cc785d8ce375470890"
     },
     {
@@ -5739,9 +5752,10 @@
       "categories": ["commerce"],
       "tags": ["bank", "purchase", "payment", "cc"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:f38d2dc10a6ddf2818b0b9aaa743ad9f57e67c7cdc5290b5718a9d485c5e8dd6"
     },
     {
@@ -6806,9 +6820,10 @@
       "categories": ["actions"],
       "tags": ["view", "watch", "see", "show", "expose", "reveal", "display", "visible", "visibility", "vision", "preview", "read"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:bec07643ddbab79f37112c3a0b8283ea1a2e219887a45bac816f11e65a2968bf"
     },
     {
@@ -6905,9 +6920,10 @@
       "categories": ["people"],
       "tags": ["smile", "happy", "happiness", "good", "positive", "friendly", "patronizing", "passive aggressive", "ironic", "emoji", "emotion"],
       "aliases": [{ "name": "smile", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [3],
       "hash": "sha256:f0f51370148b30682a77cd7f40a7e037773c8dc6f23cc65a26363678329a6dfc"
     },
     {
@@ -7004,9 +7020,10 @@
       "categories": ["files"],
       "tags": ["document"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:e7a11da3ff71d7465da02c712f1620c2e2afbfff104c3c65c9eea3ec0abeae70"
     },
     {
@@ -7884,9 +7901,10 @@
       "categories": ["files"],
       "tags": ["directory"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:c2ea91035970ca42995ff55476ab96ed34ea9b73cb730e63f031003703725432"
     },
     {
@@ -8401,9 +8419,10 @@
       "categories": ["layout"],
       "tags": ["carousel", "pictures", "images", "scroll", "swipe", "album", "portfolio", "history", "versions", "backup", "time machine"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [2],
       "hash": "sha256:e6af7076ad779c88ef98019804b9ce0ed41376d70885e02a0a368b2017d2eb9d"
     },
     {
@@ -8676,9 +8695,10 @@
       "categories": ["development"],
       "tags": ["code", "version control", "open"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0, 1],
       "hash": "sha256:8b1c5de37ff5facfab92ff7bfa87637afaa53ab7dce98b86f77c27473c86e3b8"
     },
     {
@@ -9347,9 +9367,10 @@
       "categories": ["health"],
       "tags": ["like", "love", "emotion", "suit", "playing", "cards"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:c6292337e9f10c9a04400ad64ed2baa3c545b3f79383daa8bc5fcadccf66fb22"
     },
     {
@@ -9545,9 +9566,10 @@
       "categories": ["navigation", "home"],
       "tags": ["home", "living", "building", "residence", "architecture"],
       "aliases": [{ "name": "home", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1],
       "hash": "sha256:dcafd932c360fdc776cba7eca3c3402a1652decfe1ce86303772fc1caf6e21cd"
     },
     {
@@ -9776,9 +9798,10 @@
       "categories": ["communication"],
       "tags": ["email"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1],
       "hash": "sha256:f338be675ecd767871cb2c6637fc80e940ef60da8a686e0f882101f202b4409d"
     },
     {
@@ -9809,9 +9832,10 @@
       "categories": ["status"],
       "tags": ["about", "advice", "clue", "details", "help", "hint", "indicator", "information", "knowledge", "notice", "status", "support", "tooltip"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:03a609b8f46e31fd8d3a01a76cc031b1233ae86093437dbcf08ac40b170ab9e5"
     },
     {
@@ -9941,9 +9965,10 @@
       "categories": ["security"],
       "tags": ["password", "login", "authentication", "secure", "unlock"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:fae04a4ef86de38acfa4d9244ab4556c4d2060cf27f093516cf86099b72c6846"
     },
     {
@@ -10183,9 +10208,10 @@
       "categories": ["layout"],
       "tags": ["stack", "pile", "pages", "sheets", "paperwork", "copies", "copy"],
       "aliases": [{ "name": "layers-3", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:5e8cd390e1f6796f4ef38080c434d08ea136a580a9d98e3cf45f455d58ff0d95"
     },
     {
@@ -10271,9 +10297,10 @@
       "categories": ["layout"],
       "tags": ["masonry", "brick"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0, 1, 2, 3],
       "hash": "sha256:ec367ebde28b3454923dabfecffb9726e88e67294f67ddd7a761082755603f53"
     },
     {
@@ -10447,9 +10474,10 @@
       "categories": ["transport"],
       "tags": ["preserver", "life belt", "lifesaver", "help", "rescue", "ship", "ring", "raft", "inflatable", "wheel", "donut"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:9eb03a1058460369b144c6c9cd660dfc8f5bfa5e1ffc101feb899e9b7641ea74"
     },
     {
@@ -10931,9 +10959,10 @@
       "categories": ["security"],
       "tags": ["security", "password", "secure", "admin"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:f88b16523fd7d132e56df333ba7eaa01ea6e38837f70d40b013efdd11e0a44a3"
     },
     {
@@ -11041,9 +11070,10 @@
       "categories": ["communication"],
       "tags": ["email", "message", "letter", "unread"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1],
       "hash": "sha256:fe6cd8bf9ca0b2f6480c5f3c2edaa0e1c194ec8ff9d64df2307b592433879fb2"
     },
     {
@@ -11195,9 +11225,10 @@
       "categories": ["maps"],
       "tags": ["location", "navigation", "travel"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:163052712c7b963de018a0c05dbee42284473fb35a5ff6fcc8a554ea5a919cea"
     },
     {
@@ -12053,9 +12084,10 @@
       "categories": ["devices"],
       "tags": ["tv", "computer", "desktop", "screen", "display", "external display", "screen sharing", "virtual machine", "vm"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:0e56a0179ca4e80bbf1604860624d41abbff34d619f7c6b1baf7436737fed614"
     },
     {
@@ -13120,9 +13152,10 @@
       "categories": ["navigation"],
       "tags": ["primary", "drawer"],
       "aliases": [{ "name": "sidebar", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:142e00a8cac51337070b0c111e6807895762d4a43a8c90bc18dc73919254ce69"
     },
     {
@@ -13175,9 +13208,10 @@
       "categories": ["navigation"],
       "tags": ["sidebar", "secondary", "drawer"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:3436b0fe0d2071bfd02cc3db5aafc64ed2893fa80d9edb8b7c8b8b1ddd9fc9ab"
     },
     {
@@ -13384,9 +13418,10 @@
       "categories": ["media"],
       "tags": ["music", "stop"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0, 1],
       "hash": "sha256:1fe0b8813c2be3a81be6157e6c50ff2977b099f150a873ba1ad6eaa99fb942bc"
     },
     {
@@ -13857,9 +13892,10 @@
       "categories": ["media"],
       "tags": ["music", "audio", "video", "start", "run"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:5aea02797a31b081fd3971e0d053cd757bbbc3d4956e761296b38b0e1676a799"
     },
     {
@@ -14132,9 +14168,10 @@
       "categories": ["development"],
       "tags": ["component", "module", "part", "piece"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:ea0cf936aa34eb5cdd51b62b801cd20c675367c61ef22389d1dcea6b0153a8b7"
     },
     {
@@ -15001,9 +15038,10 @@
       "categories": ["transport"],
       "tags": ["ship", "boat", "harbor", "harbour", "dock"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1, 2],
       "hash": "sha256:a591fcc6acd26adb6e14a36b564ddca87fca87307d001ecaf3f100adfd84bed3"
     },
     {
@@ -15375,9 +15413,10 @@
       "categories": ["actions"],
       "tags": ["find", "scan", "magnifier", "magnifying glass", "lens", "locate", "explore", "discover", "enlarge", "zoom"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [1],
       "hash": "sha256:7eb20355c62f6a1b037a0dc022cd251df4069c678ea0e36dc530e2ec4f3610b7"
     },
     {
@@ -15562,9 +15601,10 @@
       "categories": ["actions", "navigation"],
       "tags": ["cog", "edit", "gear", "preferences"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:45e06d28a201a3e0935419592ef32b1bf0d825c4ac0e107c790a106d6cac4e70"
     },
     {
@@ -15683,9 +15723,10 @@
       "categories": ["security", "status"],
       "tags": ["cybersecurity", "secured", "safety", "protection", "protected", "guardian", "guarded", "armored", "armoured", "defense", "defence", "defended", "blocked", "threat", "prevention"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:f575dd1cdf8cc469d66a44b7264e697834d6f1878b9bb8c056bcc4d1dcde2222"
     },
     {
@@ -16200,9 +16241,10 @@
       "categories": ["devices"],
       "tags": ["phone", "cellphone", "device", "mobile", "screen", "display", "touchscreen", "portable", "responsive"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:986dc55aff1ca64b9b4464ce7f37773f7becc58b4332c4c7442cc41187ca1447"
     },
     {
@@ -16332,9 +16374,10 @@
       "categories": ["actions"],
       "tags": ["stars", "effect", "filter", "night", "magic"],
       "aliases": [{ "name": "stars", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:eb7c48aeabb6d2fe7188d0e6cf840fd97f403b2a142dc96c874dc91ff4ed5f29"
     },
     {
@@ -17432,9 +17475,10 @@
       "categories": ["symbols", "actions"],
       "tags": ["bookmark", "favorite", "like", "review", "rating"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:4430bf0affd08eadead842271a9661739e42ef437ee6d76bea1f1054b8195e08"
     },
     {
@@ -17707,9 +17751,10 @@
       "categories": ["weather"],
       "tags": ["brightness", "weather", "light", "summer"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:f6a7b3bd3870bf009f0822dbfd09edc098375c747f623fbed185c92871ab2de5"
     },
     {
@@ -17949,9 +17994,10 @@
       "categories": ["devices"],
       "tags": ["device", "mobile", "screen", "display", "touchscreen", "portable", "responsive"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:383aa7cfdd879901b71deb300c0dc44705ee845ec03569897650cf3e73bb8b03"
     },
     {
@@ -18895,9 +18941,10 @@
       "categories": ["status"],
       "tags": ["warning", "alert", "danger", "exclamation mark", "linter"],
       "aliases": [{ "name": "alert-triangle", "deprecatedIn": null }],
-      "variants": ["thin", "light", "regular", "bold", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:239b4d978f12e086bfb34c2e74963e058b903e203fa9e4003b0592326f934ac9"
     },
     {
@@ -19808,9 +19855,10 @@
       "categories": ["media"],
       "tags": ["music", "sound", "speaker"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:903e48d7abc3740be95422cbcc1df2901bfa2f34fb8f66466e92d36bb7b5d1d1"
     },
     {
@@ -19830,9 +19878,10 @@
       "categories": ["media", "status"],
       "tags": ["music", "sound", "mute", "speaker"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:2d8f426978ce339ae1bfbb2b6acf41650d848cd4006237e30378d4bf1f38d836"
     },
     {
@@ -20336,9 +20385,10 @@
       "categories": ["weather", "symbols"],
       "tags": ["flash", "camera", "lightning", "electricity", "energy", "power", "quick"],
       "aliases": [],
-      "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
+      "variants": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
+      "tone": [0],
       "hash": "sha256:600abd4d5e8d67ab996c4a7d233e31ec1a80f45d3edff3c1369c41bcab6e9736"
     },
     {

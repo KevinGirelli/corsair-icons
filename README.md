@@ -54,15 +54,15 @@ import { Bell } from "@/components/icons/bell";
 
 Every file also exports the component with an `Icon` suffix, such as `BellIcon`, for when the short name is taken.
 
-| Prop          | Default        | What it does                                                                                                                                                     |
-| ------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`        | `24`           | Width and height. A class such as `size-4` wins over it.                                                                                                         |
-| `variant`     | `"regular"`    | `thin`, `light`, `regular` or `bold`: the stroke is 1, 1.5, 2 or 2.5. `sharp`: square ends and corners, and `filled`: solid shapes, on the icons that have them. |
-| `strokeWidth` | from `variant` | Any other stroke width.                                                                                                                                          |
-| `title`       |                | A name for screen readers.                                                                                                                                       |
-| …             |                | Anything an `<svg>` takes: `className`, `style`, `color`, `onClick`, `ref`, etc.                                                                                 |
+| Prop          | Default        | What it does                                                                                                                                                                                                  |
+| ------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`        | `24`           | Width and height. A class such as `size-4` wins over it.                                                                                                                                                      |
+| `variant`     | `"regular"`    | `thin`, `light`, `regular` or `bold`: the stroke is 1, 1.5, 2 or 2.5. `sharp`: square ends and corners, `filled`: solid shapes, and `duotone`: a lighter layer behind the lines, on the icons that have them. |
+| `strokeWidth` | from `variant` | Any other stroke width.                                                                                                                                                                                       |
+| `title`       |                | A name for screen readers.                                                                                                                                                                                    |
+| …             |                | Anything an `<svg>` takes: `className`, `style`, `color`, `onClick`, `ref`, etc.                                                                                                                              |
 
-The icon has the colour of the text around it. It works with React 18 and 19, with Tailwind CSS 3.4 and 4, and without Tailwind.
+The icon has the colour of the text around it. In `duotone`, the layer behind is that colour at 20% opacity; the `--icon-tone-opacity` CSS variable changes it, such as `[--icon-tone-opacity:0.4]` in Tailwind. It works with React 18 and 19, with Tailwind CSS 3.4 and 4, and without Tailwind.
 
 ### Accessibility
 
@@ -98,7 +98,7 @@ npx shadcn add @corsair-icons-native/bell
 <Bell accessibilityLabel="New notifications" />
 ```
 
-There is no text colour to inherit here: without `color`, the icon is black, or white when the system is in dark mode. Every release is installed and bundled in apps on Expo SDK 54 and 57.
+There is no text colour to inherit here: without `color`, the icon is black, or white when the system is in dark mode. `toneOpacity` sets the opacity of the layer behind in `duotone`, 0.2 by default. Every release is installed and bundled in apps on Expo SDK 54 and 57.
 
 ## Why a separate repository
 

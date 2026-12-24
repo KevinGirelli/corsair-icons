@@ -179,7 +179,7 @@ export function importIcons({ root, folder, tags, since }: ImportOptions): Impor
   const sources = readSources(root);
   const icons = [...records.values()].map((icon) => ({
     ...icon,
-    ...derivedFields(icon.name, sources.get(icon.name) ?? {}),
+    ...derivedFields(icon.name, sources.get(icon.name) ?? {}, undefined, icon.tone !== undefined),
   }));
   writeManifest(root, { ...manifest, icons });
 
