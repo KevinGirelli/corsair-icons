@@ -1,0 +1,99 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The two arrows back into the corners, run at each other and stop just short.",
+  "family": "actions",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "14 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.26,
+          "x": 2,
+          "y": -2,
+          "scale": 1.04,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        {
+          "offset": 0.46,
+          "x": -0.8,
+          "y": 0.8,
+          "scale": 0.86,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        {
+          "offset": 0.6,
+          "x": 0.7,
+          "y": -0.7,
+          "scale": 1,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.72, "x": -0.5, "y": 0.5, "scale": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "14 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": 2, "y": -2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "x": -0.8, "y": 0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "x": 0.7, "y": -0.7, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.72, "x": -0.5, "y": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "10 14",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.26,
+          "x": -2,
+          "y": 2,
+          "scale": 1.04,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        {
+          "offset": 0.46,
+          "x": 0.8,
+          "y": -0.8,
+          "scale": 0.86,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        {
+          "offset": 0.6,
+          "x": -0.7,
+          "y": 0.7,
+          "scale": 1,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.72, "x": 0.5, "y": -0.5, "scale": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "10 14",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": -2, "y": 2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "x": 0.8, "y": -0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "x": -0.7, "y": 0.7, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.72, "x": 0.5, "y": -0.5 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It opens its inner leg, slides onto the paper and grips.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [
+    {
+      "part": 0,
+      "segments": [
+        "m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l7.573-7.727",
+        "m17.988 9.688.841-.859a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 1.5, "y": -1.5, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.54, "x": -1.6, "y": 1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.0"],
+      "origin": "17.988 9.688",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 7 },
+        { "offset": 0.46, "rotate": 6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.6, "rotate": -4 },
+        {}
+      ]
+    }
+  ]
+}

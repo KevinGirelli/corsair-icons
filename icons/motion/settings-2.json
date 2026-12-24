@@ -1,0 +1,57 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The two knobs run along their rails in opposite directions and return to their marks.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "19 7",
+      "at": [0, 0.88],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "scale": [0.533, 1] },
+        { "offset": 0.46, "scale": [0.533, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "at": [0, 0.88],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "x": 4.2 },
+        { "offset": 0.46, "x": 4.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "5 17",
+      "at": [0.12, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "scale": [0.533, 1] },
+        { "offset": 0.46, "scale": [0.533, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "at": [0.12, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "x": -4.2 },
+        { "offset": 0.46, "x": -4.2 },
+        {}
+      ]
+    }
+  ]
+}
