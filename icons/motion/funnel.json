@@ -1,0 +1,80 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Three grains fall in, only the middle one gets through, and the spout stretches with it.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [
+    {
+      "part": 0,
+      "segments": [
+        "M10 14v6a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7",
+        "M14 14a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14"
+      ]
+    }
+  ],
+  "extras": ["<path d=\"M9 6.2h.01\"/>", "<path d=\"M12 6.2h.01\"/>", "<path d=\"M15 6.2h.01\"/>"],
+  "tracks": [
+    {
+      "parts": ["e0"],
+      "origin": "center",
+      "frames": [
+        { "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "opacity": 1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.26, "y": 1.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "x": -0.24, "y": 0.6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.5, "x": -0.24, "y": 1.6 },
+        { "offset": 0.64, "x": -0.24, "y": 1.6, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e2"],
+      "origin": "center",
+      "frames": [
+        { "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "opacity": 1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.26, "y": 1.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "x": 0.24, "y": 0.6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.5, "x": 0.24, "y": 1.6 },
+        { "offset": 0.64, "x": 0.24, "y": 1.6, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e1"],
+      "origin": "center",
+      "frames": [
+        { "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "opacity": 1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.4, "y": 5 },
+        { "offset": 0.44, "y": 5.2, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["0.1"],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.12, "scale": [1, 1.04] },
+        { "offset": 0.28, "scale": [1.05, 0.9] },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.0"],
+      "origin": "12 14",
+      "at": [0.4, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "scale": [1.06, 1.22] },
+        {}
+      ]
+    }
+  ]
+}

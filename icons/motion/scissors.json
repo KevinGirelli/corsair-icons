@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two snips, moving ahead a little with each one.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.14, "x": -0.6 },
+        { "offset": 0.32, "x": 0.8 },
+        { "offset": 0.46, "x": 0.8 },
+        { "offset": 0.64, "x": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "rotate": 13, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.46, "rotate": -7, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "rotate": 13 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 4],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "rotate": -13, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.46, "rotate": 7, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "rotate": -13 },
+        {}
+      ]
+    }
+  ]
+}

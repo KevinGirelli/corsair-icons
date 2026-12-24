@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two wide strokes, with the bristles dragging behind the handle.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "20 4",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": 5 },
+        { "offset": 0.42, "rotate": -8 },
+        { "offset": 0.68, "rotate": 6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "8.468 15.531",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -8 },
+        { "offset": 0.3, "rotate": 16 },
+        { "offset": 0.56, "rotate": -16 },
+        { "offset": 0.78, "rotate": 6 },
+        {}
+      ]
+    }
+  ]
+}

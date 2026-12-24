@@ -1,0 +1,71 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The corners frame the subject, and a line of light goes down and up reading it.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M7.5 12h9\"/>"],
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 1.3, "y": 1.3 },
+        { "offset": 0.7, "x": 1.3, "y": 1.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -1.3, "y": 1.3 },
+        { "offset": 0.7, "x": -1.3, "y": 1.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -1.3, "y": -1.3 },
+        { "offset": 0.7, "x": -1.3, "y": -1.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 1.3, "y": -1.3 },
+        { "offset": 0.7, "x": 1.3, "y": -1.3 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "12 12",
+      "frames": [
+        { "y": -4.4, "scale": [0.4, 1], "opacity": 0, "easing": "steps(1, end)" },
+        {
+          "offset": 0.12,
+          "y": -4.4,
+          "scale": [0.4, 1],
+          "opacity": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.22, "y": -4.4, "opacity": 1 },
+        { "offset": 0.46, "y": 4.4 },
+        { "offset": 0.7, "y": -4.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.8, "y": -4.4, "scale": [0.4, 1], "opacity": 0 },
+        { "y": -4.4, "scale": [0.4, 1], "opacity": 0 }
+      ]
+    }
+  ]
+}

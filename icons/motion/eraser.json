@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It rubs twice, the line goes away under it, and is drawn again.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [
+    {
+      "part": 0,
+      "segments": [
+        "M21 21H8",
+        "M8 21a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "parts": ["0.1", 1],
+      "origin": "10 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.18, "x": 2.6 },
+        { "offset": 0.36, "x": 0.2 },
+        { "offset": 0.54, "x": 2.6 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.0"],
+      "origin": "8 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.18, "scale": [0.78, 1] },
+        { "offset": 0.36, "scale": [0.78, 1] },
+        { "offset": 0.54, "scale": [0.6, 1] },
+        { "offset": 0.66, "scale": [0.6, 1] },
+        {}
+      ]
+    }
+  ]
+}

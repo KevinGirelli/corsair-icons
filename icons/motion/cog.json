@@ -1,0 +1,33 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It winds back and runs free for a third of a turn; the three spokes lag and catch up with the teeth.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -120, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -130 },
+        { "offset": 0.64, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 4],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "rotate": 6 },
+        { "offset": 0.4, "rotate": -11 },
+        { "offset": 0.64, "rotate": 9 },
+        {}
+      ]
+    }
+  ]
+}

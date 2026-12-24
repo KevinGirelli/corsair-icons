@@ -1,0 +1,32 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The lens comes close to the eye, and the plus grows even more than the lens.",
+  "family": "actions",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "21 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "scale": 0.93, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.48, "scale": 1.08 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "11 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 0.72, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.54, "scale": 1.2 },
+        {}
+      ]
+    }
+  ]
+}

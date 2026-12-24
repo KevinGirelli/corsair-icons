@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The three controls run along their own lines, one after the other, and settle back.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "at": [0, 0.82],
+      "touch": true,
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "x": 4.4 },
+        { "offset": 0.5, "x": 4.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [7],
+      "at": [0.09, 0.91],
+      "touch": true,
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "x": -3.6 },
+        { "offset": 0.5, "x": -3.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "at": [0.18, 1],
+      "touch": true,
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "x": 3.6 },
+        { "offset": 0.5, "x": 3.6 },
+        {}
+      ]
+    }
+  ]
+}
