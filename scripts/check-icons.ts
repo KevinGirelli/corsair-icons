@@ -13,6 +13,7 @@ import { Ajv } from "ajv";
 
 import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
 import {
+  baseOf,
   choreographyProblems,
   MOTION_FOLDER,
   readChoreographies,
@@ -112,7 +113,7 @@ function baseManifest(root: string, ref: string): Manifest | undefined {
 type Findings = { rule: string; message: string }[];
 
 /**
- * A1 to A4 for every icon, measured before the other rules. Each movement is
+ * A1 to A5 for every icon, measured before the other rules. Each movement is
  * drawn dozens of times, and Node 22 frees what resvg draws only when the event
  * loop turns: in one synchronous pass, an animation by hand holds about 27 MB
  * until the end, and a few dozen of them outgrow a CI runner.
@@ -124,14 +125,22 @@ async function motionFindings(
   invalid: Set<string>
 ): Promise<Map<string, Findings>> {
   const findings = new Map<string, Findings>();
+  const readable = new Map([...choreographies].filter(([name]) => !invalid.has(name)));
   for (const record of manifest.icons) {
     const regular = sources.get(record.name)?.regular;
     if (regular === undefined) continue;
+    const choreography = choreographies.get(record.name);
     findings.set(
       record.name,
       invalid.has(record.name)
         ? []
-        : choreographyProblems(record, regular, choreographies.get(record.name))
+        : choreographyProblems(
+            record,
+            regular,
+            choreography,
+            choreography && baseOf(choreography, readable, sources),
+            sources.get(record.name)
+          )
     );
     await new Promise((settle) => setImmediate(settle));
   }

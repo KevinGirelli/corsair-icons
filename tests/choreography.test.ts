@@ -11,11 +11,18 @@ import {
   choreographyReach,
   compactFrame,
   engineChoreography,
+  baseOf,
+  buildMotion,
+  findParts,
   linedUp,
+  movedParts,
   offsets,
   readChoreographies,
-  stillStyles,
+  resolveChoreography,
+  styleMotion,
   type Choreography,
+  type Moving,
+  type Track,
 } from "../scripts/lib/choreography.ts";
 import type { IconRecord } from "../scripts/lib/manifest.ts";
 import { partsHash } from "../scripts/lib/motion.ts";
@@ -45,6 +52,17 @@ const nudge: Choreography = {
   ],
 };
 
+/** A file read against its drawing, for the build and the reach. */
+function motionOf(
+  choreography: Choreography,
+  drawing = regular,
+  base?: Parameters<typeof resolveChoreography>[2]
+): Moving {
+  const { moving, problems } = resolveChoreography(choreography, drawing, base);
+  if (!moving) throw new Error(JSON.stringify(problems));
+  return moving;
+}
+
 const custom = (edit: Partial<IconRecord> = {}): IconRecord => ({
   ...iconRecord("nudge", { regular }),
   archetype: "custom",
@@ -59,7 +77,7 @@ test("offsets are filled in like the Web Animations API", () => {
 });
 
 test("the build writes one timeline per track, as long as the run", () => {
-  const engine = engineChoreography(nudge);
+  const engine = engineChoreography(motionOf(nudge));
   expect(engine).toEqual(expect.objectContaining({ duration: 350, cycle: 1050 }));
   expect(engine).not.toHaveProperty("archetype");
   expect(engine).not.toHaveProperty("still");
@@ -90,10 +108,12 @@ test("a frame leaves out the values at rest at its end, and scaleY when it is sc
 });
 
 test("a track of the whole icon keeps its frames on the grid, and scales across and down", () => {
-  const whole = engineChoreography({
-    ...nudge,
-    tracks: [{ origin: "12 3", frames: [{ y: 1.2, scale: [0.7, 1] }, {}] }],
-  });
+  const whole = engineChoreography(
+    motionOf({
+      ...nudge,
+      tracks: [{ origin: "12 3", frames: [{ y: 1.2, scale: [0.7, 1] }, {}] }],
+    })
+  );
   // The engine turns them into percent of the icon.
   expect(whole.tracks[0]).toEqual({ origin: [12, 3], run: [[0, 0, 1.2, 0, 0.7, 1], [1]] });
 });
@@ -109,21 +129,36 @@ test("a style whose drawing does not line up with the parts stays still", () => 
   const moved = svg('<path d="m9 18 6-6-6-6z" /><circle cx="19" cy="12" r="1" />', "filled");
   expect(linedUp(regular, moved, [0])).toBe(true);
   expect(linedUp(regular, moved, [1])).toBe(false);
-  expect(stillStyles(nudge, { regular, filled: merged })).toEqual(["filled"]);
-  expect(stillStyles(nudge, { regular, filled, sharp: merged })).toEqual(["sharp"]);
+  const still = (choreography: Choreography, drawings: { sharp?: string; filled?: string }) =>
+    styleMotion(motionOf(choreography), drawings).still;
+  expect(still(nudge, { filled: merged })).toEqual(["filled"]);
+  expect(still(nudge, { filled, sharp: merged })).toEqual(["sharp"]);
   // The whole icon moves the same in every style.
   const whole = { ...nudge, tracks: [{ frames: [{ y: 1 }, {}] }] };
-  expect(stillStyles(whole, { regular, filled: merged })).toEqual([]);
-  expect(engineChoreography(nudge, ["filled"]).still).toEqual(["filled"]);
+  expect(still(whole, { filled: merged })).toEqual([]);
+  expect(engineChoreography(motionOf(nudge), { still: ["filled"], map: {} }).still).toEqual([
+    "filled",
+  ]);
 });
 
 test("the tone goes to the engine only when a track moves one of its elements", () => {
-  expect(engineChoreography(nudge, [], [1]).tone).toEqual([1]);
+  const toneOf = (choreography: Choreography, tone: number[], drawing = regular) =>
+    buildMotion(choreography, { regular: drawing, tone }).engine;
+  expect(toneOf(nudge, [1]).tone).toEqual([1]);
   const first = { ...nudge, tracks: nudge.tracks.slice(0, 1) };
-  expect(engineChoreography(first, [], [0, 1]).tone).toEqual([0, 1]);
-  expect(engineChoreography(first, [], [1])).not.toHaveProperty("tone");
+  expect(toneOf(first, [0, 1]).tone).toEqual([0, 1]);
+  expect(toneOf(first, [1])).not.toHaveProperty("tone");
   const whole = { ...nudge, tracks: [{ frames: [{ y: 1 }, {}] }] };
-  expect(engineChoreography(whole, [], [0])).not.toHaveProperty("tone");
+  expect(toneOf(whole, [0])).not.toHaveProperty("tone");
+  // The layer behind a split line would stay while the pieces go: it is still.
+  const split = {
+    ...lift,
+    split: [{ part: 0, at: [0.5] }],
+    tracks: [{ parts: ["0:0"], frames: [{}, { y: 1 }, {}] }],
+  };
+  expect(toneOf(split, [0]).still).toEqual(["sharp", "duotone"]);
+  expect(toneOf(split, [0])).not.toHaveProperty("tone");
+  expect(toneOf(split, [1]).still).toEqual(["sharp"]);
 });
 
 test("a partsHash left on an icon without an animation is reported", () => {
@@ -219,18 +254,18 @@ test.each([
 test("A3: the check measures every moment of the run, and the pose", () => {
   // The ink of the chevron ends at x 16: 12 more units take it 4 past the box.
   const far = { ...nudge, tracks: [{ ...track, frames: [{}, { x: 12 }, {}], pose: { x: 0 } }] };
-  expect(choreographyReach(regular, far)).toBeGreaterThan(2);
+  expect(choreographyReach(motionOf(far, regular))).toBeGreaterThan(2);
   expect(
     choreographyProblems(custom({ partsHash: partsHash(regular, [0]) }), regular, far)
   ).toEqual([{ rule: "A3", message: expect.stringContaining("units past the box") }]);
   // Only the pose goes far.
   const posedFar = { ...nudge, tracks: [{ ...track, frames: [{}, {}], pose: { x: 12 } }] };
-  expect(choreographyReach(regular, posedFar)).toBeGreaterThan(2);
+  expect(choreographyReach(motionOf(posedFar, regular))).toBeGreaterThan(2);
   // A full turn in the middle of a segment is sampled, not only its ends.
   const square = svg('<rect x="2" y="2" width="20" height="20" />');
   const turn = { ...nudge, tracks: [{ frames: [{}, { rotate: 360 }] }] };
-  expect(choreographyReach(square, turn)).toBeGreaterThan(2);
-  expect(choreographyReach(regular, nudge)).toBeLessThanOrEqual(2);
+  expect(choreographyReach(motionOf(turn, square))).toBeGreaterThan(2);
+  expect(choreographyReach(motionOf(nudge, regular))).toBeLessThanOrEqual(2);
 });
 
 test("the schema takes the format and refuses an unknown field", () => {
@@ -254,4 +289,406 @@ test("a motion file that is not JSON is reported by name, not as a crash", () =>
   expect(broken.get("star")).toMatch(/^is not JSON: /);
   // The build has no list to keep it in: it stops, and says which file.
   expect(() => readChoreographies(root)).toThrow(/^icons\/motion\/star\.json is not JSON: /);
+});
+
+/** The second format: an intent, an easing of its own when it needs one. */
+const lift: Choreography = {
+  $schema: "../motion.schema.json",
+  version: 2,
+  intent: "the chevron and the dot lift, one after the other",
+  trigger: "hover",
+  duration: 400,
+  tracks: [{ parts: [0, 1], stagger: 0.2, frames: [{}, { y: -1 }, {}] }],
+};
+
+const problemsOf = (
+  choreography: Choreography,
+  drawing = regular,
+  base?: Parameters<typeof resolveChoreography>[2]
+) => resolveChoreography(choreography, drawing, base).problems;
+
+test("v2: a stagger is one track per part, each later in the run, and ease-out by default", () => {
+  const engine = engineChoreography(motionOf(lift));
+  expect(engine.easing).toBe("ease-out");
+  expect(engine.tracks).toEqual([
+    // Each holds still before and after its window.
+    { parts: [0], run: [[0], [0.4, 0, -1], [0.8], [1]] },
+    { parts: [1], run: [[0], [0.2], [0.6, 0, -1], [1]] },
+  ]);
+  expect(problemsOf({ ...lift, tracks: [{ parts: [0], stagger: 0.2, frames: [{}, {}] }] })).toEqual(
+    [{ rule: "A1", message: "a stagger needs two parts or more" }]
+  );
+  expect(
+    problemsOf({
+      ...lift,
+      tracks: [{ parts: [0, 1], stagger: 0.5, at: [0.2, 0.6], frames: [{}, {}] }],
+    })
+  ).toEqual([{ rule: "A1", message: expect.stringContaining("leaves no time to move") }]);
+});
+
+test("v2: a track plays its own easing or spring, and the check holds both to calm limits", () => {
+  const engine = engineChoreography(
+    motionOf({
+      ...lift,
+      tracks: [
+        { parts: [0], frames: [{}, { x: 1 }, {}], spring: { stiffness: 320, damping: 18 } },
+        { parts: [1], frames: [{}, { x: 1 }, {}], easing: "ease-in-out" },
+      ],
+    })
+  );
+  expect(engine.tracks.map(({ spring, easing }) => ({ spring, easing }))).toEqual([
+    { spring: [320, 18], easing: undefined },
+    { spring: undefined, easing: "ease-in-out" },
+  ]);
+  const record = custom({ partsHash: partsHash(regular, [0]) });
+  const one = (edit: Partial<Track>) =>
+    choreographyProblems(record, regular, {
+      ...lift,
+      tracks: [{ parts: [0], frames: [{}, { x: 1 }, {}], ...edit }],
+    });
+  expect(one({ spring: { stiffness: 320, damping: 18 } })).toEqual([]);
+  expect(one({ spring: { stiffness: 320, damping: 18 }, easing: "ease-in" })).toContainEqual({
+    rule: "A4",
+    message: expect.stringContaining("an easing and a spring"),
+  });
+  expect(one({ easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" })).toContainEqual({
+    rule: "A4",
+    message: expect.stringContaining("a spring may overshoot"),
+  });
+  expect(one({ spring: { stiffness: 1000, damping: 5 } })).toContainEqual({
+    rule: "A4",
+    message: expect.stringContaining("past its frames; the limit is 35%"),
+  });
+  expect(one({ spring: { stiffness: 20, damping: 10 } })).toContainEqual({
+    rule: "A4",
+    message: "track 0 stiffness 20: 50 to 1000",
+  });
+});
+
+test("A3: a spring is measured on its curve, past the frames", () => {
+  // 10 units take the chevron 2 past the box; a lively spring takes it farther.
+  const far = (spring?: { stiffness: number; damping: number }) =>
+    choreographyReach(
+      motionOf({
+        ...lift,
+        tracks: [
+          { parts: [0], frames: [{}, { x: 10 }], pose: undefined, ...(spring ? { spring } : {}) },
+        ],
+      })
+    );
+  // The end is away from rest, but the reach does not care.
+  expect(far()).toBeCloseTo(2, 0);
+  expect(far({ stiffness: 400, damping: 16 })).toBeGreaterThan(far() + 1);
+});
+
+test("v2: an extra is drawn after the drawing, hidden at rest, and only an extra track moves it", () => {
+  const spark: Choreography = {
+    ...lift,
+    extras: ['<path d="M12 2v2" />'],
+    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1, y: -1 }, { opacity: 0 }] }],
+  };
+  const moving = motionOf(spark);
+  expect(movedParts(moving)).toEqual([]);
+  const engine = engineChoreography(moving);
+  expect(engine.add).toEqual([["path", { d: "M12 2v2", opacity: "0" }]]);
+  expect(engine.tracks[0]?.parts).toEqual([2]);
+  expect(choreographyProblems(custom({ partsHash: undefined }), regular, spark)).toEqual([]);
+  const showing = {
+    ...spark,
+    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1 }] }],
+  };
+  expect(choreographyProblems(custom({ partsHash: undefined }), regular, showing)).toEqual([
+    { rule: "A1", message: "track 0 ends with its extras showing: they rest hidden, at opacity 0" },
+  ]);
+  expect(problemsOf({ ...spark, tracks: [{ parts: [0, "x0"], frames: [{}, {}] }] })).toContainEqual(
+    {
+      rule: "A5",
+      message: "track 0 moves extras and drawn parts: extras rest hidden",
+    }
+  );
+  expect(
+    problemsOf({ ...spark, tracks: [{ parts: ["x1"], frames: [{ opacity: 0 }] }] })
+  ).toContainEqual({
+    rule: "A5",
+    message: "track 0 moves extra 1: there are 1",
+  });
+  expect(
+    problemsOf({ ...spark, extras: ['<path d="M1 1h1" /><path d="M2 2h1" />'] })
+  ).toContainEqual({
+    rule: "A5",
+    message: "extra 0 has more than one shape",
+  });
+});
+
+test("v2: a split element hides while its pieces move, and the summary still covers it", () => {
+  const bar = svg('<path d="M4 12h16" /><circle cx="12" cy="6" r="1" />');
+  const snap: Choreography = {
+    ...lift,
+    split: [{ part: 0, at: [0.5] }],
+    tracks: [
+      { parts: ["0:0"], origin: "4 12", frames: [{}, { rotate: -10 }, {}] },
+      { parts: ["0:1"], origin: "20 12", frames: [{}, { rotate: 10 }, {}] },
+    ],
+  };
+  const moving = motionOf(snap, bar);
+  expect(movedParts(moving)).toEqual([0]);
+  const engine = engineChoreography(moving);
+  // The pieces rest hidden, and the line hides only while they move.
+  expect(engine.add).toEqual([
+    ["path", { d: "M4 12L12 12", opacity: "0" }],
+    ["path", { d: "M12 12L20 12", opacity: "0" }],
+  ]);
+  expect(engine.tracks.map((track) => track.parts)).toEqual([[2], [3], [0]]);
+  const hidden = [0, 0, 0, 0, 1, 1, 0];
+  expect(engine.tracks[2]).toEqual({ parts: [0], run: [hidden, [1, ...hidden.slice(1)]] });
+  // A piece no track moves still shows, and with a pose everywhere they hold in it.
+  const one = engineChoreography(
+    motionOf(
+      { ...snap, tracks: snap.tracks.slice(0, 1).map((only) => ({ ...only, pose: {} })) },
+      bar
+    )
+  );
+  expect(one.tracks.slice(1)).toEqual([
+    { parts: [3], run: [[0], [1]], pose: [1] },
+    { parts: [0], run: [hidden, [1, ...hidden.slice(1)]], pose: [1, ...hidden.slice(1)] },
+  ]);
+  // The pieces cover the line: at rest the copy looks like the drawing.
+  expect(choreographyReach(moving)).toBe(0);
+  expect(problemsOf({ ...snap, tracks: [{ parts: [0], frames: [{}, {}] }] }, bar)).toContainEqual({
+    rule: "A5",
+    message: "track 0 moves part 0, which is split: move its pieces",
+  });
+  expect(
+    problemsOf({ ...snap, tracks: [{ parts: ["0:2"], frames: [{}, {}] }] }, bar)
+  ).toContainEqual({
+    rule: "A5",
+    message: expect.stringContaining('"0:2": not an element'),
+  });
+  expect(problemsOf({ ...snap, split: [{ part: 1, at: [0.5] }] }, bar)).toContainEqual({
+    rule: "A5",
+    message: expect.stringContaining("split part 1: <circle> cannot be split"),
+  });
+  expect(problemsOf({ ...snap, split: [{ part: 0, at: [0.6, 0.4] }] }, bar)).toContainEqual({
+    rule: "A5",
+    message: expect.stringContaining("shares between 0 and 1, in order"),
+  });
+});
+
+test("v2: a base lends its motion, found by the text of its elements", () => {
+  const base = { name: "nudge", choreography: lift, regular };
+  // The same chevron and dot, in another order, with a bar first.
+  const derived = svg(
+    '<path d="M4 4h16" /><circle cx="5" cy="12" r="1" /><path d="m9 18 6-6-6-6" />'
+  );
+  const own: Choreography = {
+    $schema: "../motion.schema.json",
+    version: 2,
+    intent: "the base lift, on more lines",
+    base: "nudge",
+    tracks: [],
+  };
+  const engine = engineChoreography(motionOf({ ...own }, derived, base));
+  expect(engine.tracks.map((track) => track.parts)).toEqual([[2], [1]]);
+  // Its own tracks come after, and may change the timing.
+  const longer = motionOf(
+    { ...own, duration: 500, tracks: [{ parts: [0], frames: [{}, { x: 1 }, {}] }] },
+    derived,
+    base
+  );
+  expect(longer.duration).toBe(500);
+  expect(longer.tracks.map((track) => track.parts)).toEqual([[2], [1], [0]]);
+  // Its own extras come after the ones of the base, and keep their tracks.
+  const spark = (d: string, at: string): Partial<Choreography> => ({
+    extras: [`<path d="${d}" />`],
+    tracks: [{ parts: [at], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
+  });
+  const both = engineChoreography(
+    motionOf(
+      { ...own, ...spark("M2 2h1", "x0"), tracks: spark("M2 2h1", "x0").tracks ?? [] },
+      derived,
+      {
+        ...base,
+        choreography: {
+          ...lift,
+          ...spark("M1 1h1", "x0"),
+          tracks: [...lift.tracks, ...(spark("", "x0").tracks ?? [])],
+        },
+      }
+    )
+  );
+  expect(both.add?.map(([, props]) => props.d)).toEqual(["M1 1h1", "M2 2h1"]);
+  expect(both.tracks.map((track) => track.parts)).toEqual([[2], [1], [3], [4]]);
+  expect(problemsOf(own, svg('<path d="M4 4h16" />'), base)).toContainEqual({
+    rule: "A5",
+    message: 'element 0 of "nudge" is not in the drawing',
+  });
+  expect(problemsOf(own, derived)).toContainEqual({
+    rule: "A5",
+    message: 'base "nudge" has no animation by hand, or its file is not valid',
+  });
+  expect(
+    problemsOf(own, derived, { ...base, choreography: { ...lift, base: "other" } })
+  ).toContainEqual({
+    rule: "A5",
+    message: 'base "nudge" has a base of its own: one level only',
+  });
+  // The build finds the base by name, with its drawing.
+  expect(baseOf(own, new Map([["nudge", lift]]), new Map([["nudge", { regular }]]))).toEqual(base);
+  expect(baseOf(own, new Map(), new Map([["nudge", { regular }]]))).toBeUndefined();
+  expect(buildMotion(own, { regular: derived }, base).trigger).toBe("hover");
+  expect(() => buildMotion(own, { regular: derived })).toThrow(/no animation by hand/);
+});
+
+test("v2: a style that draws the parts in another order is mapped, or set by hand", () => {
+  // The dot first, then the chevron: as many elements, the same sizes.
+  const reordered = svg('<circle cx="5" cy="12" r="1.5" /><path d="m9 18 6-6-6-6z" />', "filled");
+  expect(findParts(regular, reordered, [0, 1])).toEqual(
+    new Map([
+      [0, 1],
+      [1, 0],
+    ])
+  );
+  expect(styleMotion(motionOf(lift), { filled: reordered })).toEqual({
+    still: [],
+    map: { filled: [1, 0] },
+  });
+  // One element fewer: the parts were merged, it stays still.
+  const merged = svg('<path d="m9 18 6-6-6-6zM4 11h2v2H4z" />', "filled");
+  expect(findParts(regular, merged, [0])).toBeUndefined();
+  expect(
+    styleMotion(motionOf({ ...lift, variants: { filled: "static", bold: "static" } }), {
+      filled: reordered,
+    })
+  ).toEqual({
+    still: ["bold", "filled"],
+    map: {},
+  });
+  expect(
+    styleMotion(motionOf({ ...lift, variants: { sharp: [1, 0] } }), { sharp: regular })
+  ).toEqual({
+    still: [],
+    map: { sharp: [1, 0] },
+  });
+  const record = custom();
+  const filledRecord = custom({ variants: [...record.variants, "filled"] });
+  expect(
+    choreographyProblems(record, regular, { ...lift, variants: { bold: [1, 0] } })
+  ).toContainEqual({
+    rule: "A5",
+    message: 'bold draws the regular elements: it takes "auto" or "static"',
+  });
+  expect(
+    choreographyProblems(filledRecord, regular, { ...lift, variants: { filled: [1] } })
+  ).toContainEqual({
+    rule: "A5",
+    message: "the filled order lists 1 elements: the regular drawing has 2",
+  });
+  // A split drawing does not play in a style with its own drawing.
+  const split = motionOf({
+    ...lift,
+    split: [{ part: 0, at: [0.5] }],
+    tracks: [{ parts: ["0:0"], frames: [{}, { y: 1 }, {}] }],
+  });
+  expect(styleMotion(split, { filled: reordered, sharp: regular }).still).toEqual([
+    "sharp",
+    "filled",
+  ]);
+  // Nor in a sharp made from the regular drawing: its square ends show past the cuts.
+  expect(styleMotion(split, {}).still).toEqual(["sharp"]);
+});
+
+test("extras are looked up after the elements each style draws", () => {
+  const spark: Choreography = {
+    ...lift,
+    extras: ['<path d="M12 2v2" />'],
+    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
+  };
+  const withWhole = { ...spark, tracks: [{ frames: [{}, { y: 1 }, {}] }, ...spark.tracks] };
+  const fewer = svg('<path d="m9 18 6-6-6-6z" />', "filled");
+  const more = svg('<path d="M1 1h1" /><path d="M2 2h1" /><path d="M3 3h1" />', "filled");
+  for (const choreography of [spark, withWhole]) {
+    const styles = (filled: string) => styleMotion(motionOf(choreography), { filled });
+    // The regular drawing has 2 elements, so the extra is 2 there.
+    expect(styles(fewer)).toEqual({ still: [], map: { filled: [0, 1, 1] } });
+    expect(styles(more)).toEqual({ still: [], map: { filled: [0, 1, 3] } });
+    // As many: nothing to look up.
+    expect(styles(regular)).toEqual({ still: [], map: {} });
+  }
+});
+
+test("A5: an order by hand names each element of a drawing the icon has, once", () => {
+  const filled = svg('<circle cx="5" cy="12" r="1.5" /><path d="m9 18 6-6-6-6z" />', "filled");
+  const record = custom({ variants: [...custom().variants, "filled"] });
+  const orders = (order: number[], icon = record) =>
+    choreographyProblems(icon, regular, { ...lift, variants: { filled: order } }, undefined, {
+      filled,
+    });
+  expect(orders([1, 0])).toEqual([]);
+  expect(orders([1, 2])).toEqual([
+    { rule: "A5", message: "the filled order names element 2: that drawing has 2" },
+  ]);
+  expect(orders([1, 1])).toEqual([
+    { rule: "A5", message: "the filled order moves element 1 twice" },
+  ]);
+  expect(orders([1, 0], custom())).toEqual([
+    { rule: "A5", message: "the filled order does nothing: the icon has no filled" },
+  ]);
+});
+
+test("A5: an extra no track moves is reported", () => {
+  expect(
+    choreographyProblems(custom(), regular, { ...lift, extras: ['<path d="M12 2v2" />'] })
+  ).toEqual([{ rule: "A5", message: "extra 0 is in no track: it never shows" }]);
+});
+
+test("A4: a spring that does not get to its end is reported", () => {
+  const slow = (stiffness: number, damping: number) =>
+    choreographyProblems(custom(), regular, {
+      ...lift,
+      tracks: lift.tracks.map((each) => ({ ...each, spring: { stiffness, damping } })),
+    }).map(({ message }) => message);
+  expect(slow(50, 100)[0]).toMatch(/still on its way when the run ends/);
+  expect(slow(100, 100)[0]).toMatch(/still on its way when the run ends/);
+  expect(slow(170, 26)).toEqual([]);
+});
+
+test("the schema takes v2, needs its intent, and keeps the first format as it was", () => {
+  const schema = JSON.parse(
+    readFileSync(path.join(import.meta.dirname, "..", "icons", "motion.schema.json"), "utf8")
+  ) as object;
+  const validate = new Ajv({ allErrors: true }).compile(schema);
+  const full: Choreography = {
+    ...lift,
+    family: "lift",
+    extras: ['<path d="M12 2v2" />'],
+    split: [{ part: 0, at: [0.5] }],
+    variants: { filled: [1, 0], bold: "static", sharp: "auto" },
+    tracks: [
+      {
+        parts: ["x0"],
+        frames: [{ opacity: 0 }, { opacity: 0 }],
+        spring: { stiffness: 300, damping: 20 },
+      },
+      { parts: ["0:1", 1], stagger: 0.1, frames: [{}, {}], easing: "ease-in" },
+    ],
+  };
+  expect(validate(full)).toBe(true);
+  expect(validate({ ...lift, intent: undefined })).toBe(false);
+  // A file with a base takes its trigger and timing from it.
+  expect(
+    validate({
+      $schema: lift.$schema,
+      version: 2,
+      intent: "the base, on more lines",
+      base: "nudge",
+      tracks: [],
+    })
+  ).toBe(true);
+  expect(validate({ ...lift, trigger: undefined })).toBe(false);
+  expect(validate({ ...lift, extras: ["<g />"] })).toBe(false);
+  expect(validate({ ...nudge, intent: "a first format with an intent" })).toBe(false);
+  expect(validate({ ...nudge, tracks: [{ ...track, parts: ["x0"] }] })).toBe(false);
+  expect(
+    validate({ ...nudge, tracks: [{ ...track, spring: { stiffness: 300, damping: 20 } }] })
+  ).toBe(false);
 });

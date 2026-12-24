@@ -1,19 +1,35 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Corsair Icons animation by hand",
-  "description": "The movement of one icon with \"archetype\": \"custom\". Distances on the 24 grid, turns in degrees, times in ms. CONTRIBUTING.md has the rules.",
+  "description": "The movement of one icon with \"archetype\": \"custom\". Distances on the 24 grid, turns in degrees, times in ms. Without \"version\", the first format; \"version\": 2 adds an easing or a spring per track, stagger, extras, split, a rule per style and a base. CONTRIBUTING.md has the rules.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$schema", "trigger", "duration", "easing", "tracks"],
+  "required": ["$schema", "tracks"],
   "properties": {
     "$schema": { "const": "../motion.schema.json" },
+    "version": { "description": "2 for the second format.", "const": 2 },
+    "intent": {
+      "description": "In one sentence, what the movement shows: \"points right: hops that way and settles\".",
+      "type": "string",
+      "minLength": 8
+    },
+    "family": {
+      "description": "The group of the motion guide the icon follows, such as arrows or media.",
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*$"
+    },
+    "base": {
+      "description": "An icon this one is drawn from, such as file for file-plus: its tracks, extras and pieces come first, found in this drawing by their text.",
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
     "trigger": {
       "description": "What the preview on the site uses and the docs recommend.",
       "enum": ["hover", "click", "focus", "loop", "active"]
     },
     "duration": { "description": "One run, 150 to 600 ms.", "type": "integer" },
     "easing": {
-      "description": "Between each two frames: a keyword or a cubic-bezier that does not overshoot.",
+      "description": "Between each two frames: a keyword or a cubic-bezier that does not overshoot. Format 2 defaults to ease-out.",
       "type": "string"
     },
     "cycle": {
@@ -22,10 +38,77 @@
     },
     "tracks": {
       "type": "array",
-      "minItems": 1,
       "items": { "$ref": "#/definitions/track" }
+    },
+    "extras": {
+      "description": "Shapes the drawing does not have, on the 24 grid, hidden at rest and moved as \"x0\", \"x1\"…: <path d=\"…\" />.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^<(path|rect|circle|ellipse|line|polyline|polygon) [^<>]*/>$"
+      }
+    },
+    "split": {
+      "description": "Elements cut into pieces by length, moved as \"<element>:<piece>\". The pieces paint what the element painted.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part", "at"],
+        "properties": {
+          "part": { "type": "integer", "minimum": 0 },
+          "at": {
+            "description": "Where to cut, as shares of the length, in order.",
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+          }
+        }
+      }
+    },
+    "variants": {
+      "description": "How each style plays: auto finds the parts, static stays still, and a list gives, for sharp or filled, the index in its drawing of each regular element.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thin": { "$ref": "#/definitions/simpleRule" },
+        "light": { "$ref": "#/definitions/simpleRule" },
+        "bold": { "$ref": "#/definitions/simpleRule" },
+        "duotone": { "$ref": "#/definitions/simpleRule" },
+        "sharp": { "$ref": "#/definitions/drawnRule" },
+        "filled": { "$ref": "#/definitions/drawnRule" }
+      }
     }
   },
+  "allOf": [
+    {
+      "if": { "required": ["version"] },
+      "then": {
+        "required": ["intent"],
+        "if": { "not": { "required": ["base"], "properties": { "base": { "type": "string" } } } },
+        "then": {
+          "required": ["trigger", "duration"],
+          "properties": { "tracks": { "type": "array", "minItems": 1 } }
+        }
+      },
+      "else": {
+        "required": ["trigger", "duration", "easing"],
+        "properties": {
+          "intent": false,
+          "family": false,
+          "base": false,
+          "extras": false,
+          "split": false,
+          "variants": false,
+          "tracks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/definitions/firstTrack" }
+          }
+        }
+      }
+    }
+  ],
   "definitions": {
     "step": {
       "description": "A moment of a track. Missing fields stay at rest.",
@@ -51,17 +134,24 @@
         "offset": { "type": "number", "minimum": 0, "maximum": 1 }
       }
     },
+    "part": {
+      "description": "An element of the regular drawing by index, an extra as \"x0\", or a piece of a split element as \"2:1\".",
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "pattern": "^(x\\d+|\\d+:\\d+)$" }
+      ]
+    },
     "track": {
       "type": "object",
       "additionalProperties": false,
       "required": ["frames"],
       "properties": {
         "parts": {
-          "description": "Elements of the regular drawing, by index. Without them, the whole icon.",
+          "description": "What the track moves. Without them, the whole icon.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "integer", "minimum": 0 }
+          "items": { "$ref": "#/definitions/part" }
         },
         "origin": {
           "description": "The pivot as \"x y\" on the 24 grid, or \"center\": each part on its own middle.",
@@ -75,7 +165,7 @@
           "maxItems": 2
         },
         "frames": {
-          "description": "Starts anywhere and ends at rest.",
+          "description": "Starts anywhere and ends at rest: an extra ends at opacity 0.",
           "type": "array",
           "minItems": 2,
           "items": { "$ref": "#/definitions/step" }
@@ -83,8 +173,45 @@
         "pose": {
           "description": "Where active stays.",
           "$ref": "#/definitions/step"
+        },
+        "easing": {
+          "description": "Between each two frames of this track, instead of the icon's easing.",
+          "type": "string"
+        },
+        "spring": {
+          "description": "Between each two frames of this track: a spring of mass 1, that may go past and settle.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stiffness", "damping"],
+          "properties": {
+            "stiffness": { "type": "number" },
+            "damping": { "type": "number" }
+          }
+        },
+        "stagger": {
+          "description": "Each part starts this share of the run after the one before it, in the order of parts.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5
         }
       }
+    },
+    "firstTrack": {
+      "description": "A track of the first format: drawn elements only, one easing for the icon.",
+      "type": "object",
+      "properties": {
+        "parts": { "type": "array", "items": { "type": "integer" } },
+        "easing": false,
+        "spring": false,
+        "stagger": false
+      }
+    },
+    "simpleRule": { "enum": ["auto", "static"] },
+    "drawnRule": {
+      "oneOf": [
+        { "enum": ["auto", "static"] },
+        { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } }
+      ]
     }
   }
 }

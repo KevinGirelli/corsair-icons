@@ -5,8 +5,10 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import {
   createAnimatedIcon,
+  springEasing,
   type IconMotion,
 } from "@/registry/default/components/icons/animated/icon";
+import { springPoints } from "../scripts/lib/choreography.ts";
 import { Bell as StaticBell } from "@/registry/default/components/icons/bell";
 import { createIcon } from "@/registry/default/components/icons/icon";
 
@@ -417,6 +419,11 @@ test("active goes to the end state, and turns back from where it is", async () =
   hold?.finish();
   await settle();
   expect(done).toHaveBeenCalledTimes(1);
+  // At rest nothing is held over the static icon; the next turn starts from it.
+  expect(hold?.playState).toBe("idle");
+  rerender(<Bell animate="active" active onAnimationComplete={done} />);
+  expect(animations).toHaveLength(2);
+  expect(animations[1]?.playbackRate).toBe(1);
 });
 
 test("held in the end state of active, hover does not jump back to the static icon", () => {
@@ -650,4 +657,144 @@ test("a style the icon does not have moves as the regular drawing it shows", () 
   fireEvent.click(svgOf(container));
   expect(animations.map(({ target }) => target)).toEqual([partOf(container, "lid")]);
   warn.mockRestore();
+});
+
+test("a spring is the same curve the check measures, as linear()", () => {
+  for (const [stiffness, damping] of [
+    [320, 18],
+    [170, 26],
+    [600, 60],
+    [50, 5],
+  ] as const) {
+    expect(springEasing([stiffness, damping])).toBe(
+      `linear(${springPoints({ stiffness, damping }).join(", ")})`
+    );
+  }
+  const points = springPoints({ stiffness: 320, damping: 18 });
+  expect(points).toHaveLength(33);
+  expect([points[0], points.at(-1)]).toEqual([0, 1]);
+  // Underdamped: it goes past the frame and comes back.
+  expect(Math.max(...points)).toBeGreaterThan(1.1);
+});
+
+/** The box with an easing and a spring of its own on two tracks. */
+const Hop = createAnimatedIcon(STATIC_BOX, {
+  duration: 400,
+  easing: "ease-out",
+  cycle: 1200,
+  tracks: [
+    { parts: [0], run: [[0], [0.4, 0, -2], [1]], spring: [320, 18] },
+    { parts: [2], run: [[0], [0.5, 1], [1]], easing: "ease-in" },
+    { parts: [1], run: [[0], [0.5, 0, 1], [1]] },
+  ],
+});
+
+test("a track plays its own easing or spring; the others the icon's, which --icon-ease tunes", () => {
+  const { container } = render(
+    <Hop animate="click" style={{ ["--icon-ease" as string]: "linear" }} />
+  );
+  fireEvent.click(svgOf(container));
+  const easings = animations.map(({ keyframes }) => keyframes[0]?.easing);
+  expect(easings).toEqual([springEasing([320, 18]), "ease-in", "linear"]);
+});
+
+test("a browser without linear() plays a spring as ease-out", () => {
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (this: Element, keyframes, options) {
+    const frames = Array.isArray(keyframes) ? keyframes : [];
+    if (frames.some((frame) => String(frame.easing).startsWith("linear("))) {
+      throw new TypeError("Invalid easing");
+    }
+    return animate.call(this, keyframes, options);
+  };
+  const { container } = render(<Hop animate="click" />);
+  fireEvent.click(svgOf(container));
+  expect(animations[0]?.keyframes.every((frame) => frame.easing === "ease-out")).toBe(true);
+});
+
+/** The box with a spark that only shows while it moves, and the slot drawn again in two pieces. */
+const Spark = createAnimatedIcon(STATIC_BOX, {
+  duration: 400,
+  easing: "ease-out",
+  cycle: 1200,
+  tracks: [
+    {
+      parts: [3],
+      run: [
+        [0, 0, 0, 0, 1, 1, 0],
+        [0.5, 0, -1],
+        [1, 0, 0, 0, 1, 1, 0],
+      ],
+    },
+    { parts: [4], run: [[0], [0.5, -1], [1]] },
+    { parts: [5], run: [[0], [0.5, 1], [1]] },
+    // The slot hides while its pieces move.
+    {
+      parts: [2],
+      run: [
+        [0, 0, 0, 0, 1, 1, 0],
+        [1, 0, 0, 0, 1, 1, 0],
+      ],
+    },
+  ],
+  add: [
+    ["path", { d: "M12 2v2", opacity: "0" }],
+    ["path", { d: "M10 12h2", opacity: "0" }],
+    ["path", { d: "M12 12h2", opacity: "0" }],
+  ],
+  map: { filled: [0, 1, 2, 1, 2, 3] },
+  still: ["bold"],
+});
+
+test("extras and pieces come right after the drawing and rest hidden; the split element hides only while it moves", () => {
+  const { container, unmount } = render(<Spark animate="click" />);
+  const svg = svgOf(container);
+  const paths = [...svg.querySelectorAll("path")];
+  expect(paths.map((path) => path.getAttribute("d"))).toEqual([
+    "M3 7h18",
+    "M5 7v13h14V7",
+    "M10 12h4",
+    "M12 2v2",
+    "M10 12h2",
+    "M12 12h2",
+  ]);
+  // Hidden by their attribute, in the server's HTML too, so nothing the engine undoes shows them.
+  for (const path of paths.slice(3)) expect(path.getAttribute("opacity")).toBe("0");
+  const slot = partOf(container, "slot");
+  expect(slot.style.opacity).toBe("");
+  fireEvent.click(svg);
+  expect(animations.map(({ target }) => target)).toEqual([...paths.slice(3), slot]);
+  expect(animations.at(-1)?.keyframes.map(({ opacity }) => opacity)).toEqual([0, 0]);
+  // Each one goes back to its rest with its animation: nothing is left on the elements.
+  expect(slot.style.opacity).toBe("");
+  unmount();
+  expect(slot.style.opacity).toBe("");
+});
+
+test("without animate, or in a still style, nothing is added", () => {
+  const plain = render(<Spark />);
+  expect(svgOf(plain.container).querySelectorAll("path")).toHaveLength(3);
+  const bold = render(<Spark animate="click" variant="bold" />);
+  expect(svgOf(bold.container).querySelectorAll("path")).toHaveLength(3);
+  expect(partOf(bold.container, "slot").style.opacity).toBe("");
+});
+
+test("a style with its elements in another order moves the ones its map names", () => {
+  const { container } = render(<Spark animate="click" variant="filled" />);
+  const svg = svgOf(container);
+  const paths = [...svg.querySelectorAll("path")];
+  // The filled box is one shape, then the three shapes the copy adds.
+  expect(paths).toHaveLength(4);
+  fireEvent.click(svg);
+  expect(animations.slice(0, 3).map(({ target }) => target)).toEqual(paths.slice(1));
+});
+
+test("children of the caller come after the added shapes", () => {
+  const { container } = render(
+    <Spark animate="click">
+      <circle data-testid="mine" cx="1" cy="1" r="1" />
+    </Spark>
+  );
+  const last = svgOf(container).lastElementChild;
+  expect(last?.getAttribute("data-testid")).toBe("mine");
 });

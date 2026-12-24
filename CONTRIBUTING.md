@@ -174,36 +174,54 @@ The registry item of an animated icon is `animated-<name>`, the only names that 
 
 ### An animation by hand
 
-The record says `"archetype": "custom"`, and the movement goes in `icons/motion/<name>.json`. `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files.
+The record says `"archetype": "custom"`, and the movement goes in `icons/motion/<name>.json`. `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files. New files use the second format, `"version": 2`:
 
 ```json
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
+  "intent": "the clapper snaps shut and a spark flies off",
   "trigger": "hover",
-  "duration": 350,
-  "easing": "ease-in-out",
+  "duration": 450,
+  "extras": ["<path d=\"M19 3l1-1\" />"],
+  "split": [{ "part": 0, "at": [0.5] }],
   "tracks": [
     {
-      "parts": [1],
-      "origin": "5 12",
-      "frames": [{}, { "x": 2, "scale": [1.15, 1], "offset": 0.4 }, {}],
-      "pose": { "x": 2 }
+      "parts": ["0:0"],
+      "origin": "3 9",
+      "frames": [{}, { "rotate": -12 }, {}],
+      "spring": { "stiffness": 320, "damping": 18 }
     },
-    { "parts": [0], "at": [0.3, 1], "frames": [{ "opacity": 0, "scale": 0.6 }, {}], "pose": {} }
-  ]
+    { "parts": ["0:1"], "at": [0.1, 1], "frames": [{}, { "y": 1 }, {}], "easing": "ease-in-out" },
+    { "parts": [1, 2], "stagger": 0.15, "frames": [{}, { "scale": 0.9 }, {}] },
+    {
+      "parts": ["x0"],
+      "at": [0.4, 0.9],
+      "frames": [{ "opacity": 0 }, { "opacity": 1, "x": 1, "y": -1 }, { "opacity": 0 }]
+    }
+  ],
+  "variants": { "filled": "static" }
 }
 ```
 
+- `intent`: what the movement says, in a sentence. The site shows it, and the design review reads the movement against it.
 - `trigger`: the one the icon is made for. The site previews it, and the registry item says it; people can still pick any other.
-- `duration`: one run, 150 to 600 ms. `cycle`: one loop, 800 to 2000 ms; three runs when it is not there. `easing`: between each two frames, a keyword or a `cubic-bezier` that does not overshoot, so the check sees every place a part goes.
-- `tracks`: each one moves the whole icon, or the `parts` of the regular drawing. Each part is in one track at most, and one track at most moves the whole icon.
+- `duration`: one run, 150 to 600 ms. `cycle`: one loop, 800 to 2000 ms; three runs when it is not there. `easing`: between each two frames, a keyword or a `cubic-bezier` that does not overshoot, so the check sees every place a part goes; `ease-out` when it is not there.
+- `tracks`: each one moves the whole icon, or its `parts`. A part is an element of the regular drawing (`1`), an extra (`"x0"`) or a piece of a split element (`"0:1"`, piece 1 of element 0). Each part is in one track at most, and one track at most moves the whole icon.
 - `origin`: where the track turns and grows from, as `"x y"` on the 24 grid, or `"center"` for the middle of each part. The middle of the icon when it is not there.
 - `at`: when the track plays, as a share of the run, like `[0.3, 1]`. Before it, the track holds its first frame; after, its last.
 - `frames`: `x` and `y` in units of the grid, `rotate` in degrees, `scale` as one number or across and down, `opacity`, and `offset` from 0 to 1. A field that is not there is at rest. The first frame may be anywhere; the last one is the icon at rest, or a full turn of it. A turn that starts at an angle where the drawing looks the same, like 90° for `x` or 72° for `star`, does not jump.
+- `easing` of a track: its own calm easing, in place of the file's. `spring`: a spring in its place, `stiffness` 50 to 1000 and `damping` 5 to 100, going at most 35% past its frames. The engine plays it as a `linear()` easing, and as `ease-out` where the browser has no `linear()`; the check follows the same curve. A track has one or the other.
+- `stagger`: the track's parts start one after the other, each this share of the run later, all moving as long. It needs two parts or more, and time left to move.
+- `extras`: shapes the animated copy draws after the drawing, one element each, like a spark or a motion line. They rest hidden, at opacity 0, and only show while a track moves them: a track of extras moves no drawn parts, and ends at opacity 0. In `pose`, `{}` shows them; `{ "opacity": 0 }` keeps them hidden.
+- `split`: cuts an element of the regular drawing into pieces by length, at shares from 0 to 1 in order, so each piece moves on its own. The pieces paint what the element painted. They only show while the icon moves, in place of the element, so the icon stands still as the static one. Where two pieces meet their round ends overlap: in a colour with alpha, a darker dot shows there during the movement, so keep the cuts where the pieces come apart. Lines, polylines, polygons and paths without fill can be split.
 - `pose`: where `active` stays. Give one to every track, `{}` for the ones that stay, or to none: then `active` plays a run.
-- `partsHash` in the record sums up every part the tracks move. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
-- `--icon-duration` and `--icon-ease` tune it.
-- The weights and `duotone` draw the regular elements, so the parts are the same; the layer behind in `duotone` moves with the parts it copies. In `sharp` and `filled` the build compares each drawing with the regular one: when the elements are not the same, in the same order and about in the same place, the icon stays still in that style (`still` in the generated file). A movement of the whole icon works in every style.
+- `partsHash` in the record sums up every element of the regular drawing the tracks move, the split ones included. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
+- `--icon-duration` and `--icon-ease` tune it; a track with its own easing or spring keeps it.
+- `variants`: what each style does. The weights and `duotone` draw the regular elements, so the parts are the same, and the layer behind in `duotone` moves with the parts it copies; they take `"auto"` or `"static"`. In `sharp` and `filled` the build compares each drawing with the regular one (`"auto"`): when the elements line up it plays; when they are the same elements in another order it finds each moved part, with about the same middle and size; when not, the icon stays still in that style (`still` in the generated file). With `split` it also stays still in `sharp`, whose square ends would show past the cuts, in a `filled` with its own drawing, and in `duotone` when the layer behind copies the split element. `"static"` keeps a style still, and a list gives the element of that drawing for each regular one, by hand; two parts that move cannot be the same one. A movement of the whole icon works in every style.
+- `base`: the name of an icon whose movement this one shares, for a family of icons drawn alike. Its tracks, extras and pieces come first, with its elements found in this drawing by their text; the file may change the timing and add tracks of its own. A base has no base. `family` names the group of the motion guide the icon follows; nothing reads it yet.
+
+The first format, without `version`, still builds: it needs `easing`, and has none of the fields above from `intent` on, nor parts other than numbers.
 
 Each icon goes through a design review before it lands: a person approves how it moves and when, with a preview.
 
@@ -212,7 +230,8 @@ Each icon goes through a design review before it lands: a person approves how it
 | A1   | The record and `icons/motion/<name>.json` come together, with parts that exist and tracks that end at rest. |
 | A2   | `partsHash` matches the parts the tracks move.                                                              |
 | A3   | At every moment of the run, and in the pose, the ink stays at most 2 units past the box.                    |
-| A4   | The run, the loop and the easing are ones the engine plays as written.                                      |
+| A4   | The run, the loop, the easings and the springs are ones the engine plays as written.                        |
+| A5   | Extras, pieces, the base and the order of each style are found, and extras rest hidden.                     |
 
 ## Import a folder of SVGs
 

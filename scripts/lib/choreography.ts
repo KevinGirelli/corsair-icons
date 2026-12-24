@@ -1,16 +1,21 @@
 /**
- * The animations by hand of Nível 2: `"archetype": "custom"` in the record, and
- * the movement in `icons/motion/<name>.json`. The build turns each file into
- * the frames the engine plays; the check measures them. An icon without one
- * has no animated copy.
- * CONTRIBUTING.md explains the format and the rules (A1 to A4).
+ * The animations by hand: `"archetype": "custom"` in the record, and the
+ * movement in `icons/motion/<name>.json`. The build turns each file into the
+ * frames the engine plays; the check measures them. An icon without one has no
+ * animated copy.
+ *
+ * Format 2 adds, over the first one: an easing or a spring per track, a stagger
+ * the build spreads over the parts, extras that only show while the icon
+ * moves, lines split into pieces, a rule per style, and a base icon to inherit
+ * from. CONTRIBUTING.md explains the format and the rules (A1 to A5).
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { IconRecord } from "./manifest.ts";
 import { elementLines, MAX_REACH, parseOrigin, partsHash, posed, reach } from "./motion.ts";
-import { paintedBox, parseSvg, type Shape } from "./svg.ts";
+import { splitShape } from "./split.ts";
+import { orderedAttributes, paintedBox, parseSvg, type Shape, type ShapeTag } from "./svg.ts";
 
 export const MOTION_FOLDER = "icons/motion";
 
@@ -29,9 +34,21 @@ export interface Step {
   offset?: number;
 }
 
+/** A spring from one frame to the next: it may go past and settle. Mass 1. */
+export interface Spring {
+  stiffness: number;
+  damping: number;
+}
+
+/**
+ * What a track moves: an element of the regular drawing by index, an extra as
+ * `"x<n>"`, or a piece of a split element as `"<element>:<piece>"`.
+ */
+export type PartReference = number | string;
+
 export interface Track {
-  /** Elements of the regular drawing, by index. Without them, the whole icon. */
-  parts?: number[];
+  /** Without them, the whole icon. */
+  parts?: PartReference[];
   /** The pivot on the 24 grid as "x y", or "center": each part on its own middle. Defaults to "12 12". */
   origin?: string;
   /** When the track plays, as a share of the run: [start, end]. Defaults to [0, 1]. */
@@ -40,20 +57,55 @@ export interface Track {
   frames: Step[];
   /** Where `active` stays. */
   pose?: Step;
+  /** Between each two frames of this track, instead of the icon's easing. */
+  easing?: string;
+  /** Between each two frames of this track, instead of an easing. */
+  spring?: Spring;
+  /** Each part starts this share of the run after the one before it, in the order of `parts`. */
+  stagger?: number;
 }
+
+/** A line of the drawing cut into pieces by length, so each piece moves on its own. */
+export interface Split {
+  part: number;
+  /** Where to cut, as shares of the length, in order: one more piece than cuts. */
+  at: number[];
+}
+
+/** The styles a rule can name: every style but regular. */
+export const STYLE_NAMES = ["thin", "light", "bold", "sharp", "filled", "duotone"] as const;
+export type StyleName = (typeof STYLE_NAMES)[number];
+
+/**
+ * How a style plays: `auto` finds the parts in its drawing, `static` keeps it
+ * still, and a list gives the index in its drawing of each regular element.
+ */
+export type StyleRule = "auto" | "static" | number[];
 
 /** The text of `icons/motion/<name>.json`. */
 export interface Choreography {
   $schema?: string;
+  /** 2 for the second format. Without it, the first. */
+  version?: 2;
+  /** In one sentence, what the movement shows. Format 2 needs it. */
+  intent?: string;
+  /** The group of the motion guide the icon follows. */
+  family?: string;
+  /** An icon this one is drawn from: its tracks, extras and pieces come first. */
+  base?: string | null;
   /** What the preview on the site uses and the docs recommend. */
-  trigger: Trigger;
+  trigger?: Trigger;
   /** One run, in ms. */
-  duration: number;
+  duration?: number;
   /** A CSS easing between each two frames: a keyword or a `cubic-bezier` that does not overshoot. */
-  easing: string;
+  easing?: string;
   /** One cycle of `loop`, in ms. Defaults to three runs. */
   cycle?: number;
   tracks: Track[];
+  /** Shapes the drawing does not have, on the 24 grid, hidden at rest: `<path d="…" />`. */
+  extras?: string[];
+  split?: Split[];
+  variants?: Partial<Record<StyleName, StyleRule>>;
 }
 
 /**
@@ -68,7 +120,12 @@ export interface EngineTrack {
   origin?: [number, number] | "center";
   run: EngineFrame[];
   pose?: EngineFrame;
+  easing?: string;
+  spring?: [stiffness: number, damping: number];
 }
+
+/** An element the animated copy adds after the drawing, with its attributes named as in JSX. */
+export type EngineElement = [tag: ShapeTag, props: Record<string, string>];
 
 /** What the generated component passes to the engine. */
 export interface EngineChoreography {
@@ -80,11 +137,26 @@ export interface EngineChoreography {
   still?: string[];
   /** The elements `duotone` paints behind, when one of them is a part that moves. */
   tone?: number[];
+  /** Extras, then the pieces of split elements, all hidden at rest. */
+  add?: EngineElement[];
+  /** For a style with its elements in another order: the index there of each one. */
+  map?: Partial<Record<string, number[]>>;
 }
 
 export const DURATION = [150, 600] as const;
 export const CYCLE = [800, 2000] as const;
+/** What the guide allows of a spring, until the guide says more. */
+export const STIFFNESS = [50, 1000] as const;
+export const DAMPING = [5, 100] as const;
+/** How far a spring may go past its target, as a share of the way. */
+export const OVERSHOOT = 0.35;
+/** How far from its end a spring may be just before the run ends. */
+const SETTLED = 0.01;
+/** The easing of format 2 when the file gives none. */
+const DEFAULT_EASING = "ease-out";
 const KEYWORDS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"];
+
+type Problem = { rule: string; message: string };
 
 /**
  * Every `icons/motion/*.json`, by icon name. A file that is not JSON goes in
@@ -120,8 +192,32 @@ export function calmEasing(easing: string): boolean {
   return values.length === 4 && values.every((value) => value >= 0 && value <= 1);
 }
 
-const cycleOf = (choreography: Choreography) =>
-  choreography.cycle ?? Math.min(CYCLE[1], Math.max(CYCLE[0], choreography.duration * 3));
+/**
+ * The curve of a spring from 0 to 1, as 33 even points until it settles: what
+ * `springEasing` in animated/icon.tsx writes as `linear()`. The same steps, so
+ * the same numbers; a test compares them.
+ */
+export function springPoints({ stiffness, damping }: Spring): number[] {
+  const values: number[] = [];
+  let x = 0;
+  let speed = 0;
+  for (
+    let step = 0;
+    step < 4000 && (step < 10 || Math.abs(1 - x) > 0.001 || Math.abs(speed) > 0.01);
+    step++
+  ) {
+    speed += (stiffness * (1 - x) - damping * speed) / 1000;
+    x += speed / 1000;
+    values.push(x);
+  }
+  return Array.from({ length: 33 }, (_, index) =>
+    index === 0
+      ? 0
+      : index === 32
+        ? 1
+        : Math.round((values[Math.round((index * (values.length - 1)) / 32)] ?? 1) * 1000) / 1000
+  );
+}
 
 /** Where each step of a track falls, filled in like the Web Animations API. */
 export function offsets(frames: readonly Step[]): number[] {
@@ -168,16 +264,276 @@ const valuesOf = (step: Step): Values => {
   };
 };
 
-const atRest = (values: Values) =>
+/** At rest: where the static icon is, and an extra hidden. */
+const atRest = (values: Values, extra: boolean) =>
   values.x === 0 &&
   values.y === 0 &&
   values.rotate % 360 === 0 &&
   values.sx === 1 &&
   values.sy === 1 &&
-  values.opacity === 1;
+  values.opacity === (extra ? 0 : 1);
+
+/** A track of a file with its parts found: indices of the regular drawing, then of the added shapes. */
+export interface MovingTrack extends Omit<Track, "parts" | "stagger"> {
+  parts?: number[];
+  /** It moves extras, which rest hidden. */
+  extra: boolean;
+}
+
+/**
+ * A file read against its drawing: the base folded in, the stagger spread, the
+ * parts found. `add` is what the animated copy draws after the drawing: the
+ * extras, hidden at rest, then the pieces of the split elements, in `hide`.
+ */
+export interface Moving {
+  trigger: Trigger;
+  duration: number;
+  easing: string;
+  cycle: number;
+  tracks: MovingTrack[];
+  regular: string;
+  /** Elements of the regular drawing. */
+  count: number;
+  add: Shape[];
+  /** How many of `add` are extras; the rest are pieces. */
+  extras: number;
+  hide: number[];
+  variants: Partial<Record<StyleName, StyleRule>>;
+}
+
+const cycleOf = (choreography: { duration: number; cycle?: number }) =>
+  choreography.cycle ?? Math.min(CYCLE[1], Math.max(CYCLE[0], choreography.duration * 3));
+
+const EXTRA = /^x(\d+)$/;
+const PIECE = /^(\d+):(\d+)$/;
+
+/** One shape out of the text of an extra. */
+function extraShape(text: string): Shape {
+  const { shapes } = parseSvg(`<svg>${text}</svg>`);
+  if (shapes.length !== 1) throw new Error("has more than one shape");
+  const [shape] = shapes as [Shape];
+  return shape;
+}
+
+/** The same element lines in another drawing: index there of each line here, by its text. */
+function matchLines(from: string, to: string): (number | undefined)[] {
+  const mine = elementLines(from).map((line) => line.trim());
+  const theirs = elementLines(to).map((line) => line.trim());
+  const used = new Set<number>();
+  return mine.map((line) => {
+    const index = theirs.findIndex((other, at) => other === line && !used.has(at));
+    if (index < 0) return undefined;
+    used.add(index);
+    return index;
+  });
+}
+
+/**
+ * A file with its base folded in: the base's tracks, extras and pieces first,
+ * with its elements found in this drawing by their text. Problems go in A5.
+ */
+function withBase(
+  choreography: Choreography,
+  base: Base | undefined,
+  regular: string,
+  report: (rule: string, message: string) => void
+): Choreography {
+  if (!choreography.base) return choreography;
+  if (!base) {
+    report("A5", `base "${choreography.base}" has no animation by hand, or its file is not valid`);
+    return choreography;
+  }
+  if (base.choreography.base) {
+    report("A5", `base "${base.name}" has a base of its own: one level only`);
+    return choreography;
+  }
+  const found = matchLines(base.regular, regular);
+  const move = (index: number) => {
+    const at = found[index];
+    if (at === undefined) report("A5", `element ${index} of "${base.name}" is not in the drawing`);
+    return at ?? index;
+  };
+  const extras = base.choreography.extras?.length ?? 0;
+  const moveReference = (reference: PartReference): PartReference => {
+    if (typeof reference === "number") return move(reference);
+    const piece = PIECE.exec(reference);
+    return piece ? `${move(Number(piece[1]))}:${piece[2]}` : reference;
+  };
+  const shiftExtra = (reference: PartReference): PartReference => {
+    const extra = typeof reference === "string" ? EXTRA.exec(reference) : null;
+    return extra ? `x${Number(extra[1]) + extras}` : reference;
+  };
+  const inherited = base.choreography;
+  return {
+    ...inherited,
+    ...Object.fromEntries(Object.entries(choreography).filter(([, value]) => value !== undefined)),
+    tracks: [
+      ...inherited.tracks.map((track) => ({
+        ...track,
+        ...(track.parts ? { parts: track.parts.map(moveReference) } : {}),
+      })),
+      ...choreography.tracks.map((track) => ({
+        ...track,
+        ...(track.parts ? { parts: track.parts.map(shiftExtra) } : {}),
+      })),
+    ],
+    extras: [...(inherited.extras ?? []), ...(choreography.extras ?? [])],
+    split: [
+      ...(inherited.split ?? []).map((split) => ({ ...split, part: move(split.part) })),
+      ...(choreography.split ?? []),
+    ],
+    variants: choreography.variants ?? inherited.variants,
+  };
+}
+
+/** A stagger as one track per part, each in its own window of the run. */
+function spread(track: Track, report: (rule: string, message: string) => void): Track[] {
+  const { stagger, ...rest } = track;
+  if (stagger === undefined) return [track];
+  const parts = track.parts ?? [];
+  if (parts.length < 2) {
+    report("A1", "a stagger needs two parts or more");
+    return [rest];
+  }
+  const [start, end] = track.at ?? [0, 1];
+  const length = end - start - (parts.length - 1) * stagger;
+  if (!(stagger > 0 && length > 0)) {
+    report("A1", `a stagger of ${stagger} over ${parts.length} parts leaves no time to move`);
+    return [rest];
+  }
+  return parts.map((part, index) => {
+    const from = start + index * stagger;
+    return { ...rest, parts: [part], at: [round(from), round(from + length)] };
+  });
+}
+
+/**
+ * A file read against its drawing, with the problems of its parts. Without
+ * problems, `moving` is what the build plays and the check measures.
+ */
+export function resolveChoreography(
+  original: Choreography,
+  regular: string,
+  base?: Base
+): { moving?: Moving; problems: Problem[] } {
+  const problems: Problem[] = [];
+  const report = (rule: string, message: string) => problems.push({ rule, message });
+  const choreography = withBase(original, base, regular, report);
+  const count = elementLines(regular).length;
+  const shapes = parseSvg(regular).shapes;
+
+  const extras: Shape[] = [];
+  (choreography.extras ?? []).forEach((text, index) => {
+    try {
+      extras.push(extraShape(text));
+    } catch (error) {
+      report("A5", `extra ${index} ${error instanceof Error ? error.message : String(error)}`);
+    }
+  });
+
+  const pieces: Shape[] = [];
+  /** Index in `add` of the first piece of each split element. */
+  const firstPiece = new Map<number, { at: number; count: number }>();
+  for (const { part, at } of choreography.split ?? []) {
+    const shape = shapes[part];
+    if (!shape) {
+      report("A5", `split part ${part}: the drawing has ${count} elements`);
+      continue;
+    }
+    if (firstPiece.has(part)) {
+      report("A5", `part ${part} is split twice`);
+      continue;
+    }
+    if (at.length === 0 || at.some((cut, index) => !(cut > (at[index - 1] ?? 0) && cut < 1))) {
+      report(
+        "A5",
+        `split part ${part} cuts at [${at.join(", ")}]: shares between 0 and 1, in order`
+      );
+      continue;
+    }
+    try {
+      const cut = splitShape(shape, at);
+      firstPiece.set(part, { at: extras.length + pieces.length, count: cut.length });
+      pieces.push(...cut);
+    } catch (error) {
+      report("A5", `split part ${part}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  const tracks: MovingTrack[] = [];
+  choreography.tracks
+    .flatMap((track) => spread(track, report))
+    .forEach((track, index) => {
+      const name = `track ${index}`;
+      let kinds = 0;
+      const found = track.parts?.flatMap((reference): number[] => {
+        if (typeof reference === "number") {
+          kinds |= 1;
+          if (reference >= count) {
+            report("A1", `${name} moves part ${reference}: the drawing has ${count} elements`);
+          } else if (firstPiece.has(reference)) {
+            report("A5", `${name} moves part ${reference}, which is split: move its pieces`);
+          }
+          return [reference];
+        }
+        const extra = EXTRA.exec(reference);
+        if (extra) {
+          kinds |= 2;
+          const at = Number(extra[1]);
+          if (at >= (choreography.extras?.length ?? 0)) {
+            report(
+              "A5",
+              `${name} moves extra ${at}: there are ${choreography.extras?.length ?? 0}`
+            );
+          }
+          return [count + at];
+        }
+        const piece = PIECE.exec(reference);
+        const split = piece ? firstPiece.get(Number(piece[1])) : undefined;
+        if (!piece || !split || Number(piece[2]) >= split.count) {
+          report("A5", `${name} moves "${reference}": not an element, an extra or a piece`);
+          return [];
+        }
+        kinds |= 1;
+        return [count + split.at + Number(piece[2])];
+      });
+      if (kinds === 3) report("A5", `${name} moves extras and drawn parts: extras rest hidden`);
+      // A spread track has no stagger left; its parts are now found.
+      const moving: MovingTrack = { ...track, parts: found, extra: kinds === 2 };
+      if (!found) delete moving.parts;
+      tracks.push(moving);
+    });
+
+  if (!choreography.trigger || choreography.duration === undefined) {
+    report("A1", "a trigger and a duration are needed, here or in the base");
+    return { problems };
+  }
+  const easing = choreography.easing ?? (choreography.version === 2 ? DEFAULT_EASING : undefined);
+  if (!easing) {
+    report("A1", "the first format needs an easing");
+    return { problems };
+  }
+  if (problems.length > 0) return { problems };
+  return {
+    moving: {
+      trigger: choreography.trigger,
+      duration: choreography.duration,
+      easing,
+      cycle: cycleOf({ duration: choreography.duration, cycle: choreography.cycle }),
+      tracks,
+      regular,
+      count,
+      add: [...extras, ...pieces],
+      extras: extras.length,
+      hide: [...firstPiece.keys()].sort((a, b) => a - b),
+      variants: choreography.variants ?? {},
+    },
+    problems,
+  };
+}
 
 /** Each step of a track with its place in the whole run, held before and after the track. */
-function timeline(track: Track): { offset: number; values: Values }[] {
+function timeline(track: MovingTrack): { offset: number; values: Values }[] {
   const [start, end] = track.at ?? [0, 1];
   const places = offsets(track.frames);
   const steps = track.frames.map((frame, index) => ({
@@ -205,41 +561,97 @@ export function compactFrame(offset: number, values: Values): EngineFrame {
 const originOf = (origin: string | undefined): [number, number] | "center" | undefined =>
   origin === undefined || origin === "center" ? origin : parseOrigin(origin);
 
+const camelCase = (name: string) =>
+  name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+
+/** A shape as the engine adds it, hidden at rest. */
+const engineElement = (shape: Shape): EngineElement => [
+  shape.tag,
+  {
+    ...Object.fromEntries(
+      orderedAttributes(shape).map(([name, value]) => [camelCase(name), value])
+    ),
+    opacity: "0",
+  },
+];
+
+/** What a style does: the styles that stay still, the order of the others, and what `duotone` moves. */
+export interface StyleMotion {
+  still: string[];
+  map: Partial<Record<string, number[]>>;
+  /** The elements `duotone` paints behind, when one of them moves. */
+  tone?: number[];
+}
+
 /**
- * The frames the engine plays: one timeline per track, all as long as the run.
- * `still` lists the styles where the icon does not move (`stillStyles`), and
- * `tone` the elements `duotone` paints behind, which follow the parts they copy.
+ * What changes places while a split icon moves: the pieces no track moves show,
+ * and the elements they draw again hide. At rest it is the other way round, so
+ * the icon stands still as the static one, without a seam at the cuts.
+ */
+function swapTracks(moving: Moving): EngineTrack[] {
+  const posed = moving.tracks.every((track) => track.pose);
+  const moved = new Set(moving.tracks.flatMap((track) => track.parts ?? []));
+  const pieces = moving.add
+    .map((_, index) => moving.count + index)
+    .slice(moving.extras)
+    .filter((part) => !moved.has(part));
+  const held = (parts: number[], opacity: number): EngineTrack[] => {
+    if (parts.length === 0) return [];
+    const [start, end] = [0, 1].map((offset) => compactFrame(offset, valuesOf({ opacity }))) as [
+      EngineFrame,
+      EngineFrame,
+    ];
+    return [{ parts, run: [start, end], ...(posed ? { pose: end } : {}) }];
+  };
+  return [...held(pieces, 1), ...held(moving.hide, 0)];
+}
+
+/**
+ * The frames the engine plays: one timeline per track, all as long as the run,
+ * with what each style does (`styleMotion`).
  */
 export function engineChoreography(
-  choreography: Choreography,
-  still: readonly string[] = [],
-  tone: readonly number[] = []
+  moving: Moving,
+  styles: StyleMotion = { still: [], map: {} }
 ): EngineChoreography {
-  const parts = movedParts(choreography);
+  const map = Object.entries(styles.map);
+  const tracks = moving.tracks.map((track): EngineTrack => {
+    const origin = originOf(track.origin);
+    return {
+      ...(track.parts ? { parts: track.parts } : {}),
+      ...(origin ? { origin } : {}),
+      run: timeline(track).map(({ offset, values }) => compactFrame(offset, values)),
+      ...(track.pose ? { pose: compactFrame(1, valuesOf(track.pose)) } : {}),
+      ...(track.spring
+        ? { spring: [track.spring.stiffness, track.spring.damping] as [number, number] }
+        : track.easing
+          ? { easing: track.easing }
+          : {}),
+    };
+  });
   return {
-    duration: choreography.duration,
-    easing: choreography.easing,
-    cycle: cycleOf(choreography),
-    tracks: choreography.tracks.map((track) => {
-      const origin = originOf(track.origin);
-      return {
-        ...(track.parts ? { parts: track.parts } : {}),
-        ...(origin ? { origin } : {}),
-        run: timeline(track).map(({ offset, values }) => compactFrame(offset, values)),
-        ...(track.pose ? { pose: compactFrame(1, valuesOf(track.pose)) } : {}),
-      };
-    }),
-    ...(still.length > 0 ? { still: [...still] } : {}),
-    ...(tone.some((index) => parts.includes(index)) ? { tone: [...tone] } : {}),
+    duration: moving.duration,
+    easing: moving.easing,
+    cycle: moving.cycle,
+    tracks: [...tracks, ...swapTracks(moving)],
+    ...(styles.still.length > 0 ? { still: [...styles.still] } : {}),
+    ...(styles.tone ? { tone: [...styles.tone] } : {}),
+    ...(moving.add.length > 0 ? { add: moving.add.map(engineElement) } : {}),
+    ...(map.length > 0 ? { map: Object.fromEntries(map) } : {}),
   };
 }
 
-/** How far the middle of an element may move from one style to the other and still be the same part. */
+/** How far the middle and the size of an element may change from one style to the other and still be the same part. */
 const LINED_UP = 2;
 
-const middleOf = (shape: Shape): [number, number] => {
+const boxOf = (shape: Shape) => {
   const box = paintedBox([shape], 0);
-  return [(box.minX + box.maxX) / 2, (box.minY + box.maxY) / 2];
+  return {
+    x: (box.minX + box.maxX) / 2,
+    y: (box.minY + box.maxY) / 2,
+    width: box.maxX - box.minX,
+    height: box.maxY - box.minY,
+  };
 };
 
 /**
@@ -255,37 +667,152 @@ export function linedUp(regular: string, other: string, parts: readonly number[]
     const a = mine[part];
     const b = theirs[part];
     if (!a || !b) return false;
-    const [ax, ay] = middleOf(a);
-    const [bx, by] = middleOf(b);
-    return Math.hypot(ax - bx, ay - by) <= LINED_UP;
+    const [boxA, boxB] = [boxOf(a), boxOf(b)];
+    return Math.hypot(boxA.x - boxB.x, boxA.y - boxB.y) <= LINED_UP;
   });
 }
 
 /**
- * The styles with their own drawing whose elements do not line up with the
- * parts of the regular one. The weights and duotone draw the regular shapes,
- * and a movement of the whole icon works in every style.
+ * The element of another drawing for each moved part of the regular one, when
+ * the two have as many elements in another order: about the same middle and
+ * size, each used once. Undefined when one is missing. A drawing with fewer
+ * elements merged some, and a merged one would move what should stay.
  */
-export function stillStyles(
+export function findParts(
+  regular: string,
+  other: string,
+  parts: readonly number[]
+): Map<number, number> | undefined {
+  const mine = parseSvg(regular).shapes;
+  const theirs = parseSvg(other).shapes.map(boxOf);
+  if (theirs.length !== mine.length) return undefined;
+  const found = new Map<number, number>();
+  for (const part of parts) {
+    const shape = mine[part];
+    if (!shape) return undefined;
+    const box = boxOf(shape);
+    let best: number | undefined;
+    let distance = Infinity;
+    theirs.forEach((candidate, index) => {
+      if ([...found.values()].includes(index)) return;
+      if (Math.abs(candidate.width - box.width) > LINED_UP) return;
+      if (Math.abs(candidate.height - box.height) > LINED_UP) return;
+      const away = Math.hypot(candidate.x - box.x, candidate.y - box.y);
+      if (away <= LINED_UP && away < distance) [best, distance] = [index, away];
+    });
+    if (best === undefined) return undefined;
+    found.set(part, best);
+  }
+  return found;
+}
+
+/** Every element of the regular drawing the tracks move, in order: what `partsHash` sums up. */
+export function movedParts(moving: Moving): number[] {
+  const parts = moving.tracks
+    .flatMap((track) => track.parts ?? [])
+    .filter((part) => part < moving.count);
+  // A split element is in its pieces: the drawing changing it changes them.
+  return [...new Set([...parts, ...moving.hide])].sort((a, b) => a - b);
+}
+
+/** What the styles of an icon draw, besides the regular shapes. */
+export interface StyleDrawings {
+  sharp?: string;
+  filled?: string;
+  /** The elements of the regular drawing `duotone` paints behind it. */
+  tone?: number[];
+}
+
+/**
+ * What each style does with the movement. The weights and duotone draw the
+ * regular shapes, and a movement of the whole icon works in every style; a
+ * style with its own drawing plays when its elements line up, or are found,
+ * and stays still when not. A split line plays only with the round ends of the
+ * regular drawing, and not over a layer of `duotone` that would stay behind.
+ */
+export function styleMotion(moving: Moving, drawings: StyleDrawings): StyleMotion {
+  const still: string[] = [];
+  const map: Partial<Record<string, number[]>> = {};
+  const parts = movedParts(moving);
+  for (const style of STYLE_NAMES) {
+    const rule = moving.variants[style] ?? "auto";
+    const splits =
+      moving.hide.length > 0 &&
+      (style === "sharp" ||
+        (style === "filled" && drawings.filled !== undefined) ||
+        (style === "duotone" && moving.hide.some((part) => drawings.tone?.includes(part))));
+    if (rule === "static" || splits) {
+      still.push(style);
+      continue;
+    }
+    const drawing = style === "sharp" || style === "filled" ? drawings[style] : undefined;
+    if (drawing === undefined) continue;
+    const size = elementLines(drawing).length;
+    const full = (order: (index: number) => number) => [
+      ...Array.from({ length: moving.count }, (_, index) => order(index)),
+      ...moving.add.map((_, index) => size + index),
+    ];
+    if (Array.isArray(rule)) {
+      map[style] = full((index) => rule[index] ?? index);
+      continue;
+    }
+    if (parts.length === 0) {
+      // Only the extras are looked up, after the elements this style draws.
+      if (moving.add.length > 0 && size !== moving.count) map[style] = full((index) => index);
+      continue;
+    }
+    if (linedUp(moving.regular, drawing, parts)) continue;
+    const found = findParts(moving.regular, drawing, parts);
+    if (found) map[style] = full((index) => found.get(index) ?? index);
+    else still.push(style);
+  }
+  const tone = drawings.tone?.some((index) => parts.includes(index)) && !still.includes("duotone");
+  return { still, map, ...(tone ? { tone: drawings.tone } : {}) };
+}
+
+/** The file and the regular drawing of a base icon. */
+export interface Base {
+  name: string;
+  choreography: Choreography;
+  regular: string;
+}
+
+/** The base a file names, when it has one, the drawing included. */
+export function baseOf(
   choreography: Choreography,
-  drawings: { regular: string; sharp?: string; filled?: string }
-): string[] {
-  const parts = movedParts(choreography);
-  if (parts.length === 0) return [];
-  return (["sharp", "filled"] as const).filter((style) => {
-    const drawing = drawings[style];
-    return drawing !== undefined && !linedUp(drawings.regular, drawing, parts);
-  });
+  choreographies: ReadonlyMap<string, Choreography>,
+  sources: ReadonlyMap<string, { regular?: string }>
+): Base | undefined {
+  const name = choreography.base;
+  if (!name) return undefined;
+  const file = choreographies.get(name);
+  const regular = sources.get(name)?.regular;
+  return file && regular !== undefined ? { name, choreography: file, regular } : undefined;
+}
+
+/**
+ * The engine motion of one icon, from its file and drawings, and the trigger
+ * it is made for. Throws on a problem the check reports.
+ */
+export function buildMotion(
+  choreography: Choreography,
+  drawings: StyleDrawings & { regular: string },
+  base?: Base
+): { engine: EngineChoreography; trigger: Trigger } {
+  const { moving, problems } = resolveChoreography(choreography, drawings.regular, base);
+  if (!moving) throw new Error(problems.map((problem) => problem.message).join("; "));
+  return {
+    engine: engineChoreography(moving, styleMotion(moving, drawings)),
+    trigger: moving.trigger,
+  };
 }
 
 /** Where a track turns and grows from, on the grid, for one element or the whole icon. */
-function pivotOf(track: Track, regular: string, part?: number): [number, number] {
+function pivotOf(track: MovingTrack, shape?: Shape): [number, number] {
   if (track.origin !== "center") return track.origin ? parseOrigin(track.origin) : [12, 12];
-  if (part === undefined) return [12, 12];
-  const shape = parseSvg(regular).shapes[part];
   if (!shape) return [12, 12];
-  const box = paintedBox([shape], 0);
-  return [(box.minX + box.maxX) / 2, (box.minY + box.maxY) / 2];
+  const box = boxOf(shape);
+  return [box.x, box.y];
 }
 
 function svgTransform(values: Values, [ox, oy]: [number, number]): string {
@@ -301,67 +828,107 @@ const mix = (a: Values, b: Values, t: number): Values => ({
   opacity: a.opacity + (b.opacity - a.opacity) * t,
 });
 
-/** A track at one moment of the run, as a calm easing can only go between its steps. */
-function valuesAt(steps: { offset: number; values: Values }[], time: number): Values {
+/** A curve from its even points, at `t` between 0 and 1. */
+function along(points: readonly number[], t: number): number {
+  const place = t * (points.length - 1);
+  const index = Math.min(points.length - 2, Math.floor(place));
+  const from = points[index] ?? 0;
+  return from + ((points[index + 1] ?? 1) - from) * (place - index);
+}
+
+/**
+ * A track at one moment of the run. A calm easing only goes between its
+ * steps; a spring is followed on its curve, past them.
+ */
+function valuesAt(
+  steps: { offset: number; values: Values }[],
+  time: number,
+  curve: readonly number[] | undefined
+): Values {
   const after = steps.findIndex((step) => step.offset >= time);
   const next = steps[after];
   const previous = steps[after - 1];
   if (!next) return steps.at(-1)?.values ?? valuesOf({});
   if (!previous || next.offset === previous.offset) return next.values;
-  return mix(
-    previous.values,
-    next.values,
-    (time - previous.offset) / (next.offset - previous.offset)
-  );
+  const t = (time - previous.offset) / (next.offset - previous.offset);
+  return mix(previous.values, next.values, curve ? along(curve, t) : t);
 }
 
-/** How many moments of a run the check draws, besides the steps themselves. */
+/** How many moments of a run the check draws, besides the steps themselves; more with a spring. */
 const SAMPLES = 24;
+const SPRING_SAMPLES = 96;
+
+/** The regular drawing and the shapes the animated copy adds, with the split elements left out. */
+function movingDrawing(moving: Moving): string {
+  const lines = moving.regular.trim().split("\n");
+  const open = lines[0] ?? "";
+  const close = lines.at(-1) ?? "</svg>";
+  const body = lines
+    .slice(1, -1)
+    .map((line, index) => (moving.hide.includes(index) ? "  <g />" : line));
+  const added = moving.add.map(
+    (shape) =>
+      `  <${shape.tag} ${orderedAttributes(shape)
+        .map(([name, value]) => `${name}="${value}"`)
+        .join(" ")} />`
+  );
+  return [open, ...body, ...added, close].join("\n");
+}
 
 /** The farthest the ink goes past the box at any moment of the run, or in the pose. */
-export function choreographyReach(regular: string, choreography: Choreography): number {
-  const timelines = choreography.tracks.map(timeline);
-  const times = new Set<number>(Array.from({ length: SAMPLES + 1 }, (_, step) => step / SAMPLES));
+export function choreographyReach(moving: Moving): number {
+  const timelines = moving.tracks.map(timeline);
+  const curves = moving.tracks.map((track) =>
+    track.spring ? springPoints(track.spring) : undefined
+  );
+  const samples = curves.some(Boolean) ? SPRING_SAMPLES : SAMPLES;
+  const times = new Set<number>(Array.from({ length: samples + 1 }, (_, step) => step / samples));
   for (const steps of timelines) for (const { offset } of steps) times.add(offset);
+  const drawing = movingDrawing(moving);
+  const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
+  const extras = new Map<number, number>(
+    moving.add.slice(0, moving.extras).map((_, index) => [moving.count + index, 0])
+  );
 
-  const drawing = (pick: (index: number) => Values | undefined) => {
+  const draw = (pick: (index: number) => Values | undefined) => {
     let whole: string | undefined;
     const each = new Map<number, string>();
-    choreography.tracks.forEach((track, index) => {
+    const faded = new Map(extras);
+    moving.tracks.forEach((track, index) => {
       const values = pick(index);
       if (!values) return;
-      if (!track.parts) whole = svgTransform(values, pivotOf(track, regular));
+      if (!track.parts) whole = svgTransform(values, pivotOf(track));
       for (const part of track.parts ?? []) {
-        each.set(part, svgTransform(values, pivotOf(track, regular, part)));
+        each.set(part, svgTransform(values, pivotOf(track, shapes[part])));
+        if (track.extra) faded.set(part, Math.max(0, Math.min(1, values.opacity)));
       }
     });
-    return posed(regular, whole, each);
+    return posed(drawing, whole, each, faded);
   };
 
   const moments = [...times].map((time) =>
-    drawing((index) => valuesAt(timelines[index] ?? [], time))
+    draw((index) => valuesAt(timelines[index] ?? [], time, curves[index]))
   );
-  if (choreography.tracks.every((track) => track.pose)) {
-    moments.push(drawing((index) => valuesOf(choreography.tracks[index]?.pose ?? {})));
+  if (moving.tracks.every((track) => track.pose)) {
+    moments.push(draw((index) => valuesOf(moving.tracks[index]?.pose ?? {})));
   }
   return Math.max(0, ...moments.map(reach));
 }
 
-/** Every part the tracks move, in order: what `partsHash` sums up. */
-export const movedParts = (choreography: Choreography): number[] =>
-  [...new Set(choreography.tracks.flatMap((track) => track.parts ?? []))].sort((a, b) => a - b);
-
 /**
- * A1 to A4 for an animation by hand: the file goes with the record, the
- * parts are in the drawing (A1, A2), the ink stays within reach (A3), and the
- * timing is one the engine plays as written (A4). The schema checks the format.
+ * A1 to A5 for an animation by hand: the file goes with the record, the parts
+ * are in the drawing (A1, A2), the ink stays within reach (A3), the timing is
+ * one the engine plays as written (A4), and extras, pieces, the base and the
+ * styles are found (A5). The schema checks the format.
  */
 export function choreographyProblems(
   record: IconRecord,
   regular: string,
-  choreography: Choreography | undefined
-): { rule: string; message: string }[] {
-  const problems: { rule: string; message: string }[] = [];
+  choreography: Choreography | undefined,
+  base?: Base,
+  drawings: StyleDrawings = {}
+): Problem[] {
+  const problems: Problem[] = [];
   const report = (rule: string, message: string) => problems.push({ rule, message });
   const file = `${MOTION_FOLDER}/${record.name}.json`;
   if (record.archetype !== "custom") {
@@ -374,15 +941,16 @@ export function choreographyProblems(
     return problems;
   }
 
-  const count = elementLines(regular).length;
+  const { moving, problems: found } = resolveChoreography(choreography, regular, base);
+  problems.push(...found);
+  if (!moving) return problems;
+
   const seen = new Set<number>();
   let wholeTracks = 0;
-  choreography.tracks.forEach((track, index) => {
+  moving.tracks.forEach((track, index) => {
     const name = `track ${index}`;
     if (!track.parts) wholeTracks++;
     for (const part of track.parts ?? []) {
-      if (part >= count)
-        report("A1", `${name} moves part ${part}: the drawing has ${count} elements`);
       if (seen.has(part)) report("A1", `part ${part} is in two tracks: the second one would win`);
       seen.add(part);
     }
@@ -405,17 +973,88 @@ export function choreographyProblems(
       report("A1", `${name} offsets go from 0 to 1, in order`);
     }
     const last = track.frames.at(-1);
-    if (last && !atRest(valuesOf(last))) {
-      report("A1", `${name} ends away from the static icon: its last frame is the icon at rest`);
+    if (last && !atRest(valuesOf(last), track.extra)) {
+      report(
+        "A1",
+        track.extra
+          ? `${name} ends with its extras showing: they rest hidden, at opacity 0`
+          : `${name} ends away from the static icon: its last frame is the icon at rest`
+      );
+    }
+    if (track.easing !== undefined && track.spring !== undefined) {
+      report("A4", `${name} has an easing and a spring: one of them`);
+    }
+    if (track.easing !== undefined && !calmEasing(track.easing)) {
+      report(
+        "A4",
+        `${name} easing "${track.easing}": a keyword or a cubic-bezier from 0 to 1; a spring may overshoot`
+      );
+    }
+    if (track.spring) {
+      const { stiffness, damping } = track.spring;
+      if (stiffness < STIFFNESS[0] || stiffness > STIFFNESS[1]) {
+        report("A4", `${name} stiffness ${stiffness}: ${STIFFNESS[0]} to ${STIFFNESS[1]}`);
+      } else if (damping < DAMPING[0] || damping > DAMPING[1]) {
+        report("A4", `${name} damping ${damping}: ${DAMPING[0]} to ${DAMPING[1]}`);
+      } else {
+        const past = Math.max(...springPoints(track.spring)) - 1;
+        if (past > OVERSHOOT + 1e-9) {
+          report(
+            "A4",
+            `${name} spring goes ${Math.round(past * 100)}% past its frames; the limit is ${OVERSHOOT * 100}%: more damping`
+          );
+        }
+        if (Math.abs(1 - (springPoints(track.spring).at(-2) ?? 1)) > SETTLED) {
+          report(
+            "A4",
+            `${name} spring is still on its way when the run ends, and would jump: less damping, or more stiffness`
+          );
+        }
+      }
     }
   });
   if (wholeTracks > 1) report("A1", "two tracks move the whole icon: the second one would win");
-  const withPose = choreography.tracks.filter((track) => track.pose).length;
-  if (withPose > 0 && withPose < choreography.tracks.length) {
+  const withPose = moving.tracks.filter((track) => track.pose).length;
+  if (withPose > 0 && withPose < moving.tracks.length) {
     report("A1", "some tracks have a pose and others not: active would only play a run");
   }
 
-  const parts = movedParts(choreography);
+  for (let extra = 0; extra < moving.extras; extra++) {
+    if (!seen.has(moving.count + extra))
+      report("A5", `extra ${extra} is in no track: it never shows`);
+  }
+
+  for (const [style, rule] of Object.entries(moving.variants)) {
+    if (!Array.isArray(rule)) continue;
+    if (style !== "sharp" && style !== "filled") {
+      report("A5", `${style} draws the regular elements: it takes "auto" or "static"`);
+    } else if (!record.variants.includes(style)) {
+      report("A5", `the ${style} order does nothing: the icon has no ${style}`);
+    } else if (rule.length !== moving.count) {
+      report(
+        "A5",
+        `the ${style} order lists ${rule.length} elements: the regular drawing has ${moving.count}`
+      );
+    } else if (moving.hide.length > 0) {
+      report(
+        "A5",
+        `the ${style} order does not go with split: the pieces are of the regular drawing`
+      );
+    } else {
+      const drawing = drawings[style];
+      const size = drawing === undefined ? moving.count : elementLines(drawing).length;
+      const missing = rule.find((index) => index >= size);
+      const moved = movedParts(moving).map((part) => rule[part] ?? part);
+      const twice = moved.find((index, at) => moved.indexOf(index) !== at);
+      if (missing !== undefined) {
+        report("A5", `the ${style} order names element ${missing}: that drawing has ${size}`);
+      } else if (twice !== undefined) {
+        report("A5", `the ${style} order moves element ${twice} twice`);
+      }
+    }
+  }
+
+  const parts = movedParts(moving);
   if (parts.length > 0) {
     const expected = partsHash(regular, parts);
     if (record.partsHash !== expected) {
@@ -428,8 +1067,7 @@ export function choreographyProblems(
     report("A1", "partsHash does nothing when no track moves parts");
   }
 
-  const { duration, easing } = choreography;
-  const cycle = cycleOf(choreography);
+  const { duration, easing, cycle } = moving;
   if (duration < DURATION[0] || duration > DURATION[1]) {
     report("A4", `duration ${duration} ms: one run takes ${DURATION[0]} to ${DURATION[1]} ms`);
   }
@@ -444,7 +1082,7 @@ export function choreographyProblems(
   }
   if (problems.length > 0) return problems;
 
-  const far = choreographyReach(regular, choreography);
+  const far = choreographyReach(moving);
   if (far > MAX_REACH + 0.05) {
     report(
       "A3",

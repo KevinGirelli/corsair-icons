@@ -5,9 +5,9 @@
  * what it shows is what `shadcn add` installs.
  */
 import {
-  engineChoreography,
+  baseOf,
+  buildMotion,
   readChoreographies,
-  stillStyles,
   type EngineChoreography,
   type Trigger,
 } from "./choreography.ts";
@@ -16,7 +16,7 @@ import { readManifest, readSources, type Alias } from "./manifest.ts";
 import type { Category } from "./categories.ts";
 import { orderedAttributes, parseSvg, type Shape, type ShapeTag } from "./svg.ts";
 
-export const SITE_CATALOG_VERSION = 2;
+export const SITE_CATALOG_VERSION = 3;
 
 /** One element of a drawing: its tag and its attributes, named as in JSX. */
 export type SiteElement = [tag: ShapeTag, attributes: Record<string, string>];
@@ -46,6 +46,8 @@ export interface SiteIcon {
   motion?: EngineChoreography;
   /** What the animation is made for. The others still work. */
   trigger?: Trigger;
+  /** In one sentence, what the movement shows. */
+  intent?: string;
 }
 
 export interface SiteCatalog {
@@ -88,14 +90,18 @@ export function siteCatalog(root: string): SiteCatalog {
     if (record.archetype === "custom" && !choreography) {
       throw new Error(`"${record.name}" says "archetype": "custom" and has no animation file`);
     }
-    const motion = choreography
+    const built = choreography
+      ? buildMotion(
+          choreography,
+          { ...files, regular, tone: record.tone },
+          baseOf(choreography, choreographies, sources)
+        )
+      : undefined;
+    const motion = built
       ? {
-          motion: engineChoreography(
-            choreography,
-            stillStyles(choreography, { ...files, regular }),
-            record.tone
-          ),
-          trigger: choreography.trigger,
+          motion: built.engine,
+          trigger: built.trigger,
+          ...(choreography?.intent ? { intent: choreography.intent } : {}),
         }
       : {};
 
