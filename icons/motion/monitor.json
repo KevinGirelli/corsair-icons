@@ -1,0 +1,61 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The screen jolts on, and two lines of content are written on it.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M6.5 8h6\"/>", "<path d=\"M6.5 12h11\"/>"],
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [0.97, 0.9], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.32, "scale": [1.02, 1.05] },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "6.5 10",
+      "touch": true,
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.2, "scale": [0.1, 1], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.22,
+          "scale": [0.15, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.42, "opacity": 1 },
+        { "offset": 0.74, "opacity": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.94, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e1"],
+      "origin": "6.5 10",
+      "touch": true,
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.34, "scale": [0.1, 1], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.36,
+          "scale": [0.15, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.56, "opacity": 1 },
+        { "offset": 0.74, "opacity": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.94, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    }
+  ]
+}

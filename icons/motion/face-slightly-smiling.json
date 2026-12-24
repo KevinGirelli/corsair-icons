@@ -1,0 +1,62 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The face tilts, winks one eye and smiles wider.",
+  "family": "symbols",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
+  "extras": ["<path d=\"M13.3 10q1.7-1.4 3.4 0\"/>"],
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 8, "easing": "steps(1, end)" },
+        { "offset": 0.25, "rotate": 8, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.61, "rotate": 6, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.62, "rotate": 6, "opacity": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.84, "rotate": -1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "12 12",
+      "frames": [
+        { "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.24, "rotate": 9, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.25, "rotate": 9, "opacity": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.5, "rotate": 10, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "rotate": 6, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 8.5 },
+        { "offset": 0.5, "rotate": 10, "scale": 1.06 },
+        { "offset": 0.62, "rotate": 6 },
+        { "offset": 0.84, "rotate": -1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 8.5, "scale": [1.12, 1.08] },
+        { "offset": 0.5, "rotate": 10, "scale": [1.16, 1.12] },
+        { "offset": 0.62, "rotate": 6, "scale": [1.08, 1.06] },
+        { "offset": 0.84, "rotate": -1.5 },
+        {}
+      ]
+    }
+  ]
+}

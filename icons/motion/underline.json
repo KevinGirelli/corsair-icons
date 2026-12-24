@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The U hops to let the line pass under it.",
+  "family": "text",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "4 20",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.23, "scale": [0.1, 1], "opacity": 0, "easing": "steps(1, end)" },
+        {
+          "offset": 0.24,
+          "scale": [0.1, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.66 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.16,
+          "y": 0.4,
+          "scale": [1.05, 0.92],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        {
+          "offset": 0.42,
+          "y": -1.8,
+          "scale": [0.97, 1.03],
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.66, "scale": [1.05, 0.92] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Three keys and the equals key are pressed, and the display writes a piece at each tap.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "16 6",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.18, "scale": [0.25, 1], "opacity": 0, "easing": "linear" },
+        { "offset": 0.21, "scale": [0.25, 1], "easing": "cubic-bezier(0.8, 0, 0.2, 1)" },
+        { "offset": 0.4, "scale": [0.5, 1], "easing": "cubic-bezier(0.8, 0, 0.2, 1)" },
+        { "offset": 0.57, "scale": [0.75, 1], "easing": "cubic-bezier(0.8, 0, 0.2, 1)" },
+        { "offset": 0.76 },
+        {}
+      ]
+    },
+    {
+      "parts": [5, 6, 3],
+      "origin": "center",
+      "at": [0.06, 0.52],
+      "stagger": 0.16,
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": 0.62, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "scale": 1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "16 16",
+      "at": [0.54, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": [0.85, 0.6], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "scale": [1.15, 1.1] },
+        {}
+      ]
+    }
+  ]
+}
