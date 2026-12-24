@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "trigger": "hover",
+  "duration": 350,
+  "easing": "ease-in-out",
+  "tracks": [
+    {
+      "frames": [
+        {},
+        {
+          "x": 2,
+          "offset": 0.4
+        },
+        {
+          "x": -0.5,
+          "offset": 0.7
+        },
+        {}
+      ],
+      "pose": {
+        "x": 2
+      }
+    }
+  ]
+}

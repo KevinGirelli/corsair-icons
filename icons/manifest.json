@@ -976,8 +976,8 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "shift",
-      "motion": { "direction": "right" },
+      "archetype": "custom",
+      "partsHash": "sha256:82f199f32ce023be58fe46cd2474747709d49e9abd9545e9b60aebd8ef7d4c75",
       "hash": "sha256:4ceee9a7f413cae9943df2aaee27c780126c21d669cedda1ee0f4a4f829a4c51"
     },
     {
@@ -1404,7 +1404,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:fce66cbe9ea1ccf347e50b83b6a1081b70535b04cda38aee6852c06f07cf4f48",
       "hash": "sha256:c24264b74bddc48b1d74a3c289788014e35b538ebc01431a1f859a219548cc2f"
     },
     {
@@ -3264,7 +3265,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [2],
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:2b65e450830a97c168b02c50d7725984b5acd8630912ef237c83b7b2fab1c663",
       "hash": "sha256:721aea9ca5a94f7e49dedca041518b82317a6f6569d87a99ac5b1c4889c9a9b7"
     },
     {
@@ -4179,7 +4181,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "scale",
+      "archetype": "custom",
       "hash": "sha256:904c41fb37dc831b80045514e31c672d6e653a4c81896da9497df82ef970305d"
     },
     {
@@ -4311,8 +4313,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "shift",
-      "motion": { "direction": "down" },
+      "archetype": "custom",
       "hash": "sha256:9f89adb735065b2043af3b40bf03785bcb1e30620eb9e8a1e4143eae7343f1c9"
     },
     {
@@ -4350,8 +4351,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "shift",
-      "motion": { "direction": "left" },
+      "archetype": "custom",
       "hash": "sha256:582aff2fc681b70e0802a1501af3fad435f82e8e3545f204706da096fd95ff88"
     },
     {
@@ -4363,8 +4363,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "shift",
-      "motion": { "direction": "right" },
+      "archetype": "custom",
       "hash": "sha256:6b1029e7c1e5a1968bd6dbd5cdd8323982126109ae88ae78c3bd1eb252b69d0d"
     },
     {
@@ -4493,8 +4492,8 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "shift",
-      "motion": { "direction": "up" },
+      "archetype": "custom",
+      "partsHash": "sha256:50bd926d894042963a3cd7fb708e1b3f93a0b42745e2948d1eccae9211f508eb",
       "hash": "sha256:3444a2fc44097760e7566f7f4cc3ab02a1184f138bb2b04b58d377d471b8d70c"
     },
     {
@@ -4543,7 +4542,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
       "hash": "sha256:2bfb3b1a89cda6f66a79661c9ed976653f6b059671f3ee915b54696ede08d5d0"
     },
     {
@@ -4556,7 +4555,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:1ac6df5457e5db1f628db08d6ee8ffa8f6871eae20af1d14df2875e859ff141b",
       "hash": "sha256:3fc617a2157cb8f835853ece80188451918f9f5d10769bb274fafc0e90fbe5be"
     },
     {
@@ -4673,7 +4673,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "scale",
+      "archetype": "custom",
+      "partsHash": "sha256:929cbe8641644550207c8ddf19e7423bcefbba9aa146fef152d159f02d5c0e85",
       "hash": "sha256:291fad26e81c0a39bd9e80c7750e4e20c89110aa383b52fbfa0a5ebaf193a009"
     },
     {
@@ -5351,7 +5352,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:1a8c7092a3bfe76b60342209c91f3eb12dc9b4ec931a4355241b73f54153a2b1",
       "hash": "sha256:2ebe44ae4663ce50c5ab55fc3fd7e871f2aa9ac87b125fef11c4f1c52b64649f"
     },
     {
@@ -7401,7 +7403,8 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:3c7347f36173b4a3008d9bafc64c790b196ab7391e76875fc5e4feffdc7ab975",
       "hash": "sha256:0f934ce9665214c14cca5ab90aa9c319c15cdca94486d844eab4dd26e3e76502"
     },
     {
@@ -11592,7 +11595,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
       "hash": "sha256:9eb03a1058460369b144c6c9cd660dfc8f5bfa5e1ffc101feb899e9b7641ea74"
     },
     {
@@ -11724,7 +11727,8 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:00e76e06fc8de90db099b6fdbd8d0a13b6017c3cb867040903d141727269d87c",
       "hash": "sha256:a6c0701ff58eeb9f26749e455d8d7ca7c8a890e0ce32631371daaaca00c003f1"
     },
     {
@@ -12258,8 +12262,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [1],
-      "archetype": "open",
-      "motion": { "direction": "up", "parts": [0] },
+      "archetype": "custom",
       "partsHash": "sha256:127e7c3839433c57c7f16ce7db8ba99c976cee013ce472d6c3089c8d8f2e70cf",
       "hash": "sha256:fe6cd8bf9ca0b2f6480c5f3c2edaa0e1c194ec8ff9d64df2307b592433879fb2"
     },
@@ -13331,7 +13334,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "scale",
+      "archetype": "custom",
       "hash": "sha256:a9383b7e22612c2601f420cfa7df85e1e00b2d354257d7aaca7717b42d8188fd"
     },
     {
@@ -15366,7 +15369,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
       "hash": "sha256:5aea02797a31b081fd3971e0d053cd757bbbc3d4956e761296b38b0e1676a799"
     },
     {
@@ -15462,7 +15465,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "scale",
+      "archetype": "custom",
       "hash": "sha256:fdf824c6f591dd87f168cb5edab6898b85e4096269df1a666a2b3c9bb03dba49"
     },
     {
@@ -17034,7 +17037,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [1],
-      "archetype": "pulse",
+      "archetype": "custom",
       "hash": "sha256:7eb20355c62f6a1b037a0dc022cd251df4069c678ea0e36dc530e2ec4f3610b7"
     },
     {
@@ -17242,7 +17245,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "spin",
+      "archetype": "custom",
+      "partsHash": "sha256:9fc4f41aaa0303e36f4d03d4b96fe6575805242a19418d16e088e7b7a002e086",
       "hash": "sha256:45e06d28a201a3e0935419592ef32b1bf0d825c4ac0e107c790a106d6cac4e70"
     },
     {
@@ -19320,7 +19324,7 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "tone": [0],
-      "archetype": "pulse",
+      "archetype": "custom",
       "hash": "sha256:4430bf0affd08eadead842271a9661739e42ef437ee6d76bea1f1054b8195e08"
     },
     {
@@ -21627,7 +21631,8 @@
       "variants": ["thin", "light", "regular", "bold", "sharp", "filled"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "pulse",
+      "archetype": "custom",
+      "partsHash": "sha256:162e95f83b8af2be6172fbaabdfc34e49f1d53d1f76af8d3ff30cc85c99c7909",
       "hash": "sha256:f712cf13729cb61be113381eaed796307e8554a8d048e33cccd57149e618b5f3"
     },
     {
@@ -22505,7 +22510,7 @@
       "variants": ["thin", "light", "regular", "bold", "sharp"],
       "since": "0.1.0",
       "source": { "kind": "imported" },
-      "archetype": "scale",
+      "archetype": "custom",
       "hash": "sha256:3b24838a76dcb0d1d0c4f87479822bc89b1f47e68ab23cc140abcdad0dd11ec0"
     },
     {

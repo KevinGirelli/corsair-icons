@@ -1,9 +1,22 @@
 "use client";
-// Generated from the record of "circle-alert" in icons/manifest.json. Edit the record instead.
+// Generated from icons/motion/circle-alert.json, an animation by hand. Edit that file instead.
 import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
 import { CircleAlert as CircleAlertStatic } from "@/registry/default/components/icons/circle-alert";
 
 export const CircleAlert = /* @__PURE__ */ createAnimatedIcon(CircleAlertStatic, {
-  archetype: "pulse",
+  archetype: "custom",
+  duration: 400,
+  easing: "ease-in-out",
+  cycle: 1200,
+  tracks: [
+    {
+      parts: [2],
+      run: [
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+        { transform: "translate(0px, -1.5px) rotate(0deg) scale(1)", opacity: 1, offset: 0.4 },
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+      ],
+    },
+  ],
 });
 export { CircleAlert as CircleAlertIcon };
