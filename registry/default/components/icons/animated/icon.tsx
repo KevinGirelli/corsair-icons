@@ -94,6 +94,37 @@ export type Frame = { transform?: string; opacity?: number; offset?: number };
 const CONTROL = 'button, a, [role="button"], [role="menuitem"], [data-icon-trigger]';
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
+/** Whether every `loop` of the page is stopped, and who to tell when it changes. */
+let loopsPaused = false;
+const loopListeners = new Set<(paused: boolean) => void>();
+
+/**
+ * Stops every `loop` of the page at the static icon, or starts them again, all
+ * together: the pause control WCAG 2.2.2 asks for, for movement that goes on.
+ * Icons mounted later follow it. Runs of the other triggers still play.
+ */
+export function setIconLoops(paused: boolean): void {
+  if (paused === loopsPaused) return;
+  loopsPaused = paused;
+  // A listener may unsubscribe another, or call this again: each hears only where it ends.
+  for (const listener of [...loopListeners]) {
+    if (loopListeners.has(listener)) listener(loopsPaused);
+  }
+}
+
+/** Whether `setIconLoops(true)` stopped the loops. */
+export function iconLoopsPaused(): boolean {
+  return loopsPaused;
+}
+
+/** Calls `listener` each time the loops stop or start again; returns how to stop listening. */
+export function subscribeIconLoops(listener: (paused: boolean) => void): () => void {
+  loopListeners.add(listener);
+  return () => {
+    loopListeners.delete(listener);
+  };
+}
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /** Reads `--icon-duration` in ms or s. */
@@ -244,6 +275,8 @@ class Mover {
   private turn = 0;
   /** `false` until the first `active` value: that one shows without movement. */
   started = false;
+  /** Has the `loop` trigger: the loop comes back after `active`. */
+  looping = false;
   private visible = true;
   private dirty: Element[] = [];
 
@@ -342,9 +375,10 @@ class Mover {
     );
   }
 
-  /** Repeats while the icon is on screen and the tab is shown. */
+  /** Repeats while the icon is on screen and the tab is shown, unless the loops are paused or `active` holds it. */
   startLoop() {
-    if (this.loops.length > 0 || Mover.reduced() || !this.supported()) return;
+    if (!this.looping || this.posed || this.holds.length > 0 || this.loops.length > 0) return;
+    if (loopsPaused || Mover.reduced() || !this.supported()) return;
     this.stopRuns();
     const { duration, easing } = this.timing(true);
     this.loops = this.targets().map((target) =>
@@ -392,6 +426,7 @@ class Mover {
     this.posed = on;
 
     this.stopRuns();
+    this.stopLoop();
     if (instant || Mover.reduced() || !this.supported()) {
       for (const hold of this.holds) hold.cancel();
       this.holds = [];
@@ -403,6 +438,7 @@ class Mover {
         if (!this.dirty.includes(element)) this.dirty.push(element);
       });
       this.onState(false);
+      this.startLoop();
       return;
     }
 
@@ -442,6 +478,7 @@ class Mover {
         }
         this.onState(false);
         this.onComplete();
+        this.startLoop();
       },
       () => {}
     );
@@ -548,7 +585,8 @@ export function createAnimatedIcon<Variant extends string>(
           if (visible) mover.run();
         });
       }
-      if (has("loop")) {
+      mover.looping = has("loop");
+      if (mover.looping) {
         if (typeof IntersectionObserver === "function") {
           // Paused until the observer says the icon is on screen.
           mover.setVisible(false);
@@ -561,12 +599,15 @@ export function createAnimatedIcon<Variant extends string>(
         }
         mover.startLoop();
         listen(document, "visibilitychange", () => mover.syncLoop());
+        cleanup.push(
+          subscribeIconLoops((paused) => (paused ? mover.stopLoop() : mover.startLoop()))
+        );
       }
       if (typeof matchMedia === "function") {
         const query = matchMedia(REDUCED);
         listen(query, "change", () => {
           if (query.matches) mover.settle();
-          else if (has("loop")) mover.startLoop();
+          else mover.startLoop();
         });
       }
 
