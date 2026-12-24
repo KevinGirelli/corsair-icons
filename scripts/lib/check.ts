@@ -201,6 +201,8 @@ export interface CheckInput {
   tone?: (regular: string, tone: number[]) => { rule: string; message: string }[];
   /** The regular drawing as `sharp` draws it when the icon has no file of it. */
   squareEnds?: (regular: string) => string;
+  /** Where the movement of an icon does not fit its drawing (A1 to A3). */
+  motion?: (record: IconRecord, regular: string) => { rule: string; message: string }[];
 }
 
 export function checkIcons(input: CheckInput): Problem[] {
@@ -266,6 +268,12 @@ export function checkIcons(input: CheckInput): Problem[] {
       const toneReport = reporter(MANIFEST, name);
       for (const { rule, message } of input.tone?.(regular, record.tone) ?? []) {
         toneReport(rule, `${name}: ${message}`);
+      }
+    }
+    if (regular !== undefined) {
+      const motionReport = reporter(MANIFEST, name);
+      for (const { rule, message } of input.motion?.(record, regular) ?? []) {
+        motionReport(rule, `${name}: ${message}`);
       }
     }
     const fields = derivedFields(name, files, sharp, record.tone !== undefined);

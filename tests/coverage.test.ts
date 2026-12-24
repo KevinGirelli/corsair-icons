@@ -35,3 +35,14 @@ test("the report counts each style in the most used icons and in each category",
   expect(report).toContain("| layout | 3 | 0 (0%) | 1 (33%) | 0 (0%) |");
   expect(report).toContain("| **all** | 3 | 0 (0%) | 1 (33%) | 0 (0%) |");
 });
+
+test("the report lists the movement of each icon, to review it by sampling", () => {
+  const { manifest: moving } = checkInput({ ring, line, dash: line }, (records) => {
+    for (const record of records) if (record.name === "line") record.archetype = "shift";
+  });
+  const report = coverageReport(moving, { icons: ["line", "ring"], linesOnly: [] });
+  expect(report).toContain("| pulse | 2 (67%) | 1 |");
+  expect(report).toContain("| shift | 1 (33%) | 1 |");
+  expect(report).toContain("| spin | 0 (0%) | 0 |");
+  expect(report).toContain("- shift: `line`\n- scale: none");
+});

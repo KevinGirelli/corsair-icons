@@ -16,6 +16,7 @@ interface RegistryItem {
   title: string;
   description: string;
   categories?: string[];
+  meta?: Record<string, string>;
   dependencies?: string[];
   registryDependencies?: string[];
   files: RegistryFile[];
@@ -66,6 +67,23 @@ export function buildRegistry(manifest: Manifest, platform: Platform): string {
     ...base,
   });
 
+  // The rule of corsair-ui names a moving copy after its effect; here the
+  // effect is a field of the record that may change, so the name is
+  // `animated-<icon>` (spec s3, CONTRIBUTING.md).
+  const animated = (icon: IconRecord): RegistryItem => ({
+    name: `animated-${icon.name}`,
+    type: "registry:component",
+    title: `${sentenceCase(icon.name.replaceAll("-", " "))}, animated`,
+    description: `Icon that moves (${icon.archetype ?? "pulse"}) on hover, click, focus, loop or active.`,
+    categories: ["motion"],
+    meta: { variantOf: icon.name },
+    files: [file(`animated/${icon.name}`)],
+    registryDependencies: [
+      `${platform.namespace}/animated-icon`,
+      `${platform.namespace}/${icon.name}`,
+    ],
+  });
+
   // These carry their files instead of depending on each icon: installing
   // everything through dependencies would take one request per icon.
   const group = (name: string, title: string, icons: IconRecord[]): RegistryItem => ({
@@ -102,6 +120,7 @@ export function buildRegistry(manifest: Manifest, platform: Platform): string {
         ]
       : []),
     ...manifest.icons.map(single),
+    ...(platform.animated ? manifest.icons.filter((icon) => icon.archetype).map(animated) : []),
     ...CATEGORIES.flatMap((category) => {
       const icons = manifest.icons.filter((icon) => icon.categories.includes(category));
       if (icons.length === 0) return [];

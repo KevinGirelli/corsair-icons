@@ -20,12 +20,16 @@ export type IconTrigger = "hover" | "click" | "focus" | "loop" | "active";
 /** The movements every icon can have, one per icon. */
 export type IconArchetype = "spin" | "swing" | "pulse" | "shift" | "scale" | "open" | "appear";
 
-export type IconDirection = "up" | "down" | "left" | "right";
+export type IconDirection =
+  "up" | "down" | "left" | "right" | "up-right" | "up-left" | "down-right" | "down-left";
 
 /** How one icon moves. The build writes it from the record of the icon. */
 export interface IconMotion {
   archetype: IconArchetype;
-  /** Where `shift` moves the icon, and `open` slides its parts. Defaults to `right` and `up`. */
+  /**
+   * Where `shift` moves the icon, and `open` slides its parts, also on a
+   * diagonal. Defaults to `right` and `up`. A turning `open` takes `up`, `down`, `left` or `right`.
+   */
   direction?: IconDirection;
   /** The pivot of `swing` and of a turning `open`, on the 24 grid. Defaults to the center. */
   origin?: readonly [x: number, y: number];
@@ -69,14 +73,21 @@ export interface Archetype {
 
 /** The largest tilt that keeps every drawing within 2 units of the box. */
 export const SWING_DEGREES = 8;
-const OPEN_DEGREES = 20;
-const DISTANCE = 2;
+export const OPEN_DEGREES = 20;
+export const PULSE_SCALE = 1.12;
+/** How far `shift` and a sliding `open` go, on the 24 grid, also on a diagonal. */
+export const DISTANCE = 2;
 
-const STEP: Record<IconDirection, readonly [number, number]> = {
+const SIDE = Math.SQRT1_2;
+export const STEP: Record<IconDirection, readonly [number, number]> = {
   up: [0, -1],
   down: [0, 1],
   left: [-1, 0],
   right: [1, 0],
+  "up-right": [SIDE, -SIDE],
+  "up-left": [-SIDE, -SIDE],
+  "down-right": [SIDE, SIDE],
+  "down-left": [-SIDE, SIDE],
 };
 
 const vector = ({ direction, distance, unit }: Measure) => {
@@ -85,7 +96,7 @@ const vector = ({ direction, distance, unit }: Measure) => {
 };
 const opened = (measure: Measure) => {
   if (!measure.pivot) return vector(measure);
-  const back = measure.direction === "up" || measure.direction === "left";
+  const back = measure.direction.startsWith("up") || measure.direction === "left";
   return `rotate(${back ? -OPEN_DEGREES : OPEN_DEGREES}deg)`;
 };
 
@@ -114,8 +125,12 @@ export const ARCHETYPES: Record<IconArchetype, Archetype> = {
     duration: 400,
     easing: "ease-in-out",
     cycle: 1200,
-    run: () => [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }],
-    pose: () => ({ transform: "scale(1.12)" }),
+    run: () => [
+      { transform: "scale(1)" },
+      { transform: `scale(${PULSE_SCALE})` },
+      { transform: "scale(1)" },
+    ],
+    pose: () => ({ transform: `scale(${PULSE_SCALE})` }),
   },
   shift: {
     duration: 300,
