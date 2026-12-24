@@ -1,18 +1,72 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 450,
-  "easing": "ease-in-out",
+  "intent": "The key is pressed: the four loops shrink together and pop back one by one around the square.",
+  "family": "development",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [
+    {
+      "part": 0,
+      "segments": [
+        "M15 12v6a3 3 0 1 0 3-3h-6",
+        "M12 15H6a3 3 0 1 0 3 3v-6",
+        "M9 12V6a3 3 0 1 0-3 3h6",
+        "M12 9h6a3 3 0 1 0-3-3v6"
+      ]
+    }
+  ],
   "tracks": [
     {
+      "parts": ["0.2"],
+      "origin": "9 9",
+      "touch": true,
+      "spring": "firm",
       "frames": [
-        {
-          "rotate": -90
-        },
-        {
-          "rotate": -45,
-          "scale": 0.9
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.88, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "scale": 0.88, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "scale": 1.18 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.3"],
+      "origin": "15 9",
+      "touch": true,
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.88, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.33, "scale": 0.88, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.55, "scale": 1.18 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.0"],
+      "origin": "15 15",
+      "touch": true,
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.88, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.42, "scale": 0.88, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.64, "scale": 1.18 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.1"],
+      "origin": "9 15",
+      "touch": true,
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.88, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.51, "scale": 0.88, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.73, "scale": 1.18 },
         {}
       ]
     }

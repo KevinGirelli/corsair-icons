@@ -320,11 +320,6 @@
     "reason": "Lines up with the other signal icons, which have more bars."
   },
   {
-    "icon": "sparkles",
-    "rule": "A8",
-    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The large spark turns, and its points pass within 0.5 of the small ones."
-  },
-  {
     "icon": "square-bottom-dashed-scissors",
     "rule": "W3",
     "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."

@@ -1,23 +1,21 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 450,
-  "easing": "ease-in-out",
+  "intent": "The piece comes loose, turns one way and the other to find its place, and drops in.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
   "tracks": [
     {
+      "origin": "12 12",
+      "spring": "lively",
       "frames": [
-        {},
-        {
-          "x": 1,
-          "y": -1,
-          "rotate": 8,
-          "offset": 0.4
-        },
-        {
-          "x": -0.3,
-          "y": 0.3,
-          "offset": 0.75
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -1, "rotate": -14, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.42, "y": -1, "rotate": 12, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.56, "y": -1.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.7, "y": 0.8, "scale": [1.05, 0.91] },
         {}
       ]
     }

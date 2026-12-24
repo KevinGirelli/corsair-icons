@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The request leaves the branch, slides into place, and the target lights up.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "6 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.84, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "scale": 1.14 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "touch": true,
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.24, "x": -4, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "x": 0.6, "opacity": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "18 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "opacity": 0, "easing": "steps(1, end)" },
+        {
+          "offset": 0.46,
+          "y": -1.4,
+          "scale": 0.82,
+          "opacity": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.7, "y": 0.5, "scale": 1.18, "opacity": 1 },
+        {}
+      ]
+    }
+  ]
+}
