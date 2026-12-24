@@ -1,19 +1,37 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 500,
-  "easing": "ease-in-out",
+  "intent": "It turns tooth by tooth: two firm clicks, with the slack of a machine.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "variants": { "filled": "static" },
   "tracks": [
     {
       "parts": [0],
+      "origin": "12 12",
+      "spring": "loose",
       "frames": [
-        {
-          "rotate": -60
-        },
-        {
-          "rotate": -75,
-          "offset": 0.25
-        },
+        { "rotate": -120, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -129 },
+        { "offset": 0.32, "rotate": -53, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.42, "rotate": -62 },
+        { "offset": 0.48, "rotate": -66, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "rotate": 8 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        {},
+        { "offset": 0.14, "scale": 0.78 },
+        { "offset": 0.32, "scale": 1.14 },
+        { "offset": 0.48, "scale": 0.8 },
+        { "offset": 0.66, "scale": 1.18 },
         {}
       ]
     }

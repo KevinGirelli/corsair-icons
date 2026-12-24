@@ -1,0 +1,92 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The capsule shakes with the voice and the sound spreads to the sides.",
+  "family": "audio",
+  "duration": 1000,
+  "cycle": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": [
+    "<path d=\"M4.7 1.9q-1.6 2.1 0 4.2\"/>",
+    "<path d=\"M19.3 1.9q1.6 2.1 0 4.2\"/>",
+    "<path d=\"M4.7 1.9q-1.6 2.1 0 4.2\"/>",
+    "<path d=\"M19.3 1.9q1.6 2.1 0 4.2\"/>"
+  ],
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": [1.1, 0.88] },
+        { "offset": 0.22, "scale": [0.94, 1.07] },
+        { "offset": 0.35, "scale": [1.03, 0.96] },
+        { "offset": 0.44, "scale": [1.09, 0.89] },
+        { "offset": 0.58, "scale": [0.95, 1.05] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "frames": [
+        {},
+        { "offset": 0.1, "y": 1 },
+        { "offset": 0.24, "y": -0.3 },
+        { "offset": 0.36, "y": 0 },
+        { "offset": 0.46, "y": 0.8 },
+        { "offset": 0.62, "y": -0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "center",
+      "at": [0.06, 0.46],
+      "easing": "linear",
+      "frames": [
+        { "x": 1.6, "scale": 0.6, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": 0.3, "scale": 0.95, "opacity": 1 },
+        { "offset": 0.55, "x": -0.5, "scale": 1.02, "opacity": 1 },
+        { "x": -1.5, "scale": 1.08, "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e1"],
+      "origin": "center",
+      "at": [0.06, 0.46],
+      "easing": "linear",
+      "frames": [
+        { "x": -1.6, "scale": 0.6, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": -0.3, "scale": 0.95, "opacity": 1 },
+        { "offset": 0.55, "x": 0.5, "scale": 1.02, "opacity": 1 },
+        { "x": 1.5, "scale": 1.08, "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e2"],
+      "origin": "center",
+      "at": [0.43, 0.83],
+      "easing": "linear",
+      "frames": [
+        { "x": 1.6, "scale": 0.6, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": 0.3, "scale": 0.95, "opacity": 1 },
+        { "offset": 0.55, "x": -0.5, "scale": 1.02, "opacity": 1 },
+        { "x": -1.5, "scale": 1.08, "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e3"],
+      "origin": "center",
+      "at": [0.43, 0.83],
+      "easing": "linear",
+      "frames": [
+        { "x": -1.6, "scale": 0.6, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": -0.3, "scale": 0.95, "opacity": 1 },
+        { "offset": 0.55, "x": 0.5, "scale": 1.02, "opacity": 1 },
+        { "x": 1.5, "scale": 1.08, "opacity": 0 }
+      ]
+    }
+  ]
+}

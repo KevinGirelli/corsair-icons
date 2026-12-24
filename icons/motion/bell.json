@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It swings like a bell, and the clapper always comes late.",
+  "family": "communication",
+  "duration": 900,
+  "cycle": 1800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 2",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -15 },
+        { "offset": 0.31, "rotate": 13 },
+        { "offset": 0.49, "rotate": -9 },
+        { "offset": 0.66, "rotate": 5 },
+        { "offset": 0.82, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 3",
+      "frames": [
+        {},
+        { "offset": 0.07, "rotate": 2 },
+        { "offset": 0.19, "rotate": -17.5 },
+        { "offset": 0.37, "rotate": 15.5 },
+        { "offset": 0.55, "rotate": -11 },
+        { "offset": 0.72, "rotate": 6.5 },
+        { "offset": 0.88, "rotate": -2.5 },
+        {}
+      ]
+    }
+  ]
+}
