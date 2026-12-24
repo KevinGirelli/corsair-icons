@@ -1,16 +1,21 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "click",
-  "duration": 350,
-  "easing": "ease-in-out",
+  "intent": "The heart beats twice, once strong and once soft, held at its tip.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
   "tracks": [
     {
+      "origin": "12 21",
+      "spring": "lively",
       "frames": [
-        {},
-        {
-          "scale": 1.15,
-          "offset": 0.4
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": [0.93, 0.97], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "rotate": -3, "scale": [1.09, 1.08] },
+        { "offset": 0.42, "scale": [0.95, 0.94], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "rotate": 2, "scale": [1.05, 1.05] },
         {}
       ]
     }

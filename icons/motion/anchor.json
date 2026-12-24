@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The anchor is raised, drops, bites the bottom and swings on its ring.",
+  "family": "transport",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 4",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": -2.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.34, "y": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "rotate": 8 },
+        { "offset": 0.67, "rotate": -5.5 },
+        { "offset": 0.83, "rotate": 2.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 22",
+      "at": [0.3, 1],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.04, 0.87] },
+        { "offset": 0.34, "rotate": 5 },
+        { "offset": 0.58, "rotate": -4 },
+        { "offset": 0.8, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}

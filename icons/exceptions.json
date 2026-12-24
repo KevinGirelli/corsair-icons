@@ -185,11 +185,6 @@
     "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
   },
   {
-    "icon": "heart",
-    "rule": "A10",
-    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. Only the whole icon changes size or fades."
-  },
-  {
     "icon": "hop-off",
     "rule": "W3",
     "reason": "At 24 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
@@ -198,11 +193,6 @@
     "icon": "hourglass-cog",
     "rule": "G9",
     "reason": "One element per tooth of the gear."
-  },
-  {
-    "icon": "house",
-    "rule": "A11",
-    "reason": "Movement approved in #20 before the motion guide; it is redone after the pilot. The door narrows to 40% of its width, which thins its sides."
   },
   {
     "icon": "image-off",

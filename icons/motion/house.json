@@ -1,18 +1,35 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 450,
-  "easing": "ease-in-out",
+  "intent": "Knock-knock on the door, and the house stretches up to answer.",
+  "family": "navigation",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
   "tracks": [
     {
       "parts": [0],
-      "origin": "9 16",
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 1.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.22, "x": -0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "x": 1.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.44, "x": -0.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.64, "scale": [1.02, 1.16] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 21",
+      "spring": "lively",
       "frames": [
         {},
-        {
-          "scale": [0.4, 1],
-          "offset": 0.45
-        },
+        { "offset": 0.42, "scale": [1.02, 0.96], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.64, "scale": [0.98, 1.09] },
         {}
       ]
     }
