@@ -82,15 +82,28 @@ export const DURATION = [150, 600] as const;
 export const CYCLE = [800, 2000] as const;
 const KEYWORDS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"];
 
-/** Every `icons/motion/*.json`, by icon name. */
-export function readChoreographies(root: string): Map<string, Choreography> {
+/**
+ * Every `icons/motion/*.json`, by icon name. A file that is not JSON goes in
+ * `broken`, with the reason, or throws with its name when there is no `broken`.
+ */
+export function readChoreographies(
+  root: string,
+  broken?: Map<string, string>
+): Map<string, Choreography> {
   const folder = path.join(root, MOTION_FOLDER);
   const files = new Map<string, Choreography>();
   if (!existsSync(folder)) return files;
   for (const file of readdirSync(folder).sort()) {
     if (!file.endsWith(".json")) continue;
+    const name = file.slice(0, -".json".length);
     const text = readFileSync(path.join(folder, file), "utf8");
-    files.set(file.slice(0, -".json".length), JSON.parse(text) as Choreography);
+    try {
+      files.set(name, JSON.parse(text) as Choreography);
+    } catch (error) {
+      const reason = `is not JSON: ${error instanceof Error ? error.message : String(error)}`;
+      if (!broken) throw new Error(`${MOTION_FOLDER}/${file} ${reason}`);
+      broken.set(name, reason);
+    }
   }
   return files;
 }

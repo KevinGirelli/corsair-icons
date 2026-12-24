@@ -11,11 +11,12 @@ import {
   choreographyReach,
   engineChoreography,
   offsets,
+  readChoreographies,
   type Choreography,
 } from "../scripts/lib/choreography.ts";
 import type { IconRecord } from "../scripts/lib/manifest.ts";
 import { partsHash } from "../scripts/lib/motion.ts";
-import { iconRecord, svg } from "./icon-files.ts";
+import { iconRecord, svg, tempFolder } from "./icon-files.ts";
 
 /** A chevron and a dot, apart: part 0 and part 1. */
 const regular = svg('<path d="m9 18 6-6-6-6" /><circle cx="5" cy="12" r="1" />');
@@ -198,4 +199,17 @@ test("the schema takes the format and refuses an unknown field", () => {
   expect(validate(nudge)).toBe(true);
   expect(validate({ ...nudge, tracks: [{ ...track, frames: [{ skew: 3 }, {}] }] })).toBe(false);
   expect(validate({ ...nudge, trigger: "press" })).toBe(false);
+});
+
+test("a motion file that is not JSON is reported by name, not as a crash", () => {
+  const root = tempFolder({
+    "icons/motion/check.json": JSON.stringify(nudge),
+    "icons/motion/star.json": '{ "trigger": "hover", }',
+  });
+  const broken = new Map<string, string>();
+  expect([...readChoreographies(root, broken).keys()]).toEqual(["check"]);
+  expect([...broken.keys()]).toEqual(["star"]);
+  expect(broken.get("star")).toMatch(/^is not JSON: /);
+  // The build has no list to keep it in: it stops, and says which file.
+  expect(() => readChoreographies(root)).toThrow(/^icons\/motion\/star\.json is not JSON: /);
 });

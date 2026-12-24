@@ -118,9 +118,17 @@ function main() {
   const manifestText = readFileSync(manifestFile(root), "utf8");
   const manifest = JSON.parse(manifestText) as Manifest;
   const sources = readSources(root);
-  const choreographies = readChoreographies(root);
+  const broken = new Map<string, string>();
+  const choreographies = readChoreographies(root, broken);
 
-  const invalidFiles = choreographySchemaProblems(root, choreographies);
+  const invalidFiles = [
+    ...[...broken].map(([name, reason]) => ({
+      file: `${MOTION_FOLDER}/${name}.json`,
+      rule: "S1",
+      message: reason,
+    })),
+    ...choreographySchemaProblems(root, choreographies),
+  ];
   // An animation in a format the rules cannot read only skips the rules of its icon.
   const invalid = new Set(invalidFiles.map(({ file }) => path.basename(file, ".json")));
   let problems = [...strayFiles(root), ...schemaProblems(root, manifest)];
