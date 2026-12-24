@@ -195,10 +195,10 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
         { "rotate": 3 },
         {}
       ],
-      "spring": { "stiffness": 320, "damping": 18 }
+      "spring": "lively"
     },
     { "parts": ["0:1"], "at": [0.1, 1], "frames": [{}, { "y": 1 }, {}], "easing": "ease-in-out" },
-    { "parts": [1, 2], "stagger": 0.15, "frames": [{}, { "scale": 0.9 }, {}] },
+    { "parts": [1, 2], "at": [0, 0.8], "stagger": 0.15, "frames": [{}, { "scale": 0.9 }, {}] },
     {
       "parts": ["x0"],
       "at": [0.4, 0.9],
@@ -216,8 +216,8 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
 - `origin`: where the track turns and grows from, as `"x y"` on the 24 grid, or `"center"` for the middle of each part. The middle of the icon when it is not there.
 - `at`: when the track plays, as a share of the run, like `[0.3, 1]`. Before it, the track holds its first frame; after, its last.
 - `frames`: `x` and `y` in units of the grid, `rotate` in degrees, `scale` as one number or across and down, `opacity`, and `offset` from 0 to 1. A field that is not there is at rest. The first frame may be anywhere; the last one is the icon at rest, or a full turn of it. A turn that starts at an angle where the drawing looks the same, like 90° for `x` or 72° for `star`, does not jump.
-- `easing` of a frame: how it goes to the next one, so going up can slow down and falling can speed up in one track; the last frame has none. `easing` of a track: for the frames without one, in place of the file's. `spring`: only for the way from the last frame but one to the last, in place of an easing there, `stiffness` 50 to 1000 and `damping` 5 to 100, going at most 35% past its last frame. The engine plays it as a `linear()` easing, and as `ease-out` where the browser has no `linear()`; the check follows the same curve. In `active`, the way to the pose takes the easing or the spring of that last part.
-- `stagger`: the track's parts start one after the other, each this share of the run later, all moving as long. It needs two parts or more, and time left to move.
+- `easing` of a frame: how it goes to the next one, so going up can slow down and falling can speed up in one track; the last frame has none. `easing` of a track: for the frames without one, in place of the file's. `spring`: only for the way from the last frame but one to the last, in place of an easing there: `"firm"` goes 5% past its last frame, `"lively"` 16% and `"loose"` 30%, and each ends when 0.8% of the way is left. The engine plays it as a `linear()` easing, and as `ease-out` where the browser has no `linear()`; the check follows the same curve. In `active`, the way to the pose takes the easing or the spring of that last part.
+- `stagger`: the track's parts play one after the other, each this share of the run later. `at` is the window of the first one; the others are as long, and end past it. It needs two parts or more, and an `at` that leaves the last one inside the run: with three parts and a stagger of 0.15, up to 0.7.
 - `extras`: shapes the animated copy draws after the drawing, one element each, like a spark or a motion line. They rest hidden, at opacity 0, and only show while a track moves them: a track of extras moves no drawn parts, and ends at opacity 0. In `pose`, `{}` shows them; `{ "opacity": 0 }` keeps them hidden.
 - `split`: cuts an element of the regular drawing into pieces by length, at shares from 0 to 1 in order, so each piece moves on its own. The pieces paint what the element painted. They only show while the icon moves, in place of the element, so the icon stands still as the static one. Where two pieces meet their round ends overlap: in a colour with alpha, a darker dot shows there during the movement, so keep the cuts where the pieces come apart. Lines, polylines, polygons and paths without fill can be split.
 - `touch`: `true` on a track whose parts are meant to meet another part, like the two halves of a clasp, so A8 lets them.

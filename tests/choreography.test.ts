@@ -20,6 +20,8 @@ import {
   offsets,
   readChoreographies,
   resolveChoreography,
+  springPoints,
+  SPRINGS,
   styleMotion,
   type Choreography,
   type Moving,
@@ -300,7 +302,7 @@ const lift: Choreography = {
   intent: "the chevron and the dot lift, one after the other",
   trigger: "hover",
   duration: 400,
-  tracks: [{ parts: [0, 1], stagger: 0.2, frames: [{}, { y: -1 }, {}] }],
+  tracks: [{ parts: [0, 1], at: [0, 0.8], stagger: 0.2, frames: [{}, { y: -1 }, {}] }],
 };
 
 const problemsOf = (
@@ -309,13 +311,23 @@ const problemsOf = (
   base?: Parameters<typeof resolveChoreography>[2]
 ) => resolveChoreography(choreography, drawing, base).problems;
 
-test("v2: a stagger is one track per part, each later in the run, and ease-out by default", () => {
+test("v2: a stagger starts and ends each part later, all as long, and ease-out by default", () => {
   const engine = engineChoreography(motionOf(lift));
   expect(engine.easing).toBe("ease-out");
   expect(engine.tracks).toEqual([
     // Each holds still before and after its window.
     { parts: [0], run: [[0], [0.4, 0, -1], [0.8], [1]] },
     { parts: [1], run: [[0], [0.2], [0.6, 0, -1], [1]] },
+  ]);
+  // Past the end of `at`: 0.7 of the run each, the last one up to its end.
+  const three = motionOf(
+    { ...lift, tracks: [{ parts: [2, 0, 1], at: [0, 0.7], stagger: 0.15, frames: [{}, {}] }] },
+    svg('<path d="M4 4h1" /><path d="M8 4h1" /><path d="M12 4h1" />')
+  );
+  expect(three.tracks.map(({ parts, at }) => [parts, at])).toEqual([
+    [[2], [0, 0.7]],
+    [[0], [0.15, 0.85]],
+    [[1], [0.3, 1]],
   ]);
   expect(problemsOf({ ...lift, tracks: [{ parts: [0], stagger: 0.2, frames: [{}, {}] }] })).toEqual(
     [{ rule: "A1", message: "a stagger needs two parts or more" }]
@@ -325,7 +337,17 @@ test("v2: a stagger is one track per part, each later in the run, and ease-out b
       ...lift,
       tracks: [{ parts: [0, 1], stagger: 0.5, at: [0.2, 0.6], frames: [{}, {}] }],
     })
-  ).toEqual([{ rule: "A1", message: expect.stringContaining("leaves no time to move") }]);
+  ).toEqual([
+    {
+      rule: "A1",
+      message:
+        'a stagger of 0.5 takes the last of 2 parts to 1.1 of the run: end "at" at 0.5 or before',
+    },
+  ]);
+  // Without an `at` the first part already takes the whole run.
+  expect(
+    problemsOf({ ...lift, tracks: [{ parts: [0, 1], stagger: 0.1, frames: [{}, {}] }] })
+  ).toEqual([{ rule: "A1", message: expect.stringContaining('end "at" at 0.9 or before') }]);
 });
 
 test("v2: a track plays its own easing or spring, and the check holds both to calm limits", () => {
@@ -333,34 +355,47 @@ test("v2: a track plays its own easing or spring, and the check holds both to ca
     motionOf({
       ...lift,
       tracks: [
-        { parts: [0], frames: [{}, { x: 1 }, {}], spring: { stiffness: 320, damping: 18 } },
+        { parts: [0], frames: [{}, { x: 1 }, {}], spring: "lively" },
         { parts: [1], frames: [{}, { x: 1 }, {}], easing: "ease-in-out" },
       ],
     })
   );
   // The spring is only the way back to rest: the way out keeps the icon's easing.
-  expect(engine.tracks.map(({ easing }) => easing)).toEqual([["", [320, 18]], ["ease-in-out"]]);
+  expect(engine.tracks.map(({ easing }) => easing)).toEqual([["", 0.5], ["ease-in-out"]]);
   const record = custom({ partsHash: partsHash(regular, [0]) });
   const one = (edit: Partial<Track>) =>
     choreographyProblems(record, regular, {
       ...lift,
       tracks: [{ parts: [0], frames: [{}, { x: 1 }, {}], ...edit }],
     });
-  expect(one({ spring: { stiffness: 320, damping: 18 } })).toEqual([]);
+  expect(one({ spring: "lively" })).toEqual([]);
   // The easing is for the way out, the spring for the way back.
-  expect(one({ spring: { stiffness: 320, damping: 18 }, easing: "ease-in" })).toEqual([]);
+  expect(one({ spring: "lively", easing: "ease-in" })).toEqual([]);
   expect(one({ easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" })).toContainEqual({
     rule: "A4",
     message: expect.stringContaining("a spring may overshoot"),
   });
-  expect(one({ spring: { stiffness: 1000, damping: 5 } })).toContainEqual({
+  expect(one({ spring: "bouncy" as "firm" })).toContainEqual({
     rule: "A4",
-    message: expect.stringContaining("past its last frame; the limit is 35%"),
+    message: 'track 0 spring "bouncy": firm, lively, loose',
   });
-  expect(one({ spring: { stiffness: 20, damping: 10 } })).toContainEqual({
-    rule: "A4",
-    message: "track 0 stiffness 20: 50 to 1000",
-  });
+});
+
+test("v2: a spring goes past by what the guide says, and ends within 0.8% of the way", () => {
+  const past = Object.fromEntries(
+    Object.entries(SPRINGS).map(([name, ratio]) => [
+      name,
+      Math.round((Math.max(...springPoints(ratio)) - 1) * 100),
+    ])
+  );
+  expect(past).toEqual({ firm: 5, lively: 16, loose: 30 });
+  for (const ratio of Object.values(SPRINGS)) {
+    const points = springPoints(ratio);
+    expect(points).toHaveLength(37);
+    expect([points[0], points.at(-1)]).toEqual([0, 1]);
+    // No jump into its last point.
+    expect(Math.abs(1 - (points.at(-2) ?? 0))).toBeLessThan(0.011);
+  }
 });
 
 test("v2: each frame has its easing to the next, over the track's and the icon's", () => {
@@ -371,18 +406,10 @@ test("v2: each frame has its easing to the next, over the track's and the icon's
   const frames = [{ easing: slow }, { y: -2, easing: fall }, { y: 1 }, {}];
   expect(easings({ frames })).toEqual([slow, fall, ""]);
   expect(easings({ frames, easing: "linear" })).toEqual([slow, fall, "linear"]);
-  expect(easings({ frames, spring: { stiffness: 100, damping: 10 } })).toEqual([
-    slow,
-    fall,
-    [100, 10],
-  ]);
+  expect(easings({ frames, spring: "lively" })).toEqual([slow, fall, 0.5]);
   // Before its window and after it a track holds: each easing stays with its own leg.
   expect(easings({ frames, at: [0.2, 0.8] })).toEqual([slow, slow, fall, ""]);
-  expect(easings({ frames, at: [0, 0.8], spring: { stiffness: 100, damping: 10 } })).toEqual([
-    slow,
-    fall,
-    [100, 10],
-  ]);
+  expect(easings({ frames, at: [0, 0.8], spring: "lively" })).toEqual([slow, fall, 0.5]);
 
   const problems = (edit: Partial<Track>) =>
     choreographyProblems(custom({ partsHash: partsHash(regular, [0]) }), regular, {
@@ -399,7 +426,7 @@ test("v2: each frame has its easing to the next, over the track's and the icon's
   expect(
     problems({
       frames: [{}, { y: 1, easing: "ease-in" }, {}],
-      spring: { stiffness: 100, damping: 10 },
+      spring: "lively",
     })
   ).toEqual([expect.stringContaining("on the way to its last frame")]);
 });
@@ -412,7 +439,7 @@ test("v2: the check follows a spring only on the way back to rest", () => {
         parts: [0],
         at: [0, 0.8],
         frames: [{}, { offset: 0.5, y: -4 }, {}],
-        spring: { stiffness: 100, damping: 7.2 },
+        spring: "loose",
       },
     ],
   });
@@ -463,7 +490,7 @@ test("a long run is measured as closely as a short one", () => {
 
 test("A3: a spring is measured on its curve, past the frames", () => {
   // 10 units take the chevron 2 past the box; a lively spring takes it farther.
-  const far = (spring?: { stiffness: number; damping: number }) =>
+  const far = (spring?: "lively") =>
     choreographyReach(
       motionOf({
         ...lift,
@@ -474,7 +501,7 @@ test("A3: a spring is measured on its curve, past the frames", () => {
     );
   // The end is away from rest, but the reach does not care.
   expect(far()).toBeCloseTo(2, 0);
-  expect(far({ stiffness: 400, damping: 16 })).toBeGreaterThan(far() + 1);
+  expect(far("lively")).toBeGreaterThan(far() + 1);
 });
 
 test("v2: an extra is drawn after the drawing, hidden at rest, and only an extra track moves it", () => {
@@ -737,17 +764,6 @@ test("A5: an extra no track moves is reported", () => {
   ).toEqual([{ rule: "A5", message: "extra 0 is in no track: it never shows" }]);
 });
 
-test("A4: a spring that does not get to its end is reported", () => {
-  const slow = (stiffness: number, damping: number) =>
-    choreographyProblems(custom(), regular, {
-      ...lift,
-      tracks: lift.tracks.map((each) => ({ ...each, spring: { stiffness, damping } })),
-    }).map(({ message }) => message);
-  expect(slow(50, 100)[0]).toMatch(/still on its way when the run ends/);
-  expect(slow(100, 100)[0]).toMatch(/still on its way when the run ends/);
-  expect(slow(170, 26)).toEqual([]);
-});
-
 test("the schema takes v2, needs its intent, and keeps the first format as it was", () => {
   const schema = JSON.parse(
     readFileSync(path.join(import.meta.dirname, "..", "icons", "motion.schema.json"), "utf8")
@@ -763,7 +779,7 @@ test("the schema takes v2, needs its intent, and keeps the first format as it wa
       {
         parts: ["x0"],
         frames: [{ opacity: 0 }, { opacity: 0 }],
-        spring: { stiffness: 300, damping: 20 },
+        spring: "firm",
       },
       { parts: ["0:1", 1], stagger: 0.1, frames: [{}, {}], easing: "ease-in" },
     ],
@@ -800,6 +816,10 @@ test("the schema takes v2, needs its intent, and keeps the first format as it wa
   expect(validate({ ...nudge, intent: "a first format with an intent" })).toBe(false);
   expect(validate({ ...nudge, tracks: [{ ...track, parts: ["x0"] }] })).toBe(false);
   expect(
-    validate({ ...nudge, tracks: [{ ...track, spring: { stiffness: 300, damping: 20 } }] })
+    validate({
+      ...lift,
+      tracks: [{ parts: [0], frames: [{}, {}], spring: { stiffness: 100, damping: 10 } }],
+    })
   ).toBe(false);
+  expect(validate({ ...nudge, tracks: [{ ...track, spring: "firm" }] })).toBe(false);
 });

@@ -41,10 +41,11 @@ export type IconElement = readonly [
 ];
 
 /**
- * How one frame goes to the next: a CSS easing, `""` for the icon's own, or a
- * spring that may go past and settle.
+ * How one frame goes to the next: a CSS easing, `""` for the icon's own, or the
+ * damping ratio of a spring, between 0 and 1: the lower, the farther it goes
+ * past before it settles.
  */
-export type IconEasing = string | readonly [stiffness: number, damping: number];
+export type IconEasing = string | number;
 
 /** One movement of an icon: of the whole icon, or of some of its parts. */
 export interface IconTrack {
@@ -145,29 +146,18 @@ function milliseconds(text: string): number | undefined {
 }
 
 /**
- * A spring from rest to the next frame as a CSS `linear()` easing: 33 even
- * points until it settles. scripts/lib/choreography.ts measures the same curve.
+ * A spring from rest to the next frame as a CSS `linear()` easing: 37 even
+ * points, until what is left is 0.8% of the way, too little to see.
+ * scripts/lib/choreography.ts measures the same curve.
  */
-export function springEasing([stiffness, damping]: readonly [number, number]): string {
-  const values: number[] = [];
-  let x = 0;
-  let speed = 0;
-  for (
-    let step = 0;
-    step < 4000 && (step < 10 || Math.abs(1 - x) > 0.001 || Math.abs(speed) > 0.01);
-    step++
-  ) {
-    speed += (stiffness * (1 - x) - damping * speed) / 1000;
-    x += speed / 1000;
-    values.push(x);
-  }
-  const points = Array.from({ length: 33 }, (_, index) =>
-    index === 0
-      ? 0
-      : index === 32
-        ? 1
-        : Math.round((values[Math.round((index * (values.length - 1)) / 32)] ?? 1) * 1000) / 1000
-  );
+export function springEasing(ratio: number): string {
+  const turn = Math.sqrt(1 - ratio * ratio);
+  const points = Array.from({ length: 37 }, (_, index) => {
+    const faded = (index / 36) * 4.8;
+    const angle = (faded / ratio) * turn;
+    const left = Math.exp(-faded) * (Math.cos(angle) + (ratio / turn) * Math.sin(angle));
+    return index === 36 ? 1 : Math.round((1 - left) * 10_000) / 10_000;
+  });
   return `linear(${points.join(", ")})`;
 }
 
@@ -347,7 +337,7 @@ class Mover {
     frames: Frame[],
     options: KeyframeAnimationOptions
   ) {
-    const play = (easing: string, spring: (own: readonly [number, number]) => string) =>
+    const play = (easing: string, spring: (ratio: number) => string) =>
       element.animate(
         frames.map((frame, index) => {
           const leg = own[Math.min(index, own.length - 1)] || easing;

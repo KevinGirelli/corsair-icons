@@ -11,7 +11,7 @@ import {
   subscribeIconLoops,
   type IconMotion,
 } from "@/registry/default/components/icons/animated/icon";
-import { springPoints } from "../scripts/lib/choreography.ts";
+import { springPoints, SPRINGS } from "../scripts/lib/choreography.ts";
 import { Bell as StaticBell } from "@/registry/default/components/icons/bell";
 import { createIcon } from "@/registry/default/components/icons/icon";
 
@@ -800,21 +800,9 @@ test("a style the icon does not have moves as the regular drawing it shows", () 
 });
 
 test("a spring is the same curve the check measures, as linear()", () => {
-  for (const [stiffness, damping] of [
-    [320, 18],
-    [170, 26],
-    [600, 60],
-    [50, 5],
-  ] as const) {
-    expect(springEasing([stiffness, damping])).toBe(
-      `linear(${springPoints({ stiffness, damping }).join(", ")})`
-    );
+  for (const ratio of Object.values(SPRINGS)) {
+    expect(springEasing(ratio)).toBe(`linear(${springPoints(ratio).join(", ")})`);
   }
-  const points = springPoints({ stiffness: 320, damping: 18 });
-  expect(points).toHaveLength(33);
-  expect([points[0], points.at(-1)]).toEqual([0, 1]);
-  // Underdamped: it goes past the frame and comes back.
-  expect(Math.max(...points)).toBeGreaterThan(1.1);
 });
 
 /** The box with its own easings on two tracks: one goes back to rest on a spring, one is all alike. */
@@ -823,7 +811,7 @@ const Hop = createAnimatedIcon(STATIC_BOX, {
   easing: "ease-out",
   cycle: 1200,
   tracks: [
-    { parts: [0], run: [[0], [0.4, 0, -2], [1]], easing: ["ease-in-out", [320, 18]] },
+    { parts: [0], run: [[0], [0.4, 0, -2], [1]], easing: ["ease-in-out", 0.5] },
     { parts: [2], run: [[0], [0.5, 1], [1]], easing: ["ease-in"] },
     { parts: [1], run: [[0], [0.5, 0, 1], [1]] },
   ],
@@ -838,7 +826,7 @@ test("a track plays its own easings, the spring only on the last leg; the others
     keyframes.slice(0, -1).map((frame) => frame.easing)
   );
   expect(easings).toEqual([
-    ["ease-in-out", springEasing([320, 18])],
+    ["ease-in-out", springEasing(0.5)],
     ["ease-in", "ease-in"],
     ["linear", "linear"],
   ]);
@@ -853,7 +841,7 @@ const ROCK: IconMotion = {
   tracks: [
     {
       run: [[0], [0.25, 0, -2], [0.5, 0, 1], [1]],
-      easing: ["", "ease-in", [100, 10]],
+      easing: ["", "ease-in", 0.36],
       pose: [1, 0, -2],
     },
   ],
@@ -869,13 +857,13 @@ test("a leg without an easing takes the icon's; active settles on the spring of 
   expect(animations[0]?.keyframes.slice(0, -1).map((frame) => frame.easing)).toEqual([
     "ease-out",
     "ease-in",
-    springEasing([100, 10]),
+    springEasing(0.36),
   ]);
   unmount();
 
   const { rerender } = render(<Boat animate="active" active={false} />);
   rerender(<Boat animate="active" active />);
-  expect(animations[1]?.keyframes[0]?.easing).toBe(springEasing([100, 10]));
+  expect(animations[1]?.keyframes[0]?.easing).toBe(springEasing(0.36));
 });
 
 test("a loop that rests plays the run at its own speed, then stands still until the cycle ends", () => {

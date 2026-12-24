@@ -196,17 +196,11 @@
           "type": "string"
         },
         "spring": {
-          "description": "From the last frame but one to the last, the way back to rest: a spring of mass 1, that may go past and settle.",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["stiffness", "damping"],
-          "properties": {
-            "stiffness": { "type": "number" },
-            "damping": { "type": "number" }
-          }
+          "description": "From the last frame but one to the last, the way back to rest: a spring that goes past by 5% (firm), 16% (lively) or 30% (loose) of the way, and settles.",
+          "enum": ["firm", "lively", "loose"]
         },
         "stagger": {
-          "description": "Each part starts this share of the run after the one before it, in the order of parts.",
+          "description": "Each part plays this share of the run after the one before it, in the order of parts: at is the window of the first, and the others end later too.",
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 0.5
