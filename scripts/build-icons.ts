@@ -11,7 +11,13 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { nativeComponent, webComponent } from "./lib/components.ts";
-import { derivedFields, formatManifest, readManifest, readSources } from "./lib/manifest.ts";
+import {
+  byName,
+  derivedFields,
+  formatManifest,
+  readManifest,
+  readSources,
+} from "./lib/manifest.ts";
 import { buildRegistry, NATIVE, WEB } from "./lib/registry.ts";
 import { sharpStyle } from "./lib/sharp.ts";
 import { DRAWN_STYLES, parseSvg, writeSvg } from "./lib/svg.ts";
@@ -21,6 +27,25 @@ const COMPONENT_FOLDERS = ["registry/default/components/icons", "registry/native
 const SHARP_FOLDER = "icons/sharp";
 /** Written by hand, next to the generated files. */
 const HANDWRITTEN = "icon.tsx";
+/** The icons that wait for a drawing by hand, written by the build. */
+const PENDING = "icons/pending.json";
+
+const PENDING_REASONS = {
+  outside: "square corners paint past the canvas, even at a miter limit of 2",
+  shape: "square ends or corners change the shape (W4)",
+};
+
+/** One icon per line, so a diff shows which ones came and went. */
+function formatPending(sharp: { icon: string; reason: string }[]): string {
+  const lines = [...sharp]
+    .sort((a, b) => byName({ name: a.icon }, { name: b.icon }))
+    .map(
+      ({ icon, reason }) =>
+        `    { "icon": ${JSON.stringify(icon)}, "reason": ${JSON.stringify(reason)} }`
+    );
+  const list = lines.length > 0 ? `[\n${lines.join(",\n")}\n  ]` : "[]";
+  return `{\n  "sharp": ${list}\n}\n`;
+}
 
 /** Every generated file and its text, by path from the root. */
 export function buildFiles(root: string): Map<string, string> {
@@ -33,29 +58,47 @@ export function buildFiles(root: string): Map<string, string> {
   /** A W4 exception says the shape of the icon may change in `sharp`. */
   const reshaped = new Set(exceptions.filter(({ rule }) => rule === "W4").map(({ icon }) => icon));
 
+  const manifest = readManifest(root);
+  /** Their `sharp` drawing is made by hand: the build keeps it. */
+  const handDrawn = new Set(
+    manifest.icons.filter((icon) => icon.generated === false).map((icon) => icon.name)
+  );
+
   /** Icons that have `sharp`, with or without a drawing of it. */
   const sharp = new Set<string>();
+  /** Icons that need a `sharp` drawing by hand, and why. */
+  const pending: { icon: string; reason: string }[] = [];
   for (const [name, drawings] of sources) {
     for (const style of DRAWN_STYLES) {
       const source = drawings[style];
-      if (source === undefined || style === "sharp") continue;
+      if (source === undefined || (style === "sharp" && !handDrawn.has(name))) continue;
       const formatted = writeSvg(style, parseSvg(source).shapes);
       drawings[style] = formatted;
       files.set(`icons/${style}/${name}.svg`, formatted);
     }
 
+    if (handDrawn.has(name)) {
+      if (drawings.sharp === undefined) {
+        throw new Error(`"${name}" says "generated": false and has no icons/sharp/${name}.svg`);
+      }
+      sharp.add(name);
+      continue;
+    }
     delete drawings.sharp;
     if (drawings.regular === undefined) continue;
     const style = sharpStyle(drawings.regular, reshaped.has(name));
-    if (style.kind === "none") continue;
+    if (style.kind === "none") {
+      pending.push({ icon: name, reason: PENDING_REASONS[style.reason] });
+      continue;
+    }
     sharp.add(name);
     if (style.kind === "drawn") {
       drawings.sharp = style.source;
       files.set(`icons/sharp/${name}.svg`, style.source);
     }
   }
+  files.set(PENDING, formatPending(pending));
 
-  const manifest = readManifest(root);
   manifest.icons = manifest.icons.map((icon) => {
     const drawings = sources.get(icon.name);
     if (!drawings) throw new Error(`"${icon.name}" is in the manifest and has no SVG`);

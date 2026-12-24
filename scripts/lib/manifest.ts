@@ -20,6 +20,8 @@ export interface IconRecord {
   variants: string[];
   since: string;
   source: { kind: "imported" | "original" };
+  /** `false`: `icons/sharp/<name>.svg` is drawn by hand, and `pnpm icons:build` keeps it. */
+  generated?: false;
   hash: string;
 }
 
@@ -71,6 +73,7 @@ export function formatManifest(manifest: Manifest): string {
       ["variants", icon.variants],
       ["since", icon.since],
       ["source", icon.source],
+      ...(icon.generated === false ? [["generated", false]] : []),
       ["hash", icon.hash],
     ];
     const lines = fields.map(([name, value]) => `      "${String(name)}": ${inline(value)}`);

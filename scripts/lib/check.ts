@@ -225,6 +225,9 @@ export function checkIcons(input: CheckInput): Problem[] {
       report("M1", `has no record in ${MANIFEST}`);
       continue;
     }
+    if (record.generated === false && files.sharp === undefined) {
+      report("M1", `says "generated": false and has no icons/sharp/${name}.svg`);
+    }
     // Without a file, the record says whether the icon has `sharp`; `pnpm icons:build --check` checks it.
     const sharp = files.sharp !== undefined || record.variants.includes("sharp");
     const sharpSource = files.sharp ?? (sharp ? input.squareEnds?.(regular ?? "") : undefined);

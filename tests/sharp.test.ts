@@ -67,13 +67,16 @@ test("a corner that would reach past the canvas is cut flat, or the icon has no 
   expect(style.kind).toBe("drawn");
   expect(style.kind === "drawn" && style.source).toContain('stroke-miterlimit="2"');
   // A right angle on the corner of the canvas reaches past it even at 2.
-  expect(sharpStyle(svg('<path d="M.5 12V.5H12" />'))).toEqual({ kind: "none" });
+  expect(sharpStyle(svg('<path d="M.5 12V.5H12" />'))).toEqual({
+    kind: "none",
+    reason: "outside",
+  });
 });
 
 test("a sharp drawing that changes the shape needs a W4 exception", () => {
   // Round ends that pass each other diagonally meet when they are square.
   const lines = svg('<path d="M4 6h6" /><path d="M11.6 7.6v8" />');
-  expect(sharpStyle(lines)).toEqual({ kind: "none" });
+  expect(sharpStyle(lines)).toEqual({ kind: "none", reason: "shape" });
   expect(sharpStyle(lines, true)).toEqual({ kind: "same" });
   expect(sharpProblems(lines, withSquareEnds(lines))).toEqual([
     { rule: "W4", message: "in sharp, 2 pieces become 1" },
@@ -104,4 +107,18 @@ test("only a sharp drawing takes a miter limit, and only 2", () => {
   expect(
     rules({ regular: svg('<rect x="3" y="3" width="18" height="18" stroke-miterlimit="2" />') })
   ).toEqual(["G4"]);
+});
+
+test("a record that says its sharp is drawn by hand needs the file", () => {
+  const regular = svg('<rect x="3" y="3" width="18" height="18" rx="2" />');
+  const problems = checkIcons(
+    checkInput({ square: { regular } }, ([record]) => {
+      if (record) record.generated = false;
+    })
+  );
+  expect(problems).toContainEqual({
+    file: "icons/regular/square.svg",
+    rule: "M1",
+    message: 'says "generated": false and has no icons/sharp/square.svg',
+  });
 });

@@ -112,6 +112,10 @@
           "required": ["kind"],
           "properties": { "kind": { "enum": ["imported", "original"] } }
         },
+        "generated": {
+          "description": "false: icons/sharp/<name>.svg is drawn by hand, and pnpm icons:build keeps it.",
+          "const": false
+        },
         "hash": {
           "description": "SHA-256 of the icon's SVG files.",
           "type": "string",

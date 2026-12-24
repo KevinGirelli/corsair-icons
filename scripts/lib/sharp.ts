@@ -330,10 +330,10 @@ export type SharpStyle =
   /** A drawing of its own, for `icons/sharp/<name>.svg`. */
   | { kind: "drawn"; source: string }
   /**
-   * Even at a limit of 2, square corners paint past the canvas, or change the
-   * shape without a W4 exception: it needs a drawing by hand.
+   * Even at a limit of 2, square corners paint past the canvas (`outside`), or
+   * change the shape without a W4 exception (`shape`): it needs a drawing by hand.
    */
-  | { kind: "none" };
+  | { kind: "none"; reason: "outside" | "shape" };
 
 /** The regular drawing as the component draws it in `sharp`. */
 export const withSquareEnds = (regular: string) => writeSvg("sharp", parseSvg(regular).shapes);
@@ -347,6 +347,7 @@ export const withSquareEnds = (regular: string) => writeSvg("sharp", parseSvg(re
 export function sharpStyle(regular: string, shapeMayChange = false): SharpStyle {
   const { shapes, changed } = sharpenShapes(parseSvg(regular).shapes);
   const shape = measureSvg(regular);
+  let reason: "outside" | "shape" = "outside";
   for (const limit of MITER_LIMITS) {
     const limited = limit
       ? shapes.map(({ tag, attributes }): Shape => ({
@@ -357,10 +358,13 @@ export function sharpStyle(regular: string, shapeMayChange = false): SharpStyle 
     const source = writeSvg("sharp", limited);
     const drawn = measureSvg(source);
     if (drawn.outside) continue;
-    if (!shapeMayChange && changes(shape, drawn).length > 0) continue;
+    if (!shapeMayChange && changes(shape, drawn).length > 0) {
+      reason = "shape";
+      continue;
+    }
     return changed || limit ? { kind: "drawn", source } : { kind: "same" };
   }
-  return { kind: "none" };
+  return { kind: "none", reason };
 }
 
 /**

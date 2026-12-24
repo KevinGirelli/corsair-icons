@@ -22,7 +22,13 @@ const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"
 /** Files and folders under `icons/` that nothing would read. */
 function strayFiles(root: string): Problem[] {
   const folder = path.join(root, "icons");
-  const known = ["manifest.json", "manifest.schema.json", "exceptions.json", ...DRAWN_STYLES];
+  const known = [
+    "manifest.json",
+    "manifest.schema.json",
+    "exceptions.json",
+    "pending.json",
+    ...DRAWN_STYLES,
+  ];
   const stray = readdirSync(folder)
     .filter((name) => !known.includes(name) && name !== ".DS_Store")
     .map((name) => ({ file: `icons/${name}`, message: "is not a known file or style" }));

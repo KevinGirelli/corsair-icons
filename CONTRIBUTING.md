@@ -24,6 +24,7 @@ icons/sharp/*.svg          the sharp style, generated from the regular drawing
 icons/filled/*.svg         drawings of the filled style, when an icon has it
 icons/manifest.json        categories, tags and aliases of each icon
 icons/exceptions.json      icons that break a drawing rule, and why
+icons/pending.json         icons that wait for a drawing by hand, generated
 registry/default/…         web components, generated; icon.tsx is written by hand
 registry/native/…          React Native components, the same way
 registry.json              what the shadcn CLI installs, generated
@@ -98,7 +99,9 @@ Look at the icon with `pnpm icons:sheet --icons <name> --variants thin,light,reg
 - An arc of radius 3 or less that joins two straight lines, touching both, becomes the point where the lines meet. A `rect` with `rx` of 3 or less loses it. Circles, curves, larger arcs and half circles stay.
 - When that changes the drawing, it goes to `icons/sharp/<name>.svg`. Otherwise the component draws the regular shapes with square ends.
 - A narrow corner reaches far past its line. When the paint leaves the canvas, the shapes get `stroke-miterlimit="2"`, which cuts corners under 60 degrees flat.
-- When it still leaves the canvas, or the shape changes (W4) without an exception, the icon has no `sharp` until someone draws one. `variant="sharp"` is then a TypeScript error on it, and `variants` in the manifest leaves it out.
+- When it still leaves the canvas, or the shape changes (W4) without an exception, the icon has no `sharp` until someone draws one. `variant="sharp"` is then a TypeScript error on it, `variants` in the manifest leaves it out, and `icons/pending.json` lists it with the reason.
+
+To draw one by hand, save it as `icons/sharp/<name>.svg` and add `"generated": false` to the icon's record. `pnpm icons:build` then keeps the file, and `pnpm icons:check` checks it like a generated one.
 
 | Rule | What it asks for                                                         |
 | ---- | ------------------------------------------------------------------------ |

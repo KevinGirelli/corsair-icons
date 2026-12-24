@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
+import path from "node:path";
 
 import { Ajv } from "ajv";
 import { expect, test } from "vitest";
@@ -135,4 +136,31 @@ test("sharp: a drawing when the corners change, none when they would leave the c
     icons: { name: string; variants: string[] }[];
   };
   expect(manifest.icons.map(({ variants }) => variants.includes("sharp"))).toEqual([true, false]);
+});
+
+test("the icons without sharp are listed, and a sharp drawn by hand is kept", () => {
+  const spike = svg('<path d="M.5 12V.5H12" />');
+  const drawn = svg('<path d="M1 12V1h11" />', "sharp");
+  const icons = { kept: { regular: spike, sharp: drawn }, spike: { regular: spike } };
+  const manifest = checkInput(icons, ([kept]) => {
+    if (kept) kept.generated = false;
+  }).manifestText;
+  const root = tempFolder({
+    "icons/manifest.json": manifest,
+    "icons/regular/kept.svg": spike,
+    "icons/sharp/kept.svg": drawn,
+    "icons/regular/spike.svg": spike,
+  });
+  const files = buildFiles(root);
+  expect(files.get("icons/sharp/kept.svg")).toBe(drawn);
+  expect(files.get("registry/default/components/icons/kept.tsx")).toContain(
+    'sharp: <path d="M1 12V1h11" />,'
+  );
+  expect(files.get("icons/manifest.json")).toContain('"generated": false');
+  expect(files.get("icons/pending.json")).toBe(
+    '{\n  "sharp": [\n    { "icon": "spike", "reason": "square corners paint past the canvas, even at a miter limit of 2" }\n  ]\n}\n'
+  );
+
+  rmSync(path.join(root, "icons/sharp/kept.svg"));
+  expect(() => buildFiles(root)).toThrow('"kept" says "generated": false');
 });
