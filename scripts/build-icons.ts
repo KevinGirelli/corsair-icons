@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import { parseArgs } from "node:util";
 
-import { nativeComponent, webComponent } from "./lib/components.ts";
+import { animatedComponent, nativeComponent, webComponent } from "./lib/components.ts";
 import { COVERAGE, coverageReport, readMostUsed } from "./lib/coverage.ts";
 import { toneCandidates } from "./lib/duotone.ts";
 import {
@@ -20,11 +20,14 @@ import {
   readManifest,
   readSources,
 } from "./lib/manifest.ts";
+import { engineMotion } from "./lib/motion.ts";
 import { buildRegistry, NATIVE, WEB } from "./lib/registry.ts";
 import { sharpStyle } from "./lib/sharp.ts";
 import { DRAWN_STYLES, parseSvg, writeSvg } from "./lib/svg.ts";
 
 const COMPONENT_FOLDERS = ["registry/default/components/icons", "registry/native/components/icons"];
+/** The animated icons of the web. React Native gets them after the prototype on devices. */
+const ANIMATED_FOLDER = "registry/default/components/icons/animated";
 /** Written from the regular drawings, never by hand. */
 const SHARP_FOLDER = "icons/sharp";
 /** Written by hand, next to the generated files. */
@@ -129,6 +132,10 @@ export function buildFiles(root: string): Map<string, string> {
     const options = { sharp: sharp.has(name), tone: record.tone };
     files.set(`${web}/${name}.tsx`, webComponent(name, drawings, options));
     files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings, options));
+    if (drawings.regular !== undefined && record.archetype !== undefined) {
+      const motion = engineMotion(record, drawings.regular);
+      files.set(`${ANIMATED_FOLDER}/${name}.tsx`, animatedComponent(name, motion));
+    }
   }
 
   // Sorted like the manifest on disk.
@@ -140,7 +147,7 @@ export function buildFiles(root: string): Map<string, string> {
 
 /** Generated files of icons, or of styles, that no longer exist. */
 function leftovers(root: string, files: Map<string, string>): string[] {
-  return [...COMPONENT_FOLDERS, SHARP_FOLDER].flatMap((folder) => {
+  return [...COMPONENT_FOLDERS, ANIMATED_FOLDER, SHARP_FOLDER].flatMap((folder) => {
     if (!existsSync(path.join(root, folder))) return [];
     return readdirSync(path.join(root, folder))
       .filter((name) => /\.(tsx|svg)$/.test(name) && name !== HANDWRITTEN)

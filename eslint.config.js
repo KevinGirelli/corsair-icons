@@ -8,11 +8,13 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     // One file per icon, all written by `pnpm icons:build`: the types and the
-    // `--check` of the build cover them. `icon.tsx` is written by hand.
+    // `--check` of the build cover them. Both `icon.tsx` are written by hand.
     ignores: [
       "dist/**",
       "registry/*/components/icons/*.tsx",
       "!registry/*/components/icons/icon.tsx",
+      "registry/default/components/icons/animated/*.tsx",
+      "!registry/default/components/icons/animated/icon.tsx",
     ],
   },
   js.configs.recommended,

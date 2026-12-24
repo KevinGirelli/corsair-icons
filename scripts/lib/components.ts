@@ -1,5 +1,6 @@
 /** Writes the file of one icon, for the web and for React Native. */
 import { componentName } from "./manifest.ts";
+import type { EngineMotion } from "./motion.ts";
 import { toneShapes } from "./duotone.ts";
 import { orderedAttributes, parseSvg, type DrawnStyle, type Shape, type ShapeTag } from "./svg.ts";
 
@@ -102,4 +103,28 @@ export function nativeComponent(
     .sort();
   const imports = [`import { ${names.join(", ")} } from "react-native-svg";`, ""];
   return writeComponent(name, sources, options, "native", imports, local);
+}
+
+/**
+ * The animated copy of an icon, for the web: the static component and its
+ * movement. Its own file, so the static icon keeps costing no JavaScript.
+ */
+export function animatedComponent(name: string, motion: EngineMotion): string {
+  const component = componentName(name);
+  const base = `${component}Static`;
+  const write = (value: unknown): string =>
+    Array.isArray(value) ? `[${value.map(write).join(", ")}]` : JSON.stringify(value);
+  const fields = Object.entries(motion).map(([key, value]) => `${key}: ${write(value)}`);
+  return [
+    '"use client";',
+    `// Generated from the record of "${name}" in icons/manifest.json. Edit the record instead.`,
+    'import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";',
+    `import { ${component} as ${base} } from "@/registry/default/components/icons/${name}";`,
+    "",
+    `export const ${component} = /* @__PURE__ */ createAnimatedIcon(${base}, {`,
+    ...fields.map((field) => `  ${field},`),
+    "});",
+    `export { ${component} as ${component}Icon };`,
+    "",
+  ].join("\n");
 }

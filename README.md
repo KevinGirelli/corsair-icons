@@ -78,10 +78,18 @@ When the icon says something by itself, name the icon: `<Bell title="New notific
 
 ## Animated icons
 
-An animated icon is a copy of the icon that moves, in its own file and item: `animated-bell` next to `bell`. Without `animate` it renders the same markup as the static one. The first ones are on the way; `animated-icon` already brings the engine they share:
+An animated icon is a copy of the icon that moves, in its own file and item: `animated-bell` next to `bell`. Every icon has one, and it brings the static icon and the engine they share. Without `animate` it renders the same markup as the static one.
 
 ```bash
-npx shadcn add @corsair-icons/animated-icon
+npx shadcn add @corsair-icons/animated-bell
+```
+
+```tsx
+import { Bell } from "@/components/icons/animated/bell";
+
+<button type="button" aria-label="Notifications">
+  <Bell animate="hover" />
+</button>;
 ```
 
 They take the props of the icon and three more:
@@ -96,6 +104,8 @@ They take the props of the icon and three more:
 - **Reduced motion.** When the system asks for less motion nothing moves, and `active` jumps to its end state.
 - **Loops.** A loop stops while the icon is off screen or the tab is hidden. Keep it for state that is happening now, such as loading: WCAG 2.2.2 asks for a way to stop anything that moves for more than 5 seconds.
 - **Tuning.** `--icon-duration` sets the length of a run, from 150 to 600 ms (a loop cycle is twice that, from 800 to 2000 ms). `--icon-ease` sets the easing, and `--icon-distance` how far a `shift` goes, up to 2 units of the 24 grid.
+
+Each icon moves in one of seven ways, picked for what it shows: a bell swings, a loader spins, an arrow goes where it points, a trash can lifts its lid. `docs/coverage.md` lists them.
 
 Only `transform` and `opacity` move, with the Web Animations API, so nothing re-renders while an icon moves. React Native gets animated icons later.
 

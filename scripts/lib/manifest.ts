@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import type { Category } from "./categories.ts";
+import type { Archetype, Motion } from "./motion.ts";
 import { DRAWN_STYLES, hashDrawings, type DrawnStyle } from "./svg.ts";
 
 export interface Alias {
@@ -24,6 +25,12 @@ export interface IconRecord {
   generated?: false;
   /** The shapes of the regular drawing that `duotone` paints behind it, counted from 0. */
   tone?: number[];
+  /** How the animated icon moves. */
+  archetype?: Archetype;
+  /** What the archetype needs from the drawing: a direction, a pivot or parts. */
+  motion?: Motion;
+  /** A summary of the elements in `motion.parts`, written by a person who checked them. */
+  partsHash?: string;
   hash: string;
 }
 
@@ -77,6 +84,9 @@ export function formatManifest(manifest: Manifest): string {
       ["source", icon.source],
       ...(icon.generated === false ? [["generated", false]] : []),
       ...(icon.tone === undefined ? [] : [["tone", icon.tone]]),
+      ...(icon.archetype === undefined ? [] : [["archetype", icon.archetype]]),
+      ...(icon.motion === undefined ? [] : [["motion", orderedMotion(icon.motion)]]),
+      ...(icon.partsHash === undefined ? [] : [["partsHash", icon.partsHash]]),
       ["hash", icon.hash],
     ];
     const lines = fields.map(([name, value]) => `      "${String(name)}": ${inline(value)}`);
@@ -85,6 +95,13 @@ export function formatManifest(manifest: Manifest): string {
   const list = icons.length > 0 ? `[\n${icons.join(",\n")}\n  ]` : "[]";
   return `{\n  "$schema": ${inline(manifest.$schema)},\n  "schemaVersion": ${manifest.schemaVersion},\n  "icons": ${list}\n}\n`;
 }
+
+/** The fields of `motion` in a fixed order. */
+const orderedMotion = ({ direction, origin, parts }: Motion): Motion => ({
+  ...(direction === undefined ? {} : { direction }),
+  ...(origin === undefined ? {} : { origin }),
+  ...(parts === undefined ? {} : { parts }),
+});
 
 function inline(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(inline).join(", ")}]`;

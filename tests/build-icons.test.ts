@@ -67,18 +67,26 @@ test("one component per icon and platform", () => {
 });
 
 test.each([
-  ["registry.json", "registry/default", "@corsair-icons/icon", ["animated-icon"]],
+  ["registry.json", "registry/default", "@corsair-icons", true],
   // React Native gets the animated icons after a prototype on devices.
-  ["registry/native/registry.json", "registry/native", "@corsair-icons-native/icon", []],
-])("%s has the icons, the categories and everything", (file, folder, base, animated) => {
+  ["registry/native/registry.json", "registry/native", "@corsair-icons-native", false],
+])("%s has the icons, the categories and everything", (file, folder, namespace, animated) => {
   const { items } = JSON.parse(build().get(file) ?? "") as {
-    items: { name: string; files: { path: string }[]; registryDependencies?: string[] }[];
+    items: {
+      name: string;
+      files: { path: string }[];
+      registryDependencies?: string[];
+      categories?: string[];
+      meta?: Record<string, string>;
+    }[];
   };
+  const base = `${namespace}/icon`;
   expect(items.map(({ name }) => name)).toEqual([
     "icon",
-    ...animated,
+    ...(animated ? ["animated-icon"] : []),
     "circle",
     "ring",
+    ...(animated ? ["animated-circle", "animated-ring"] : []),
     "category-layout",
     "all",
   ]);
@@ -88,11 +96,50 @@ test.each([
   ]);
   const engine = items.find(({ name }) => name === "animated-icon");
   expect(engine?.files.map(({ path }) => path)).toEqual(
-    animated.length > 0 ? [`${folder}/components/icons/animated/icon.tsx`] : undefined
+    animated ? [`${folder}/components/icons/animated/icon.tsx`] : undefined
   );
-  for (const { name, registryDependencies } of items) {
-    expect(registryDependencies).toEqual(name === "icon" ? undefined : [base]);
+  for (const { name, registryDependencies, categories, meta, files } of items) {
+    if (name.startsWith("animated-") && name !== "animated-icon") {
+      // An animated icon is a variant of the static one (spec s3).
+      const icon = name.slice("animated-".length);
+      expect(registryDependencies).toEqual([`${namespace}/animated-icon`, `${namespace}/${icon}`]);
+      expect(categories).toEqual(["motion"]);
+      expect(meta).toEqual({ variantOf: icon });
+      expect(files.map(({ path }) => path)).toEqual([
+        `${folder}/components/icons/animated/${icon}.tsx`,
+      ]);
+    } else {
+      expect(registryDependencies).toEqual(name === "icon" ? undefined : [base]);
+    }
   }
+});
+
+test("an animated component per icon on the web, from its record", () => {
+  const files = build(
+    checkInput({ ring, circle }, (records) => {
+      const record = records.find(({ name }) => name === "circle");
+      if (record) Object.assign(record, { archetype: "swing" });
+    }).manifestText
+  );
+  expect(files.get("registry/default/components/icons/animated/circle.tsx")).toMatchInlineSnapshot(`
+    ""use client";
+    // Generated from the record of "circle" in icons/manifest.json. Edit the record instead.
+    import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
+    import { Circle as CircleStatic } from "@/registry/default/components/icons/circle";
+
+    export const Circle = /* @__PURE__ */ createAnimatedIcon(CircleStatic, {
+      archetype: "swing",
+      origin: [12, 3],
+    });
+    export { Circle as CircleIcon };
+    "
+  `);
+  expect(files.get("registry/default/components/icons/animated/ring.tsx")).toContain(
+    'archetype: "pulse"'
+  );
+  expect([...files.keys()].some((name) => name.includes("native/components/icons/animated"))).toBe(
+    false
+  );
 });
 
 test("it fills in what follows from the drawings, and is stable", () => {

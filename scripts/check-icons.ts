@@ -15,6 +15,7 @@ import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
 import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
 import { toneProblems } from "./lib/duotone.ts";
 import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
+import { motionProblems } from "./lib/motion.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
 import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
 import { weightProblems } from "./lib/weights.ts";
@@ -102,6 +103,7 @@ function main() {
         sharp: sharpProblems,
         squareEnds: withSquareEnds,
         tone: toneProblems,
+        motion: motionProblems,
       })
     );
     const mostUsed = readMostUsed(root);

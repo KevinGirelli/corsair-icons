@@ -10,3 +10,5 @@ registry.json
 registry/native/registry.json
 registry/*/components/icons/*.tsx
 !registry/*/components/icons/icon.tsx
+registry/default/components/icons/animated/*.tsx
+!registry/default/components/icons/animated/icon.tsx

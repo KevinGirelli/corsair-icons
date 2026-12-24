@@ -1,6 +1,6 @@
 /**
- * The icons used the most, and how far each style covers them and every
- * category. `pnpm icons:build` writes the report to `docs/coverage.md`.
+ * The icons used the most, how far each style covers them and every
+ * category, and the movement of each icon. `pnpm icons:build` writes the report to `docs/coverage.md`.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -8,6 +8,7 @@ import path from "node:path";
 import { CATEGORIES } from "./categories.ts";
 import type { Problem } from "./check.ts";
 import type { Manifest } from "./manifest.ts";
+import { ARCHETYPES } from "./motion.ts";
 
 /** `icons/most-used.json`, written by people. */
 export interface MostUsed {
@@ -135,5 +136,32 @@ export function coverageReport(
   lines.push(
     row(["**all**", total.icons, ...total.styles.map((count) => share(count, total.icons))])
   );
+
+  // To review the movements by sampling: every icon that does more than `pulse`.
+  lines.push(
+    "",
+    "## Movement",
+    "",
+    "The archetype of each icon in `animated-<name>`. `pulse` is the default for icons no rule or person gave another one.",
+    "",
+    row(["Archetype", "Icons", "Most used"]),
+    row(["---", "--:", "--:"])
+  );
+  const by = (archetype: string) =>
+    manifest.icons.filter((icon) => icon.archetype === archetype).map(({ name }) => name);
+  for (const archetype of ARCHETYPES) {
+    const icons = by(archetype);
+    const used = mostUsed.icons.filter((name) => icons.includes(name));
+    lines.push(row([archetype, share(icons.length, manifest.icons.length), used.length]));
+  }
+  lines.push("", "Most used, by archetype:", "");
+  for (const archetype of ARCHETYPES) {
+    const used = mostUsed.icons.filter((name) => by(archetype).includes(name));
+    if (used.length > 0) lines.push(`- ${archetype}: ${names(used)}`);
+  }
+  lines.push("", "Every icon that is not `pulse`:", "");
+  for (const archetype of ARCHETYPES.filter((name) => name !== "pulse")) {
+    lines.push(`- ${archetype}: ${names(by(archetype))}`);
+  }
   return `${lines.join("\n")}\n`;
 }
