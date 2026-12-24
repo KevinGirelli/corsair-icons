@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync, rmSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { Ajv } from "ajv";
@@ -8,7 +8,7 @@ import { expect, test } from "vitest";
 import { buildFiles } from "../scripts/build-icons.ts";
 import { CATEGORIES } from "../scripts/lib/categories.ts";
 import { formatManifest } from "../scripts/lib/manifest.ts";
-import { checkInput, CIRCLE, svg, tempFolder } from "./icon-files.ts";
+import { approvedFile, checkInput, CIRCLE, svg, tempFolder } from "./icon-files.ts";
 
 const ring = { regular: svg(CIRCLE) };
 const circle = {
@@ -137,6 +137,7 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
     "icons/regular/circle.svg": circle.regular,
     "icons/filled/circle.svg": circle.filled,
     "icons/motion/circle.json": JSON.stringify(motion),
+    "icons/motion/approved.json": approvedFile({ circle: { motion, drawings: circle } }),
   });
   const files = buildFiles(root);
   expect(files.get("registry/default/components/icons/animated/circle.tsx")).toMatchInlineSnapshot(`
@@ -178,6 +179,15 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
     'still: ["filled"]'
   );
   expect(registry.items.some(({ name }) => name === "animated-ring")).toBe(false);
+
+  // A change the design review has not seen: the icon stays static until it is approved again.
+  writeFileSync(
+    path.join(root, "icons/motion/circle.json"),
+    JSON.stringify({ ...motion, duration: 400 })
+  );
+  const changed = buildFiles(root);
+  expect(changed.has("registry/default/components/icons/animated/circle.tsx")).toBe(false);
+  expect(changed.get("registry.json")).not.toContain("animated-circle");
 
   rmSync(path.join(root, "icons/motion/circle.json"));
   expect(() => buildFiles(root)).toThrow("has no icons/motion/circle.json");

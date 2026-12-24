@@ -34,8 +34,28 @@ export interface Exception {
   reason: string;
 }
 
-/** Rules a drawing may break with a reason. The others have no exceptions. */
-export const EXCEPTIONAL_RULES = ["G2", "G9", "G10", "N5", "W1", "W2", "W3", "W4"];
+/**
+ * Rules a drawing may break with a reason. The others have no exceptions. The
+ * quality rules of the movement take them for the animations approved before
+ * the motion guide, until they are redone.
+ */
+export const EXCEPTIONAL_RULES = [
+  "G2",
+  "G9",
+  "G10",
+  "N5",
+  "W1",
+  "W2",
+  "W3",
+  "W4",
+  "A7",
+  "A8",
+  "A10",
+  "A11",
+];
+
+/** They stop the check of a movement before its quality is measured. */
+const MOTION_LIMITS = ["A1", "A2", "A3", "A4", "A5"];
 
 const MAX_ELEMENTS = 12;
 const MIN_SIDE = 14;
@@ -55,7 +75,8 @@ const STYLE_WORDS = ["filled", "fill", "solid", "duotone", "rounded", "sharp", "
 /** These are fine alone (`bold` is the text tool) but not after another word. */
 const STYLE_SUFFIXES = ["thin", "light", "regular", "bold"];
 
-const RESERVED_NAMES = ["icon", "all"];
+// `approved` would be the motion file of the approval ledger.
+const RESERVED_NAMES = ["icon", "all", "approved"];
 const RESERVED_PREFIXES = ["category-", "animated-"];
 
 const svgFile = (style: DrawnStyle, name: string) => `icons/${style}/${name}.svg`;
@@ -201,14 +222,19 @@ export interface CheckInput {
   tone?: (regular: string, tone: number[]) => { rule: string; message: string }[];
   /** The regular drawing as `sharp` draws it when the icon has no file of it. */
   squareEnds?: (regular: string) => string;
-  /** Where the movement of an icon does not fit its drawing (A1 to A3). */
-  motion?: (record: IconRecord, regular: string) => { rule: string; message: string }[];
+  /**
+   * Where the movement of an icon breaks a rule (A1 to A5, then A7 to A12).
+   * Undefined when its file could not be read.
+   */
+  motion?: (record: IconRecord, regular: string) => { rule: string; message: string }[] | undefined;
 }
 
 export function checkIcons(input: CheckInput): Problem[] {
   const { manifest, sources, exceptions } = input;
   const problems: Problem[] = [];
   const used = new Set<Exception>();
+  /** Icons whose movement was not measured: nothing says their exceptions are not needed. */
+  const unmeasured = new Set<string>();
 
   const reporter = (file: string, icon: string): Report => {
     return (rule, message) => {
@@ -272,9 +298,9 @@ export function checkIcons(input: CheckInput): Problem[] {
     }
     if (regular !== undefined) {
       const motionReport = reporter(MANIFEST, name);
-      for (const { rule, message } of input.motion?.(record, regular) ?? []) {
-        motionReport(rule, `${name}: ${message}`);
-      }
+      const found = input.motion ? input.motion(record, regular) : [];
+      if (!found || found.some(({ rule }) => MOTION_LIMITS.includes(rule))) unmeasured.add(name);
+      for (const { rule, message } of found ?? []) motionReport(rule, `${name}: ${message}`);
     }
     const fields = derivedFields(name, files, sharp, record.tone !== undefined);
     for (const [field, value] of Object.entries(fields)) {
@@ -335,7 +361,9 @@ export function checkIcons(input: CheckInput): Problem[] {
     const report = (message: string) =>
       problems.push({ file: EXCEPTIONS, rule: "E1", message: `${label}: ${message}` });
     if (!EXCEPTIONAL_RULES.includes(rule)) report("this rule takes no exceptions");
-    else if (!used.has(exception)) report("is no longer needed: remove it");
+    else if (!used.has(exception) && !(rule.startsWith("A") && unmeasured.has(icon))) {
+      report("is no longer needed: remove it");
+    }
     if (reason.trim() === "") report("needs a reason");
   }
   const order = [...exceptions].sort(

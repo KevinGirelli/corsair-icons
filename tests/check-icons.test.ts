@@ -128,6 +128,23 @@ test("E1: an exception needs a reason, and goes away with its problem", () => {
   expect(rules({ ...broken, exceptions: [never] })).toEqual(["G5", "E1"]);
 });
 
+test("E1: the quality rules of a movement take an exception, the limits of A1 to A6 do not", () => {
+  const moved = (rule: string) => ({
+    ...checkInput({ ring }),
+    motion: () => [{ rule, message: "measured" }],
+  });
+  for (const rule of ["A7", "A8", "A10", "A11"]) {
+    expect(
+      rules({ ...moved(rule), exceptions: [{ icon: "ring", rule, reason: "Before the guide." }] })
+    ).toEqual([]);
+  }
+  for (const rule of ["A1", "A6", "A9", "A12"]) {
+    expect(
+      rules({ ...moved(rule), exceptions: [{ icon: "ring", rule, reason: "Before the guide." }] })
+    ).toEqual([rule, "E1"]);
+  }
+});
+
 test("L1: imported drawings need the license text", () => {
   const input = checkInput({ ring }, ([icon]) => {
     if (icon) icon.source = { kind: "imported" };

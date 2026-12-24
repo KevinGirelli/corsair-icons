@@ -2,7 +2,9 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
+import { motionHash } from "../scripts/lib/approval.ts";
 import type { CheckInput } from "../scripts/lib/check.ts";
+import type { Choreography, Movement } from "../scripts/lib/choreography.ts";
 import {
   derivedFields,
   formatManifest,
@@ -60,4 +62,21 @@ export function tempFolder(files: Record<string, string> = {}): string {
     writeFileSync(path.join(folder, name), text);
   }
   return folder;
+}
+
+/** `icons/motion/approved.json` approving these movements, on these drawings, as they are. */
+export function approvedFile(
+  movements: Record<string, { motion: object; drawings: Movement["drawings"] }>
+): string {
+  const icons = Object.fromEntries(
+    Object.entries(movements).map(([name, { motion, drawings }]) => [
+      name,
+      {
+        hash: motionHash({ choreography: motion as Choreography, drawings }),
+        by: ["Mary Read"],
+        ref: "#1",
+      },
+    ])
+  );
+  return JSON.stringify({ $schema: "../approved.schema.json", icons });
 }

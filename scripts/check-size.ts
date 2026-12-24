@@ -13,7 +13,10 @@ import { gzipSync } from "node:zlib";
 
 import { build, type Rollup } from "vite";
 
-import { readManifest } from "./lib/manifest.ts";
+import { isApproved, readApprovals } from "./lib/approval.ts";
+import { buildMotion, movementOf, readChoreographies } from "./lib/choreography.ts";
+import { readManifest, readSources } from "./lib/manifest.ts";
+import { motionBytes, QUALITY } from "./lib/quality.ts";
 
 const root = process.cwd();
 const FOLDER = path.join(root, "registry/default/components/icons");
@@ -75,6 +78,20 @@ const set = await bundle(CORSAIR_UI.map(exportLine).join("\n"));
 const all = await bundle('export * from "virtual:all";', everything);
 const registry = gzipSync(readFileSync(path.join(root, "registry.json"))).length;
 
+/** The heaviest movement the build makes an animated copy of: A7 checks each one. */
+const sources = readSources(root);
+const choreographies = readChoreographies(root);
+const approvals = readApprovals(root);
+let heaviest = { name: "none", bytes: 0 };
+for (const record of readManifest(root).icons) {
+  const { name } = record;
+  const movement = movementOf(record, choreographies, sources);
+  if (!movement || !isApproved(approvals, name, movement)) continue;
+  const { engine } = buildMotion(movement.choreography, movement.drawings, movement.base);
+  const bytes = motionBytes(engine);
+  if (bytes > heaviest.bytes) heaviest = { name, bytes };
+}
+
 const rows: [label: string, bytes: number, limit?: number][] = [
   ["icon.tsx, shared by every icon", base, 700],
   ["one icon", one],
@@ -84,6 +101,8 @@ const rows: [label: string, bytes: number, limit?: number][] = [
   ["animated/icon.tsx, motion engine", engine, 3_750],
   // The engine, the static icon and its frames.
   ["one animated icon, with the engine", moving, 4_750],
+  // Plano v2: the frames, extras and pieces of one icon.
+  [`the largest movement (${heaviest.name})`, heaviest.bytes, QUALITY.bytes],
   [`the ${CORSAIR_UI.length} icons of corsair-ui`, set, 5_000],
   // About 15% above today: room for new icons, not for a style or a new field.
   // Raised from 120 KB with `sharp`, which made it 130.5 KB.

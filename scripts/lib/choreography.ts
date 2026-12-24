@@ -18,6 +18,8 @@ import { splitShape } from "./split.ts";
 import { orderedAttributes, paintedBox, parseSvg, type Shape, type ShapeTag } from "./svg.ts";
 
 export const MOTION_FOLDER = "icons/motion";
+/** The approval ledger lives with the files it approves, and is not one of them. */
+export const APPROVED_FILE = "approved.json";
 
 export const TRIGGERS = ["hover", "click", "focus", "loop", "active"] as const;
 export type Trigger = (typeof TRIGGERS)[number];
@@ -63,6 +65,8 @@ export interface Track {
   spring?: Spring;
   /** Each part starts this share of the run after the one before it, in the order of `parts`. */
   stagger?: number;
+  /** Its parts may touch parts they are apart from at rest. */
+  touch?: boolean;
 }
 
 /** A line of the drawing cut into pieces by length, so each piece moves on its own. */
@@ -170,7 +174,7 @@ export function readChoreographies(
   const files = new Map<string, Choreography>();
   if (!existsSync(folder)) return files;
   for (const file of readdirSync(folder).sort()) {
-    if (!file.endsWith(".json")) continue;
+    if (!file.endsWith(".json") || file === APPROVED_FILE) continue;
     const name = file.slice(0, -".json".length);
     const text = readFileSync(path.join(folder, file), "utf8");
     try {
@@ -243,7 +247,8 @@ export function offsets(frames: readonly Step[]): number[] {
   return result;
 }
 
-interface Values {
+/** Where a track is at one moment: the frame values, filled in. */
+export interface Values {
   x: number;
   y: number;
   rotate: number;
@@ -252,7 +257,7 @@ interface Values {
   opacity: number;
 }
 
-const valuesOf = (step: Step): Values => {
+export const valuesOf = (step: Step): Values => {
   const [sx, sy] = Array.isArray(step.scale) ? step.scale : [step.scale ?? 1, step.scale ?? 1];
   return {
     x: step.x ?? 0,
@@ -297,6 +302,8 @@ export interface Moving {
   add: Shape[];
   /** How many of `add` are extras; the rest are pieces. */
   extras: number;
+  /** Tracks as the file and its base write them, before a stagger spreads them. */
+  written: number;
   hide: number[];
   variants: Partial<Record<StyleName, StyleRule>>;
 }
@@ -527,6 +534,7 @@ export function resolveChoreography(
       extras: extras.length,
       hide: [...firstPiece.keys()].sort((a, b) => a - b),
       variants: choreography.variants ?? {},
+      written: choreography.tracks.length,
     },
     problems,
   };
@@ -790,6 +798,29 @@ export function baseOf(
   return file && regular !== undefined ? { name, choreography: file, regular } : undefined;
 }
 
+/** What the reviewer of a movement sees: its file, every drawing it plays on, and its base. */
+export interface Movement {
+  choreography: Choreography;
+  drawings: StyleDrawings & { regular: string };
+  base?: Base;
+}
+
+/** The movement of one icon, when it has a file and a regular drawing. */
+export function movementOf(
+  { name, tone }: Pick<IconRecord, "name" | "tone">,
+  choreographies: ReadonlyMap<string, Choreography>,
+  sources: ReadonlyMap<string, StyleDrawings & { regular?: string }>
+): Movement | undefined {
+  const choreography = choreographies.get(name);
+  const { regular, sharp, filled } = sources.get(name) ?? {};
+  if (!choreography || regular === undefined) return undefined;
+  return {
+    choreography,
+    drawings: { regular, sharp, filled, tone },
+    base: baseOf(choreography, choreographies, sources),
+  };
+}
+
 /**
  * The engine motion of one icon, from its file and drawings, and the trigger
  * it is made for. Throws on a problem the check reports.
@@ -859,7 +890,7 @@ const SAMPLES = 24;
 const SPRING_SAMPLES = 96;
 
 /** The regular drawing and the shapes the animated copy adds, with the split elements left out. */
-function movingDrawing(moving: Moving): string {
+export function movingDrawing(moving: Moving): string {
   const lines = moving.regular.trim().split("\n");
   const open = lines[0] ?? "";
   const close = lines.at(-1) ?? "</svg>";
@@ -875,8 +906,14 @@ function movingDrawing(moving: Moving): string {
   return [open, ...body, ...added, close].join("\n");
 }
 
-/** The farthest the ink goes past the box at any moment of the run, or in the pose. */
-export function choreographyReach(moving: Moving): number {
+/** One moment the check draws: a time of the run, or the pose of `active`, with where each track is. */
+export interface Moment {
+  time: number | "pose";
+  values: Values[];
+}
+
+/** Every moment the check draws: even samples of the run, each step, and the pose when there is one. */
+export function choreographyMoments(moving: Moving): Moment[] {
   const timelines = moving.tracks.map(timeline);
   const curves = moving.tracks.map((track) =>
     track.spring ? springPoints(track.spring) : undefined
@@ -884,35 +921,58 @@ export function choreographyReach(moving: Moving): number {
   const samples = curves.some(Boolean) ? SPRING_SAMPLES : SAMPLES;
   const times = new Set<number>(Array.from({ length: samples + 1 }, (_, step) => step / samples));
   for (const steps of timelines) for (const { offset } of steps) times.add(offset);
-  const drawing = movingDrawing(moving);
-  const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
-  const extras = new Map<number, number>(
-    moving.add.slice(0, moving.extras).map((_, index) => [moving.count + index, 0])
-  );
-
-  const draw = (pick: (index: number) => Values | undefined) => {
-    let whole: string | undefined;
-    const each = new Map<number, string>();
-    const faded = new Map(extras);
-    moving.tracks.forEach((track, index) => {
-      const values = pick(index);
-      if (!values) return;
-      if (!track.parts) whole = svgTransform(values, pivotOf(track));
-      for (const part of track.parts ?? []) {
-        each.set(part, svgTransform(values, pivotOf(track, shapes[part])));
-        if (track.extra) faded.set(part, Math.max(0, Math.min(1, values.opacity)));
-      }
-    });
-    return posed(drawing, whole, each, faded);
-  };
-
-  const moments = [...times].map((time) =>
-    draw((index) => valuesAt(timelines[index] ?? [], time, curves[index]))
-  );
+  const moments: Moment[] = [...times]
+    .sort((a, b) => a - b)
+    .map((time) => ({
+      time,
+      values: moving.tracks.map((_, index) =>
+        valuesAt(timelines[index] ?? [], time, curves[index])
+      ),
+    }));
   if (moving.tracks.every((track) => track.pose)) {
-    moments.push(draw((index) => valuesOf(moving.tracks[index]?.pose ?? {})));
+    moments.push({
+      time: "pose",
+      values: moving.tracks.map((track) => valuesOf(track.pose ?? {})),
+    });
   }
-  return Math.max(0, ...moments.map(reach));
+  return moments;
+}
+
+/** What moves at one moment: the whole icon, each element by its index, and how much each extra shows. */
+export interface Placed {
+  whole?: string;
+  each: Map<number, string>;
+  faded: Map<number, number>;
+}
+
+/** The SVG transform of the whole icon and of each moved element at one moment. */
+export function placedAt(moving: Moving, moment: Moment): Placed {
+  const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
+  const placed: Placed = {
+    each: new Map(),
+    // Extras rest hidden: one that no track moves does not show.
+    faded: new Map(moving.add.slice(0, moving.extras).map((_, index) => [moving.count + index, 0])),
+  };
+  moving.tracks.forEach((track, index) => {
+    const values = moment.values[index];
+    if (!values) return;
+    if (!track.parts) placed.whole = svgTransform(values, pivotOf(track));
+    for (const part of track.parts ?? []) {
+      placed.each.set(part, svgTransform(values, pivotOf(track, shapes[part])));
+      if (track.extra) placed.faded.set(part, Math.max(0, Math.min(1, values.opacity)));
+    }
+  });
+  return placed;
+}
+
+/** The farthest the ink goes past the box at any moment of the run, or in the pose. */
+export function choreographyReach(moving: Moving): number {
+  const drawing = movingDrawing(moving);
+  const far = choreographyMoments(moving).map((moment) => {
+    const { whole, each, faded } = placedAt(moving, moment);
+    return reach(posed(drawing, whole, each, faded));
+  });
+  return Math.max(0, ...far);
 }
 
 /**

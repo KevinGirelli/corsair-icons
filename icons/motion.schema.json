@@ -193,6 +193,10 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 0.5
+        },
+        "touch": {
+          "description": "The parts of this track may touch parts they are apart from at rest, as a key goes into a lock.",
+          "const": true
         }
       }
     },
@@ -203,7 +207,8 @@
         "parts": { "type": "array", "items": { "type": "integer" } },
         "easing": false,
         "spring": false,
-        "stagger": false
+        "stagger": false,
+        "touch": false
       }
     },
     "simpleRule": { "enum": ["auto", "static"] },

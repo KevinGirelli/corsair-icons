@@ -11,12 +11,13 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import {
-  baseOf,
   buildMotion,
+  movementOf,
   MOTION_FOLDER,
   readChoreographies,
   type Trigger,
 } from "./lib/choreography.ts";
+import { isApproved, readApprovals } from "./lib/approval.ts";
 import { animatedComponent, nativeComponent, webComponent } from "./lib/components.ts";
 import { COVERAGE, coverageReport, readMostUsed } from "./lib/coverage.ts";
 import { toneCandidates } from "./lib/duotone.ts";
@@ -128,6 +129,7 @@ export function buildFiles(root: string): Map<string, string> {
 
   const records = new Map(manifest.icons.map((icon) => [icon.name, icon]));
   const choreographies = readChoreographies(root);
+  const approvals = readApprovals(root);
   /** What the site previews and the docs recommend, for the animations by hand. */
   const triggers = new Map<string, Trigger>();
   for (const [name, drawings] of sources) {
@@ -148,11 +150,10 @@ export function buildFiles(root: string): Map<string, string> {
           `"${name}" says "archetype": "custom" and has no ${MOTION_FOLDER}/${name}.json`
         );
       }
-      const motion = buildMotion(
-        choreography,
-        { ...drawings, regular: drawings.regular, tone: record.tone },
-        baseOf(choreography, choreographies, sources)
-      );
+      const movement = movementOf(record, choreographies, sources);
+      // A movement the design review has not approved as it is gets no animated copy (A6).
+      if (!movement || !isApproved(approvals, name, movement)) continue;
+      const motion = buildMotion(movement.choreography, movement.drawings, movement.base);
       triggers.set(name, motion.trigger);
       files.set(`${ANIMATED_FOLDER}/${name}.tsx`, animatedComponent(name, motion.engine));
     }
