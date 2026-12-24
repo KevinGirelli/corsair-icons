@@ -13,12 +13,21 @@ import { paintedBox, parseSvg } from "./svg.ts";
 export const ARCHETYPES = ["spin", "swing", "pulse", "shift", "scale", "open", "appear"] as const;
 export type Archetype = (typeof ARCHETYPES)[number];
 
-export const DIRECTIONS = ["up", "down", "left", "right"] as const;
+export const DIRECTIONS = [
+  "up",
+  "down",
+  "left",
+  "right",
+  "up-right",
+  "up-left",
+  "down-right",
+  "down-left",
+] as const;
 export type Direction = (typeof DIRECTIONS)[number];
 
 /** What the record says besides the archetype. */
 export interface Motion {
-  /** Where `shift` moves the icon, and where `open` slides or turns its parts. */
+  /** Where `shift` moves the icon, and where `open` slides or turns its parts. Diagonals do not turn. */
   direction?: Direction;
   /** The pivot on the 24 grid, as "x y": of `swing`, and of `open` when its parts turn. */
   origin?: string;
@@ -39,18 +48,28 @@ export const WITH_PARTS: readonly Archetype[] = ["open", "appear"];
 
 /** How far the ink may go past the 24 × 24 box at the extremes of a movement. */
 export const MAX_REACH = 2;
-/** The extremes of the engine (animated/icon.tsx): keep them in step. */
-const SWING_DEGREES = 8;
-const OPEN_DEGREES = 20;
-const PULSE_SCALE = 1.12;
-const DISTANCE = 2;
+/**
+ * The extremes of the engine (animated/icon.tsx), which Node cannot import.
+ * tests/motion.test.ts checks that they are the same.
+ */
+export const SWING_DEGREES = 8;
+export const OPEN_DEGREES = 20;
+export const PULSE_SCALE = 1.12;
+export const DISTANCE = 2;
 
-const STEP: Record<Direction, [number, number]> = {
+const DIAGONAL = Math.SQRT1_2;
+export const STEP: Record<Direction, readonly [number, number]> = {
   up: [0, -1],
   down: [0, 1],
   left: [-1, 0],
   right: [1, 0],
+  "up-right": [DIAGONAL, -DIAGONAL],
+  "up-left": [-DIAGONAL, -DIAGONAL],
+  "down-right": [DIAGONAL, DIAGONAL],
+  "down-left": [-DIAGONAL, DIAGONAL],
 };
+/** The four directions a turning `open` knows. */
+const STRAIGHT: readonly Direction[] = ["up", "down", "left", "right"];
 
 const has = (words: string[], ...wanted: string[]) => wanted.some((word) => words.includes(word));
 
@@ -122,7 +141,6 @@ const SHIFT = [
   "upload",
   "log",
   "send",
-  "corner",
   "forward",
   "reply",
   "undo",
@@ -141,8 +159,30 @@ const IMPLIED: Record<string, Direction> = {
   undo: "left",
   redo: "right",
   log: "right",
-  external: "right",
+  external: "up-right",
 };
+/** Vehicles that do not drive to the right. */
+const VEHICLE_WAY: Record<string, Direction> = {
+  rocket: "up",
+  "plane-takeoff": "up-right",
+  "plane-landing": "down-right",
+};
+const VERTICAL = ["up", "down"];
+const HORIZONTAL = ["left", "right"];
+
+/**
+ * Where an arrow in the name points. One vertical and one horizontal word make
+ * a diagonal (`arrow-up-right`); a `corner-` arrow turns, and points where its
+ * last word says (`corner-left-down` points down).
+ */
+function pointing(words: string[]): Direction | undefined {
+  const named = words.filter((word) => VERTICAL.includes(word) || HORIZONTAL.includes(word));
+  if (words[0] === "corner") return named.at(-1) as Direction | undefined;
+  const vertical = named.find((word) => VERTICAL.includes(word));
+  const horizontal = named.find((word) => HORIZONTAL.includes(word));
+  if (vertical && horizontal) return `${vertical}-${horizontal}` as Direction;
+  return named[0] as Direction | undefined;
+}
 /** Confirm or dismiss: a press. */
 const SCALE = ["check", "plus", "minus", "x", "power", "thumbs"];
 /** Call attention: a heartbeat. Every other icon also pulses, without a rule. */
@@ -186,12 +226,12 @@ export function suggestMotion(name: string, regular?: string): Suggestion {
   }
   if (SPIN.includes(first)) return { archetype: "spin", byRule: true };
   if (VEHICLES.includes(first)) {
-    const direction = first === "rocket" ? "up" : "right";
+    const direction = VEHICLE_WAY[name] ?? VEHICLE_WAY[first] ?? "right";
     return { archetype: "shift", motion: { direction }, byRule: true };
   }
-  if (has(words, ...SHIFT)) {
+  if (first === "corner" || has(words, ...SHIFT)) {
     const direction =
-      words.find((word): word is Direction => (DIRECTIONS as readonly string[]).includes(word)) ??
+      pointing(words) ??
       words.map((word) => IMPLIED[word]).find((word) => word !== undefined) ??
       "right";
     return { archetype: "shift", motion: { direction }, byRule: true };
@@ -306,7 +346,7 @@ function extremes(motion: EngineMotion): string[] {
     case "open": {
       const direction = motion.direction ?? "up";
       if (motion.origin) {
-        const back = direction === "up" || direction === "left";
+        const back = direction.startsWith("up") || direction === "left";
         return [`rotate(${back ? -OPEN_DEGREES : OPEN_DEGREES} ${ox} ${oy})`];
       }
       const [x, y] = STEP[direction];
@@ -371,6 +411,9 @@ export function motionProblems(
   }
   if (direction && archetype !== "shift" && archetype !== "open") {
     report("A1", `motion.direction does nothing in ${archetype}`);
+  }
+  if (archetype === "open" && origin !== undefined && direction && !STRAIGHT.includes(direction)) {
+    report("A1", `open turns on its origin up, down, left or right, not ${direction}`);
   }
   if (origin !== undefined) {
     const [x, y] = parseOrigin(origin);

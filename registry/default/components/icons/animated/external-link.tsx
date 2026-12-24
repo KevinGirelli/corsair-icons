@@ -4,7 +4,8 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ExternalLink as ExternalLinkStatic } from "@/registry/default/components/icons/external-link";
 
 export const ExternalLink = /* @__PURE__ */ createAnimatedIcon(ExternalLinkStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "open",
+  direction: "up-right",
+  parts: [0, 1],
 });
 export { ExternalLink as ExternalLinkIcon };

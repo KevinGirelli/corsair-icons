@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { FileSearchCorner as FileSearchCornerStatic } from "@/registry/default/components/icons/file-search-corner";
 
 export const FileSearchCorner = /* @__PURE__ */ createAnimatedIcon(FileSearchCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [3, 2],
 });
 export { FileSearchCorner as FileSearchCornerIcon };

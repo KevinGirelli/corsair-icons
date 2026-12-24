@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { SquareRoundCorner as SquareRoundCornerStatic } from "@/registry/default/components/icons/square-round-corner";
 
 export const SquareRoundCorner = /* @__PURE__ */ createAnimatedIcon(SquareRoundCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "pulse",
 });
 export { SquareRoundCorner as SquareRoundCornerIcon };

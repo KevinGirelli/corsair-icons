@@ -5,6 +5,6 @@ import { MoveDownRight as MoveDownRightStatic } from "@/registry/default/compone
 
 export const MoveDownRight = /* @__PURE__ */ createAnimatedIcon(MoveDownRightStatic, {
   archetype: "shift",
-  direction: "down",
+  direction: "down-right",
 });
 export { MoveDownRight as MoveDownRightIcon };

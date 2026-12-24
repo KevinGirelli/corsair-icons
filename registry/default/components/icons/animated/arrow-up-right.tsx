@@ -5,6 +5,6 @@ import { ArrowUpRight as ArrowUpRightStatic } from "@/registry/default/component
 
 export const ArrowUpRight = /* @__PURE__ */ createAnimatedIcon(ArrowUpRightStatic, {
   archetype: "shift",
-  direction: "up",
+  direction: "up-right",
 });
 export { ArrowUpRight as ArrowUpRightIcon };

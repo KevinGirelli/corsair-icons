@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { FileCodeCorner as FileCodeCornerStatic } from "@/registry/default/components/icons/file-code-corner";
 
 export const FileCodeCorner = /* @__PURE__ */ createAnimatedIcon(FileCodeCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [2, 3],
 });
 export { FileCodeCorner as FileCodeCornerIcon };

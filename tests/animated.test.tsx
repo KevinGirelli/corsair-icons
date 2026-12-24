@@ -447,6 +447,18 @@ test("shift moves toward the direction of the icon", () => {
   expect(animations[0]?.keyframes[1]).toEqual({ transform: "translate(-8.333333333333332%, 0%)" });
 });
 
+test("a diagonal shift moves the same distance on both axes", () => {
+  const measure = { ...MEASURES[0], direction: "up-right" } as Measure;
+  const side = (2 * Math.SQRT1_2 * 100) / 24;
+  expect(ARCHETYPES.shift.pose?.(measure)).toEqual({
+    transform: `translate(${side}%, ${-side}%)`,
+  });
+  const parts = { ...MEASURES[2], direction: "down-left" } as Measure;
+  expect(ARCHETYPES.open.pose?.(parts)).toEqual({
+    transform: `translate(${-2 * Math.SQRT1_2}px, ${2 * Math.SQRT1_2}px)`,
+  });
+});
+
 test("the duration token is read and kept within the limits", () => {
   const { container, rerender } = render(
     <Bell animate="hover" style={{ ["--icon-duration" as string]: "450ms" }} />

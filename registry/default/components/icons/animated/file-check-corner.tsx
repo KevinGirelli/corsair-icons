@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { FileCheckCorner as FileCheckCornerStatic } from "@/registry/default/components/icons/file-check-corner";
 
 export const FileCheckCorner = /* @__PURE__ */ createAnimatedIcon(FileCheckCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [2],
 });
 export { FileCheckCorner as FileCheckCornerIcon };

@@ -5,6 +5,6 @@ import { CornerUpRight as CornerUpRightStatic } from "@/registry/default/compone
 
 export const CornerUpRight = /* @__PURE__ */ createAnimatedIcon(CornerUpRightStatic, {
   archetype: "shift",
-  direction: "up",
+  direction: "right",
 });
 export { CornerUpRight as CornerUpRightIcon };

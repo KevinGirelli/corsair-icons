@@ -4,7 +4,8 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { SquareArrowOutDownLeft as SquareArrowOutDownLeftStatic } from "@/registry/default/components/icons/square-arrow-out-down-left";
 
 export const SquareArrowOutDownLeft = /* @__PURE__ */ createAnimatedIcon(SquareArrowOutDownLeftStatic, {
-  archetype: "shift",
-  direction: "down",
+  archetype: "open",
+  direction: "down-left",
+  parts: [1, 2],
 });
 export { SquareArrowOutDownLeft as SquareArrowOutDownLeftIcon };

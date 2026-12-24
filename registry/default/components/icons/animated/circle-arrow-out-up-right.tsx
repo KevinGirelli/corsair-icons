@@ -5,6 +5,6 @@ import { CircleArrowOutUpRight as CircleArrowOutUpRightStatic } from "@/registry
 
 export const CircleArrowOutUpRight = /* @__PURE__ */ createAnimatedIcon(CircleArrowOutUpRightStatic, {
   archetype: "shift",
-  direction: "up",
+  direction: "up-right",
 });
 export { CircleArrowOutUpRight as CircleArrowOutUpRightIcon };

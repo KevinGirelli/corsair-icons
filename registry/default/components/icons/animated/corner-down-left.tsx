@@ -5,6 +5,6 @@ import { CornerDownLeft as CornerDownLeftStatic } from "@/registry/default/compo
 
 export const CornerDownLeft = /* @__PURE__ */ createAnimatedIcon(CornerDownLeftStatic, {
   archetype: "shift",
-  direction: "down",
+  direction: "left",
 });
 export { CornerDownLeft as CornerDownLeftIcon };

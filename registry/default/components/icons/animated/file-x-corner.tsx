@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { FileXCorner as FileXCornerStatic } from "@/registry/default/components/icons/file-x-corner";
 
 export const FileXCorner = /* @__PURE__ */ createAnimatedIcon(FileXCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [2, 3],
 });
 export { FileXCorner as FileXCornerIcon };

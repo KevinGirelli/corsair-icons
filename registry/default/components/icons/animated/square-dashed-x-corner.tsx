@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { SquareDashedXCorner as SquareDashedXCornerStatic } from "@/registry/default/components/icons/square-dashed-x-corner";
 
 export const SquareDashedXCorner = /* @__PURE__ */ createAnimatedIcon(SquareDashedXCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [1, 3],
 });
 export { SquareDashedXCorner as SquareDashedXCornerIcon };

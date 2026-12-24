@@ -47754,7 +47754,7 @@
       "name": "animated-external-link",
       "type": "registry:component",
       "title": "External link, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (open) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -48304,7 +48304,7 @@
       "name": "animated-file-braces-corner",
       "type": "registry:component",
       "title": "File braces corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -48436,7 +48436,7 @@
       "name": "animated-file-check-corner",
       "type": "registry:component",
       "title": "File check corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -48502,7 +48502,7 @@
       "name": "animated-file-code-corner",
       "type": "registry:component",
       "title": "File code corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -48788,7 +48788,7 @@
       "name": "animated-file-minus-corner",
       "type": "registry:component",
       "title": "File minus corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -48942,7 +48942,7 @@
       "name": "animated-file-plus-corner",
       "type": "registry:component",
       "title": "File plus corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -49030,7 +49030,7 @@
       "name": "animated-file-search-corner",
       "type": "registry:component",
       "title": "File search corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -49228,7 +49228,7 @@
       "name": "animated-file-type-corner",
       "type": "registry:component",
       "title": "File type corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -49360,7 +49360,7 @@
       "name": "animated-file-x-corner",
       "type": "registry:component",
       "title": "File x corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -65574,7 +65574,7 @@
       "name": "animated-shield-cog-corner",
       "type": "registry:component",
       "title": "Shield cog corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -67246,7 +67246,7 @@
       "name": "animated-square-arrow-out-down-left",
       "type": "registry:component",
       "title": "Square arrow out down left, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (open) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -67268,7 +67268,7 @@
       "name": "animated-square-arrow-out-down-right",
       "type": "registry:component",
       "title": "Square arrow out down right, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (open) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -67290,7 +67290,7 @@
       "name": "animated-square-arrow-out-up-left",
       "type": "registry:component",
       "title": "Square arrow out up left, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (open) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -67312,7 +67312,7 @@
       "name": "animated-square-arrow-out-up-right",
       "type": "registry:component",
       "title": "Square arrow out up right, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (open) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -67950,7 +67950,7 @@
       "name": "animated-square-dashed-x-corner",
       "type": "registry:component",
       "title": "Square dashed x corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (appear) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],
@@ -68500,7 +68500,7 @@
       "name": "animated-square-round-corner",
       "type": "registry:component",
       "title": "Square round corner, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
       "categories": [
         "motion"
       ],

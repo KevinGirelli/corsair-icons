@@ -5,6 +5,6 @@ import { PlaneLanding as PlaneLandingStatic } from "@/registry/default/component
 
 export const PlaneLanding = /* @__PURE__ */ createAnimatedIcon(PlaneLandingStatic, {
   archetype: "shift",
-  direction: "right",
+  direction: "down-right",
 });
 export { PlaneLanding as PlaneLandingIcon };

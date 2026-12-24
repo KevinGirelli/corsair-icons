@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ShieldCogCorner as ShieldCogCornerStatic } from "@/registry/default/components/icons/shield-cog-corner";
 
 export const ShieldCogCorner = /* @__PURE__ */ createAnimatedIcon(ShieldCogCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [9, 1, 2, 3, 4, 5, 6, 7, 8],
 });
 export { ShieldCogCorner as ShieldCogCornerIcon };

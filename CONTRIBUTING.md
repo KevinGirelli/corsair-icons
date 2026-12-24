@@ -175,15 +175,15 @@ The registry item of an animated icon is `animated-<name>`, the only names that 
 
 Every record has an `archetype`. `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files. Pick the movement that says what the object does:
 
-| Archetype | For                                                     | Examples                                  |
-| --------- | ------------------------------------------------------- | ----------------------------------------- |
-| `spin`    | Things that turn: loading, syncing, settings            | `loader-circle`, `refresh-cw`, `settings` |
-| `swing`   | Things that hang or stand and sway                      | `bell`, `key`, `hammer`, `tree`           |
-| `shift`   | Arrows, vehicles and actions that go somewhere          | `arrow-right`, `download`, `truck`        |
-| `scale`   | Confirm and act: a small press                          | `check`, `plus`, `x`, `circle-check`      |
-| `open`    | A part that opens: a lid, a flap, a panel               | `trash`, `mail`, `lock`, `panel-left`     |
-| `appear`  | Parts that come in one after another: rows, bars, waves | `list`, `chart-column`, `wifi`            |
-| `pulse`   | Everything else: the icon grows a little and comes back | `heart`, `star`, `user`                   |
+| Archetype | For                                                       | Examples                                  |
+| --------- | --------------------------------------------------------- | ----------------------------------------- |
+| `spin`    | Things that turn: loading, syncing, settings              | `loader-circle`, `refresh-cw`, `settings` |
+| `swing`   | Things that hang or stand and sway                        | `bell`, `key`, `hammer`, `tree`           |
+| `shift`   | Arrows, vehicles and actions that go somewhere            | `arrow-right`, `download`, `truck`        |
+| `scale`   | Confirm and act: a small press                            | `check`, `plus`, `x`, `circle-check`      |
+| `open`    | A part that opens or leaves: a lid, a flap, an arrow      | `trash`, `mail`, `lock`, `external-link`  |
+| `appear`  | Parts that come in one after another: rows, bars, a badge | `list`, `wifi`, `file-check-corner`       |
+| `pulse`   | Everything else: the icon grows a little and comes back   | `heart`, `star`, `user`                   |
 
 The importer suggests one from the name (`scripts/lib/motion.ts`); it never suggests `open` or `appear`, which need a person to pick the parts. `docs/coverage.md` lists every icon that is not `pulse`, to review them by sampling.
 
@@ -198,7 +198,7 @@ The importer suggests one from the name (`scripts/lib/motion.ts`); it never sugg
 }
 ```
 
-- `direction`: `up`, `down`, `left` or `right`, for `shift` and `open`.
+- `direction`: `up`, `down`, `left` or `right`, or a diagonal like `up-right`, for `shift` and `open`. A diagonal moves the same 2 units; an `open` that turns takes only the four straight ones. The rules read it from the name: `arrow-up-right` goes up and right, and a `corner-` arrow goes where its last word says.
 - `origin`: `"x y"` on the 24 grid, for `swing` and `open`. A swing hangs from the middle of the top of its lines; give the bottom for things that stand, like `"12 21"`. An `open` with an origin turns 20° on it like a hinge; without one it slides 2 units.
 - `parts`: the elements of `icons/regular/<name>.svg` that move, by their place from 0, for `open` and `appear`. `appear` brings them in in this order.
 - `partsHash`: a summary of those elements. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.

@@ -135,8 +135,17 @@
           "minProperties": 1,
           "properties": {
             "direction": {
-              "description": "Where shift moves the icon, and where open slides or turns its parts.",
-              "enum": ["up", "down", "left", "right"]
+              "description": "Where shift moves the icon, and where open slides or turns its parts. Diagonals only slide.",
+              "enum": [
+                "up",
+                "down",
+                "left",
+                "right",
+                "up-right",
+                "up-left",
+                "down-right",
+                "down-left"
+              ]
             },
             "origin": {
               "description": "The pivot of swing, and of open when its parts turn, as \"x y\" on the 24 grid.",

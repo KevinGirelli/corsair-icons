@@ -3,16 +3,23 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
+import * as engine from "../registry/default/components/icons/animated/icon.tsx";
 import { checkIcons } from "../scripts/lib/check.ts";
 import type { IconRecord, Manifest } from "../scripts/lib/manifest.ts";
 import {
   ARCHETYPES,
+  DIRECTIONS,
+  DISTANCE,
   engineMotion,
   MAX_REACH,
   motionProblems,
   motionReach,
+  OPEN_DEGREES,
   partsHash,
+  PULSE_SCALE,
+  STEP,
   suggestMotion,
+  SWING_DEGREES,
 } from "../scripts/lib/motion.ts";
 import { checkInput, CIRCLE, iconRecord, svg } from "./icon-files.ts";
 
@@ -74,6 +81,11 @@ test.each([
     "A1 motion.origin does nothing",
   ],
   [
+    "an open that turns on a diagonal",
+    { ...opening([0]), motion: { parts: [0], origin: "3 6", direction: "up-right" } },
+    "A1 open turns on its origin up, down, left or right, not up-right",
+  ],
+  [
     "an origin off the grid",
     { archetype: "swing", motion: { origin: "12 30" } },
     'A1 motion.origin "12 30"',
@@ -131,9 +143,18 @@ test.each([
   ["bell-ring", "swing", undefined],
   ["loader-circle", "spin", undefined],
   ["user-cog", "pulse", undefined],
-  ["arrow-down-left", "shift", { direction: "down" }],
+  ["arrow-down", "shift", { direction: "down" }],
+  ["arrow-down-left", "shift", { direction: "down-left" }],
+  ["move-up-right", "shift", { direction: "up-right" }],
+  ["arrow-left-right", "shift", { direction: "left" }],
+  ["corner-left-down", "shift", { direction: "down" }],
+  ["corner-up-right", "shift", { direction: "right" }],
+  ["external-link", "shift", { direction: "up-right" }],
+  ["file-check-corner", "pulse", undefined],
   ["download", "shift", { direction: "down" }],
   ["rocket", "shift", { direction: "up" }],
+  ["plane-takeoff", "shift", { direction: "up-right" }],
+  ["plane-landing", "shift", { direction: "down-right" }],
   ["truck", "shift", { direction: "right" }],
   ["circle-check", "scale", undefined],
   ["x", "scale", undefined],
@@ -157,4 +178,24 @@ test("every icon of the catalog has an archetype the engine knows", () => {
   const { icons } = JSON.parse(readFileSync("icons/manifest.json", "utf8")) as Manifest;
   const missing = icons.filter(({ archetype }) => !archetype || !ARCHETYPES.includes(archetype));
   expect(missing.map(({ name }) => name)).toEqual([]);
+});
+
+test("the check measures the same extremes the engine moves to", () => {
+  expect(SWING_DEGREES).toBe(engine.SWING_DEGREES);
+  expect(OPEN_DEGREES).toBe(engine.OPEN_DEGREES);
+  expect(PULSE_SCALE).toBe(engine.PULSE_SCALE);
+  expect(DISTANCE).toBe(engine.DISTANCE);
+  expect(STEP).toEqual(engine.STEP);
+  expect(Object.keys(engine.STEP).sort()).toEqual([...DIRECTIONS].sort());
+  // Each direction, diagonals too, goes the same distance.
+  for (const [x, y] of Object.values(STEP)) expect(Math.hypot(x, y)).toBeCloseTo(1);
+});
+
+test("a diagonal shift stays within reach", () => {
+  const arrow = svg('<path d="M7 17 17 7" /><path d="M7 7h10v10" />');
+  const up = motionReach(arrow, { archetype: "shift", direction: "up" });
+  const diagonal = motionReach(arrow, { archetype: "shift", direction: "up-right" });
+  expect(diagonal).toBe(0);
+  expect(up).toBe(0);
+  expect(problems({ archetype: "shift", motion: { direction: "up-right" } }, arrow)).toEqual([]);
 });

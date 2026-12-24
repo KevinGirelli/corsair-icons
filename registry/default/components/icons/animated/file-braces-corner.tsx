@@ -4,7 +4,7 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { FileBracesCorner as FileBracesCornerStatic } from "@/registry/default/components/icons/file-braces-corner";
 
 export const FileBracesCorner = /* @__PURE__ */ createAnimatedIcon(FileBracesCornerStatic, {
-  archetype: "shift",
-  direction: "right",
+  archetype: "appear",
+  parts: [2, 3],
 });
 export { FileBracesCorner as FileBracesCornerIcon };

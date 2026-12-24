@@ -5,6 +5,6 @@ import { PlaneTakeoff as PlaneTakeoffStatic } from "@/registry/default/component
 
 export const PlaneTakeoff = /* @__PURE__ */ createAnimatedIcon(PlaneTakeoffStatic, {
   archetype: "shift",
-  direction: "right",
+  direction: "up-right",
 });
 export { PlaneTakeoff as PlaneTakeoffIcon };

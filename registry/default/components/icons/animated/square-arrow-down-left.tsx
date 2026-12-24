@@ -5,6 +5,6 @@ import { SquareArrowDownLeft as SquareArrowDownLeftStatic } from "@/registry/def
 
 export const SquareArrowDownLeft = /* @__PURE__ */ createAnimatedIcon(SquareArrowDownLeftStatic, {
   archetype: "shift",
-  direction: "down",
+  direction: "down-left",
 });
 export { SquareArrowDownLeft as SquareArrowDownLeftIcon };

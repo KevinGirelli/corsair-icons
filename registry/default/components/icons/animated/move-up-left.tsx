@@ -5,6 +5,6 @@ import { MoveUpLeft as MoveUpLeftStatic } from "@/registry/default/components/ic
 
 export const MoveUpLeft = /* @__PURE__ */ createAnimatedIcon(MoveUpLeftStatic, {
   archetype: "shift",
-  direction: "up",
+  direction: "up-left",
 });
 export { MoveUpLeft as MoveUpLeftIcon };

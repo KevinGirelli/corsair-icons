@@ -5,6 +5,6 @@ import { ArrowDownRight as ArrowDownRightStatic } from "@/registry/default/compo
 
 export const ArrowDownRight = /* @__PURE__ */ createAnimatedIcon(ArrowDownRightStatic, {
   archetype: "shift",
-  direction: "down",
+  direction: "down-right",
 });
 export { ArrowDownRight as ArrowDownRightIcon };
