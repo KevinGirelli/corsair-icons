@@ -1,9 +1,22 @@
 "use client";
-// Generated from the record of "file" in icons/manifest.json. Edit the record instead.
+// Generated from icons/motion/file.json, an animation by hand. Edit that file instead.
 import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
 import { File as FileStatic } from "@/registry/default/components/icons/file";
 
 export const File = /* @__PURE__ */ createAnimatedIcon(FileStatic, {
-  archetype: "pulse",
+  archetype: "custom",
+  duration: 350,
+  easing: "ease-in-out",
+  cycle: 1050,
+  tracks: [
+    {
+      parts: [1],
+      run: [
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+        { transform: "translate(1px, -1px) rotate(0deg) scale(1)", opacity: 1, offset: 0.4 },
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+      ],
+    },
+  ],
 });
 export { File as FileIcon };
