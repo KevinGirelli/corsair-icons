@@ -271,7 +271,6 @@ export function motionShape(engine: EngineChoreography): string {
       track.run,
       track.pose ?? null,
       track.easing ?? null,
-      track.spring ?? null,
     ]),
   ]);
 }

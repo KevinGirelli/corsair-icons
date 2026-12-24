@@ -213,9 +213,9 @@ test("A10: the whole icon growing or fading alone is the pulse any icon could ha
   expect(rules(genericFindings(moving(pieces)))).toEqual(["A10"]);
   // Some of the parts, one after the other, or with an extra: the movement says something.
   expect(genericFindings(moving(hop([{ parts: [0, 1], frames: grow }])))).toEqual([]);
-  expect(genericFindings(moving(hop([{ parts: [0, 1, 2], stagger: 0.2, frames: grow }])))).toEqual(
-    []
-  );
+  expect(
+    genericFindings(moving(hop([{ parts: [0, 1, 2], at: [0, 0.6], stagger: 0.2, frames: grow }])))
+  ).toEqual([]);
   const spark = hop(
     [{ frames: grow }, { parts: ["x0"], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
     { extras: ['<path d="M12 4v2" />'] }

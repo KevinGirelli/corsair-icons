@@ -107,6 +107,7 @@ test("v3 of the catalog: a file of the second format brings its intent and what 
     duration: 400,
     easing: "ease-out",
     cycle: 1200,
+    rests: true,
     tracks: [{ parts: [1], run: [[0, 0, 0, 0, 1, 1, 0], [0.5], [1, 0, 0, 0, 1, 1, 0]] }],
     add: [["path", { d: "M12 1v1", opacity: "0" }]],
   });

@@ -165,7 +165,7 @@ The checker also reports tags that repeat the name or are not lowercase (T1), un
 
 `animated/icon.tsx` is the engine. It has no movements of its own: each animated icon brings its frames, made by hand for what the icon shows. An icon without an animation by hand has no animated copy and stays static.
 
-- Only `transform` and `opacity` move. A run lasts 150 to 600 ms and a loop cycle 800 to 2000 ms; a run ends where the static icon is.
+- Only `transform` and `opacity` move. A run lasts 150 to 1600 ms and a loop cycle 800 to 3600 ms; a run ends where the static icon is. The longest times are a ceiling, for weight and balance to settle, not a default: each family of the motion guide has its own.
 - Nothing goes more than 2 units out of the 24 grid.
 - With reduced motion nothing moves. Test it, and test that a loop stops off screen.
 - `tests/animated.test.tsx` checks the engine.
@@ -189,11 +189,16 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
     {
       "parts": ["0:0"],
       "origin": "3 9",
-      "frames": [{}, { "rotate": -12 }, {}],
-      "spring": { "stiffness": 320, "damping": 18 }
+      "frames": [
+        { "easing": "ease-out" },
+        { "rotate": -12, "easing": "ease-in" },
+        { "rotate": 3 },
+        {}
+      ],
+      "spring": "lively"
     },
     { "parts": ["0:1"], "at": [0.1, 1], "frames": [{}, { "y": 1 }, {}], "easing": "ease-in-out" },
-    { "parts": [1, 2], "stagger": 0.15, "frames": [{}, { "scale": 0.9 }, {}] },
+    { "parts": [1, 2], "at": [0, 0.8], "stagger": 0.15, "frames": [{}, { "scale": 0.9 }, {}] },
     {
       "parts": ["x0"],
       "at": [0.4, 0.9],
@@ -206,19 +211,19 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
 
 - `intent`: what the movement says, in a sentence. The site shows it, and the design review reads the movement against it.
 - `trigger`: the one the icon is made for. The site previews it, and the registry item says it; people can still pick any other.
-- `duration`: one run, 150 to 600 ms. `cycle`: one loop, 800 to 2000 ms; three runs when it is not there. `easing`: between each two frames, a keyword or a `cubic-bezier` that does not overshoot, so the check sees every place a part goes; `ease-out` when it is not there.
+- `duration`: one run, 150 to 1600 ms. `cycle`: one loop, 800 to 3600 ms; three runs when it is not there. A loop plays the run at its own speed, then the icon stands still until the cycle ends; with `cycle` equal to `duration` it never rests, as a loader needs. In the first format the run stretches over the whole cycle. `easing`: between each two frames, a keyword or a `cubic-bezier` that does not overshoot, so the check sees every place a part goes; `ease-out` when it is not there.
 - `tracks`: each one moves the whole icon, or its `parts`. A part is an element of the regular drawing (`1`), an extra (`"x0"`) or a piece of a split element (`"0:1"`, piece 1 of element 0). Each part is in one track at most, and one track at most moves the whole icon.
 - `origin`: where the track turns and grows from, as `"x y"` on the 24 grid, or `"center"` for the middle of each part. The middle of the icon when it is not there.
 - `at`: when the track plays, as a share of the run, like `[0.3, 1]`. Before it, the track holds its first frame; after, its last.
 - `frames`: `x` and `y` in units of the grid, `rotate` in degrees, `scale` as one number or across and down, `opacity`, and `offset` from 0 to 1. A field that is not there is at rest. The first frame may be anywhere; the last one is the icon at rest, or a full turn of it. A turn that starts at an angle where the drawing looks the same, like 90° for `x` or 72° for `star`, does not jump.
-- `easing` of a track: its own calm easing, in place of the file's. `spring`: a spring in its place, `stiffness` 50 to 1000 and `damping` 5 to 100, going at most 35% past its frames. The engine plays it as a `linear()` easing, and as `ease-out` where the browser has no `linear()`; the check follows the same curve. A track has one or the other.
-- `stagger`: the track's parts start one after the other, each this share of the run later, all moving as long. It needs two parts or more, and time left to move.
+- `easing` of a frame: how it goes to the next one, so going up can slow down and falling can speed up in one track; the last frame has none. `easing` of a track: for the frames without one, in place of the file's. `spring`: only for the way from the last frame but one to the last, in place of an easing there: `"firm"` goes 5% past its last frame, `"lively"` 16% and `"loose"` 30%, and each ends when 0.8% of the way is left. The engine plays it as a `linear()` easing, and as `ease-out` where the browser has no `linear()`; the check follows the same curve. In `active`, the way to the pose takes the easing or the spring of that last part.
+- `stagger`: the track's parts play one after the other, each this share of the run later. `at` is the window of the first one; the others are as long, and end past it. It needs two parts or more, and an `at` that leaves the last one inside the run: with three parts and a stagger of 0.15, up to 0.7.
 - `extras`: shapes the animated copy draws after the drawing, one element each, like a spark or a motion line. They rest hidden, at opacity 0, and only show while a track moves them: a track of extras moves no drawn parts, and ends at opacity 0. In `pose`, `{}` shows them; `{ "opacity": 0 }` keeps them hidden.
 - `split`: cuts an element of the regular drawing into pieces by length, at shares from 0 to 1 in order, so each piece moves on its own. The pieces paint what the element painted. They only show while the icon moves, in place of the element, so the icon stands still as the static one. Where two pieces meet their round ends overlap: in a colour with alpha, a darker dot shows there during the movement, so keep the cuts where the pieces come apart. Lines, polylines, polygons and paths without fill can be split.
 - `touch`: `true` on a track whose parts are meant to meet another part, like the two halves of a clasp, so A8 lets them.
 - `pose`: where `active` stays. Give one to every track, `{}` for the ones that stay, or to none: then `active` plays a run.
 - `partsHash` in the record sums up every element of the regular drawing the tracks move, the split ones included. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
-- `--icon-duration` and `--icon-ease` tune it; a track with its own easing or spring keeps it.
+- `--icon-duration` and `--icon-ease` tune it; a track or a frame with its own easing or spring keeps it, and the rest of a loop grows and shrinks with the run.
 - `variants`: what each style does. The weights and `duotone` draw the regular elements, so the parts are the same, and the layer behind in `duotone` moves with the parts it copies; they take `"auto"` or `"static"`. In `sharp` and `filled` the build compares each drawing with the regular one (`"auto"`): when the elements line up it plays; when they are the same elements in another order it finds each moved part, with about the same middle and size; when not, the icon stays still in that style (`still` in the generated file). With `split` it also stays still in `sharp`, whose square ends would show past the cuts, in a `filled` with its own drawing, and in `duotone` when the layer behind copies the split element. `"static"` keeps a style still, and a list gives the element of that drawing for each regular one, by hand; two parts that move cannot be the same one. A movement of the whole icon works in every style.
 - `base`: the name of an icon whose movement this one shares, for a family of icons drawn alike. Its tracks, extras and pieces come first, with its elements found in this drawing by their text; the file may change the timing and add tracks of its own. A base has no base. `family` names the group of the motion guide the icon follows; nothing reads it yet.
 

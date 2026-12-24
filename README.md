@@ -125,7 +125,7 @@ They take the props of the icon and three more:
   }
   ```
 
-- **Tuning.** `--icon-duration` sets the length of a run, from 150 to 600 ms (a loop cycle is twice that, from 800 to 2000 ms). `--icon-ease` sets the easing.
+- **Tuning.** `--icon-duration` sets the length of a run, from 150 to 1600 ms. A loop cycle goes from 800 to 3600 ms: it grows with the run in an icon that rests between runs, and is twice the run in the others. `--icon-ease` sets the easing.
 
 Only icons with their own animation, made by hand for what each one shows, have an animated copy: an arrow hops where it points, the three dots of `ellipsis` make a little wave. The others stay static, with no `animated-<name>`. `docs/coverage.md` lists the ones that have one. In a style whose drawing does not have the parts an animation moves, such as some `filled` icons, the icon stays still.
 
