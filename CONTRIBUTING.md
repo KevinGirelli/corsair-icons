@@ -25,6 +25,8 @@ icons/filled/*.svg         drawings of the filled style, when an icon has it
 icons/manifest.json        categories, tags and aliases of each icon
 icons/exceptions.json      icons that break a drawing rule, and why
 icons/pending.json         icons that wait for a drawing by hand, generated
+icons/most-used.json       the icons apps use the most, and the ones without filled
+docs/coverage.md           how far each style covers them and each category, generated
 registry/default/…         web components, generated; icon.tsx is written by hand
 registry/native/…          React Native components, the same way
 registry.json              what the shadcn CLI installs, generated
@@ -108,6 +110,21 @@ To draw one by hand, save it as `icons/sharp/<name>.svg` and add `"generated": f
 | W4   | The same shape in `sharp`, where square ends or corners can close a gap. |
 
 Compare it with `pnpm icons:sheet --icons <name> --variants regular,sharp`. An exception for W4 says what changes and why the icon still reads; `pnpm icons:build` then keeps its `sharp`.
+
+## Filled
+
+`filled` is drawn by hand in `icons/filled/<name>.svg`, starting with the icons in `icons/most-used.json`. The `<svg>` has `fill="currentColor"`, so every closed shape fills:
+
+- An open stroke that must stay a line takes `fill="none"`.
+- A detail inside the shape, like the check in `circle-check`, is a hole: add its outline to the same `<path>` with `fill-rule="evenodd"`. Never paint it white on top: the icon has to work on any background.
+- The stroke of 2 also draws the edge of a hole, so a hole 2 units wider than the gap you want on each side ends up that gap wide. Keep holes apart, because two that overlap fill again.
+
+| Rule | What it asks for                                                                       |
+| ---- | -------------------------------------------------------------------------------------- |
+| F1   | Paint within 0.5 of where the regular drawing paints, so the icon stays put on toggle. |
+| M3   | `icons/most-used.json` lists icons once, and an icon in `linesOnly` has no `filled`.   |
+
+An icon made only of lines, like `check` or `arrow-right`, would look the same filled. It goes in `linesOnly` and has no `filled`. `docs/coverage.md` shows what is done and what waits. Compare a drawing with `pnpm icons:sheet --icons <name> --variants regular,filled`, at 16 px and on dark too.
 
 ## Naming rules
 

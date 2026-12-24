@@ -6,5 +6,6 @@ import { createIcon } from "@/registry/native/components/icons/icon";
 export const Circle = /* @__PURE__ */ createIcon("circle", {
   regular: <SvgCircle cx="12" cy="12" r="10" />,
   sharp: true,
+  filled: <SvgCircle cx="12" cy="12" r="10" />,
 });
 export { Circle as CircleIcon };

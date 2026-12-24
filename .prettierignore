@@ -5,6 +5,7 @@ package-lock.json
 # written by `pnpm icons:build`, which checks them in CI
 icons/manifest.json
 icons/pending.json
+docs/coverage.md
 registry.json
 registry/native/registry.json
 registry/*/components/icons/*.tsx

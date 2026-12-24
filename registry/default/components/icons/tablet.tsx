@@ -14,5 +14,6 @@ export const Tablet = /* @__PURE__ */ createIcon("tablet", {
       <line x1="12" y1="18" x2="12.01" y2="18" />
     </>
   ),
+  filled: <path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fillRule="evenodd" />,
 });
 export { Tablet as TabletIcon };

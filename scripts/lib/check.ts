@@ -11,6 +11,7 @@ import {
   type IconSources,
   type Manifest,
 } from "./manifest.ts";
+import type { Box } from "./path.ts";
 import {
   DRAWN_STYLES,
   paintedBox,
@@ -41,6 +42,8 @@ const MIN_SIDE = 14;
 /** Room for rounding in the measured box. */
 const TOLERANCE = 0.05;
 const SAFE_AREA = { min: 1, max: 23 };
+/** How far `filled` may paint from where `regular` paints (F1). */
+const FILLED_DRIFT = 0.5;
 /** `sharp` is not here: its mitred corners are measured by drawing it, in sharp.ts. */
 const HARD_LIMIT: Partial<Record<DrawnStyle, { min: number; max: number }>> = {
   regular: { min: 0.5, max: 23.5 },
@@ -138,6 +141,23 @@ function checkDrawing(style: DrawnStyle, source: string, report: Report) {
   }
 }
 
+/** `filled` covers the same box as `regular`, so a toggle does not move the icon. */
+function checkFilled(regular: string, filled: string, report: Report) {
+  let boxes;
+  try {
+    boxes = [regular, filled].map((source) => paintedBox(parseSvg(source).shapes));
+  } catch {
+    return; // G5 already says why the drawing cannot be read.
+  }
+  const [a, b] = boxes as [Box, Box];
+  const sides = ["minX", "minY", "maxX", "maxY"] as const;
+  const drift = Math.max(...sides.map((side) => Math.abs(a[side] - b[side])));
+  if (drift > FILLED_DRIFT + TOLERANCE) {
+    const show = (box: Box) => sides.map((side) => box[side].toFixed(2)).join(" ");
+    report("F1", `paints ${show(b)} and regular paints ${show(a)}: keep it within ${FILLED_DRIFT}`);
+  }
+}
+
 function checkName(name: string, report: Report) {
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)) report("N1", "the name is not kebab-case");
   if (
@@ -220,6 +240,9 @@ export function checkIcons(input: CheckInput): Problem[] {
       if (twin) report("N7", `is the same drawing as "${twin}": make it an alias`);
       else drawings.set(regular, name);
       for (const { rule, message } of input.weights?.(regular) ?? []) report(rule, message);
+      if (files.filled !== undefined) {
+        checkFilled(regular, files.filled, reporter(svgFile("filled", name), name));
+      }
     }
     if (!record) {
       report("M1", `has no record in ${MANIFEST}`);

@@ -1,7 +1,7 @@
 /**
  * Writes everything that comes from the SVGs and the manifest: the `sharp`
  * drawings, the components for the web and for React Native, both registries,
- * and the fields of the manifest that follow from the drawings.
+ * the fields of the manifest that follow from the drawings, and the coverage report.
  *
  *   pnpm icons:build            writes what changed and deletes what is left over
  *   pnpm icons:build --check    writes nothing; fails when a file is out of date
@@ -11,6 +11,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { nativeComponent, webComponent } from "./lib/components.ts";
+import { COVERAGE, coverageReport, readMostUsed } from "./lib/coverage.ts";
 import {
   byName,
   derivedFields,
@@ -105,6 +106,8 @@ export function buildFiles(root: string): Map<string, string> {
     return { ...icon, ...derivedFields(icon.name, drawings, sharp.has(icon.name)) };
   });
   files.set("icons/manifest.json", formatManifest(manifest));
+  const mostUsed = readMostUsed(root);
+  if (mostUsed) files.set(COVERAGE, coverageReport(manifest, mostUsed));
 
   const known = new Set(manifest.icons.map((icon) => icon.name));
   for (const [name, drawings] of sources) {

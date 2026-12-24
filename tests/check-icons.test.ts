@@ -37,10 +37,18 @@ test.each([
 });
 
 test("a filled drawing follows the same rules, with its own limits", () => {
-  const wide = svg('<path d="M1 1h22v22H1z" />', "filled");
-  expect(drawn(ring.regular, wide)).toEqual([]);
-  expect(drawn(ring.regular, svg('<path d="M0 1h22v22H0z" />', "filled"))).toEqual(["G3"]);
+  const same = svg('<path d="M3 3h18v18H3z" />', "filled");
+  expect(drawn(ring.regular, same)).toEqual([]);
+  const outside = svg('<path d="M-0.5 2h20.5v20H-0.5z" />', "filled");
+  expect(drawn(ring.regular, outside)).toContain("G3");
   expect(drawn(ring.regular, svg(CIRCLE))).toContain("G4");
+});
+
+test("F1: a filled drawing paints where the regular one paints", () => {
+  const nudged = svg('<path d="M2.6 3h18.4v18H2.6z" />', "filled");
+  expect(drawn(ring.regular, nudged)).toEqual([]);
+  const wide = svg('<path d="M2 2h20v20H2z" />', "filled");
+  expect(drawn(ring.regular, wide)).toEqual(["F1"]);
 });
 
 test.each([

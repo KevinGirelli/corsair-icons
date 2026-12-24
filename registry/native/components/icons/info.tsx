@@ -12,5 +12,6 @@ export const Info = /* @__PURE__ */ createIcon("info", {
     </>
   ),
   sharp: true,
+  filled: <Path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM10 16L10 12A2 2 0 0 1 12 10A2 2 0 0 1 14 12L14 16A2 2 0 0 1 12 18A2 2 0 0 1 10 16zM10 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fillRule="evenodd" />,
 });
 export { Info as InfoIcon };

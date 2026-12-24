@@ -12,3 +12,4 @@ The first icons, to be released as 0.1.0:
 - Small filled dots stay solid in `bold`.
 - `pnpm icons:sheet`, which draws the icons at 16, 24 and 32 px on light and on dark, to review them by eye.
 - The `sharp` style, with square ends and corners, on 1,821 icons. `pnpm icons:build` writes it from the regular drawing, and the check draws it to see that it stays on the canvas and keeps its shape. The other 44 are listed in `icons/pending.json`; a drawing by hand, marked `"generated": false`, gives one back.
+- The `filled` style on 46 of the 95 icons apps use the most, drawn by hand, with details cut out so they work on any background. The check makes sure each one paints where its regular drawing does. Another 42 are lines only and have no `filled`; `docs/coverage.md` shows what waits, by category too.

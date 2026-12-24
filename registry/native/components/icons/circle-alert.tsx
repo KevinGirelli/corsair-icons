@@ -1,5 +1,5 @@
 // Generated from icons/regular/circle-alert.svg. Edit the SVG instead.
-import { Circle, Line } from "react-native-svg";
+import { Circle, Line, Path } from "react-native-svg";
 
 import { createIcon } from "@/registry/native/components/icons/icon";
 
@@ -12,5 +12,6 @@ export const CircleAlert = /* @__PURE__ */ createIcon("circle-alert", {
     </>
   ),
   sharp: true,
+  filled: <Path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM14 8L14 12A2 2 0 0 1 12 14A2 2 0 0 1 10 12L10 8A2 2 0 0 1 12 6A2 2 0 0 1 14 8zM10 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fillRule="evenodd" />,
 });
 export { CircleAlert as CircleAlertIcon };
