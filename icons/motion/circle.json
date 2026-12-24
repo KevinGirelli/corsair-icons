@@ -1,20 +1,48 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "click",
-  "duration": 300,
-  "easing": "ease-out",
+  "intent": "A drop falls in the center, and its ripple spreads until the ring gives and settles.",
+  "family": "status",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
+  "extras": ["<path d=\"M12 12h.01\"/>", "<circle cx=\"12\" cy=\"12\" r=\"7\"/>"],
   "tracks": [
     {
+      "parts": ["e0"],
+      "origin": "12 12",
+      "touch": true,
       "frames": [
-        {},
-        {
-          "scale": 0.85,
-          "offset": 0.35
-        },
-        {
-          "scale": 1.05,
-          "offset": 0.7
-        },
+        { "y": -6, "opacity": 0, "easing": "linear" },
+        { "offset": 0.08, "y": -5.6, "opacity": 1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "scale": [1.35, 0.85], "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": ["e1"],
+      "origin": "12 12",
+      "touch": true,
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.26, "scale": 0.2, "opacity": 0, "easing": "linear" },
+        { "offset": 0.3, "scale": 0.3, "opacity": 1, "easing": "linear" },
+        { "offset": 0.46, "scale": 0.85, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "scale": 1.12, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 0.97, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.46, "scale": 0.98, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": 1.09 },
         {}
       ]
     }

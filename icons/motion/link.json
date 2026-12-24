@@ -1,30 +1,37 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "hover",
-  "duration": 450,
-  "easing": "ease-in-out",
+  "intent": "The links slacken, then pull tight until they lock into each other.",
+  "family": "actions",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
   "tracks": [
     {
       "parts": [0],
+      "origin": "12 12",
+      "touch": true,
+      "spring": "lively",
       "frames": [
-        {},
-        {
-          "x": 1.06,
-          "y": -1.06,
-          "offset": 0.45
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "x": -1.7, "y": 1.7, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "x": 0.85, "y": -0.85, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "x": 0.7, "y": -0.7, "rotate": 5 },
+        { "offset": 0.66, "x": 0.6, "y": -0.6, "rotate": -4 },
         {}
       ]
     },
     {
       "parts": [1],
+      "origin": "12 12",
+      "touch": true,
+      "spring": "lively",
       "frames": [
-        {},
-        {
-          "x": -1.06,
-          "y": 1.06,
-          "offset": 0.45
-        },
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "x": 1.7, "y": -1.7, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "x": -0.85, "y": 0.85, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "x": -0.7, "y": 0.7, "rotate": 5 },
+        { "offset": 0.66, "x": -0.6, "y": 0.6, "rotate": -4 },
         {}
       ]
     }

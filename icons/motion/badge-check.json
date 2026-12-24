@@ -1,29 +1,54 @@
 {
   "$schema": "../motion.schema.json",
+  "version": 2,
   "trigger": "click",
-  "duration": 500,
-  "easing": "ease-in-out",
+  "intent": "The seal turns in the air and stamps down, and the check shows on the hit.",
+  "family": "status",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
+  "split": [{ "part": 1, "segments": ["M16 9 10.5 14.5", "M10.5 14.5 8 12"] }],
   "tracks": [
     {
       "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
       "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
         {
-          "rotate": -45
+          "offset": 0.2,
+          "rotate": -18,
+          "scale": 1.07,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
         },
+        { "offset": 0.38, "rotate": 8, "scale": 0.88 },
         {}
       ]
     },
     {
-      "parts": [1],
-      "origin": "center",
-      "at": [0.6, 1],
+      "parts": ["1.1"],
+      "origin": "8 12",
       "frames": [
-        {},
-        {
-          "scale": 1.12
-        },
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.36, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.38, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.44 },
         {}
       ]
+    },
+    {
+      "parts": ["1.0"],
+      "origin": "10.5 14.5",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.42, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.44, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "scale": 1.12 },
+        {}
+      ],
+      "spring": "lively"
     }
   ]
 }

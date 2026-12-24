@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The dot of the i jumps and lands on the stem, which gives a little.",
+  "family": "status",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "filled": "static" },
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.14,
+          "y": 0.7,
+          "scale": [1.2, 0.82],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        {
+          "offset": 0.36,
+          "y": -2.9,
+          "scale": [0.94, 1.08],
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.56, "y": 1.1, "scale": [1.2, 0.82] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 16",
+      "at": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 0.86], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": [1, 1.12] },
+        { "offset": 0.5, "scale": [1, 1.04], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "scale": [1, 0.68] },
+        {}
+      ]
+    }
+  ]
+}

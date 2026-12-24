@@ -1,0 +1,21 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The ribbon is pulled down and snaps back like elastic.",
+  "family": "actions",
+  "duration": 550,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 3",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": [0.95, 1.15], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.52, "scale": [1.05, 0.84] },
+        {}
+      ]
+    }
+  ]
+}
