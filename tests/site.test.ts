@@ -89,7 +89,7 @@ test("v3 of the catalog: a file of the second format brings its intent and what 
     trigger: "hover",
     duration: 400,
     extras: ['<path d="M12 1v1" />'],
-    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] }],
+    tracks: [{ parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] }],
   };
   const { manifestText } = checkInput({ ring }, (records) => {
     for (const record of records) record.archetype = "custom";

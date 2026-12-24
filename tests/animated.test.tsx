@@ -979,6 +979,71 @@ test("extras and pieces come right after the drawing and rest hidden; the split 
   expect(slot.style.opacity).toBe("");
 });
 
+/** The box hops and its slot opens, over a shadow that stays on the ground. */
+const Ground = createAnimatedIcon(STATIC_BOX, {
+  duration: 400,
+  easing: "ease-out",
+  cycle: 1200,
+  tracks: [
+    { run: [[0], [0.5, 0, -2], [1]], origin: [12, 20] },
+    { parts: [3], run: [[0], [0.5, 1], [1]], origin: "center" },
+    {
+      parts: [4],
+      run: [
+        [0, 0, 0, 0, 1, 1, 0],
+        [0.5, 0, 0, 0, 0.8],
+        [1, 0, 0, 0, 1, 1, 0],
+      ],
+    },
+  ],
+  add: [
+    ["path", { d: "M10 12h2", opacity: "0" }],
+    ["path", { d: "M8 23h8", opacity: "0" }],
+  ],
+  apart: 1,
+  still: ["bold"],
+});
+
+test("extras stay out of what the whole icon moves: the rest goes in a group of its own", () => {
+  const { container } = render(
+    <Ground animate="click" title="Box">
+      <circle data-testid="mine" cx="1" cy="1" r="1" />
+    </Ground>
+  );
+  const svg = svgOf(container);
+  expect([...svg.children].map((child) => child.tagName)).toEqual(["title", "g", "path", "circle"]);
+  const [, group, shadow] = svg.children;
+  expect([...(group?.children ?? [])].map((child) => child.getAttribute("d"))).toEqual([
+    "M3 7h18",
+    "M5 7v13h14V7",
+    "M10 12h4",
+    "M10 12h2",
+  ]);
+  expect(shadow?.getAttribute("d")).toBe("M8 23h8");
+  fireEvent.click(svg);
+  // The group, the piece in it, and the shadow out of it.
+  expect(animations.map(({ target }) => target)).toEqual([group, group?.lastElementChild, shadow]);
+  // Inside the svg it moves in units of the grid, around a point of the grid.
+  const whole = animations[0]?.target as SVGElement;
+  expect(whole.style.transformBox).toBe("view-box");
+  expect(whole.style.transformOrigin).toBe("12px 20px");
+  expect(animations[0]?.keyframes[1]?.transform).toContain("-2px");
+});
+
+test("the group keeps the tones of duotone, and a still style or no animate has none", () => {
+  const { container } = render(<Ground animate="click" variant="duotone" />);
+  const svg = svgOf(container);
+  expect([...svg.children].map((child) => child.tagName)).toEqual(["g", "path"]);
+  fireEvent.click(svg);
+  expect(animations[0]?.target).toBe(svg.firstElementChild);
+  expect(animations[1]?.target.getAttribute("d")).toBe("M10 12h2");
+  for (const props of [{}, { animate: "click", variant: "bold" }] as const) {
+    const plain = svgOf(render(<Ground {...props} />).container);
+    expect(plain.querySelector("g")).toBeNull();
+    expect(plain.querySelectorAll("path")).toHaveLength(3);
+  }
+});
+
 test("without animate, or in a still style, nothing is added", () => {
   const plain = render(<Spark />);
   expect(svgOf(plain.container).querySelectorAll("path")).toHaveLength(3);

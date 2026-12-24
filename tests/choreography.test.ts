@@ -11,6 +11,7 @@ import {
   choreographyProblems,
   choreographyReach,
   compactFrame,
+  drawnAt,
   engineChoreography,
   baseOf,
   buildMotion,
@@ -156,12 +157,12 @@ test("the tone goes to the engine only when a track moves one of its elements", 
   // The layer behind a split line would stay while the pieces go: it is still.
   const split = {
     ...lift,
-    split: [{ part: 0, at: [0.5] }],
-    tracks: [{ parts: ["0:0"], frames: [{}, { y: 1 }, {}] }],
+    split: [{ part: 0, segments: ["M9 18 15 12", "M15 12 9 6"] }],
+    tracks: [{ parts: ["0.0"], frames: [{}, { y: 1 }, {}] }],
   };
-  expect(toneOf(split, [0]).still).toEqual(["sharp", "duotone"]);
+  expect(toneOf(split, [0]).still).toEqual(["duotone"]);
   expect(toneOf(split, [0])).not.toHaveProperty("tone");
-  expect(toneOf(split, [1]).still).toEqual(["sharp"]);
+  expect(toneOf(split, [1])).not.toHaveProperty("still");
 });
 
 test("a partsHash left on an icon without an animation is reported", () => {
@@ -458,6 +459,25 @@ test("v2: the check follows a spring only on the way back to rest", () => {
   expect(back.filter(({ time }) => time > 0.8).every(({ y }) => y === 0)).toBe(true);
 });
 
+test("v2: the check follows a spring past the pose of active", () => {
+  const down = (more: Partial<Track>) =>
+    motionOf({
+      ...lift,
+      tracks: [{ parts: [0], frames: [{}, { y: 1 }, {}], pose: { y: 6 }, ...more }],
+    });
+  const lowest = (moving: Moving) =>
+    Math.max(...choreographyMoments(moving).map(({ values }) => values[0]?.y ?? 0));
+  expect(lowest(down({}))).toBe(6);
+  expect(lowest(down({ spring: "loose" }))).toBeCloseTo(7.8, 1);
+  // The box counts it: at rest in the pose it fits, on the way there it leaves.
+  const reach = (more: Partial<Track>) => choreographyReach(down({ pose: { y: 7 }, ...more }));
+  expect(reach({})).toBeLessThanOrEqual(2);
+  expect(reach({ spring: "loose" })).toBeGreaterThan(2);
+  const times = choreographyMoments(down({ spring: "loose" })).map(({ time }) => time);
+  expect(times.at(-1)).toBe("pose");
+  expect(times.filter((time) => time === "to pose")).toHaveLength(35);
+});
+
 test("v2: a loop plays the run, then rests; the first format stretches it as before", () => {
   const timing = (edit: Partial<Choreography>) => {
     const { duration, cycle, rests } = engineChoreography(motionOf({ ...lift, ...edit }));
@@ -508,7 +528,7 @@ test("v2: an extra is drawn after the drawing, hidden at rest, and only an extra
   const spark: Choreography = {
     ...lift,
     extras: ['<path d="M12 2v2" />'],
-    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1, y: -1 }, { opacity: 0 }] }],
+    tracks: [{ parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 1, y: -1 }, { opacity: 0 }] }],
   };
   const moving = motionOf(spark);
   expect(movedParts(moving)).toEqual([]);
@@ -518,19 +538,19 @@ test("v2: an extra is drawn after the drawing, hidden at rest, and only an extra
   expect(choreographyProblems(custom({ partsHash: undefined }), regular, spark)).toEqual([]);
   const showing = {
     ...spark,
-    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1 }] }],
+    tracks: [{ parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 1 }] }],
   };
   expect(choreographyProblems(custom({ partsHash: undefined }), regular, showing)).toEqual([
     { rule: "A1", message: "track 0 ends with its extras showing: they rest hidden, at opacity 0" },
   ]);
-  expect(problemsOf({ ...spark, tracks: [{ parts: [0, "x0"], frames: [{}, {}] }] })).toContainEqual(
+  expect(problemsOf({ ...spark, tracks: [{ parts: [0, "e0"], frames: [{}, {}] }] })).toContainEqual(
     {
       rule: "A5",
       message: "track 0 moves extras and drawn parts: extras rest hidden",
     }
   );
   expect(
-    problemsOf({ ...spark, tracks: [{ parts: ["x1"], frames: [{ opacity: 0 }] }] })
+    problemsOf({ ...spark, tracks: [{ parts: ["e1"], frames: [{ opacity: 0 }] }] })
   ).toContainEqual({
     rule: "A5",
     message: "track 0 moves extra 1: there are 1",
@@ -547,10 +567,10 @@ test("v2: a split element hides while its pieces move, and the summary still cov
   const bar = svg('<path d="M4 12h16" /><circle cx="12" cy="6" r="1" />');
   const snap: Choreography = {
     ...lift,
-    split: [{ part: 0, at: [0.5] }],
+    split: [{ part: 0, segments: ["M4 12h8", "M12 12h8"] }],
     tracks: [
-      { parts: ["0:0"], origin: "4 12", frames: [{}, { rotate: -10 }, {}] },
-      { parts: ["0:1"], origin: "20 12", frames: [{}, { rotate: 10 }, {}] },
+      { parts: ["0.0"], origin: "4 12", frames: [{}, { rotate: -10 }, {}] },
+      { parts: ["0.1"], origin: "20 12", frames: [{}, { rotate: 10 }, {}] },
     ],
   };
   const moving = motionOf(snap, bar);
@@ -558,8 +578,8 @@ test("v2: a split element hides while its pieces move, and the summary still cov
   const engine = engineChoreography(moving);
   // The pieces rest hidden, and the line hides only while they move.
   expect(engine.add).toEqual([
-    ["path", { d: "M4 12L12 12", opacity: "0" }],
-    ["path", { d: "M12 12L20 12", opacity: "0" }],
+    ["path", { d: "M4 12h8", opacity: "0" }],
+    ["path", { d: "M12 12h8", opacity: "0" }],
   ]);
   expect(engine.tracks.map((track) => track.parts)).toEqual([[2], [3], [0]]);
   const hidden = [0, 0, 0, 0, 1, 1, 0];
@@ -582,19 +602,158 @@ test("v2: a split element hides while its pieces move, and the summary still cov
     message: "track 0 moves part 0, which is split: move its pieces",
   });
   expect(
-    problemsOf({ ...snap, tracks: [{ parts: ["0:2"], frames: [{}, {}] }] }, bar)
+    problemsOf({ ...snap, tracks: [{ parts: ["0.2"], frames: [{}, {}] }] }, bar)
   ).toContainEqual({
     rule: "A5",
-    message: expect.stringContaining('"0:2": not an element'),
+    message: expect.stringContaining('"0.2": not an element'),
   });
-  expect(problemsOf({ ...snap, split: [{ part: 1, at: [0.5] }] }, bar)).toContainEqual({
+  const segments = ["M4 12h8", "M12 12h8"];
+  expect(problemsOf({ ...snap, split: [{ part: 1, segments }] }, bar)).toContainEqual({
     rule: "A5",
     message: expect.stringContaining("split part 1: <circle> cannot be split"),
   });
-  expect(problemsOf({ ...snap, split: [{ part: 0, at: [0.6, 0.4] }] }, bar)).toContainEqual({
+  expect(
+    problemsOf({ ...snap, split: [{ part: 0, segments: ["M4 12h8", "M14 12h6"] }] }, bar)
+  ).toContainEqual({
     rule: "A5",
-    message: expect.stringContaining("shares between 0 and 1, in order"),
+    message: expect.stringMatching(/^split part 0: no segment draws the element at 12\.\d+ 12$/),
   });
+});
+
+/** Every rule but the summary of the parts. */
+const rulesOf = (choreography: Choreography) =>
+  choreographyProblems(custom(), regular, choreography).filter(
+    ({ rule, message }) => rule !== "A2" && !message.startsWith("partsHash")
+  );
+
+test("v2: pieces come before the extras, which stay out of the movement of the whole icon", () => {
+  const spark = { parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] };
+  const both: Choreography = {
+    ...lift,
+    extras: ['<path d="M12 1h1" />'],
+    split: [{ part: 0, segments: ["M9 18 15 12", "M15 12 9 6"] }],
+    tracks: [{ frames: [{}, { y: 6 }, {}] }, { parts: ["0.1"], frames: [{}, { x: 1 }, {}] }, spark],
+  };
+  const moving = motionOf(both);
+  const engine = engineChoreography(moving);
+  expect(engine.add?.map(([, props]) => props.d)).toEqual(["M9 18 15 12", "M15 12 9 6", "M12 1h1"]);
+  expect(engine.tracks.map((track) => track.parts)).toEqual([undefined, [3], [4], [2], [0]]);
+  expect(engine.apart).toBe(1);
+  expect(rulesOf(both)).toEqual([]);
+  // Only with both: without a whole track, or without extras, there is nothing to keep apart.
+  expect(
+    engineChoreography(motionOf({ ...both, tracks: both.tracks.slice(1) }))
+  ).not.toHaveProperty("apart");
+  expect(engineChoreography(motionOf(lift))).not.toHaveProperty("apart");
+  // The split element is not drawn while it moves, its pieces and the extra are.
+  const values = choreographyMoments(moving)[0]?.values ?? [];
+  expect([...drawnAt(moving, values).keys()]).toEqual([1, 2, 3]);
+  expect([...drawnAt(moving, values, { extras: true }).keys()]).toEqual([1, 2, 3, 4]);
+  // The extra is near the top edge: 6 up would take it out of the box if it went along.
+  const up = (tracks: Choreography["tracks"]) =>
+    choreographyReach(motionOf({ ...lift, extras: both.extras ?? [], tracks }));
+  expect(up([{ frames: [{}, { y: -4 }, {}] }, spark])).toBe(0);
+  expect(
+    up([{ ...spark, frames: spark.frames.map((frame) => ({ ...frame, y: -4 })) }])
+  ).toBeGreaterThan(2);
+});
+
+test("A1: tracks over the same parts end at rest together; an extra ends anywhere, hidden", () => {
+  const turns = (whole: number, part: number, drawing = regular) =>
+    choreographyProblems(custom({ partsHash: undefined }), drawing, {
+      ...lift,
+      tracks: [
+        { frames: [{}, { rotate: whole }], easing: "linear" },
+        { parts: [0, 1], origin: "12 12", frames: [{}, { rotate: part }] },
+      ],
+    }).filter(({ rule, message }) => rule === "A1" && message.includes("away"));
+  // 216 and 144 are one turn.
+  expect(turns(216, 144)).toEqual([]);
+  expect(turns(360, -360)).toEqual([]);
+  expect(turns(216, 140).map(({ message }) => message.slice(0, 12))).toEqual([
+    "track 0 ends",
+    "track 1 ends",
+  ]);
+  // The part it does not undo stays away: only one of the two elements comes back.
+  expect(
+    rulesOf({
+      ...lift,
+      tracks: [{ frames: [{}, { x: 2 }] }, { parts: [0], frames: [{}, { x: -2 }] }],
+    }).filter(({ message }) => message.includes("away"))
+  ).toEqual([{ rule: "A1", message: expect.stringMatching(/^track 0 ends away/) }]);
+  // Two opacities do not add up to a full one.
+  expect(
+    rulesOf({ ...lift, tracks: [{ frames: [{}, { opacity: 0.5 }] }] }).map(({ rule }) => rule)
+  ).toContain("A1");
+  const extra = (last: object) =>
+    rulesOf({
+      ...lift,
+      extras: ['<path d="M12 8h1" />'],
+      tracks: [{ parts: ["e0"], frames: [{ opacity: 0 }, {}, last] }],
+    }).filter(({ rule }) => rule === "A1");
+  expect(extra({ x: 3, rotate: 40, scale: 0.5, opacity: 0 })).toEqual([]);
+  expect(extra({ x: 3, opacity: 0.1 })).toEqual([
+    { rule: "A1", message: "track 0 ends with its extras showing: they rest hidden, at opacity 0" },
+  ]);
+});
+
+test("A4: steps(1, end) switches the opacity in place, or moves what is hidden", () => {
+  const jump = (frames: Track["frames"], more: Partial<Track> = {}) =>
+    rulesOf({ ...lift, tracks: [{ parts: [0], frames, ...more }] }).filter(
+      ({ rule }) => rule === "A4"
+    );
+  const easing = "steps(1, end)";
+  expect(jump([{ easing }, { opacity: 0 }, {}])).toEqual([]);
+  expect(
+    jump([{ x: 2 }, { x: 2, opacity: 0, easing: "steps(1,end)" }, { x: -2, opacity: 0 }, {}])
+  ).toEqual([]);
+  expect(jump([{ easing }, { x: 2 }, {}])).toEqual([
+    { rule: "A4", message: expect.stringMatching(/^track 0 jumps in sight from frame 0 to 1: /) },
+  ]);
+  // It hides and moves at once: the jump of the place shows until then, at full opacity.
+  expect(jump([{ easing }, { x: 2, opacity: 0 }, {}])).toHaveLength(1);
+  expect(jump([{}, { x: 2 }, {}], { easing })).toHaveLength(1);
+  expect(jump([{}, { opacity: 0 }, {}], { easing })).toEqual([]);
+  for (const other of ["steps(2, end)", "steps(1, start)", "step-end"]) {
+    expect(jump([{ easing: other }, { opacity: 0 }, {}])).toEqual([
+      { rule: "A4", message: expect.stringContaining(`easing "${other}"`) },
+    ]);
+  }
+  // Two frames at the same offset are a jump too, whatever the easing.
+  const at = (second: Track["frames"][number]) =>
+    jump([{}, { x: 2, offset: 0.5 }, { ...second, offset: 0.5 }, {}]);
+  expect(at({ x: 2 })).toEqual([]);
+  expect(at({ x: -2 })).toEqual([
+    {
+      rule: "A4",
+      message: "track 0 jumps in sight from frame 1 to 2: they are at the same offset",
+    },
+  ]);
+  expect(
+    jump([
+      {},
+      { opacity: 0, offset: 0.4 },
+      { x: 3, opacity: 0, offset: 0.4 },
+      { offset: 0.8, opacity: 0 },
+      {},
+    ])
+  ).toEqual([]);
+  // `active` goes to the pose with the easing of the last leg.
+  const hides = [{}, { opacity: 0, easing }, {}];
+  expect(jump(hides, { pose: { x: 2 } })).toEqual([
+    { rule: "A4", message: expect.stringMatching(/^track 0 jumps in sight to its pose: /) },
+  ]);
+  expect(jump(hides, { pose: { opacity: 0.4 } })).toEqual([]);
+  expect(jump([{ easing }, { opacity: 0 }, {}], { pose: { x: 2 } })).toEqual([]);
+  // As the easing of every track it is still refused.
+  expect(rulesOf({ ...lift, easing }).map(({ rule }) => rule)).toContain("A4");
+  // The check follows it: full until the switch, then gone.
+  const opacities = choreographyMoments(
+    motionOf({ ...lift, tracks: [{ parts: [0], frames: [{ easing }, { opacity: 0 }, {}] }] })
+  ).map(({ values }) => values[0]?.opacity ?? 1);
+  const gone = opacities.indexOf(0);
+  expect(gone).toBeGreaterThan(1);
+  expect(new Set(opacities.slice(0, gone))).toEqual(new Set([1]));
 });
 
 test("v2: a base lends its motion, found by the text of its elements", () => {
@@ -627,14 +786,14 @@ test("v2: a base lends its motion, found by the text of its elements", () => {
   });
   const both = engineChoreography(
     motionOf(
-      { ...own, ...spark("M2 2h1", "x0"), tracks: spark("M2 2h1", "x0").tracks ?? [] },
+      { ...own, ...spark("M2 2h1", "e0"), tracks: spark("M2 2h1", "e0").tracks ?? [] },
       derived,
       {
         ...base,
         choreography: {
           ...lift,
-          ...spark("M1 1h1", "x0"),
-          tracks: [...lift.tracks, ...(spark("", "x0").tracks ?? [])],
+          ...spark("M1 1h1", "e0"),
+          tracks: [...lift.tracks, ...(spark("", "e0").tracks ?? [])],
         },
       }
     )
@@ -709,22 +868,53 @@ test("v2: a style that draws the parts in another order is mapped, or set by han
   // A split drawing does not play in a style with its own drawing.
   const split = motionOf({
     ...lift,
-    split: [{ part: 0, at: [0.5] }],
-    tracks: [{ parts: ["0:0"], frames: [{}, { y: 1 }, {}] }],
+    split: [{ part: 0, segments: ["M9 18 15 12", "M15 12 9 6"] }],
+    tracks: [{ parts: ["0.0"], frames: [{}, { y: 1 }, {}] }],
   });
-  expect(styleMotion(split, { filled: reordered, sharp: regular }).still).toEqual([
+  expect(styleMotion(split, { filled: reordered, sharp: regular }).still).toEqual(["filled"]);
+  // A style the icon does not have is not named, by the rules or by hand.
+  expect(styleMotion(split, { filled: reordered, variants: ["regular", "sharp"] }).still).toEqual(
+    []
+  );
+  const byHand = motionOf({ ...lift, variants: { filled: "static", bold: "static" } });
+  expect(styleMotion(byHand, { variants: ["regular", "bold", "sharp"] }).still).toEqual(["bold"]);
+});
+
+test("a split line plays in sharp when its pieces draw the icon again with square ends", () => {
+  const cut = (drawing: string, segments: string[], sharp?: string) =>
+    styleMotion(
+      motionOf(
+        {
+          ...lift,
+          split: [{ part: 0, segments }],
+          tracks: [{ parts: ["0.0"], frames: [{}, { y: 1 }, {}] }],
+        },
+        svg(drawing)
+      ),
+      sharp === undefined ? {} : { sharp: svg(sharp, "sharp") }
+    ).still;
+  const ring = '<path d="M5 12a7 7 0 1 1 7 7" />';
+  const halves = ["M5 12a7 7 0 0 1 7-7", "M12 5a7 7 0 0 1 0 14"];
+  expect(cut(ring, halves)).toEqual([]);
+  // Square ends of a cut on a tight bend stick out of the line.
+  const tight = '<path d="M4 4h14a2 2 0 0 1 2 2v14" />';
+  expect(cut(tight, ["M4 4h14a2 2 0 0 1 1.414.586", "M19.414 4.586A2 2 0 0 1 20 6v14"])).toEqual([
     "sharp",
-    "filled",
   ]);
-  // Nor in a sharp made from the regular drawing: its square ends show past the cuts.
-  expect(styleMotion(split, {}).still).toEqual(["sharp"]);
+  // On the straight part of the same line nothing shows.
+  expect(cut(tight, ["M4 4h7", "M11 4h7a2 2 0 0 1 2 2v14"])).toEqual([]);
+  // The drawing of sharp is the one compared: here its corner is square, and the pieces are round.
+  expect(cut(tight, ["M4 4h7", "M11 4h7a2 2 0 0 1 2 2v14"], '<path d="M4 4h16v16" />')).toEqual([
+    "sharp",
+  ]);
+  expect(cut(ring, halves, ring)).toEqual([]);
 });
 
 test("extras are looked up after the elements each style draws", () => {
   const spark: Choreography = {
     ...lift,
     extras: ['<path d="M12 2v2" />'],
-    tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
+    tracks: [{ parts: ["e0"], frames: [{ opacity: 0 }, {}, { opacity: 0 }] }],
   };
   const withWhole = { ...spark, tracks: [{ frames: [{}, { y: 1 }, {}] }, ...spark.tracks] };
   const fewer = svg('<path d="m9 18 6-6-6-6z" />', "filled");
@@ -737,6 +927,42 @@ test("extras are looked up after the elements each style draws", () => {
     // As many: nothing to look up.
     expect(styles(regular)).toEqual({ still: [], map: {} });
   }
+});
+
+test("A1: a part that turns on its middle ends at rest in every drawing that plays", () => {
+  const two = svg('<path d="M6 4v8" /><path d="M16 12h4" />');
+  // 144 of the part on its own middle and 216 of the whole icon on that same point: one turn.
+  const turn = (variants?: Choreography["variants"]): Choreography => ({
+    version: 2,
+    intent: "the needle turns",
+    trigger: "hover",
+    duration: 600,
+    ...(variants ? { variants } : {}),
+    tracks: [
+      { origin: "6 8", frames: [{}, { rotate: 216 }] },
+      { parts: [0], origin: "center", frames: [{}, { rotate: 144 }] },
+      { parts: [1], origin: "6 8", frames: [{}, { rotate: 144 }] },
+    ],
+  });
+  const a1 = (drawings: { filled?: string; sharp?: string }, variants?: Choreography["variants"]) =>
+    choreographyProblems(
+      custom({ partsHash: partsHash(two, [0, 1]), variants: ["regular", "sharp", "filled"] }),
+      two,
+      turn(variants),
+      undefined,
+      drawings
+    ).filter(({ rule }) => rule === "A1");
+  expect(a1({})).toEqual([]);
+  expect(a1({ filled: two, sharp: two })).toEqual([]);
+  // The same needle, 1 further down.
+  const lower = svg('<path d="M6 5v8" /><path d="M16 12h4" />', "filled");
+  expect(a1({ filled: lower })).toEqual([
+    {
+      rule: "A1",
+      message: expect.stringMatching(/^part 0 ends away from the static icon in filled, /),
+    },
+  ]);
+  expect(a1({ filled: lower }, { filled: "static" })).toEqual([]);
 });
 
 test("A5: an order by hand names each element of a drawing the icon has, once", () => {
@@ -773,15 +999,15 @@ test("the schema takes v2, needs its intent, and keeps the first format as it wa
     ...lift,
     family: "lift",
     extras: ['<path d="M12 2v2" />'],
-    split: [{ part: 0, at: [0.5] }],
+    split: [{ part: 0, segments: ["M9 18 15 12", "M15 12 9 6"] }],
     variants: { filled: [1, 0], bold: "static", sharp: "auto" },
     tracks: [
       {
-        parts: ["x0"],
+        parts: ["e0"],
         frames: [{ opacity: 0 }, { opacity: 0 }],
         spring: "firm",
       },
-      { parts: ["0:1", 1], stagger: 0.1, frames: [{}, {}], easing: "ease-in" },
+      { parts: ["0.1", 1], stagger: 0.1, frames: [{}, {}], easing: "ease-in" },
     ],
   };
   expect(validate(full)).toBe(true);
@@ -813,8 +1039,12 @@ test("the schema takes v2, needs its intent, and keeps the first format as it wa
   );
   expect(validate({ ...nudge, tracks: [{ ...track, touch: true }] })).toBe(false);
   expect(validate({ ...lift, extras: ["<g />"] })).toBe(false);
+  expect(validate({ ...lift, split: [{ part: 0, segments: ["M4 12h16"] }] })).toBe(false);
+  for (const part of ["x0", "0:1"]) {
+    expect(validate({ ...lift, tracks: [{ parts: [part], frames: [{}, {}] }] })).toBe(false);
+  }
   expect(validate({ ...nudge, intent: "a first format with an intent" })).toBe(false);
-  expect(validate({ ...nudge, tracks: [{ ...track, parts: ["x0"] }] })).toBe(false);
+  expect(validate({ ...nudge, tracks: [{ ...track, parts: ["e0"] }] })).toBe(false);
   expect(
     validate({
       ...lift,

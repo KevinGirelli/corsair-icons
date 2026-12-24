@@ -59,13 +59,15 @@ export function reach(svg: string): number {
 
 /**
  * The regular drawing with SVG transforms: one on the whole of it, and one on
- * each element that has its own. `faded` gives some elements an opacity.
+ * each element that has its own. `faded` gives some elements an opacity. The
+ * last `apart` elements stay out of the transform of the whole.
  */
 export function posed(
   regular: string,
   whole: string | undefined,
   each: ReadonlyMap<number, string> = new Map(),
-  faded: ReadonlyMap<number, number> = new Map()
+  faded: ReadonlyMap<number, number> = new Map(),
+  apart = 0
 ): string {
   const lines = regular.trim().split("\n");
   const [open = "", ...rest] = lines;
@@ -83,6 +85,7 @@ export function posed(
     ].join("");
     return `<g${attributes}>${line}</g>`;
   });
+  const outside = body.splice(body.length - apart);
   const all = whole ? [`<g transform="${whole}">`, ...body, "</g>"] : body;
-  return [header, ...all, close].join("\n");
+  return [header, ...all, ...outside, close].join("\n");
 }

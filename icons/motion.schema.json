@@ -41,7 +41,7 @@
       "items": { "$ref": "#/definitions/track" }
     },
     "extras": {
-      "description": "Shapes the drawing does not have, on the 24 grid, hidden at rest and moved as \"x0\", \"x1\"…: <path d=\"…\" />.",
+      "description": "Shapes the drawing does not have, on the 24 grid, hidden at rest and moved as \"e0\", \"e1\"…: <path d=\"…\" />.",
       "type": "array",
       "items": {
         "type": "string",
@@ -49,19 +49,19 @@
       }
     },
     "split": {
-      "description": "Elements cut into pieces by length, moved as \"<element>:<piece>\". The pieces paint what the element painted.",
+      "description": "Elements drawn again in pieces, moved as \"<element>.<piece>\". Together the pieces draw the element, no more and no less.",
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["part", "at"],
+        "required": ["part", "segments"],
         "properties": {
           "part": { "type": "integer", "minimum": 0 },
-          "at": {
-            "description": "Where to cut, as shares of the length, in order.",
+          "segments": {
+            "description": "The path data of each piece, on the 24 grid.",
             "type": "array",
-            "minItems": 1,
-            "items": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+            "minItems": 2,
+            "items": { "type": "string", "pattern": "^[Mm]" }
           }
         }
       }
@@ -146,16 +146,16 @@
         "opacity": { "$ref": "#/definitions/step/properties/opacity" },
         "offset": { "$ref": "#/definitions/step/properties/offset" },
         "easing": {
-          "description": "From this frame to the next, instead of the track's easing. The last frame has none.",
+          "description": "From this frame to the next, instead of the track's easing. The last frame has none. steps(1, end) switches the opacity in place, or moves what is hidden.",
           "type": "string"
         }
       }
     },
     "part": {
-      "description": "An element of the regular drawing by index, an extra as \"x0\", or a piece of a split element as \"2:1\".",
+      "description": "An element of the regular drawing by index, an extra as \"e0\", or a piece of a split element as \"2.1\".",
       "oneOf": [
         { "type": "integer", "minimum": 0 },
-        { "type": "string", "pattern": "^(x\\d+|\\d+:\\d+)$" }
+        { "type": "string", "pattern": "^(e\\d+|\\d+\\.\\d+)$" }
       ]
     },
     "track": {
@@ -182,7 +182,7 @@
           "maxItems": 2
         },
         "frames": {
-          "description": "Starts anywhere and ends at rest: an extra ends at opacity 0.",
+          "description": "Starts anywhere and ends at rest, together with the track of the whole icon: an extra ends at opacity 0, in any place.",
           "type": "array",
           "minItems": 2,
           "items": { "$ref": "#/definitions/frame" }
