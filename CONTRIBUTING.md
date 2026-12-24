@@ -50,7 +50,12 @@ Never edit a generated file: `pnpm icons:build` writes them from `icons/`, and C
 
 3. Run `pnpm icons:build`. It fills in the other fields and writes the components and both registries.
 4. Run `pnpm check`.
-5. Look at the icon at 16, 24 and 32 px, next to others of its category.
+5. Look at the icon at 16, 24 and 32 px, on light and on dark, next to others of its category:
+
+   ```bash
+   pnpm icons:sheet --category transport   # writes dist/icon-sheet.html
+   pnpm icons:sheet --icons anchor,ship --variants thin,regular,bold
+   ```
 
 To rename an icon, keep the old name in `aliases` with the version of the change in `deprecatedIn`.
 
