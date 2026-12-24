@@ -197,6 +197,8 @@ export interface CheckInput {
   weights?: (regular: string) => { rule: string; message: string }[];
   /** Where the `sharp` drawing paints past the canvas (G3) or changes shape (W4). */
   sharp?: (regular: string, sharp: string) => { rule: string; message: string }[];
+  /** Where the `tone` of an icon points at shapes `duotone` cannot paint (D1 to D3). */
+  tone?: (regular: string, tone: number[]) => { rule: string; message: string }[];
   /** The regular drawing as `sharp` draws it when the icon has no file of it. */
   squareEnds?: (regular: string) => string;
 }
@@ -260,7 +262,14 @@ export function checkIcons(input: CheckInput): Problem[] {
         sharpReport(rule, message);
       }
     }
-    for (const [field, value] of Object.entries(derivedFields(name, files, sharp))) {
+    if (record.tone !== undefined && regular !== undefined) {
+      const toneReport = reporter(MANIFEST, name);
+      for (const { rule, message } of input.tone?.(regular, record.tone) ?? []) {
+        toneReport(rule, `${name}: ${message}`);
+      }
+    }
+    const fields = derivedFields(name, files, sharp, record.tone !== undefined);
+    for (const [field, value] of Object.entries(fields)) {
       if (JSON.stringify(record[field as keyof IconRecord]) !== JSON.stringify(value)) {
         reporter(MANIFEST, name)(
           "M2",

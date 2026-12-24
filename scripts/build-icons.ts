@@ -12,6 +12,7 @@ import { parseArgs } from "node:util";
 
 import { nativeComponent, webComponent } from "./lib/components.ts";
 import { COVERAGE, coverageReport, readMostUsed } from "./lib/coverage.ts";
+import { toneCandidates } from "./lib/duotone.ts";
 import {
   byName,
   derivedFields,
@@ -103,22 +104,31 @@ export function buildFiles(root: string): Map<string, string> {
   manifest.icons = manifest.icons.map((icon) => {
     const drawings = sources.get(icon.name);
     if (!drawings) throw new Error(`"${icon.name}" is in the manifest and has no SVG`);
-    return { ...icon, ...derivedFields(icon.name, drawings, sharp.has(icon.name)) };
+    const duotone = icon.tone !== undefined;
+    return { ...icon, ...derivedFields(icon.name, drawings, sharp.has(icon.name), duotone) };
   });
   files.set("icons/manifest.json", formatManifest(manifest));
   const mostUsed = readMostUsed(root);
-  if (mostUsed) files.set(COVERAGE, coverageReport(manifest, mostUsed));
+  if (mostUsed) {
+    const withoutClosedShape = mostUsed.icons.filter((name) => {
+      const regular = sources.get(name)?.regular;
+      return regular !== undefined && toneCandidates(regular).length === 0;
+    });
+    files.set(COVERAGE, coverageReport(manifest, mostUsed, withoutClosedShape));
+  }
 
-  const known = new Set(manifest.icons.map((icon) => icon.name));
+  const records = new Map(manifest.icons.map((icon) => [icon.name, icon]));
   for (const [name, drawings] of sources) {
     // Only a `sharp` file is left of the icon: it goes with the leftovers.
     if (drawings.regular === undefined && drawings.filled === undefined) continue;
-    if (!known.has(name)) {
+    const record = records.get(name);
+    if (!record) {
       throw new Error(`"${name}" has an SVG and no record in icons/manifest.json`);
     }
     const [web, native] = COMPONENT_FOLDERS;
-    files.set(`${web}/${name}.tsx`, webComponent(name, drawings, sharp.has(name)));
-    files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings, sharp.has(name)));
+    const options = { sharp: sharp.has(name), tone: record.tone };
+    files.set(`${web}/${name}.tsx`, webComponent(name, drawings, options));
+    files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings, options));
   }
 
   // Sorted like the manifest on disk.

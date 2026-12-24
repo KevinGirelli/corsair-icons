@@ -102,7 +102,7 @@
         "variants": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["thin", "light", "regular", "bold", "sharp", "filled"] }
+          "items": { "enum": ["thin", "light", "regular", "bold", "sharp", "filled", "duotone"] }
         },
         "since": { "$ref": "#/definitions/version" },
         "source": {
@@ -115,6 +115,13 @@
         "generated": {
           "description": "false: icons/sharp/<name>.svg is drawn by hand, and pnpm icons:build keeps it.",
           "const": false
+        },
+        "tone": {
+          "description": "The shapes of the regular drawing that duotone paints behind it, counted from 0.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0 }
         },
         "hash": {
           "description": "SHA-256 of the icon's SVG files.",

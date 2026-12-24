@@ -21,7 +21,7 @@ export const MOST_USED = "icons/most-used.json";
 export const COVERAGE = "docs/coverage.md";
 
 /** The styles the report counts, besides `regular`, which every icon has. */
-const STYLES = ["sharp", "filled"];
+const STYLES = ["sharp", "filled", "duotone"];
 
 export function readMostUsed(root: string): MostUsed | undefined {
   const file = path.join(root, MOST_USED);
@@ -63,7 +63,15 @@ const share = (count: number, total: number) =>
 const names = (list: string[]) =>
   list.length > 0 ? list.map((name) => `\`${name}\``).join(", ") : "none";
 
-export function coverageReport(manifest: Manifest, mostUsed: MostUsed): string {
+/**
+ * `withoutClosedShape`: the most used icons with no shape `duotone` can paint,
+ * so they have none.
+ */
+export function coverageReport(
+  manifest: Manifest,
+  mostUsed: MostUsed,
+  withoutClosedShape: string[] = []
+): string {
   const has = (style: string) => (name: string) =>
     manifest.icons.find((icon) => icon.name === name)?.variants.includes(style) ?? false;
 
@@ -76,15 +84,18 @@ export function coverageReport(manifest: Manifest, mostUsed: MostUsed): string {
     "",
     `\`icons/most-used.json\` lists the ${mostUsed.icons.length} icons apps use the most.`,
     "",
-    row(["Style", "Has it", "Lines only", "Waits for a drawing"]),
+    row(["Style", "Has it", "Left out", "Waits for a drawing"]),
     row(["---", "--:", "--:", "--:"]),
   ];
-  const linesOnly = new Set(mostUsed.linesOnly);
+  // `filled` leaves out lines, `duotone` icons with nothing closed to paint.
+  const leftOut: Partial<Record<string, Set<string>>> = {
+    filled: new Set(mostUsed.linesOnly),
+    duotone: new Set(withoutClosedShape),
+  };
   const waiting = new Map<string, string[]>();
   for (const style of STYLES) {
     const done = mostUsed.icons.filter(has(style));
-    // Lines only matters to `filled`: the other styles redraw lines.
-    const skipped = style === "filled" ? mostUsed.icons.filter((name) => linesOnly.has(name)) : [];
+    const skipped = mostUsed.icons.filter((name) => leftOut[style]?.has(name) && !has(style)(name));
     const left = mostUsed.icons.filter((name) => !has(style)(name) && !skipped.includes(name));
     waiting.set(style, left);
     lines.push(
@@ -93,7 +104,13 @@ export function coverageReport(manifest: Manifest, mostUsed: MostUsed): string {
   }
   lines.push("", "Waiting for a drawing:", "");
   for (const [style, left] of waiting) lines.push(`- ${style}: ${names(left)}`);
-  lines.push("", `Lines only, without \`filled\`: ${names([...linesOnly].sort())}`);
+  lines.push(
+    "",
+    "Left out:",
+    "",
+    `- filled, lines only: ${names([...mostUsed.linesOnly].sort())}`,
+    `- duotone, nothing closed to paint: ${names([...withoutClosedShape].sort())}`
+  );
 
   lines.push(
     "",

@@ -25,5 +25,6 @@ export const Monitor = /* @__PURE__ */ createIcon("monitor", {
       <Line x1="12" y1="17" x2="12" y2="21" />
     </>
   ),
+  tone: <Rect x="2" y="3" width="20" height="14" rx="2" />,
 });
 export { Monitor as MonitorIcon };

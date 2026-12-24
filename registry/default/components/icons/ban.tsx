@@ -9,5 +9,6 @@ export const Ban = /* @__PURE__ */ createIcon("ban", {
     </>
   ),
   sharp: true,
+  tone: <circle cx="12" cy="12" r="10" />,
 });
 export { Ban as BanIcon };

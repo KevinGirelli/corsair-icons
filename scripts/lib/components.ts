@@ -1,5 +1,6 @@
 /** Writes the file of one icon, for the web and for React Native. */
 import { componentName } from "./manifest.ts";
+import { toneShapes } from "./duotone.ts";
 import { orderedAttributes, parseSvg, type DrawnStyle, type Shape, type ShapeTag } from "./svg.ts";
 
 const NATIVE_TAGS: Record<ShapeTag, string> = {
@@ -22,7 +23,7 @@ function writeShape(shape: Shape, tag: string): string {
   return `<${tag}${attributes} />`;
 }
 
-function writeDrawing(style: DrawnStyle, elements: string[] | true): string {
+function writeDrawing(style: DrawnStyle | "tone", elements: string[] | true): string {
   if (elements === true) return `  ${style}: true,`;
   const [only] = elements;
   if (elements.length === 1 && only) return `  ${style}: ${only},`;
@@ -32,23 +33,34 @@ function writeDrawing(style: DrawnStyle, elements: string[] | true): string {
 
 type Sources = Partial<Record<DrawnStyle, string>>;
 
+/** What an icon has besides its files. */
+export interface ComponentOptions {
+  /** It has `sharp`, even without a drawing of it. */
+  sharp?: boolean;
+  /** The shapes of the regular drawing that `duotone` paints behind it. */
+  tone?: number[];
+}
+
 function writeComponent(
   name: string,
   sources: Sources,
-  sharp: boolean,
+  { sharp = false, tone }: ComponentOptions,
   platform: "default" | "native",
   extraImports: string[],
   tagName: (tag: ShapeTag) => string
 ): string {
   const component = componentName(name);
+  const write = (shapes: Shape[]) => shapes.map((shape) => writeShape(shape, tagName(shape.tag)));
   const drawings = (["regular", "sharp", "filled"] as const).flatMap((style) => {
     const source = sources[style];
     // The regular shapes, with square ends and corners.
     if (style === "sharp" && source === undefined && sharp) return [writeDrawing(style, true)];
     if (source === undefined) return [];
-    const elements = parseSvg(source).shapes.map((shape) => writeShape(shape, tagName(shape.tag)));
-    return [writeDrawing(style, elements)];
+    return [writeDrawing(style, write(parseSvg(source).shapes))];
   });
+  if (tone !== undefined && sources.regular !== undefined) {
+    drawings.push(writeDrawing("tone", write(toneShapes(sources.regular, tone))));
+  }
 
   return [
     `// Generated from icons/regular/${name}.svg. Edit the SVG instead.`,
@@ -63,12 +75,19 @@ function writeComponent(
   ].join("\n");
 }
 
-/** `sharp` says the icon has that style, even without a drawing of it. */
-export function webComponent(name: string, sources: Sources, sharp = false): string {
-  return writeComponent(name, sources, sharp, "default", [], (tag) => tag);
+export function webComponent(
+  name: string,
+  sources: Sources,
+  options: ComponentOptions = {}
+): string {
+  return writeComponent(name, sources, options, "default", [], (tag) => tag);
 }
 
-export function nativeComponent(name: string, sources: Sources, sharp = false): string {
+export function nativeComponent(
+  name: string,
+  sources: Sources,
+  options: ComponentOptions = {}
+): string {
   const component = componentName(name);
   const tags = new Set(
     Object.values(sources).flatMap((source) => parseSvg(source).shapes.map((shape) => shape.tag))
@@ -82,5 +101,5 @@ export function nativeComponent(name: string, sources: Sources, sharp = false): 
     )
     .sort();
   const imports = [`import { ${names.join(", ")} } from "react-native-svg";`, ""];
-  return writeComponent(name, sources, sharp, "native", imports, local);
+  return writeComponent(name, sources, options, "native", imports, local);
 }

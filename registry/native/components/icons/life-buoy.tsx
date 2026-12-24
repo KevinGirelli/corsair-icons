@@ -15,5 +15,6 @@ export const LifeBuoy = /* @__PURE__ */ createIcon("life-buoy", {
     </>
   ),
   sharp: true,
+  tone: <Circle cx="12" cy="12" r="10" />,
 });
 export { LifeBuoy as LifeBuoyIcon };

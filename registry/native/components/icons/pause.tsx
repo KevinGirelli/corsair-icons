@@ -22,5 +22,11 @@ export const Pause = /* @__PURE__ */ createIcon("pause", {
       <Rect x="5" y="3" width="5" height="18" rx="1" />
     </>
   ),
+  tone: (
+    <>
+      <Rect x="14" y="3" width="5" height="18" rx="1" />
+      <Rect x="5" y="3" width="5" height="18" rx="1" />
+    </>
+  ),
 });
 export { Pause as PauseIcon };
