@@ -1,0 +1,28 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It goes around the loop once more and slips out along the straight, to the left.",
+  "family": "arrows",
+  "duration": 850,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -360, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -374, "easing": "cubic-bezier(0.4, 0, 0.7, 0.6)" },
+        {
+          "offset": 0.36,
+          "rotate": -190,
+          "y": 1.6,
+          "scale": 0.9,
+          "easing": "cubic-bezier(0.35, 0.5, 0.65, 1)"
+        },
+        { "offset": 0.58, "x": -3.2 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "One step forward: the arrow winds up, swings along its arc and lands.",
+  "family": "arrows",
+  "duration": 640,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 17",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "rotate": -9, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "rotate": 24 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "21 13",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "rotate": 10, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "rotate": -16 },
+        {}
+      ]
+    }
+  ]
+}
