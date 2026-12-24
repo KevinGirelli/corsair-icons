@@ -11,10 +11,10 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import {
-  engineChoreography,
+  baseOf,
+  buildMotion,
   MOTION_FOLDER,
   readChoreographies,
-  stillStyles,
   type Trigger,
 } from "./lib/choreography.ts";
 import { animatedComponent, nativeComponent, webComponent } from "./lib/components.ts";
@@ -148,12 +148,13 @@ export function buildFiles(root: string): Map<string, string> {
           `"${name}" says "archetype": "custom" and has no ${MOTION_FOLDER}/${name}.json`
         );
       }
-      const still = stillStyles(choreography, { ...drawings, regular: drawings.regular });
-      triggers.set(name, choreography.trigger);
-      files.set(
-        `${ANIMATED_FOLDER}/${name}.tsx`,
-        animatedComponent(name, engineChoreography(choreography, still, record.tone))
+      const motion = buildMotion(
+        choreography,
+        { ...drawings, regular: drawings.regular, tone: record.tone },
+        baseOf(choreography, choreographies, sources)
       );
+      triggers.set(name, motion.trigger);
+      files.set(`${ANIMATED_FOLDER}/${name}.tsx`, animatedComponent(name, motion.engine));
     }
   }
 

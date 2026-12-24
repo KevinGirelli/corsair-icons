@@ -31,9 +31,21 @@ export type IconFrame = readonly [
   opacity?: number,
 ];
 
+/**
+ * A shape the static drawing does not have, as in JSX: an extra, or a piece of a
+ * split line. It rests hidden (`opacity: "0"`), and its track shows it.
+ */
+export type IconElement = readonly [
+  tag: "path" | "rect" | "circle" | "ellipse" | "line" | "polyline" | "polygon",
+  props: Readonly<Record<string, string>>,
+];
+
 /** One movement of an icon: of the whole icon, or of some of its parts. */
 export interface IconTrack {
-  /** Elements of the regular drawing, by index. Without them, the whole icon. */
+  /**
+   * Elements by index: the regular drawing, then the shapes of `add`. Without
+   * them, the whole icon.
+   */
   parts?: readonly number[];
   /** The pivot on the 24 grid, or `center`: each part turns on its own middle. Defaults to the center of the icon. */
   origin?: readonly [x: number, y: number] | "center";
@@ -41,6 +53,10 @@ export interface IconTrack {
   run: readonly IconFrame[];
   /** Where `active` stays. Its offset is not used. */
   pose?: IconFrame;
+  /** Between each two frames of this track, instead of the icon's easing. */
+  easing?: string;
+  /** A spring between each two frames, that may go past and settle. Wins over `easing`. */
+  spring?: readonly [stiffness: number, damping: number];
 }
 
 /** The animation of one icon. The build writes it from icons/motion/<name>.json. */
@@ -56,6 +72,10 @@ export interface IconMotion {
   still?: readonly string[];
   /** The elements `duotone` paints behind the drawing, by index: each moves with its part. */
   tone?: readonly number[];
+  /** Shapes after the drawing, hidden at rest: extras and pieces of split lines. */
+  add?: readonly IconElement[];
+  /** For a style whose drawing has its elements in another order: the index there of each part. */
+  map?: Readonly<Partial<Record<string, readonly number[]>>>;
 }
 
 export interface AnimatedIconProps<Variant extends string> extends IconProps<Variant> {
@@ -82,6 +102,33 @@ function milliseconds(text: string): number | undefined {
   if (!match) return undefined;
   const value = Number(match[1]) * (match[2] === "s" ? 1000 : 1);
   return Number.isFinite(value) ? value : undefined;
+}
+
+/**
+ * A spring from rest to the next frame as a CSS `linear()` easing: 33 even
+ * points until it settles. scripts/lib/choreography.ts measures the same curve.
+ */
+export function springEasing([stiffness, damping]: readonly [number, number]): string {
+  const values: number[] = [];
+  let x = 0;
+  let speed = 0;
+  for (
+    let step = 0;
+    step < 4000 && (step < 10 || Math.abs(1 - x) > 0.001 || Math.abs(speed) > 0.01);
+    step++
+  ) {
+    speed += (stiffness * (1 - x) - damping * speed) / 1000;
+    x += speed / 1000;
+    values.push(x);
+  }
+  const points = Array.from({ length: 33 }, (_, index) =>
+    index === 0
+      ? 0
+      : index === 32
+        ? 1
+        : Math.round((values[Math.round((index * (values.length - 1)) / 32)] ?? 1) * 1000) / 1000
+  );
+  return `linear(${points.join(", ")})`;
 }
 
 /** A frame of `active`, without its place in a run. */
@@ -112,6 +159,8 @@ interface Target {
   rest: Frame;
   box?: "fill-box" | "view-box";
   origin: string;
+  /** The easing of its track, when it has one. */
+  easing?: string;
 }
 
 /** The movement of one icon in one style. */
@@ -122,12 +171,26 @@ interface Plan {
   targets: (svg: SVGSVGElement) => Target[];
 }
 
+/**
+ * The elements of a part, by its index in the regular drawing and then in
+ * `add`: its own, and the copy of it `duotone` paints behind.
+ */
+function elementsOf(svg: SVGSVGElement, variant: string, { map, tone = [] }: IconMotion) {
+  const drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
+  // `duotone` paints its tone first, in a group, then the regular drawing.
+  const behind = variant === "duotone" ? drawing.shift() : undefined;
+  const order = map?.[variant];
+  return (index: number) =>
+    [drawing[order?.[index] ?? index], behind?.children[tone.indexOf(index)]].flatMap(
+      (element) => element ?? []
+    );
+}
+
 /** The whole icon, or the parts of its drawing, each with the frames of its track. */
 function place(
   svg: SVGSVGElement,
-  variant: string,
-  tone: readonly number[],
-  { parts, origin = [12, 12], run, pose }: IconTrack
+  elementsAt: (index: number) => Element[],
+  { parts, origin = [12, 12], run, pose, easing, spring }: IconTrack
 ): Target[] {
   const whole = !parts;
   const frames = run.map((frame) => keyframe(frame, whole));
@@ -135,21 +198,20 @@ function place(
     run: frames,
     pose: pose && keyframe(pose, whole),
     rest: frames[frames.length - 1] ?? {},
+    easing: spring ? springEasing(spring) : easing,
   };
   const center = origin === "center";
   if (!parts) {
     const at = center ? "50% 50%" : `${(origin[0] / 24) * 100}% ${(origin[1] / 24) * 100}%`;
     return [{ element: svg, origin: at, ...moves }];
   }
-  const drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
-  // `duotone` paints its tone first, in a group, then the regular drawing.
-  const behind = variant === "duotone" ? drawing.shift() : undefined;
   const at = center ? "center" : `${origin[0]}px ${origin[1]}px`;
-  return parts
-    .flatMap((index) => [drawing[index], behind?.children[tone.indexOf(index)]])
-    .flatMap((element) =>
-      element ? [{ element, box: center ? "fill-box" : "view-box", origin: at, ...moves }] : []
-    );
+  return parts.flatMap(elementsAt).map((element) => ({
+    element,
+    box: center ? "fill-box" : "view-box",
+    origin: at,
+    ...moves,
+  }));
 }
 
 /** Nothing moves in a style the build marked as still. */
@@ -159,8 +221,10 @@ function planFor(motion: IconMotion, variant: string): Plan | null {
     duration: motion.duration,
     easing: motion.easing,
     cycle: motion.cycle,
-    targets: (svg) =>
-      motion.tracks.flatMap((track) => place(svg, variant, motion.tone ?? [], track)),
+    targets: (svg) => {
+      const elementsAt = elementsOf(svg, variant, motion);
+      return motion.tracks.flatMap((track) => place(svg, elementsAt, track));
+    },
   };
 }
 
@@ -231,18 +295,24 @@ class Mover {
 
   /**
    * `element.animate` throws on an easing it does not know, such as a typo in
-   * `--icon-ease`: then the icon moves with its own easing.
+   * `--icon-ease`: then the icon moves with its own easing. A browser without
+   * `linear()` plays a spring as `ease-out`. The easing of a track wins over
+   * `--icon-ease`, which tunes the icon's own.
    */
-  private animate(element: Element, frames: Frame[], options: KeyframeAnimationOptions) {
+  private animate(
+    { element, easing: own }: Target,
+    frames: Frame[],
+    options: KeyframeAnimationOptions
+  ) {
     const play = (easing: string) =>
       element.animate(
         frames.map((frame) => ({ ...frame, easing })),
         { ...options, easing: "linear" }
       );
     try {
-      return play(options.easing ?? this.plan.easing);
+      return play(own ?? options.easing ?? this.plan.easing);
     } catch {
-      return play(this.plan.easing);
+      return play(own ? "ease-out" : this.plan.easing);
     }
   }
 
@@ -255,8 +325,8 @@ class Mover {
     if (this.posed || this.busy() || this.loops.length > 0) return;
     if (Mover.reduced() || !this.supported()) return;
     const { duration, easing } = this.timing(false);
-    this.runs = this.targets().map(({ element, run }) =>
-      this.animate(element, run, { duration, easing, fill: "backwards" })
+    this.runs = this.targets().map((target) =>
+      this.animate(target, target.run, { duration, easing, fill: "backwards" })
     );
     this.onState(true);
     const runs = this.runs;
@@ -277,8 +347,8 @@ class Mover {
     if (this.loops.length > 0 || Mover.reduced() || !this.supported()) return;
     this.stopRuns();
     const { duration, easing } = this.timing(true);
-    this.loops = this.targets().map(({ element, run }) =>
-      this.animate(element, run, { duration, easing, iterations: Infinity })
+    this.loops = this.targets().map((target) =>
+      this.animate(target, target.run, { duration, easing, iterations: Infinity })
     );
     this.onState(true);
     this.syncLoop();
@@ -338,12 +408,13 @@ class Mover {
 
     if (this.holds.length === 0) {
       const { duration, easing } = this.timing(false);
-      this.holds = targets.map(({ element, rest }, index) => {
+      this.holds = targets.map((target, index) => {
+        const { element, rest } = target;
         if (element instanceof SVGElement) {
           element.style.transform = "";
           element.style.opacity = "";
         }
-        const animation = this.animate(element, [held(rest), held(poses[index] ?? {})], {
+        const animation = this.animate(target, [held(rest), held(poses[index] ?? {})], {
           duration,
           easing,
           fill: "both",
@@ -364,6 +435,11 @@ class Mover {
     Promise.all(holds.map((hold) => hold.finished)).then(
       () => {
         if (this.turn !== turn || this.holds !== holds) return;
+        // Back at rest it is the static icon again, with nothing held over it.
+        if (!on) {
+          for (const hold of holds) hold.cancel();
+          this.holds = [];
+        }
         this.onState(false);
         this.onComplete();
       },
@@ -408,7 +484,7 @@ export function createAnimatedIcon<Variant extends string>(
   motion: IconMotion
 ): ForwardRefExoticComponent<AnimatedIconProps<Variant> & RefAttributes<SVGSVGElement>> {
   const Animated = forwardRef<SVGSVGElement, AnimatedIconProps<Variant>>(function Animated(
-    { animate = false, active, onAnimationComplete, style, ...props },
+    { animate = false, active, onAnimationComplete, style, children, ...props },
     ref
   ) {
     const triggers = listOf(animate);
@@ -511,10 +587,23 @@ export function createAnimatedIcon<Variant extends string>(
       mover.started = true;
     }, [isActive, key, variant]);
 
-    if (key === "") return <Icon ref={ref} style={style} {...props} />;
+    if (key === "") {
+      return (
+        <Icon ref={ref} style={style} {...props}>
+          {children}
+        </Icon>
+      );
+    }
 
     const moving: CSSProperties = { overflow: "visible", ...style };
-    return <Icon ref={setRef} style={moving} data-animate={key} data-state="idle" {...props} />;
+    const still = motion.still?.includes(variant);
+    return (
+      <Icon ref={setRef} style={moving} data-animate={key} data-state="idle" {...props}>
+        {/* Right after the drawing, so the parts of a track count on from it. */}
+        {still ? null : motion.add?.map(([Tag, shape], index) => <Tag key={index} {...shape} />)}
+        {children}
+      </Icon>
+    );
   });
   Animated.displayName = `animated-${Icon.displayName ?? "icon"}`;
   return Animated;

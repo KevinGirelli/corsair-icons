@@ -67,6 +67,34 @@ test("a sharp made from the regular drawing, and an animation by hand with its t
   });
 });
 
+test("v3 of the catalog: a file of the second format brings its intent and what the copy adds", () => {
+  const { manifestText } = checkInput({ ring }, (records) => {
+    for (const record of records) record.archetype = "custom";
+  });
+  const root = tempFolder({
+    "icons/manifest.json": manifestText,
+    "icons/regular/ring.svg": ring.regular,
+    "icons/motion/ring.json": JSON.stringify({
+      version: 2,
+      intent: "a spark pops above the ring",
+      trigger: "hover",
+      duration: 400,
+      extras: ['<path d="M12 1v1" />'],
+      tracks: [{ parts: ["x0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] }],
+    }),
+  });
+  const { schemaVersion, icons } = siteCatalog(root);
+  expect(schemaVersion).toBe(3);
+  expect(icons[0]?.intent).toBe("a spark pops above the ring");
+  expect(icons[0]?.motion).toEqual({
+    duration: 400,
+    easing: "ease-out",
+    cycle: 1200,
+    tracks: [{ parts: [1], run: [[0, 0, 0, 0, 1, 1, 0], [0.5], [1, 0, 0, 0, 1, 1, 0]] }],
+    add: [["path", { d: "M12 1v1", opacity: "0" }]],
+  });
+});
+
 test("an icon without an animation by hand has no movement", () => {
   const { manifestText } = checkInput({ ring }, (records) => {
     for (const record of records) delete record.archetype;
