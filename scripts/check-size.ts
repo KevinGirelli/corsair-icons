@@ -79,8 +79,8 @@ const rows: [label: string, bytes: number, limit?: number][] = [
   ["icon.tsx, shared by every icon", base, 700],
   ["one icon", one],
   ["one icon out of a file with all", shaken, one],
-  // Only apps with an animated icon pay it. Plano v2: 3.75 KB, for springs,
-  // stagger, extras and the pause API on top of the frames.
+  // Only apps with an animated icon pay it. The room is for springs, stagger,
+  // extras and the pause API on top of the frames.
   ["animated/icon.tsx, motion engine", engine, 3_750],
   // The engine, the static icon and its frames.
   ["one animated icon, with the engine", moving, 4_750],

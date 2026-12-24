@@ -28,5 +28,6 @@ export const CircleCheck = /* @__PURE__ */ createAnimatedIcon(CircleCheckStatic,
     },
   ],
   still: ["filled"],
+  tone: [0],
 });
 export { CircleCheck as CircleCheckIcon };

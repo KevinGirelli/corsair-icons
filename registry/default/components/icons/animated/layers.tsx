@@ -25,5 +25,6 @@ export const Layers = /* @__PURE__ */ createAnimatedIcon(LayersStatic, {
       ],
     },
   ],
+  tone: [0],
 });
 export { Layers as LayersIcon };

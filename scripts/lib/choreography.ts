@@ -78,6 +78,8 @@ export interface EngineChoreography {
   tracks: EngineTrack[];
   /** Styles whose drawing does not line up with the parts: there the icon stays still. */
   still?: string[];
+  /** The elements `duotone` paints behind, when one of them is a part that moves. */
+  tone?: number[];
 }
 
 export const DURATION = [150, 600] as const;
@@ -205,12 +207,15 @@ const originOf = (origin: string | undefined): [number, number] | "center" | und
 
 /**
  * The frames the engine plays: one timeline per track, all as long as the run.
- * `still` lists the styles where the icon does not move (`stillStyles`).
+ * `still` lists the styles where the icon does not move (`stillStyles`), and
+ * `tone` the elements `duotone` paints behind, which follow the parts they copy.
  */
 export function engineChoreography(
   choreography: Choreography,
-  still: readonly string[] = []
+  still: readonly string[] = [],
+  tone: readonly number[] = []
 ): EngineChoreography {
+  const parts = movedParts(choreography);
   return {
     duration: choreography.duration,
     easing: choreography.easing,
@@ -225,6 +230,7 @@ export function engineChoreography(
       };
     }),
     ...(still.length > 0 ? { still: [...still] } : {}),
+    ...(tone.some((index) => parts.includes(index)) ? { tone: [...tone] } : {}),
   };
 }
 
@@ -360,6 +366,7 @@ export function choreographyProblems(
   const file = `${MOTION_FOLDER}/${record.name}.json`;
   if (record.archetype !== "custom") {
     if (choreography) report("A1", `${file} only moves an icon with "archetype": "custom"`);
+    if (record.partsHash) report("A1", "partsHash does nothing without an animation by hand");
     return problems;
   }
   if (!choreography) {

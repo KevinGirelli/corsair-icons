@@ -39,5 +39,6 @@ export const Sparkles = /* @__PURE__ */ createAnimatedIcon(SparklesStatic, {
       ],
     },
   ],
+  tone: [0],
 });
 export { Sparkles as SparklesIcon };

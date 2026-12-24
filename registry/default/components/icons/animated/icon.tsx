@@ -54,6 +54,8 @@ export interface IconMotion {
   tracks: readonly IconTrack[];
   /** Styles whose drawing does not line up with the parts: there the icon stays still. */
   still?: readonly string[];
+  /** The elements `duotone` paints behind the drawing, by index: each moves with its part. */
+  tone?: readonly number[];
 }
 
 export interface AnimatedIconProps<Variant extends string> extends IconProps<Variant> {
@@ -124,6 +126,7 @@ interface Plan {
 function place(
   svg: SVGSVGElement,
   variant: string,
+  tone: readonly number[],
   { parts, origin = [12, 12], run, pose }: IconTrack
 ): Target[] {
   const whole = !parts;
@@ -140,13 +143,13 @@ function place(
   }
   const drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
   // `duotone` paints its tone first, in a group, then the regular drawing.
-  if (variant === "duotone") drawing.shift();
-  return parts.flatMap((index) => {
-    const element = drawing[index];
-    if (!element) return [];
-    const at = center ? "center" : `${origin[0]}px ${origin[1]}px`;
-    return [{ element, box: center ? "fill-box" : "view-box", origin: at, ...moves }];
-  });
+  const behind = variant === "duotone" ? drawing.shift() : undefined;
+  const at = center ? "center" : `${origin[0]}px ${origin[1]}px`;
+  return parts
+    .flatMap((index) => [drawing[index], behind?.children[tone.indexOf(index)]])
+    .flatMap((element) =>
+      element ? [{ element, box: center ? "fill-box" : "view-box", origin: at, ...moves }] : []
+    );
 }
 
 /** Nothing moves in a style the build marked as still. */
@@ -156,7 +159,8 @@ function planFor(motion: IconMotion, variant: string): Plan | null {
     duration: motion.duration,
     easing: motion.easing,
     cycle: motion.cycle,
-    targets: (svg) => motion.tracks.flatMap((track) => place(svg, variant, track)),
+    targets: (svg) =>
+      motion.tracks.flatMap((track) => place(svg, variant, motion.tone ?? [], track)),
   };
 }
 
@@ -430,7 +434,8 @@ export function createAnimatedIcon<Variant extends string>(
     useEffect(() => {
       const svg = svgRef.current;
       if (!svg || key === "") return;
-      const plan = planFor(motion, variant);
+      // The style on screen: `regular` when the icon does not have the one asked for.
+      const plan = planFor(motion, svg.dataset.variant ?? variant);
       if (!plan) return;
       const has = (trigger: IconTrigger) => key.split(" ").includes(trigger);
       const mover = new Mover(

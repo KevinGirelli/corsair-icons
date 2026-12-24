@@ -27,5 +27,6 @@ export const BadgeCheck = /* @__PURE__ */ createAnimatedIcon(BadgeCheckStatic, {
     },
   ],
   still: ["filled"],
+  tone: [0],
 });
 export { BadgeCheck as BadgeCheckIcon };

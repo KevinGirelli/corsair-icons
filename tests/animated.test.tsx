@@ -156,6 +156,7 @@ const Stamp = createAnimatedIcon(STATIC_BOX, {
   ],
   // The filled box is one shape: the lid and the slot are not there.
   still: ["filled"],
+  tone: [1],
 });
 
 const svgOf = (container: HTMLElement) => {
@@ -593,5 +594,60 @@ test("in duotone the parts are the regular drawing, not the tone painted behind 
   const slot = partOf(container, "slot");
   fireEvent.click(svgOf(container));
   expect(animations.map(({ target }) => target)).toEqual([lid, slot]);
+  // The body is not in a track, so the layer behind it stays too.
   expect(partOf(container, "tone").style.transformOrigin).toBe("");
+});
+
+test("in duotone the layer behind moves with the part it copies", async () => {
+  const Lift = createAnimatedIcon(STATIC_BOX, {
+    duration: 400,
+    easing: "ease-out",
+    cycle: 1200,
+    tracks: [{ parts: [1], origin: "center", run: [[0], [0.5, 0, -2], [1]], pose: [1, 0, -1] }],
+    tone: [1],
+  });
+  const { container, rerender } = render(<Lift animate={["click", "active"]} variant="duotone" />);
+  const body = partOf(container, "body");
+  const tone = partOf(container, "tone");
+  expect(tone.style.transformBox).toBe("fill-box");
+  expect(tone.style.transformOrigin).toBe("center");
+  fireEvent.click(svgOf(container));
+  expect(animations.map(({ target }) => target)).toEqual([body, tone]);
+  expect(animations[1]?.keyframes).toEqual(animations[0]?.keyframes);
+  for (const animation of animations) animation.finish();
+  await settle();
+
+  rerender(<Lift animate={["click", "active"]} variant="duotone" active />);
+  expect(animations.slice(2).map(({ target }) => target)).toEqual([body, tone]);
+
+  // The other styles have no layer behind.
+  rerender(<Lift animate="click" />);
+  animations = [];
+  fireEvent.click(svgOf(container));
+  expect(animations.map(({ target }) => target)).toEqual([partOf(container, "body")]);
+});
+
+test("a style the icon does not have moves as the regular drawing it shows", () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const Plain = createAnimatedIcon(
+    createIcon("plain", {
+      regular: (
+        <>
+          <path data-testid="lid" d="M3 7h18" />
+          <path data-testid="body" d="M5 7v13h14V7" />
+        </>
+      ),
+    }),
+    {
+      duration: 400,
+      easing: "ease-out",
+      cycle: 1200,
+      tracks: [{ parts: [0], run: [[0, 0, -2], [1]] }],
+    }
+  );
+  // As untyped code would ask for it.
+  const { container } = render(<Plain animate="click" variant={"duotone" as "regular"} />);
+  fireEvent.click(svgOf(container));
+  expect(animations.map(({ target }) => target)).toEqual([partOf(container, "lid")]);
+  warn.mockRestore();
 });

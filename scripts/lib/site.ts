@@ -92,7 +92,8 @@ export function siteCatalog(root: string): SiteCatalog {
       ? {
           motion: engineChoreography(
             choreography,
-            stillStyles(choreography, { ...files, regular })
+            stillStyles(choreography, { ...files, regular }),
+            record.tone
           ),
           trigger: choreography.trigger,
         }

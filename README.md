@@ -78,10 +78,10 @@ When the icon says something by itself, name the icon: `<Bell title="New notific
 
 ## Animated icons
 
-An animated icon is a copy of the icon that moves, in its own file and item: `animated-bell` next to `bell`. Every icon has one, and it brings the static icon and the engine they share. Without `animate` it renders the same markup as the static one.
+An animated icon is a copy of the icon that moves, in its own file and item: `animated-search` next to `search`. It brings the static icon and the engine they share. Without `animate` it renders the same markup as the static one.
 
 ```bash
-npx shadcn add @corsair-icons/animated-bell
+npx shadcn add @corsair-icons/animated-search
 ```
 
 ```tsx
@@ -98,7 +98,7 @@ They take the props of the icon and three more:
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `animate`             | `"hover"`, `"click"`, `"focus"`, `"loop"` or `"active"`, or a list of them. Hover, click and focus run it once; a trigger during a run is ignored. |
 | `active`              | With `animate="active"`, `true` holds the icon in its end state and `false` brings it back, from wherever it is.                                   |
-| `onAnimationComplete` | Called when a run ends.                                                                                                                            |
+| `onAnimationComplete` | Called when a run ends. Not called when nothing moves: with reduced motion, or in a style where the icon stays still.                              |
 
 - **What starts it.** The nearest `button`, `a`, `[role=button]`, `[role=menuitem]` or `[data-icon-trigger]` around the icon, or the icon itself. A touch does not count as hover, and focus counts only from the keyboard.
 - **Reduced motion.** When the system asks for less motion nothing moves, and `active` jumps to its end state.

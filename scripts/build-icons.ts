@@ -152,7 +152,7 @@ export function buildFiles(root: string): Map<string, string> {
       triggers.set(name, choreography.trigger);
       files.set(
         `${ANIMATED_FOLDER}/${name}.tsx`,
-        animatedComponent(name, engineChoreography(choreography, still))
+        animatedComponent(name, engineChoreography(choreography, still, record.tone))
       );
     }
   }

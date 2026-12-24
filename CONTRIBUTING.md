@@ -203,7 +203,7 @@ The record says `"archetype": "custom"`, and the movement goes in `icons/motion/
 - `pose`: where `active` stays. Give one to every track, `{}` for the ones that stay, or to none: then `active` plays a run.
 - `partsHash` in the record sums up every part the tracks move. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
 - `--icon-duration` and `--icon-ease` tune it.
-- The weights and `duotone` draw the regular elements, so the parts are the same. In `sharp` and `filled` the build compares each drawing with the regular one: when the elements are not the same, in the same order and about in the same place, the icon stays still in that style (`still` in the generated file). A movement of the whole icon works in every style.
+- The weights and `duotone` draw the regular elements, so the parts are the same; the layer behind in `duotone` moves with the parts it copies. In `sharp` and `filled` the build compares each drawing with the regular one: when the elements are not the same, in the same order and about in the same place, the icon stays still in that style (`still` in the generated file). A movement of the whole icon works in every style.
 
 Each icon goes through a design review before it lands: a person approves how it moves and when, with a preview.
 

@@ -117,6 +117,23 @@ test("a style whose drawing does not line up with the parts stays still", () => 
   expect(engineChoreography(nudge, ["filled"]).still).toEqual(["filled"]);
 });
 
+test("the tone goes to the engine only when a track moves one of its elements", () => {
+  expect(engineChoreography(nudge, [], [1]).tone).toEqual([1]);
+  const first = { ...nudge, tracks: nudge.tracks.slice(0, 1) };
+  expect(engineChoreography(first, [], [0, 1]).tone).toEqual([0, 1]);
+  expect(engineChoreography(first, [], [1])).not.toHaveProperty("tone");
+  const whole = { ...nudge, tracks: [{ frames: [{ y: 1 }, {}] }] };
+  expect(engineChoreography(whole, [], [0])).not.toHaveProperty("tone");
+});
+
+test("a partsHash left on an icon without an animation is reported", () => {
+  const left = { ...custom(), archetype: undefined };
+  expect(choreographyProblems(left, regular, undefined)).toEqual([
+    { rule: "A1", message: "partsHash does nothing without an animation by hand" },
+  ]);
+  expect(choreographyProblems({ ...left, partsHash: undefined }, regular, undefined)).toEqual([]);
+});
+
 test("a calm easing never takes a frame past its neighbours", () => {
   expect(calmEasing("ease-out")).toBe(true);
   expect(calmEasing("cubic-bezier(0.2, 0, 0, 1)")).toBe(true);

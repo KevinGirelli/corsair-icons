@@ -18,5 +18,6 @@ export const Copy = /* @__PURE__ */ createAnimatedIcon(CopyStatic, {
       ],
     },
   ],
+  tone: [0],
 });
 export { Copy as CopyIcon };

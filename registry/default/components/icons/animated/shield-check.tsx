@@ -28,5 +28,6 @@ export const ShieldCheck = /* @__PURE__ */ createAnimatedIcon(ShieldCheckStatic,
     },
   ],
   still: ["filled"],
+  tone: [0],
 });
 export { ShieldCheck as ShieldCheckIcon };

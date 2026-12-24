@@ -29,5 +29,6 @@ export const Pause = /* @__PURE__ */ createAnimatedIcon(PauseStatic, {
       ],
     },
   ],
+  tone: [0, 1],
 });
 export { Pause as PauseIcon };

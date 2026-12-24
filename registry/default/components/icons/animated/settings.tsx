@@ -18,5 +18,6 @@ export const Settings = /* @__PURE__ */ createAnimatedIcon(SettingsStatic, {
     },
   ],
   still: ["filled"],
+  tone: [0],
 });
 export { Settings as SettingsIcon };
