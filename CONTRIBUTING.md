@@ -47,12 +47,11 @@ Never edit a generated file: `pnpm icons:build` writes them from `icons/`, and C
      "tags": ["boat", "harbor", "port"],
      "aliases": [],
      "since": "0.2.0",
-     "source": { "kind": "original" },
-     "archetype": "swing"
+     "source": { "kind": "original" }
    }
    ```
 
-   The main category comes first. Tags are other words people search for, not the name again. The archetype is how the animated icon moves; see [Pick the movement](#pick-the-movement).
+   The main category comes first. Tags are other words people search for, not the name again. A new icon has no animated copy until it gets an [animation by hand](#an-animation-by-hand).
 
 3. Run `pnpm icons:build`. It fills in the other fields and writes the components and both registries.
 4. Run `pnpm check`.
@@ -164,56 +163,18 @@ The checker also reports tags that repeat the name or are not lowercase (T1), un
 
 ## Animated icons
 
-`animated/icon.tsx` is the engine. Each icon has one movement, an archetype: `spin`, `swing`, `pulse`, `shift`, `scale`, `open` or `appear`. `open` and `appear` move parts of the drawing, picked by their index; without parts, or in `sharp`, `filled` and `duotone`, they fall back to `pulse`.
+`animated/icon.tsx` is the engine. It has no movements of its own: each animated icon brings its frames, made by hand for what the icon shows. An icon without an animation by hand has no animated copy and stays static.
 
-- Only `transform` and `opacity` move. A run lasts 150 to 600 ms and a loop cycle 800 to 2000 ms; a run starts and ends where the static icon is.
-- Nothing goes more than 2 units out of the 24 grid, and `swing` turns 8° each way.
+- Only `transform` and `opacity` move. A run lasts 150 to 600 ms and a loop cycle 800 to 2000 ms; a run ends where the static icon is.
+- Nothing goes more than 2 units out of the 24 grid.
 - With reduced motion nothing moves. Test it, and test that a loop stops off screen.
-- `tests/animated.test.tsx` checks these rules for every archetype. Add a case there when you add one.
+- `tests/animated.test.tsx` checks the engine.
 
 The registry item of an animated icon is `animated-<name>`, the only names that do not follow N1 to N4: the prefix keeps it next to the static icon in the CLI, and N9 reserves it.
 
-### Pick the movement
-
-Every record has an `archetype`, or `custom` for an [animation by hand](#an-animation-by-hand). `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files. Pick the movement that says what the object does:
-
-| Archetype | For                                                       | Examples                                  |
-| --------- | --------------------------------------------------------- | ----------------------------------------- |
-| `spin`    | Things that turn: loading, syncing, settings              | `loader-circle`, `refresh-cw`, `settings` |
-| `swing`   | Things that hang or stand and sway                        | `bell`, `key`, `hammer`, `tree`           |
-| `shift`   | Arrows, vehicles and actions that go somewhere            | `arrow-right`, `download`, `truck`        |
-| `scale`   | Confirm and act: a small press                            | `check`, `plus`, `x`, `circle-check`      |
-| `open`    | A part that opens or leaves: a lid, a flap, an arrow      | `trash`, `mail`, `lock`, `external-link`  |
-| `appear`  | Parts that come in one after another: rows, bars, a badge | `list`, `wifi`, `file-check-corner`       |
-| `pulse`   | Everything else: the icon grows a little and comes back   | `heart`, `star`, `user`                   |
-
-The importer suggests one from the name (`scripts/lib/motion.ts`); it never suggests `open` or `appear`, which need a person to pick the parts. `docs/coverage.md` lists every icon that is not `pulse`, to review them by sampling.
-
-`motion` tunes it, and only with what the archetype uses:
-
-```json
-{
-  "name": "trash",
-  "archetype": "open",
-  "motion": { "direction": "up", "parts": [3, 4] },
-  "partsHash": "sha256:…"
-}
-```
-
-- `direction`: `up`, `down`, `left` or `right`, or a diagonal like `up-right`, for `shift` and `open`. A diagonal moves the same 2 units; an `open` that turns takes only the four straight ones. The rules read it from the name: `arrow-up-right` goes up and right, and a `corner-` arrow goes where its last word says.
-- `origin`: `"x y"` on the 24 grid, for `swing` and `open`. A swing hangs from the middle of the top of its lines; give the bottom for things that stand, like `"12 21"`. An `open` with an origin turns 20° on it like a hinge; without one it slides 2 units.
-- `parts`: the elements of `icons/regular/<name>.svg` that move, by their place from 0, for `open` and `appear`. `appear` brings them in in this order.
-- `partsHash`: a summary of those elements. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
-
-| Rule | What it checks                                                                                                      |
-| ---- | ------------------------------------------------------------------------------------------------------------------- |
-| A1   | An archetype, and `motion` fields it uses: parts that exist, each once, and not all of them; an origin on the grid. |
-| A2   | `partsHash` matches the parts of the drawing.                                                                       |
-| A3   | At its farthest, the movement takes the ink at most 2 units past the box. `pnpm icons:check` draws it to measure.   |
-
 ### An animation by hand
 
-The icons people use the most get their own animation, which no archetype gives (Nível 2 of spec s3). The record says `"archetype": "custom"`, and the movement goes in `icons/motion/<name>.json`. The build writes the component from it, like any other; the API and the rules above stay the same, and the check measures it the same way.
+The record says `"archetype": "custom"`, and the movement goes in `icons/motion/<name>.json`. `pnpm icons:build` writes `registry/default/components/icons/animated/<name>.tsx` from it; do not edit those files.
 
 ```json
 {
@@ -240,9 +201,9 @@ The icons people use the most get their own animation, which no archetype gives 
 - `at`: when the track plays, as a share of the run, like `[0.3, 1]`. Before it, the track holds its first frame; after, its last.
 - `frames`: `x` and `y` in units of the grid, `rotate` in degrees, `scale` as one number or across and down, `opacity`, and `offset` from 0 to 1. A field that is not there is at rest. The first frame may be anywhere; the last one is the icon at rest, or a full turn of it. A turn that starts at an angle where the drawing looks the same, like 90° for `x` or 72° for `star`, does not jump.
 - `pose`: where `active` stays. Give one to every track, `{}` for the ones that stay, or to none: then `active` plays a run.
-- `partsHash` in the record sums up every part the tracks move, as for `open`.
-- `--icon-distance` does not change an animation by hand; `--icon-duration` and `--icon-ease` do.
-- In `sharp`, `filled` and `duotone` the parts do not line up, so an icon whose tracks move parts falls back to `pulse` there.
+- `partsHash` in the record sums up every part the tracks move. When the drawing changes, the check stops until a person looks at the parts again and copies the new value from its message.
+- `--icon-duration` and `--icon-ease` tune it.
+- The weights and `duotone` draw the regular elements, so the parts are the same; the layer behind in `duotone` moves with the parts it copies. In `sharp` and `filled` the build compares each drawing with the regular one: when the elements are not the same, in the same order and about in the same place, the icon stays still in that style (`still` in the generated file). A movement of the whole icon works in every style.
 
 Each icon goes through a design review before it lands: a person approves how it moves and when, with a preview.
 

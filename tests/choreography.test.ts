@@ -9,9 +9,12 @@ import {
   calmEasing,
   choreographyProblems,
   choreographyReach,
+  compactFrame,
   engineChoreography,
+  linedUp,
   offsets,
   readChoreographies,
+  stillStyles,
   type Choreography,
 } from "../scripts/lib/choreography.ts";
 import type { IconRecord } from "../scripts/lib/manifest.ts";
@@ -57,38 +60,78 @@ test("offsets are filled in like the Web Animations API", () => {
 
 test("the build writes one timeline per track, as long as the run", () => {
   const engine = engineChoreography(nudge);
-  expect(engine).toMatchObject({ archetype: "custom", duration: 350, cycle: 1050 });
+  expect(engine).toEqual(expect.objectContaining({ duration: 350, cycle: 1050 }));
+  expect(engine).not.toHaveProperty("archetype");
+  expect(engine).not.toHaveProperty("still");
+  // Offset, then x: the values at rest at the end are left out.
   expect(engine.tracks[0]).toEqual({
     parts: [0],
-    run: [
-      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-      { transform: "translate(2px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0.4 },
-      { transform: "translate(-0.5px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0.7 },
-      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
-    ],
-    pose: { transform: "translate(2px, 0px) rotate(0deg) scale(1)", opacity: 1 },
+    run: [[0], [0.4, 2], [0.7, -0.5], [1]],
+    pose: [1, 2],
   });
-  // Held hidden until half the run.
-  expect(engine.tracks[1]?.origin).toBe("center");
-  expect(engine.tracks[1]?.run.map(({ offset, opacity }) => [offset, opacity])).toEqual([
-    [0, 0],
-    [0.5, 0],
-    [1, 1],
-  ]);
+  // Held hidden until half the run: scale 0.5 across and down, opacity 0.
+  expect(engine.tracks[1]).toEqual({
+    parts: [1],
+    origin: "center",
+    run: [[0, 0, 0, 0, 0.5, 0.5, 0], [0.5, 0, 0, 0, 0.5, 0.5, 0], [1]],
+    pose: [1],
+  });
 });
 
-test("a track of the whole icon moves in percent of the icon, and scales across and down", () => {
+test("a frame leaves out the values at rest at its end, and scaleY when it is scaleX", () => {
+  const rest = { x: 0, y: 0, rotate: 0, sx: 1, sy: 1, opacity: 1 };
+  expect(compactFrame(0.25, rest)).toEqual([0.25]);
+  expect(compactFrame(1, { ...rest, y: -1.5 })).toEqual([1, 0, -1.5]);
+  expect(compactFrame(1, { ...rest, rotate: 360 })).toEqual([1, 0, 0, 360]);
+  expect(compactFrame(1, { ...rest, sx: 1.2, sy: 1.2 })).toEqual([1, 0, 0, 0, 1.2]);
+  expect(compactFrame(1, { ...rest, sx: 0.7 })).toEqual([1, 0, 0, 0, 0.7, 1]);
+  expect(compactFrame(1, { ...rest, opacity: 0.5 })).toEqual([1, 0, 0, 0, 1, 1, 0.5]);
+  expect(compactFrame(1 / 3, { ...rest, x: 2 / 3 })).toEqual([0.3333, 0.6667]);
+});
+
+test("a track of the whole icon keeps its frames on the grid, and scales across and down", () => {
   const whole = engineChoreography({
     ...nudge,
     tracks: [{ origin: "12 3", frames: [{ y: 1.2, scale: [0.7, 1] }, {}] }],
   });
-  expect(whole.tracks[0]).toEqual({
-    origin: [12, 3],
-    run: [
-      { transform: "translate(0%, 5%) rotate(0deg) scale(0.7, 1)", opacity: 1, offset: 0 },
-      { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
-    ],
-  });
+  // The engine turns them into percent of the icon.
+  expect(whole.tracks[0]).toEqual({ origin: [12, 3], run: [[0, 0, 1.2, 0, 0.7, 1], [1]] });
+});
+
+test("a style whose drawing does not line up with the parts stays still", () => {
+  // The same elements, a little thicker: they line up.
+  const filled = svg('<path d="m9 18 6-6-6-6z" /><circle cx="5" cy="12" r="1.5" />', "filled");
+  expect(linedUp(regular, filled, [0, 1])).toBe(true);
+  // One shape for both: the parts are not there.
+  const merged = svg('<path d="m9 18 6-6-6-6zM4 11h2v2H4z" />', "filled");
+  expect(linedUp(regular, merged, [0])).toBe(false);
+  // Two elements, but the dot moved to the other side.
+  const moved = svg('<path d="m9 18 6-6-6-6z" /><circle cx="19" cy="12" r="1" />', "filled");
+  expect(linedUp(regular, moved, [0])).toBe(true);
+  expect(linedUp(regular, moved, [1])).toBe(false);
+  expect(stillStyles(nudge, { regular, filled: merged })).toEqual(["filled"]);
+  expect(stillStyles(nudge, { regular, filled, sharp: merged })).toEqual(["sharp"]);
+  // The whole icon moves the same in every style.
+  const whole = { ...nudge, tracks: [{ frames: [{ y: 1 }, {}] }] };
+  expect(stillStyles(whole, { regular, filled: merged })).toEqual([]);
+  expect(engineChoreography(nudge, ["filled"]).still).toEqual(["filled"]);
+});
+
+test("the tone goes to the engine only when a track moves one of its elements", () => {
+  expect(engineChoreography(nudge, [], [1]).tone).toEqual([1]);
+  const first = { ...nudge, tracks: nudge.tracks.slice(0, 1) };
+  expect(engineChoreography(first, [], [0, 1]).tone).toEqual([0, 1]);
+  expect(engineChoreography(first, [], [1])).not.toHaveProperty("tone");
+  const whole = { ...nudge, tracks: [{ frames: [{ y: 1 }, {}] }] };
+  expect(engineChoreography(whole, [], [0])).not.toHaveProperty("tone");
+});
+
+test("a partsHash left on an icon without an animation is reported", () => {
+  const left = { ...custom(), archetype: undefined };
+  expect(choreographyProblems(left, regular, undefined)).toEqual([
+    { rule: "A1", message: "partsHash does nothing without an animation by hand" },
+  ]);
+  expect(choreographyProblems({ ...left, partsHash: undefined }, regular, undefined)).toEqual([]);
 });
 
 test("a calm easing never takes a frame past its neighbours", () => {
@@ -100,7 +143,7 @@ test("a calm easing never takes a frame past its neighbours", () => {
 
 test("a custom icon with its file and the right summary gives no problem", () => {
   expect(choreographyProblems(custom(), regular, nudge)).toEqual([]);
-  // Another archetype, without a file: nothing to check here.
+  // No animation and no file: nothing to check here.
   expect(choreographyProblems(iconRecord("nudge", { regular }), regular, undefined)).toEqual([]);
 });
 
@@ -108,8 +151,7 @@ const track = nudge.tracks[0] as NonNullable<Choreography["tracks"][number]>;
 
 test.each([
   ["no file", custom(), undefined, "A1", "custom needs icons/motion/nudge.json"],
-  ["a file and another archetype", custom({ archetype: "pulse" }), nudge, "A1", "only moves"],
-  ["motion", custom({ motion: { direction: "up" } }), nudge, "A1", "motion does nothing"],
+  ["a file without custom", custom({ archetype: undefined }), nudge, "A1", "only moves"],
   [
     "a part the drawing has not",
     custom(),

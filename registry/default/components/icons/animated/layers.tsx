@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { Layers as LayersStatic } from "@/registry/default/components/icons/layers";
 
 export const Layers = /* @__PURE__ */ createAnimatedIcon(LayersStatic, {
-  archetype: "custom",
   duration: 450,
   easing: "ease-in-out",
   cycle: 1350,
@@ -12,19 +11,20 @@ export const Layers = /* @__PURE__ */ createAnimatedIcon(LayersStatic, {
     {
       parts: [0],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, -1.5px) rotate(0deg) scale(1)", opacity: 1, offset: 0.45 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.45, 0, -1.5],
+        [1],
       ],
     },
     {
       parts: [2],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 1.5px) rotate(0deg) scale(1)", opacity: 1, offset: 0.45 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.45, 0, 1.5],
+        [1],
       ],
     },
   ],
+  tone: [0],
 });
 export { Layers as LayersIcon };

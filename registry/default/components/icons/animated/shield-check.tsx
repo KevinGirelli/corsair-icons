@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ShieldCheck as ShieldCheckStatic } from "@/registry/default/components/icons/shield-check";
 
 export const ShieldCheck = /* @__PURE__ */ createAnimatedIcon(ShieldCheckStatic, {
-  archetype: "custom",
   duration: 500,
   easing: "ease-out",
   cycle: 1500,
@@ -13,20 +12,22 @@ export const ShieldCheck = /* @__PURE__ */ createAnimatedIcon(ShieldCheckStatic,
       parts: [0],
       origin: "center",
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(0.9)", opacity: 1, offset: 0.3 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.3, 0, 0, 0, 0.9],
+        [1],
       ],
     },
     {
       parts: [1],
       origin: "center",
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 0, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 0, offset: 0.3 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0, 0, 0, 0, 0.5, 0.5, 0],
+        [0.3, 0, 0, 0, 0.5, 0.5, 0],
+        [1],
       ],
     },
   ],
+  still: ["filled"],
+  tone: [0],
 });
 export { ShieldCheck as ShieldCheckIcon };

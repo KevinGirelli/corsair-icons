@@ -1,7 +1,8 @@
 /**
  * The animations by hand of Nível 2: `"archetype": "custom"` in the record, and
  * the movement in `icons/motion/<name>.json`. The build turns each file into
- * the frames the engine plays; the check measures them like any archetype.
+ * the frames the engine plays; the check measures them. An icon without one
+ * has no animated copy.
  * CONTRIBUTING.md explains the format and the rules (A1 to A4).
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -9,7 +10,7 @@ import path from "node:path";
 
 import type { IconRecord } from "./manifest.ts";
 import { elementLines, MAX_REACH, parseOrigin, partsHash, posed, reach } from "./motion.ts";
-import { paintedBox, parseSvg } from "./svg.ts";
+import { paintedBox, parseSvg, type Shape } from "./svg.ts";
 
 export const MOTION_FOLDER = "icons/motion";
 
@@ -55,12 +56,12 @@ export interface Choreography {
   tracks: Track[];
 }
 
-/** A frame as the engine plays it. */
-export interface EngineFrame {
-  transform: string;
-  opacity: number;
-  offset?: number;
-}
+/**
+ * A frame as the engine plays it (`IconFrame` in animated/icon.tsx): offset, x,
+ * y, rotate, scaleX, scaleY, opacity, on the 24 grid. The values at rest at the
+ * end are left out, and scaleY when it is scaleX.
+ */
+export type EngineFrame = number[];
 
 export interface EngineTrack {
   parts?: number[];
@@ -71,11 +72,14 @@ export interface EngineTrack {
 
 /** What the generated component passes to the engine. */
 export interface EngineChoreography {
-  archetype: "custom";
   duration: number;
   easing: string;
   cycle: number;
   tracks: EngineTrack[];
+  /** Styles whose drawing does not line up with the parts: there the icon stays still. */
+  still?: string[];
+  /** The elements `duotone` paints behind, when one of them is a part that moves. */
+  tone?: number[];
 }
 
 export const DURATION = [150, 600] as const;
@@ -189,45 +193,89 @@ function timeline(track: Track): { offset: number; values: Values }[] {
 
 const round = (value: number) => Math.round(value * 10_000) / 10_000;
 
-function cssTransform(values: Values, whole: boolean): string {
-  const unit = (grid: number) => (whole ? `${round((grid / 24) * 100)}%` : `${round(grid)}px`);
-  const scale =
-    values.sx === values.sy ? `${round(values.sx)}` : `${round(values.sx)}, ${round(values.sy)}`;
-  return `translate(${unit(values.x)}, ${unit(values.y)}) rotate(${round(values.rotate)}deg) scale(${scale})`;
+/** The values of a frame, with the ones at rest at the end left out. */
+export function compactFrame(offset: number, values: Values): EngineFrame {
+  const { x, y, rotate, sx, sy, opacity } = values;
+  const frame = [offset, x, y, rotate, sx, sy, opacity].map(round);
+  const rest = [Number.NaN, 0, 0, 0, 1, round(sx), 1];
+  while (frame.length > 1 && frame.at(-1) === rest[frame.length - 1]) frame.pop();
+  return frame;
 }
 
 const originOf = (origin: string | undefined): [number, number] | "center" | undefined =>
   origin === undefined || origin === "center" ? origin : parseOrigin(origin);
 
-/** The frames the engine plays: one timeline per track, all as long as the run. */
-export function engineChoreography(choreography: Choreography): EngineChoreography {
+/**
+ * The frames the engine plays: one timeline per track, all as long as the run.
+ * `still` lists the styles where the icon does not move (`stillStyles`), and
+ * `tone` the elements `duotone` paints behind, which follow the parts they copy.
+ */
+export function engineChoreography(
+  choreography: Choreography,
+  still: readonly string[] = [],
+  tone: readonly number[] = []
+): EngineChoreography {
+  const parts = movedParts(choreography);
   return {
-    archetype: "custom",
     duration: choreography.duration,
     easing: choreography.easing,
     cycle: cycleOf(choreography),
     tracks: choreography.tracks.map((track) => {
-      const whole = track.parts === undefined;
       const origin = originOf(track.origin);
       return {
         ...(track.parts ? { parts: track.parts } : {}),
         ...(origin ? { origin } : {}),
-        run: timeline(track).map(({ offset, values }) => ({
-          transform: cssTransform(values, whole),
-          opacity: values.opacity,
-          offset: round(offset),
-        })),
-        ...(track.pose
-          ? {
-              pose: {
-                transform: cssTransform(valuesOf(track.pose), whole),
-                opacity: valuesOf(track.pose).opacity,
-              },
-            }
-          : {}),
+        run: timeline(track).map(({ offset, values }) => compactFrame(offset, values)),
+        ...(track.pose ? { pose: compactFrame(1, valuesOf(track.pose)) } : {}),
       };
     }),
+    ...(still.length > 0 ? { still: [...still] } : {}),
+    ...(tone.some((index) => parts.includes(index)) ? { tone: [...tone] } : {}),
   };
+}
+
+/** How far the middle of an element may move from one style to the other and still be the same part. */
+const LINED_UP = 2;
+
+const middleOf = (shape: Shape): [number, number] => {
+  const box = paintedBox([shape], 0);
+  return [(box.minX + box.maxX) / 2, (box.minY + box.maxY) / 2];
+};
+
+/**
+ * Whether a drawing of another style has the elements of the regular one, in
+ * the same order: the same tags, and each moved part about where it was.
+ */
+export function linedUp(regular: string, other: string, parts: readonly number[]): boolean {
+  const mine = parseSvg(regular).shapes;
+  const theirs = parseSvg(other).shapes;
+  if (mine.length !== theirs.length) return false;
+  if (mine.some((shape, index) => shape.tag !== theirs[index]?.tag)) return false;
+  return parts.every((part) => {
+    const a = mine[part];
+    const b = theirs[part];
+    if (!a || !b) return false;
+    const [ax, ay] = middleOf(a);
+    const [bx, by] = middleOf(b);
+    return Math.hypot(ax - bx, ay - by) <= LINED_UP;
+  });
+}
+
+/**
+ * The styles with their own drawing whose elements do not line up with the
+ * parts of the regular one. The weights and duotone draw the regular shapes,
+ * and a movement of the whole icon works in every style.
+ */
+export function stillStyles(
+  choreography: Choreography,
+  drawings: { regular: string; sharp?: string; filled?: string }
+): string[] {
+  const parts = movedParts(choreography);
+  if (parts.length === 0) return [];
+  return (["sharp", "filled"] as const).filter((style) => {
+    const drawing = drawings[style];
+    return drawing !== undefined && !linedUp(drawings.regular, drawing, parts);
+  });
 }
 
 /** Where a track turns and grows from, on the grid, for one element or the whole icon. */
@@ -318,13 +366,13 @@ export function choreographyProblems(
   const file = `${MOTION_FOLDER}/${record.name}.json`;
   if (record.archetype !== "custom") {
     if (choreography) report("A1", `${file} only moves an icon with "archetype": "custom"`);
+    if (record.partsHash) report("A1", "partsHash does nothing without an animation by hand");
     return problems;
   }
   if (!choreography) {
     report("A1", `custom needs ${file}: its movement`);
     return problems;
   }
-  if (record.motion) report("A1", `motion does nothing in custom: the movement is in ${file}`);
 
   const count = elementLines(regular).length;
   const seen = new Set<number>();

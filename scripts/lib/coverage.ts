@@ -1,6 +1,6 @@
 /**
  * The icons used the most, how far each style covers them and every
- * category, and the movement of each icon. `pnpm icons:build` writes the report to `docs/coverage.md`.
+ * category, and which icons have their own animation. `pnpm icons:build` writes the report to `docs/coverage.md`.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -8,7 +8,6 @@ import path from "node:path";
 import { CATEGORIES } from "./categories.ts";
 import type { Problem } from "./check.ts";
 import type { Manifest } from "./manifest.ts";
-import { ARCHETYPES } from "./motion.ts";
 
 /** `icons/most-used.json`, written by people. */
 export interface MostUsed {
@@ -137,31 +136,29 @@ export function coverageReport(
     row(["**all**", total.icons, ...total.styles.map((count) => share(count, total.icons))])
   );
 
-  // To review the movements by sampling: every icon that does more than `pulse`.
+  // An icon moves only with an animation by hand: the others stay still.
+  const animated = manifest.icons
+    .filter((icon) => icon.archetype === "custom")
+    .map(({ name }) => name);
+  const usedAnimated = mostUsed.icons.filter((name) => animated.includes(name));
+  const usedStill = mostUsed.icons.filter((name) => !animated.includes(name));
   lines.push(
     "",
-    "## Movement",
+    "## Own animation",
     "",
-    "The archetype of each icon in `animated-<name>`. `pulse` is the default for icons no rule or person gave another one.",
+    "Icons with an animation by hand, in `icons/motion/<name>.json`, have `animated-<name>`. The others have no animated copy.",
     "",
-    row(["Archetype", "Icons", "Most used"]),
-    row(["---", "--:", "--:"])
+    row(["", "Icons", "Most used"]),
+    row(["---", "--:", "--:"]),
+    row([
+      "With its own animation",
+      share(animated.length, manifest.icons.length),
+      share(usedAnimated.length, mostUsed.icons.length),
+    ]),
+    "",
+    `With its own animation: ${names(animated)}`,
+    "",
+    `Most used, still without one: ${names(usedStill)}`
   );
-  const by = (archetype: string) =>
-    manifest.icons.filter((icon) => icon.archetype === archetype).map(({ name }) => name);
-  for (const archetype of ARCHETYPES) {
-    const icons = by(archetype);
-    const used = mostUsed.icons.filter((name) => icons.includes(name));
-    lines.push(row([archetype, share(icons.length, manifest.icons.length), used.length]));
-  }
-  lines.push("", "Most used, by archetype:", "");
-  for (const archetype of ARCHETYPES) {
-    const used = mostUsed.icons.filter((name) => by(archetype).includes(name));
-    if (used.length > 0) lines.push(`- ${archetype}: ${names(used)}`);
-  }
-  lines.push("", "Every icon that is not `pulse`:", "");
-  for (const archetype of ARCHETYPES.filter((name) => name !== "pulse")) {
-    lines.push(`- ${archetype}: ${names(by(archetype))}`);
-  }
   return `${lines.join("\n")}\n`;
 }

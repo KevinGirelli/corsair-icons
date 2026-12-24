@@ -82,9 +82,10 @@ export function buildRegistry(
     ...base,
   });
 
-  // The rule of corsair-ui names a moving copy after its effect; here the
-  // effect is a field of the record that may change, so the name is
-  // `animated-<icon>` (spec s3, CONTRIBUTING.md).
+  // The rule of corsair-ui names a moving copy after its effect; here each
+  // icon has its own animation, which may change, so the name is
+  // `animated-<icon>` (spec s3, CONTRIBUTING.md). Only an icon with an
+  // animation by hand has one.
   const animated = (icon: IconRecord): RegistryItem => {
     const trigger = triggers.get(icon.name);
     return {
@@ -93,7 +94,7 @@ export function buildRegistry(
       title: `${sentenceCase(icon.name.replaceAll("-", " "))}, animated`,
       description: trigger
         ? `Icon with its own animation, made for ${trigger}. Also on ${others(trigger)}.`
-        : `Icon that moves (${icon.archetype ?? "pulse"}) on hover, click, focus, loop or active.`,
+        : "Icon with its own animation, on hover, click, focus, loop or active.",
       categories: ["motion"],
       meta: trigger ? { variantOf: icon.name, trigger } : { variantOf: icon.name },
       files: [file(`animated/${icon.name}`)],
@@ -140,7 +141,9 @@ export function buildRegistry(
         ]
       : []),
     ...manifest.icons.map(single),
-    ...(platform.animated ? manifest.icons.filter((icon) => icon.archetype).map(animated) : []),
+    ...(platform.animated
+      ? manifest.icons.filter((icon) => icon.archetype === "custom").map(animated)
+      : []),
     ...CATEGORIES.flatMap((category) => {
       const icons = manifest.icons.filter((icon) => icon.categories.includes(category));
       if (icons.length === 0) return [];

@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ChevronsUpDown as ChevronsUpDownStatic } from "@/registry/default/components/icons/chevrons-up-down";
 
 export const ChevronsUpDown = /* @__PURE__ */ createAnimatedIcon(ChevronsUpDownStatic, {
-  archetype: "custom",
   duration: 350,
   easing: "ease-in-out",
   cycle: 1050,
@@ -12,20 +11,20 @@ export const ChevronsUpDown = /* @__PURE__ */ createAnimatedIcon(ChevronsUpDownS
     {
       parts: [0],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 1.5px) rotate(0deg) scale(1)", opacity: 1, offset: 0.5 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.5, 0, 1.5],
+        [1],
       ],
-      pose: { transform: "translate(0px, 1.5px) rotate(0deg) scale(1)", opacity: 1 },
+      pose: [1, 0, 1.5],
     },
     {
       parts: [1],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, -1.5px) rotate(0deg) scale(1)", opacity: 1, offset: 0.5 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.5, 0, -1.5],
+        [1],
       ],
-      pose: { transform: "translate(0px, -1.5px) rotate(0deg) scale(1)", opacity: 1 },
+      pose: [1, 0, -1.5],
     },
   ],
 });

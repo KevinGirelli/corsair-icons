@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { ArrowUp as ArrowUpStatic } from "@/registry/default/components/icons/arrow-up";
 
 export const ArrowUp = /* @__PURE__ */ createAnimatedIcon(ArrowUpStatic, {
-  archetype: "custom",
   duration: 350,
   easing: "ease-in-out",
   cycle: 1050,
@@ -13,20 +12,20 @@ export const ArrowUp = /* @__PURE__ */ createAnimatedIcon(ArrowUpStatic, {
       parts: [1],
       origin: [12, 19],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1, 1.1429)", opacity: 1, offset: 0.4 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.4, 0, 0, 0, 1, 1.1429],
+        [1],
       ],
-      pose: { transform: "translate(0px, 0px) rotate(0deg) scale(1, 1.1429)", opacity: 1 },
+      pose: [1, 0, 0, 0, 1, 1.1429],
     },
     {
       parts: [0],
       run: [
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0px, -2px) rotate(0deg) scale(1)", opacity: 1, offset: 0.4 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0],
+        [0.4, 0, -2],
+        [1],
       ],
-      pose: { transform: "translate(0px, -2px) rotate(0deg) scale(1)", opacity: 1 },
+      pose: [1, 0, -2],
     },
   ],
 });

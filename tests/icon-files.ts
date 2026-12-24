@@ -28,7 +28,6 @@ export function iconRecord(name: string, files: Files): IconRecord {
     aliases: [],
     since: "0.1.0",
     source: { kind: "original" },
-    archetype: "pulse",
   };
 }
 

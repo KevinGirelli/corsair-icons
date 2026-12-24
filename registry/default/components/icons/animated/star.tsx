@@ -4,7 +4,6 @@ import { createAnimatedIcon } from "@/registry/default/components/icons/animated
 import { Star as StarStatic } from "@/registry/default/components/icons/star";
 
 export const Star = /* @__PURE__ */ createAnimatedIcon(StarStatic, {
-  archetype: "custom",
   duration: 500,
   easing: "ease-in-out",
   cycle: 1500,
@@ -12,9 +11,9 @@ export const Star = /* @__PURE__ */ createAnimatedIcon(StarStatic, {
     {
       origin: [12, 12.6],
       run: [
-        { transform: "translate(0%, 0%) rotate(-72deg) scale(1)", opacity: 1, offset: 0 },
-        { transform: "translate(0%, 0%) rotate(-36deg) scale(1.12)", opacity: 1, offset: 0.5 },
-        { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        [0, 0, 0, -72],
+        [0.5, 0, 0, -36, 1.12],
+        [1],
       ],
     },
   ],

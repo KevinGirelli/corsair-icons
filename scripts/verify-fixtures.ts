@@ -38,8 +38,8 @@ const SHADCN = process.env.SHADCN_BIN ?? path.join(ROOT, "node_modules", ".bin",
 const ENV = { ...process.env, CI: "1", EXPO_NO_TELEMETRY: "1" };
 
 const ICON = "bell";
-/** One archetype and one animation by hand. */
-const ANIMATED = [ICON, "check"];
+/** Two animations by hand: one of the whole icon and one of its parts. */
+const ANIMATED = ["check", "ellipsis"];
 const CATEGORY = "weather";
 
 /** Async on purpose: the registry server runs in this process. */
