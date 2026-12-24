@@ -76,11 +76,10 @@ beforeEach(() => {
     keyframes: Keyframe[] | PropertyIndexedKeyframes | null,
     options?: number | KeyframeAnimationOptions
   ) {
-    const animation = new FakeAnimation(
-      this,
-      keyframes as Keyframe[],
-      typeof options === "number" ? { duration: options } : (options ?? {})
-    );
+    const timing = typeof options === "number" ? { duration: options } : (options ?? {});
+    // As a browser does with an easing it cannot parse.
+    if (timing.easing === "not-an-easing") throw new TypeError("Invalid easing");
+    const animation = new FakeAnimation(this, keyframes as Keyframe[], timing);
     animations.push(animation);
     return animation as unknown as Animation;
   };
@@ -335,10 +334,13 @@ test("loop repeats only while it is on screen and the tab is shown", () => {
   const [loop] = animations;
   expect(loop?.options.iterations).toBe(Infinity);
   expect(loop?.options.duration).toBe(ARCHETYPES.swing.cycle);
-  expect(loop?.playState).toBe("running");
+  // Nothing moves before the observer says where the icon is.
+  expect(loop?.playState).toBe("paused");
 
   const report = seen[0];
   if (!report) throw new Error("the loop does not watch the screen");
+  act(() => report([{ isIntersecting: true }]));
+  expect(loop?.playState).toBe("running");
   act(() => report([{ isIntersecting: false }]));
   expect(loop?.playState).toBe("paused");
   act(() => report([{ isIntersecting: true }]));
@@ -376,6 +378,24 @@ test("active goes to the end state, and turns back from where it is", async () =
   hold?.finish();
   await settle();
   expect(done).toHaveBeenCalledTimes(1);
+});
+
+test("held in the end state of active, hover does not jump back to the static icon", () => {
+  const { container } = render(<Bell animate={["active", "hover"]} active />);
+  fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
+  expect(animations).toHaveLength(0);
+  expect(svgOf(container).style.transform).toBe(`rotate(${SWING_DEGREES}deg)`);
+});
+
+test("an easing the browser does not know falls back to the easing of the archetype", () => {
+  const style = { ["--icon-ease" as string]: "not-an-easing" };
+  render(<Bell animate="loop" style={style} />);
+  expect(animations[0]?.options.easing).toBe(ARCHETYPES.swing.easing);
+
+  const { container } = render(<Bell animate="hover" style={style} />);
+  fireEvent.pointerEnter(svgOf(container), { pointerType: "mouse" });
+  expect(animations).toHaveLength(2);
+  expect(animations[1]?.options.easing).toBe(ARCHETYPES.swing.easing);
 });
 
 test("already active when it mounts: the end state shows without movement", () => {

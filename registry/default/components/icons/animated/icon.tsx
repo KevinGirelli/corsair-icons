@@ -211,6 +211,8 @@ class Mover {
   private loops: Animation[] = [];
   private holds: Animation[] = [];
   private on = false;
+  /** Held in the end state of `active`: a run would jump back to the static icon. */
+  private posed = false;
   /** Counts the turns of `active`, so a turn that was reversed does not complete. */
   private turn = 0;
   /** `false` until the first `active` value: that one shows without movement. */
@@ -294,19 +296,35 @@ class Mover {
     return { duration: clamp(token ?? archetype.duration, 150, 600), easing };
   }
 
+  /**
+   * `element.animate` throws on an easing it does not know, such as a typo in
+   * `--icon-ease`: then the icon moves with the easing of its archetype.
+   */
+  private animate(element: Element, frames: Frame[], options: KeyframeAnimationOptions) {
+    try {
+      return element.animate(frames, options);
+    } catch {
+      return element.animate(frames, {
+        ...options,
+        easing: ARCHETYPES[this.plan.archetype].easing,
+      });
+    }
+  }
+
   private busy() {
     return this.runs.length > 0 || this.holds.some((hold) => hold.playState === "running");
   }
 
   /** One run, unless one is already running. */
   run() {
-    if (this.busy() || this.loops.length > 0 || Mover.reduced() || !this.supported()) return;
+    if (this.posed || this.busy() || this.loops.length > 0) return;
+    if (Mover.reduced() || !this.supported()) return;
     const { duration, easing } = this.timing(false);
     const targets = this.targets();
     const stagger = this.plan.archetype === "appear" && targets.length > 1;
     const each = stagger ? duration / 2 : duration;
     this.runs = targets.map(({ element, measure }, index) =>
-      element.animate(this.frames(measure).run, {
+      this.animate(element, this.frames(measure).run, {
         duration: each,
         delay: stagger ? (index * (duration - each)) / (targets.length - 1) : 0,
         easing,
@@ -333,7 +351,7 @@ class Mover {
     this.stopRuns();
     const { duration, easing } = this.timing(true);
     this.loops = this.targets().map(({ element, measure }) =>
-      element.animate(this.frames(measure).run, { duration, easing, iterations: Infinity })
+      this.animate(element, this.frames(measure).run, { duration, easing, iterations: Infinity })
     );
     this.onState(true);
     this.syncLoop();
@@ -374,6 +392,7 @@ class Mover {
       if (on && !instant) this.run();
       return;
     }
+    this.posed = on;
 
     this.stopRuns();
     if (instant || Mover.reduced() || !this.supported()) {
@@ -394,7 +413,8 @@ class Mover {
         const still = this.frames(measure).run[0] ?? {};
         const pose = poses[index] ?? {};
         if (element instanceof SVGElement) element.style.transform = "";
-        const animation = element.animate(
+        const animation = this.animate(
+          element,
           [{ transform: still.transform }, { transform: pose.transform }],
           {
             duration,
@@ -523,8 +543,9 @@ export function createAnimatedIcon<Variant extends string>(
         });
       }
       if (has("loop")) {
-        mover.startLoop();
         if (typeof IntersectionObserver === "function") {
+          // Paused until the observer says the icon is on screen.
+          mover.setVisible(false);
           const observer = new IntersectionObserver((entries) => {
             const entry = entries[entries.length - 1];
             if (entry) mover.setVisible(entry.isIntersecting);
@@ -532,6 +553,7 @@ export function createAnimatedIcon<Variant extends string>(
           observer.observe(svg);
           cleanup.push(() => observer.disconnect());
         }
+        mover.startLoop();
         listen(document, "visibilitychange", () => mover.syncLoop());
       }
       if (typeof matchMedia === "function") {
