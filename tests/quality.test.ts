@@ -345,6 +345,37 @@ test("A11: a stretch may not thicken a line one way more than another", () => {
   ]);
 });
 
+test("A11: the track of a part and the one of the whole icon count together", () => {
+  const ring = svg('<circle cx="12" cy="12" r="6" /><path d="M4 21h16" />');
+  const both = (whole: [number, number], part: [number, number]) =>
+    strokeFindings(
+      moving(
+        hop([
+          { frames: [{}, { scale: whole }, {}] },
+          { parts: [0], frames: [{}, { scale: part }, {}] },
+        ]),
+        ring
+      )
+    );
+  expect(both([1.2, 1], [1, 1.2])).toEqual([]);
+  // 1.2 each is under the limit alone, and 1.44 together.
+  expect(both([1.2, 1], [1.2, 1])).toEqual([
+    { rule: "A11", message: expect.stringMatching(/^track 1 stretches its lines 1\.44 /) },
+  ]);
+  // One undoes the other: on the screen the ring keeps its line.
+  expect(both([1.5, 1], [1 / 1.5, 1]).map(({ message }) => message)).toEqual([]);
+  // An extra stays out of the stretch of the whole icon.
+  const line = svg('<path d="M4 12h16" />');
+  const wave = hop(
+    [
+      { frames: [{}, { scale: [1.5, 1] }, {}] },
+      { parts: ["e0"], frames: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] },
+    ],
+    { extras: ['<circle cx="12" cy="4" r="2" />'] }
+  );
+  expect(strokeFindings(moving(wave, line))).toEqual([]);
+});
+
 test("A11: a small solid dot has no line to thicken, and stretches up to 5/3", () => {
   const squash = (scale: [number, number], drawing: string, parts = [0]) =>
     strokeFindings(moving(hop([{ parts, frames: [{}, { scale }, {}] }]), svg(drawing)));

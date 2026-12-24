@@ -240,7 +240,7 @@ async function main() {
         message: `moves "${name}", which is not in the manifest`,
       });
     }
-    const tones = new Map(manifest.icons.map(({ name, tone }) => [name, tone]));
+    const records = new Map(manifest.icons.map((icon) => [icon.name, icon]));
     const ledgerProblems = approvalSchemaProblems(root);
     problems = problems.concat(ledgerProblems);
     if (ledgerProblems.length === 0) {
@@ -248,8 +248,11 @@ async function main() {
         [...choreographies.keys(), ...broken.keys()].map((name) => {
           const base = choreographies.get(name)?.base;
           const unread = invalid.has(name) || (base && invalid.has(base));
-          const record = { name, tone: tones.get(name) };
-          return [name, unread ? undefined : movementOf(record, choreographies, sources)];
+          const record = records.get(name);
+          return [
+            name,
+            unread || !record ? undefined : movementOf(record, choreographies, sources),
+          ];
         })
       );
       problems = problems.concat(approvalProblems(readApprovals(root), movements));

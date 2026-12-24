@@ -12,6 +12,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { inkOf } from "./ink.ts";
 import type { IconRecord } from "./manifest.ts";
 import { elementLines, MAX_REACH, parseOrigin, partsHash, posed, reach } from "./motion.ts";
 import { piecesOf } from "./split.ts";
@@ -744,36 +745,85 @@ export function movedParts(moving: Moving): number[] {
 
 /** What the styles of an icon draw, besides the regular shapes. */
 export interface StyleDrawings {
+  /** The styles the icon has: a rule about another one says nothing. Without it, all of them. */
+  variants?: readonly string[];
   sharp?: string;
   filled?: string;
   /** The elements of the regular drawing `duotone` paints behind it. */
   tone?: number[];
 }
 
+/** The side of the image the seams are measured on, in pixels. */
+const SEAM_SIDE = 960;
+/**
+ * How much of the ink the square ends of the pieces may change in `sharp`, as a
+ * share. The cuts of a ring stay under it; a line with corners goes past it.
+ */
+const SEAM = 0.002;
+
+/** Whether the pieces of the split lines, with square ends, draw the `sharp` icon again. */
+function squareSeams(
+  moving: Moving,
+  sharp: string | undefined,
+  order: (index: number) => number
+): boolean {
+  // Without a drawing of its own, `sharp` is the regular one with square ends.
+  const drawing = (sharp ?? moving.regular)
+    .replace(/stroke-linecap="[^"]*"/, 'stroke-linecap="square"')
+    .replace(/stroke-linejoin="[^"]*"/, 'stroke-linejoin="miter"')
+    .replaceAll("currentColor", "#000")
+    .trim();
+  const lines = drawing.split("\n");
+  const hidden = moving.hide.map(order);
+  const pieces = moving.add
+    .slice(0, moving.add.length - moving.extras)
+    .map((shape) => `<path d="${shape.attributes.d}" />`);
+  const split = [
+    ...lines.slice(0, 1),
+    ...lines.slice(1, -1).filter((_, index) => !hidden.includes(index)),
+    ...pieces,
+    ...lines.slice(-1),
+  ].join("\n");
+  const [whole, again] = [inkOf(drawing, SEAM_SIDE), inkOf(split, SEAM_SIDE)];
+  let ink = 0;
+  let changed = 0;
+  whole.forEach((painted, at) => {
+    ink += painted;
+    if (painted !== again[at]) changed++;
+  });
+  return changed <= ink * SEAM;
+}
+
 /**
  * What each style does with the movement. The weights and duotone draw the
  * regular shapes, and a movement of the whole icon works in every style; a
  * style with its own drawing plays when its elements line up, or are found,
- * and stays still when not. A split line plays only with the round ends of the
- * regular drawing, and not over a layer of `duotone` that would stay behind.
+ * and stays still when not. A split line plays in `sharp` when its pieces draw
+ * the icon again with square ends, not in a `filled` drawing, and not over a
+ * layer of `duotone` that would stay behind.
  */
 export function styleMotion(moving: Moving, drawings: StyleDrawings): StyleMotion {
   const still: string[] = [];
   const map: Partial<Record<string, number[]>> = {};
   const parts = movedParts(moving);
   for (const style of STYLE_NAMES) {
+    if (drawings.variants && !drawings.variants.includes(style)) continue;
     const rule = moving.variants[style] ?? "auto";
     const splits =
       moving.hide.length > 0 &&
-      (style === "sharp" ||
-        (style === "filled" && drawings.filled !== undefined) ||
+      ((style === "filled" && drawings.filled !== undefined) ||
         (style === "duotone" && moving.hide.some((part) => drawings.tone?.includes(part))));
     if (rule === "static" || splits) {
       still.push(style);
       continue;
     }
     const drawing = style === "sharp" || style === "filled" ? drawings[style] : undefined;
-    if (drawing === undefined) continue;
+    const seams = (order: (index: number) => number) =>
+      style !== "sharp" || moving.hide.length === 0 || squareSeams(moving, drawing, order);
+    if (drawing === undefined) {
+      if (!seams((index) => index)) still.push(style);
+      continue;
+    }
     const size = elementLines(drawing).length;
     const full = (order: (index: number) => number) => [
       ...Array.from({ length: moving.count }, (_, index) => order(index)),
@@ -788,10 +838,11 @@ export function styleMotion(moving: Moving, drawings: StyleDrawings): StyleMotio
       if (moving.add.length > 0 && size !== moving.count) map[style] = full((index) => index);
       continue;
     }
-    if (linedUp(moving.regular, drawing, parts)) continue;
-    const found = findParts(moving.regular, drawing, parts);
-    if (found) map[style] = full((index) => found.get(index) ?? index);
-    else still.push(style);
+    const inPlace = linedUp(moving.regular, drawing, parts);
+    const found = inPlace ? undefined : findParts(moving.regular, drawing, parts);
+    const order = (index: number) => found?.get(index) ?? index;
+    if ((!inPlace && !found) || !seams(order)) still.push(style);
+    else if (found) map[style] = full(order);
   }
   const tone = drawings.tone?.some((index) => parts.includes(index)) && !still.includes("duotone");
   return { still, map, ...(tone ? { tone: drawings.tone } : {}) };
@@ -826,7 +877,7 @@ export interface Movement {
 
 /** The movement of one icon, when it has a file and a regular drawing. */
 export function movementOf(
-  { name, tone }: Pick<IconRecord, "name" | "tone">,
+  { name, tone, variants }: Pick<IconRecord, "name" | "tone" | "variants">,
   choreographies: ReadonlyMap<string, Choreography>,
   sources: ReadonlyMap<string, StyleDrawings & { regular?: string }>
 ): Movement | undefined {
@@ -835,7 +886,7 @@ export function movementOf(
   if (!choreography || regular === undefined) return undefined;
   return {
     choreography,
-    drawings: { regular, sharp, filled, tone },
+    drawings: { regular, sharp, filled, tone, variants },
     base: baseOf(choreography, choreographies, sources),
   };
 }
@@ -906,12 +957,19 @@ export interface Drawn {
   opacity: number;
 }
 
+/** The elements of the regular drawing, then the pieces and the extras. */
+const shapesOf = (moving: Moving) => [...parseSvg(moving.regular).shapes, ...moving.add];
+
 /**
  * Every element of the drawing at one moment, the pieces in the place of a
- * split one, with its own track and the one of the whole icon added up.
+ * split one, with its own track and the one of the whole icon added up. With
+ * `extras`, those too, with only their own: the whole icon leaves them behind.
  */
-export function drawnAt(moving: Moving, values: readonly Values[]): Map<number, Drawn> {
-  const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
+export function drawnAt(
+  moving: Moving,
+  values: readonly Values[],
+  { extras = false, shapes = shapesOf(moving) }: { extras?: boolean; shapes?: Shape[] } = {}
+): Map<number, Drawn> {
   const at = (track: number, shape?: Shape): Drawn => {
     const [own, value] = [moving.tracks[track], values[track]];
     if (!own || !value) return { matrix: STAY, opacity: 1 };
@@ -919,16 +977,19 @@ export function drawnAt(moving: Moving, values: readonly Values[]): Map<number, 
   };
   const whole = at(moving.tracks.findIndex((track) => !track.parts));
   const drawn = new Map<number, Drawn>();
-  shapes.slice(0, shapes.length - moving.extras).forEach((shape, part) => {
-    if (moving.hide.includes(part)) return;
+  shapes.forEach((shape, part) => {
+    const extra = part >= shapes.length - moving.extras;
+    if (moving.hide.includes(part) || (extra && !extras)) return;
     const own = at(
       moving.tracks.findIndex((track) => track.parts?.includes(part)),
       shape
     );
-    drawn.set(part, {
-      matrix: times(whole.matrix, own.matrix),
-      opacity: whole.opacity * own.opacity,
-    });
+    drawn.set(
+      part,
+      extra
+        ? own
+        : { matrix: times(whole.matrix, own.matrix), opacity: whole.opacity * own.opacity }
+    );
   });
   return drawn;
 }
@@ -996,13 +1057,16 @@ export function movingDrawing(moving: Moving): string {
   return [open, ...body, ...added, close].join("\n");
 }
 
-/** One moment the check draws: a time of the run, or the pose of `active`, with where each track is. */
+/** One moment the check draws: a time of the run, the way to the pose of `active` or the pose, with where each track is. */
 export interface Moment {
-  time: number | "pose";
+  time: number | "to pose" | "pose";
   values: Values[];
 }
 
-/** Every moment the check draws: even samples of the run, each step, and the pose when there is one. */
+/** How many moments the check draws on the way to the pose: the points of a spring. */
+const POSE_SAMPLES = 36;
+
+/** Every moment the check draws: even samples of the run, each step, and the way to the pose when there is one. */
 export function choreographyMoments(moving: Moving): Moment[] {
   const timelines = moving.tracks.map((track) =>
     timeline(track).map((step): Measured =>
@@ -1029,10 +1093,20 @@ export function choreographyMoments(moving: Moving): Moment[] {
       values: moving.tracks.map((_, index) => valuesAt(timelines[index] ?? [], time)),
     }));
   if (moving.tracks.every((track) => track.pose)) {
-    moments.push({
-      time: "pose",
-      values: moving.tracks.map((track) => valuesOf(track.pose ?? {})),
+    // `active` takes the last leg of the run: a spring goes past the pose too.
+    const legs = moving.tracks.map((track, index) => {
+      const { values: rest = valuesOf({}), easing, curve } = timelines[index]?.at(-1) ?? {};
+      return { rest, pose: valuesOf(track.pose ?? {}), jump: jumps(easing), curve };
     });
+    for (let point = 1; point <= POSE_SAMPLES; point++) {
+      const t = point / POSE_SAMPLES;
+      moments.push({
+        time: point === POSE_SAMPLES ? "pose" : "to pose",
+        values: legs.map(({ rest, pose, jump, curve }) =>
+          t === 1 ? pose : jump ? rest : mix(rest, pose, curve ? along(curve, t) : t)
+        ),
+      });
+    }
   }
   return moments;
 }
@@ -1108,7 +1182,9 @@ export function choreographyProblems(
 
   // Two tracks may end away from rest and draw the static icon together.
   const ends = moving.tracks.map((track) => valuesOf(track.frames.at(-1) ?? {}));
-  const away = [...drawnAt(moving, ends)].flatMap(([part, at]) => (atRest(at) ? [] : [part]));
+  const awayIn = (shapes?: Shape[]) =>
+    [...drawnAt(moving, ends, { shapes })].flatMap(([part, at]) => (atRest(at) ? [] : [part]));
+  const away = awayIn();
   const seen = new Set<number>();
   let wholeTracks = 0;
   moving.tracks.forEach((track, index) => {
@@ -1136,6 +1212,17 @@ export function choreographyProblems(
     ) {
       report("A1", `${name} offsets go from 0 to 1, in order`);
     }
+    const frames = track.frames.map((frame) => valuesOf(frame));
+    const twice = places.findIndex((place, at) => {
+      const [from, to] = [frames[at - 1], frames[at]];
+      return from && to && place === places[at - 1] && !quietJump(from, to);
+    });
+    if (twice > 0) {
+      report(
+        "A4",
+        `${name} jumps in sight from frame ${twice - 1} to ${twice}: they are at the same offset`
+      );
+    }
     const last = track.frames.at(-1);
     const rest = ends[index] ?? valuesOf({});
     if (track.extra) {
@@ -1157,16 +1244,23 @@ export function choreographyProblems(
     if (track.spring && track.frames.at(-2)?.easing !== undefined) {
       report("A4", `${name} has an easing and a spring on the way to its last frame: one of them`);
     }
-    const steps = track.frames.map((frame) => valuesOf(frame));
     const seenJump = track.frames.findIndex((frame, at) => {
-      const [from, to] = [steps[at], steps[at + 1]];
-      if (!from || !to || (track.spring && at === steps.length - 2)) return false;
+      const [from, to] = [frames[at], frames[at + 1]];
+      if (!from || !to || (track.spring && at === frames.length - 2)) return false;
       return jumps(frame.easing ?? track.easing) && !quietJump(from, to);
     });
     if (seenJump >= 0) {
       report(
         "A4",
         `${name} jumps in sight from frame ${seenJump} to ${seenJump + 1}: steps(1, end) switches the opacity in place, or moves what is at opacity 0 in both`
+      );
+    }
+    // `active` goes to the pose with the easing of the last leg.
+    const lastLeg = track.spring ? undefined : (track.frames.at(-2)?.easing ?? track.easing);
+    if (track.pose && jumps(lastLeg) && !quietJump(rest, valuesOf(track.pose))) {
+      report(
+        "A4",
+        `${name} jumps in sight to its pose: active takes the easing of the last leg, steps(1, end)`
       );
     }
     for (const own of new Set([track.easing, ...track.frames.map((frame) => frame.easing)])) {
@@ -1180,6 +1274,25 @@ export function choreographyProblems(
       report("A4", `${name} spring "${track.spring}": ${Object.keys(SPRINGS).join(", ")}`);
     }
   });
+  // A part turns on its own middle, which another drawing may have elsewhere.
+  if (away.length === 0) {
+    const styles = styleMotion(moving, { variants: record.variants, ...drawings });
+    for (const style of ["sharp", "filled"] as const) {
+      const drawing = drawings[style];
+      if (drawing === undefined || styles.still.includes(style)) continue;
+      const theirs = parseSvg(drawing).shapes;
+      const shapes = shapesOf(moving).map((shape, part) =>
+        part < moving.count ? (theirs[styles.map[style]?.[part] ?? part] ?? shape) : shape
+      );
+      const [part] = awayIn(shapes);
+      if (part !== undefined) {
+        report(
+          "A1",
+          `part ${part} ends away from the static icon in ${style}, where its middle is elsewhere: give its track an origin, or say "${style}": "static"`
+        );
+      }
+    }
+  }
   if (wholeTracks > 1) report("A1", "two tracks move the whole icon: the second one would win");
   const withPose = moving.tracks.filter((track) => track.pose).length;
   if (withPose > 0 && withPose < moving.tracks.length) {

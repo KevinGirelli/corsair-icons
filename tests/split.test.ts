@@ -79,6 +79,9 @@ test("pieces that do not draw the shape again are refused, and say where", () =>
   expect(pieces("M4 12h10", "M10 12h10")).toThrow(
     "the segments draw 20.00 units and the element has 16.00: two draw the same stretch"
   );
+  // Half of a percent more is rounding; past it, two draw the same stretch.
+  expect(pieces("M4 12h8.07", "M12 12h8")).not.toThrow();
+  expect(pieces("M4 12h8.1", "M12 12h8")).toThrow("two draw the same stretch");
   expect(pieces("M4 12h16", "M4 12")).toThrow("segment 1 has no length");
 });
 

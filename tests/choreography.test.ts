@@ -11,6 +11,7 @@ import {
   choreographyProblems,
   choreographyReach,
   compactFrame,
+  drawnAt,
   engineChoreography,
   baseOf,
   buildMotion,
@@ -159,9 +160,9 @@ test("the tone goes to the engine only when a track moves one of its elements", 
     split: [{ part: 0, segments: ["M9 18 15 12", "M15 12 9 6"] }],
     tracks: [{ parts: ["0.0"], frames: [{}, { y: 1 }, {}] }],
   };
-  expect(toneOf(split, [0]).still).toEqual(["sharp", "duotone"]);
+  expect(toneOf(split, [0]).still).toEqual(["duotone"]);
   expect(toneOf(split, [0])).not.toHaveProperty("tone");
-  expect(toneOf(split, [1]).still).toEqual(["sharp"]);
+  expect(toneOf(split, [1])).not.toHaveProperty("still");
 });
 
 test("a partsHash left on an icon without an animation is reported", () => {
@@ -458,6 +459,25 @@ test("v2: the check follows a spring only on the way back to rest", () => {
   expect(back.filter(({ time }) => time > 0.8).every(({ y }) => y === 0)).toBe(true);
 });
 
+test("v2: the check follows a spring past the pose of active", () => {
+  const down = (more: Partial<Track>) =>
+    motionOf({
+      ...lift,
+      tracks: [{ parts: [0], frames: [{}, { y: 1 }, {}], pose: { y: 6 }, ...more }],
+    });
+  const lowest = (moving: Moving) =>
+    Math.max(...choreographyMoments(moving).map(({ values }) => values[0]?.y ?? 0));
+  expect(lowest(down({}))).toBe(6);
+  expect(lowest(down({ spring: "loose" }))).toBeCloseTo(7.8, 1);
+  // The box counts it: at rest in the pose it fits, on the way there it leaves.
+  const reach = (more: Partial<Track>) => choreographyReach(down({ pose: { y: 7 }, ...more }));
+  expect(reach({})).toBeLessThanOrEqual(2);
+  expect(reach({ spring: "loose" })).toBeGreaterThan(2);
+  const times = choreographyMoments(down({ spring: "loose" })).map(({ time }) => time);
+  expect(times.at(-1)).toBe("pose");
+  expect(times.filter((time) => time === "to pose")).toHaveLength(35);
+});
+
 test("v2: a loop plays the run, then rests; the first format stretches it as before", () => {
   const timing = (edit: Partial<Choreography>) => {
     const { duration, cycle, rests } = engineChoreography(motionOf({ ...lift, ...edit }));
@@ -625,6 +645,10 @@ test("v2: pieces come before the extras, which stay out of the movement of the w
     engineChoreography(motionOf({ ...both, tracks: both.tracks.slice(1) }))
   ).not.toHaveProperty("apart");
   expect(engineChoreography(motionOf(lift))).not.toHaveProperty("apart");
+  // The split element is not drawn while it moves, its pieces and the extra are.
+  const values = choreographyMoments(moving)[0]?.values ?? [];
+  expect([...drawnAt(moving, values).keys()]).toEqual([1, 2, 3]);
+  expect([...drawnAt(moving, values, { extras: true }).keys()]).toEqual([1, 2, 3, 4]);
   // The extra is near the top edge: 6 up would take it out of the box if it went along.
   const up = (tracks: Choreography["tracks"]) =>
     choreographyReach(motionOf({ ...lift, extras: both.extras ?? [], tracks }));
@@ -695,6 +719,32 @@ test("A4: steps(1, end) switches the opacity in place, or moves what is hidden",
       { rule: "A4", message: expect.stringContaining(`easing "${other}"`) },
     ]);
   }
+  // Two frames at the same offset are a jump too, whatever the easing.
+  const at = (second: Track["frames"][number]) =>
+    jump([{}, { x: 2, offset: 0.5 }, { ...second, offset: 0.5 }, {}]);
+  expect(at({ x: 2 })).toEqual([]);
+  expect(at({ x: -2 })).toEqual([
+    {
+      rule: "A4",
+      message: "track 0 jumps in sight from frame 1 to 2: they are at the same offset",
+    },
+  ]);
+  expect(
+    jump([
+      {},
+      { opacity: 0, offset: 0.4 },
+      { x: 3, opacity: 0, offset: 0.4 },
+      { offset: 0.8, opacity: 0 },
+      {},
+    ])
+  ).toEqual([]);
+  // `active` goes to the pose with the easing of the last leg.
+  const hides = [{}, { opacity: 0, easing }, {}];
+  expect(jump(hides, { pose: { x: 2 } })).toEqual([
+    { rule: "A4", message: expect.stringMatching(/^track 0 jumps in sight to its pose: /) },
+  ]);
+  expect(jump(hides, { pose: { opacity: 0.4 } })).toEqual([]);
+  expect(jump([{ easing }, { opacity: 0 }, {}], { pose: { x: 2 } })).toEqual([]);
   // As the easing of every track it is still refused.
   expect(rulesOf({ ...lift, easing }).map(({ rule }) => rule)).toContain("A4");
   // The check follows it: full until the switch, then gone.
@@ -821,12 +871,43 @@ test("v2: a style that draws the parts in another order is mapped, or set by han
     split: [{ part: 0, segments: ["M9 18 15 12", "M15 12 9 6"] }],
     tracks: [{ parts: ["0.0"], frames: [{}, { y: 1 }, {}] }],
   });
-  expect(styleMotion(split, { filled: reordered, sharp: regular }).still).toEqual([
+  expect(styleMotion(split, { filled: reordered, sharp: regular }).still).toEqual(["filled"]);
+  // A style the icon does not have is not named, by the rules or by hand.
+  expect(styleMotion(split, { filled: reordered, variants: ["regular", "sharp"] }).still).toEqual(
+    []
+  );
+  const byHand = motionOf({ ...lift, variants: { filled: "static", bold: "static" } });
+  expect(styleMotion(byHand, { variants: ["regular", "bold", "sharp"] }).still).toEqual(["bold"]);
+});
+
+test("a split line plays in sharp when its pieces draw the icon again with square ends", () => {
+  const cut = (drawing: string, segments: string[], sharp?: string) =>
+    styleMotion(
+      motionOf(
+        {
+          ...lift,
+          split: [{ part: 0, segments }],
+          tracks: [{ parts: ["0.0"], frames: [{}, { y: 1 }, {}] }],
+        },
+        svg(drawing)
+      ),
+      sharp === undefined ? {} : { sharp: svg(sharp, "sharp") }
+    ).still;
+  const ring = '<path d="M5 12a7 7 0 1 1 7 7" />';
+  const halves = ["M5 12a7 7 0 0 1 7-7", "M12 5a7 7 0 0 1 0 14"];
+  expect(cut(ring, halves)).toEqual([]);
+  // Square ends of a cut on a tight bend stick out of the line.
+  const tight = '<path d="M4 4h14a2 2 0 0 1 2 2v14" />';
+  expect(cut(tight, ["M4 4h14a2 2 0 0 1 1.414.586", "M19.414 4.586A2 2 0 0 1 20 6v14"])).toEqual([
     "sharp",
-    "filled",
   ]);
-  // Nor in a sharp made from the regular drawing: its square ends show past the cuts.
-  expect(styleMotion(split, {}).still).toEqual(["sharp"]);
+  // On the straight part of the same line nothing shows.
+  expect(cut(tight, ["M4 4h7", "M11 4h7a2 2 0 0 1 2 2v14"])).toEqual([]);
+  // The drawing of sharp is the one compared: here its corner is square, and the pieces are round.
+  expect(cut(tight, ["M4 4h7", "M11 4h7a2 2 0 0 1 2 2v14"], '<path d="M4 4h16v16" />')).toEqual([
+    "sharp",
+  ]);
+  expect(cut(ring, halves, ring)).toEqual([]);
 });
 
 test("extras are looked up after the elements each style draws", () => {
@@ -846,6 +927,42 @@ test("extras are looked up after the elements each style draws", () => {
     // As many: nothing to look up.
     expect(styles(regular)).toEqual({ still: [], map: {} });
   }
+});
+
+test("A1: a part that turns on its middle ends at rest in every drawing that plays", () => {
+  const two = svg('<path d="M6 4v8" /><path d="M16 12h4" />');
+  // 144 of the part on its own middle and 216 of the whole icon on that same point: one turn.
+  const turn = (variants?: Choreography["variants"]): Choreography => ({
+    version: 2,
+    intent: "the needle turns",
+    trigger: "hover",
+    duration: 600,
+    ...(variants ? { variants } : {}),
+    tracks: [
+      { origin: "6 8", frames: [{}, { rotate: 216 }] },
+      { parts: [0], origin: "center", frames: [{}, { rotate: 144 }] },
+      { parts: [1], origin: "6 8", frames: [{}, { rotate: 144 }] },
+    ],
+  });
+  const a1 = (drawings: { filled?: string; sharp?: string }, variants?: Choreography["variants"]) =>
+    choreographyProblems(
+      custom({ partsHash: partsHash(two, [0, 1]), variants: ["regular", "sharp", "filled"] }),
+      two,
+      turn(variants),
+      undefined,
+      drawings
+    ).filter(({ rule }) => rule === "A1");
+  expect(a1({})).toEqual([]);
+  expect(a1({ filled: two, sharp: two })).toEqual([]);
+  // The same needle, 1 further down.
+  const lower = svg('<path d="M6 5v8" /><path d="M16 12h4" />', "filled");
+  expect(a1({ filled: lower })).toEqual([
+    {
+      rule: "A1",
+      message: expect.stringMatching(/^part 0 ends away from the static icon in filled, /),
+    },
+  ]);
+  expect(a1({ filled: lower }, { filled: "static" })).toEqual([]);
 });
 
 test("A5: an order by hand names each element of a drawing the icon has, once", () => {
