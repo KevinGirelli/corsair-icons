@@ -1,0 +1,32 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arrow pulls and nothing happens; it pulls again, and the divider comes along and opens the panel.",
+  "family": "layout",
+  "duration": 500,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 1.1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.32, "x": -0.9, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "x": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "x": 2.8 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The route lights up leg by leg, and each stop grows when the line arrives.",
+  "family": "navigation",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "10.586 5.414",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.1, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.12, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.26 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "6 12",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.3, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.32, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.46 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "18.586 13.414",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.5, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.52, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.66 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 6, 5, 3],
+      "origin": "center",
+      "spring": "lively",
+      "at": [0, 0.4],
+      "stagger": 0.2,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "scale": 1.3 },
+        {}
+      ]
+    }
+  ]
+}

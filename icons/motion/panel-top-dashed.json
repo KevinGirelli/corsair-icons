@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The dashed divider ripples like a curtain, dash by dash.",
+  "family": "layout",
+  "duration": 500,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [3, 4, 1, 2],
+      "spring": "firm",
+      "at": [0, 0.7],
+      "stagger": 0.1,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "y": -2.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "y": 1.3 },
+        {}
+      ]
+    }
+  ]
+}
