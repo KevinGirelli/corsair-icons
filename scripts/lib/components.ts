@@ -1,5 +1,6 @@
 /** Writes the file of one icon, for the web and for React Native. */
 import { componentName } from "./manifest.ts";
+import type { EngineChoreography } from "./choreography.ts";
 import type { EngineMotion } from "./motion.ts";
 import { toneShapes } from "./duotone.ts";
 import { orderedAttributes, parseSvg, type DrawnStyle, type Shape, type ShapeTag } from "./svg.ts";
@@ -105,19 +106,40 @@ export function nativeComponent(
   return writeComponent(name, sources, options, "native", imports, local);
 }
 
+/** A value as TypeScript: flat lists and objects on one line, the rest one item per line. */
+function literal(value: unknown, indent: string): string {
+  const flat = (item: unknown) => item === null || typeof item !== "object";
+  const inner = `${indent}  `;
+  if (Array.isArray(value)) {
+    if (value.every(flat)) return `[${value.map((item) => literal(item, indent)).join(", ")}]`;
+    return `[\n${value.map((item) => `${inner}${literal(item, inner)},`).join("\n")}\n${indent}]`;
+  }
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value);
+    if (entries.every(([, item]) => flat(item) || (Array.isArray(item) && item.every(flat)))) {
+      return `{ ${entries.map(([key, item]) => `${key}: ${literal(item, indent)}`).join(", ")} }`;
+    }
+    const lines = entries.map(([key, item]) => `${inner}${key}: ${literal(item, inner)},`);
+    return `{\n${lines.join("\n")}\n${indent}}`;
+  }
+  return JSON.stringify(value);
+}
+
 /**
  * The animated copy of an icon, for the web: the static component and its
  * movement. Its own file, so the static icon keeps costing no JavaScript.
  */
-export function animatedComponent(name: string, motion: EngineMotion): string {
+export function animatedComponent(name: string, motion: EngineMotion | EngineChoreography): string {
   const component = componentName(name);
   const base = `${component}Static`;
-  const write = (value: unknown): string =>
-    Array.isArray(value) ? `[${value.map(write).join(", ")}]` : JSON.stringify(value);
-  const fields = Object.entries(motion).map(([key, value]) => `${key}: ${write(value)}`);
+  const fields = Object.entries(motion).map(([key, value]) => `${key}: ${literal(value, "  ")}`);
+  const source =
+    motion.archetype === "custom"
+      ? `// Generated from icons/motion/${name}.json, an animation by hand. Edit that file instead.`
+      : `// Generated from the record of "${name}" in icons/manifest.json. Edit the record instead.`;
   return [
     '"use client";',
-    `// Generated from the record of "${name}" in icons/manifest.json. Edit the record instead.`,
+    source,
     'import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";',
     `import { ${component} as ${base} } from "@/registry/default/components/icons/${name}";`,
     "",

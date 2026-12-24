@@ -79,6 +79,10 @@ beforeEach(() => {
     const timing = typeof options === "number" ? { duration: options } : (options ?? {});
     // As a browser does with an easing it cannot parse.
     if (timing.easing === "not-an-easing") throw new TypeError("Invalid easing");
+    const frames = Array.isArray(keyframes) ? keyframes : [];
+    if (frames.some((frame) => frame.easing === "not-an-easing")) {
+      throw new TypeError("Invalid easing");
+    }
     const animation = new FakeAnimation(this, keyframes as Keyframe[], timing);
     animations.push(animation);
     return animation as unknown as Animation;
@@ -498,4 +502,137 @@ test("the animated icon takes the same variants as the static one", () => {
   // @ts-expect-error The box has no duotone drawing.
   const wrong = <Box animate="hover" variant="duotone" />;
   expect([element, wrong]).toHaveLength(2);
+});
+
+/** One part of the drawing of this render, by its test id. */
+const partOf = (container: HTMLElement, id: string) => {
+  const element = container.querySelector<SVGElement>(`[data-testid="${id}"]`);
+  if (!element) throw new Error(`no ${id}`);
+  return element;
+};
+
+const Stamp = createAnimatedIcon(STATIC_BOX, {
+  archetype: "custom",
+  duration: 400,
+  easing: "ease-out",
+  cycle: 1200,
+  tracks: [
+    {
+      parts: [0],
+      origin: [3, 7],
+      run: [
+        { transform: "translate(0px, -2px) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+      ],
+      pose: { transform: "translate(0px, -1px) rotate(0deg) scale(1)", opacity: 0.5 },
+    },
+    {
+      parts: [2],
+      origin: "center",
+      run: [
+        { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 0, offset: 0 },
+        { transform: "translate(0px, 0px) rotate(0deg) scale(0.5)", opacity: 0, offset: 0.5 },
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+      ],
+      pose: { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1 },
+    },
+  ],
+});
+
+test("custom: each track moves its parts on its pivot, with the easing between frames", () => {
+  const { container } = render(<Stamp animate="hover" />);
+  const svg = svgOf(container);
+  const lid = partOf(container, "lid");
+  const slot = partOf(container, "slot");
+  expect(lid.style.transformBox).toBe("view-box");
+  expect(lid.style.transformOrigin).toBe("3px 7px");
+  expect(slot.style.transformBox).toBe("fill-box");
+  expect(slot.style.transformOrigin).toBe("center");
+  fireEvent.pointerEnter(svg, { pointerType: "mouse" });
+  expect(animations.map(({ target }) => target)).toEqual([lid, slot]);
+  for (const animation of animations) {
+    expect(animation.options).toMatchObject({ duration: 400, easing: "linear", fill: "backwards" });
+    expect(animation.options.delay).toBe(0);
+    expect(animation.keyframes.every((frame) => frame.easing === "ease-out")).toBe(true);
+  }
+  expect(animations[1]?.keyframes.map(({ offset }) => offset)).toEqual([0, 0.5, 1]);
+});
+
+test("custom: a whole-icon track turns the svg on its pivot, in percent of the icon", () => {
+  const Turn = createAnimatedIcon(StaticBell, {
+    archetype: "custom",
+    duration: 300,
+    easing: "ease-in-out",
+    cycle: 900,
+    tracks: [
+      {
+        origin: [12, 3],
+        run: [
+          { transform: "translate(0%, 0%) rotate(-90deg) scale(1)", opacity: 1, offset: 0 },
+          { transform: "translate(0%, 0%) rotate(0deg) scale(1)", opacity: 1, offset: 1 },
+        ],
+      },
+    ],
+  });
+  const { container } = render(<Turn animate="loop" />);
+  const svg = svgOf(container);
+  expect(svg.style.transformOrigin).toBe("50% 12.5%");
+  expect(animations).toHaveLength(1);
+  expect(animations[0]?.target).toBe(svg);
+  expect(animations[0]?.options).toMatchObject({ duration: 900, iterations: Infinity });
+});
+
+test("custom: active goes to the pose of each track, opacity too, and back", async () => {
+  const { container, rerender } = render(<Stamp animate="active" active={false} />);
+  rerender(<Stamp animate="active" active />);
+  expect(animations.map(({ keyframes }) => keyframes)).toEqual([
+    [
+      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, easing: "ease-out" },
+      { transform: "translate(0px, -1px) rotate(0deg) scale(1)", opacity: 0.5, easing: "ease-out" },
+    ],
+    [
+      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, easing: "ease-out" },
+      { transform: "translate(0px, 0px) rotate(0deg) scale(1)", opacity: 1, easing: "ease-out" },
+    ],
+  ]);
+  expect(svgOf(container).getAttribute("data-state")).toBe("running");
+  for (const animation of animations) animation.finish();
+  await settle();
+  expect(svgOf(container).getAttribute("data-state")).toBe("idle");
+
+  // Mounted active: the pose shows at once, without movement.
+  const mounted = render(<Stamp animate="active" active />);
+  const lid = partOf(mounted.container, "lid");
+  expect(lid.style.transform).toBe("translate(0px, -1px) rotate(0deg) scale(1)");
+  expect(lid.style.opacity).toBe("0.5");
+  mounted.rerender(<Stamp animate="active" active={false} />);
+  expect(animations.at(-1)?.playbackRate).toBe(-1);
+  mounted.unmount();
+  expect(lid.style.opacity).toBe("");
+  expect(lid.style.transform).toBe("");
+});
+
+test("custom: a typo in --icon-ease falls back to the easing of the icon", () => {
+  const { container } = render(
+    <Stamp animate="click" style={{ ["--icon-ease" as string]: "not-an-easing" }} />
+  );
+  fireEvent.click(svgOf(container));
+  expect(animations).toHaveLength(2);
+  expect(animations[0]?.keyframes.every((frame) => frame.easing === "ease-out")).toBe(true);
+});
+
+test("custom: in a style whose parts do not line up, an icon that moves parts pulses", () => {
+  const { container } = render(<Stamp animate="click" variant="filled" />);
+  const svg = svgOf(container);
+  fireEvent.click(svg);
+  expect(animations).toHaveLength(1);
+  expect(animations[0]?.target).toBe(svg);
+  expect(animations[0]?.keyframes.map(({ transform }) => transform)).toContain("scale(1.12)");
+});
+
+test("custom: reduced motion moves nothing", () => {
+  query.matches = true;
+  const { container } = render(<Stamp animate={["click", "loop"]} />);
+  fireEvent.click(svgOf(container));
+  expect(animations).toHaveLength(0);
 });

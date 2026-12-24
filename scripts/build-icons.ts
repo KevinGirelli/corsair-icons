@@ -10,6 +10,12 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import { parseArgs } from "node:util";
 
+import {
+  engineChoreography,
+  MOTION_FOLDER,
+  readChoreographies,
+  type Trigger,
+} from "./lib/choreography.ts";
 import { animatedComponent, nativeComponent, webComponent } from "./lib/components.ts";
 import { COVERAGE, coverageReport, readMostUsed } from "./lib/coverage.ts";
 import { toneCandidates } from "./lib/duotone.ts";
@@ -121,6 +127,9 @@ export function buildFiles(root: string): Map<string, string> {
   }
 
   const records = new Map(manifest.icons.map((icon) => [icon.name, icon]));
+  const choreographies = readChoreographies(root);
+  /** What the site previews and the docs recommend, for the animations by hand. */
+  const triggers = new Map<string, Trigger>();
   for (const [name, drawings] of sources) {
     // Only a `sharp` file is left of the icon: it goes with the leftovers.
     if (drawings.regular === undefined && drawings.filled === undefined) continue;
@@ -133,14 +142,24 @@ export function buildFiles(root: string): Map<string, string> {
     files.set(`${web}/${name}.tsx`, webComponent(name, drawings, options));
     files.set(`${native}/${name}.tsx`, nativeComponent(name, drawings, options));
     if (drawings.regular !== undefined && record.archetype !== undefined) {
-      const motion = engineMotion(record, drawings.regular);
+      const choreography = choreographies.get(name);
+      if (record.archetype === "custom" && !choreography) {
+        throw new Error(
+          `"${name}" says "archetype": "custom" and has no ${MOTION_FOLDER}/${name}.json`
+        );
+      }
+      const motion =
+        record.archetype === "custom" && choreography
+          ? engineChoreography(choreography)
+          : engineMotion(record, drawings.regular);
+      if (record.archetype === "custom" && choreography) triggers.set(name, choreography.trigger);
       files.set(`${ANIMATED_FOLDER}/${name}.tsx`, animatedComponent(name, motion));
     }
   }
 
   // Sorted like the manifest on disk.
   const sorted = JSON.parse(formatManifest(manifest)) as typeof manifest;
-  files.set("registry.json", buildRegistry(sorted, WEB));
+  files.set("registry.json", buildRegistry(sorted, WEB, triggers));
   files.set("registry/native/registry.json", buildRegistry(sorted, NATIVE));
   return files;
 }

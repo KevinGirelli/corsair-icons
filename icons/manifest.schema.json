@@ -125,8 +125,8 @@
           "items": { "type": "integer", "minimum": 0 }
         },
         "archetype": {
-          "description": "How the animated icon moves. open and appear move motion.parts; the others move the whole icon.",
-          "enum": ["spin", "swing", "pulse", "shift", "scale", "open", "appear"]
+          "description": "How the animated icon moves. open and appear move motion.parts; the others move the whole icon; custom is an animation by hand, in icons/motion/<name>.json.",
+          "enum": ["spin", "swing", "pulse", "shift", "scale", "open", "appear", "custom"]
         },
         "motion": {
           "description": "What the archetype needs from the drawing.",

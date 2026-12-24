@@ -23,8 +23,8 @@ export type IconArchetype = "spin" | "swing" | "pulse" | "shift" | "scale" | "op
 export type IconDirection =
   "up" | "down" | "left" | "right" | "up-right" | "up-left" | "down-right" | "down-left";
 
-/** How one icon moves. The build writes it from the record of the icon. */
-export interface IconMotion {
+/** How one icon moves with an archetype. The build writes it from the record of the icon. */
+export interface IconArchetypeMotion {
   archetype: IconArchetype;
   /**
    * Where `shift` moves the icon, and `open` slides its parts, also on a
@@ -36,6 +36,32 @@ export interface IconMotion {
   /** What `open` and `appear` move: elements of the regular drawing, by index. */
   parts?: readonly number[];
 }
+
+/** One movement of an icon with its own animation: of the whole icon, or of some of its parts. */
+export interface IconTrack {
+  /** Elements of the regular drawing, by index. Without them, the whole icon. */
+  parts?: readonly number[];
+  /** The pivot on the 24 grid, or `center`: each part turns on its own middle. Defaults to the center of the icon. */
+  origin?: readonly [x: number, y: number] | "center";
+  /** One run, from start to end of the icon's run. Ends where the static icon is. */
+  run: readonly Frame[];
+  /** Where `active` stays. */
+  pose?: Frame;
+}
+
+/** The animation of one icon, by hand (Nível 2). The build writes it from icons/motion/<name>.json. */
+export interface IconChoreography {
+  archetype: "custom";
+  /** One run, in milliseconds, between 150 and 600. */
+  duration: number;
+  /** Between each two frames. */
+  easing: string;
+  /** One cycle of `loop`, between 800 and 2,000 ms. */
+  cycle: number;
+  tracks: readonly IconTrack[];
+}
+
+export type IconMotion = IconArchetypeMotion | IconChoreography;
 
 export interface AnimatedIconProps<Variant extends string> extends IconProps<Variant> {
   /** When the movement runs. Without it, the icon is the same as the static one. */
@@ -192,29 +218,107 @@ function milliseconds(text: string): number | undefined {
   return Number.isFinite(value) ? value : undefined;
 }
 
-interface Plan {
-  archetype: IconArchetype;
-  parts: number[];
-  origin: readonly [number, number];
-  direction: IconDirection;
-  pivot: boolean;
-}
-
-/** `open` and `appear` need parts that line up with the drawing; without them, `pulse`. */
-function planFor(motion: IconMotion, variant: string): Plan {
-  const parts = motion.parts ? [...motion.parts] : [];
-  const usesParts = ARCHETYPES[motion.archetype].parts === true;
-  const fallback = usesParts && (parts.length === 0 || !WEIGHTS.has(variant));
-  return {
-    archetype: fallback ? "pulse" : motion.archetype,
-    parts: fallback ? [] : parts,
-    origin: motion.origin ?? [12, 12],
-    direction: motion.direction ?? (motion.archetype === "open" ? "up" : "right"),
-    pivot: motion.origin !== undefined,
-  };
-}
+/** A frame of `active`, without its place in a run. */
+const held = ({ transform, opacity }: Frame): Frame =>
+  opacity === undefined ? { transform } : { transform, opacity };
 
 const percent = (grid: number) => `${(grid / 24) * 100}%`;
+const pixels = (grid: number) => `${grid}px`;
+
+/** What moves, and how. */
+interface Target {
+  element: Element;
+  run: Frame[];
+  pose?: Frame;
+  /** Where `active` comes back to. */
+  rest: Frame;
+  box?: "fill-box" | "view-box";
+  origin: string;
+}
+
+interface Plan {
+  duration: number;
+  easing: string;
+  cycle: number;
+  /** A loop of `spin` turns at one speed. */
+  linear: boolean;
+  /** `appear` shows its parts one after the other. */
+  stagger: boolean;
+  /** The easing goes between each two frames, not over the whole run. */
+  keyed: boolean;
+  targets: (svg: SVGSVGElement) => Target[];
+}
+
+/** The whole icon, or the parts of its drawing, each with the same frames. */
+function place(
+  svg: SVGSVGElement,
+  parts: readonly number[] | undefined,
+  origin: readonly [number, number] | "center",
+  moves: Pick<Target, "run" | "pose" | "rest">
+): Target[] {
+  const center = origin === "center";
+  if (!parts) {
+    const at = center ? "50% 50%" : `${percent(origin[0])} ${percent(origin[1])}`;
+    return [{ element: svg, origin: at, ...moves }];
+  }
+  const drawing = [...svg.children].filter((child) => child.tagName.toLowerCase() !== "title");
+  return parts.flatMap((index) => {
+    const element = drawing[index];
+    if (!element) return [];
+    const at = center ? "center" : `${origin[0]}px ${origin[1]}px`;
+    return [{ element, box: center ? "fill-box" : "view-box", origin: at, ...moves }];
+  });
+}
+
+/**
+ * Parts only line up with the drawing in the weights: elsewhere, an icon that
+ * moves parts pulses.
+ */
+function planFor(motion: IconMotion, variant: string): Plan {
+  const lined = WEIGHTS.has(variant);
+  if (motion.archetype === "custom") {
+    const { tracks } = motion;
+    if (lined || tracks.every((track) => !track.parts)) {
+      return {
+        duration: motion.duration,
+        easing: motion.easing,
+        cycle: motion.cycle,
+        linear: false,
+        stagger: false,
+        keyed: true,
+        targets: (svg) =>
+          tracks.flatMap(({ parts, origin = [12, 12], run, pose }) =>
+            place(svg, parts, origin, { run: [...run], pose, rest: run[run.length - 1] ?? {} })
+          ),
+      };
+    }
+    return planFor({ archetype: "pulse" }, variant);
+  }
+  const usesParts = ARCHETYPES[motion.archetype].parts === true;
+  const parts = motion.parts ?? [];
+  const name = usesParts && (parts.length === 0 || !lined) ? "pulse" : motion.archetype;
+  const archetype = ARCHETYPES[name];
+  const direction = motion.direction ?? (motion.archetype === "open" ? "up" : "right");
+  const pivot = motion.origin !== undefined;
+  const origin = name === "appear" ? "center" : (motion.origin ?? [12, 12]);
+  return {
+    duration: archetype.duration,
+    easing: archetype.easing,
+    cycle: archetype.cycle,
+    linear: name === "spin",
+    stagger: name === "appear",
+    keyed: false,
+    targets: (svg) => {
+      const token = Number.parseFloat(getComputedStyle(svg).getPropertyValue("--icon-distance"));
+      const distance = clamp(Number.isFinite(token) ? token : DISTANCE, 0, DISTANCE);
+      const whole = !archetype.parts;
+      const measure = { distance, unit: whole ? percent : pixels, direction, pivot };
+      const run = archetype.run(measure);
+      const moves = { run, pose: archetype.pose?.(measure), rest: run[0] ?? {} };
+      return place(svg, whole ? undefined : parts, origin, moves);
+    },
+  };
+}
 
 /** Runs the movement of one mounted icon. One run at a time; `active` turns back from where it is. */
 class Mover {
@@ -255,74 +359,47 @@ class Mover {
     return typeof this.svg.animate === "function";
   }
 
-  /** What moves, each with the frames of the measure it moves in. */
-  private targets(): { element: Element; measure: Measure }[] {
-    const style = getComputedStyle(this.svg);
-    const token = Number.parseFloat(style.getPropertyValue("--icon-distance"));
-    const distance = clamp(Number.isFinite(token) ? token : DISTANCE, 0, DISTANCE);
-    const { direction, parts, pivot } = this.plan;
-    if (parts.length === 0) {
-      return [{ element: this.svg, measure: { distance, unit: percent, direction, pivot } }];
-    }
-    const drawing = [...this.svg.children].filter(
-      (child) => child.tagName.toLowerCase() !== "title"
-    );
-    const grid = (value: number) => `${value}px`;
-    return parts.flatMap((index) => {
-      const element = drawing[index];
-      return element ? [{ element, measure: { distance, unit: grid, direction, pivot } }] : [];
-    });
-  }
-
-  private frames(measure: Measure): { run: Frame[]; pose?: Frame } {
-    const archetype = ARCHETYPES[this.plan.archetype];
-    return { run: archetype.run(measure), pose: archetype.pose?.(measure) };
+  private targets(): Target[] {
+    return this.plan.targets(this.svg);
   }
 
   /** Where the movement turns and grows from. */
   prepare() {
-    const [x, y] = this.plan.origin;
-    if (this.plan.parts.length === 0) {
-      this.svg.style.transformOrigin = `${percent(x)} ${percent(y)}`;
-      this.dirty.push(this.svg);
-      return;
-    }
-    for (const { element } of this.targets()) {
+    for (const { element, box, origin } of this.targets()) {
       if (!(element instanceof SVGElement)) continue;
-      const appear = this.plan.archetype === "appear";
-      element.style.transformBox = appear ? "fill-box" : "view-box";
-      element.style.transformOrigin = appear ? "center" : `${x}px ${y}px`;
+      if (box) element.style.transformBox = box;
+      element.style.transformOrigin = origin;
       this.dirty.push(element);
     }
   }
 
   private timing(loop: boolean): { duration: number; easing: string } {
-    const archetype = ARCHETYPES[this.plan.archetype];
+    const { plan } = this;
     const style = getComputedStyle(this.svg);
     const token = milliseconds(style.getPropertyValue("--icon-duration"));
-    const easing = style.getPropertyValue("--icon-ease").trim() || archetype.easing;
+    const easing = style.getPropertyValue("--icon-ease").trim() || plan.easing;
     if (loop) {
-      const cycle = token === undefined ? archetype.cycle : token * 2;
-      return {
-        duration: clamp(cycle, 800, 2000),
-        easing: this.plan.archetype === "spin" ? "linear" : easing,
-      };
+      const cycle = token === undefined ? plan.cycle : token * 2;
+      return { duration: clamp(cycle, 800, 2000), easing: plan.linear ? "linear" : easing };
     }
-    return { duration: clamp(token ?? archetype.duration, 150, 600), easing };
+    return { duration: clamp(token ?? plan.duration, 150, 600), easing };
   }
 
   /**
    * `element.animate` throws on an easing it does not know, such as a typo in
-   * `--icon-ease`: then the icon moves with the easing of its archetype.
+   * `--icon-ease`: then the icon moves with its own easing.
    */
   private animate(element: Element, frames: Frame[], options: KeyframeAnimationOptions) {
-    try {
-      return element.animate(frames, options);
-    } catch {
-      return element.animate(frames, {
+    const { keyed } = this.plan;
+    const play = (easing: string) =>
+      element.animate(keyed ? frames.map((frame) => ({ ...frame, easing })) : frames, {
         ...options,
-        easing: ARCHETYPES[this.plan.archetype].easing,
+        easing: keyed ? "linear" : easing,
       });
+    try {
+      return play(options.easing ?? this.plan.easing);
+    } catch {
+      return play(this.plan.easing);
     }
   }
 
@@ -336,10 +413,10 @@ class Mover {
     if (Mover.reduced() || !this.supported()) return;
     const { duration, easing } = this.timing(false);
     const targets = this.targets();
-    const stagger = this.plan.archetype === "appear" && targets.length > 1;
+    const stagger = this.plan.stagger && targets.length > 1;
     const each = stagger ? duration / 2 : duration;
-    this.runs = targets.map(({ element, measure }, index) =>
-      this.animate(element, this.frames(measure).run, {
+    this.runs = targets.map(({ element, run }, index) =>
+      this.animate(element, run, {
         duration: each,
         delay: stagger ? (index * (duration - each)) / (targets.length - 1) : 0,
         easing,
@@ -365,8 +442,8 @@ class Mover {
     if (this.loops.length > 0 || Mover.reduced() || !this.supported()) return;
     this.stopRuns();
     const { duration, easing } = this.timing(true);
-    this.loops = this.targets().map(({ element, measure }) =>
-      this.animate(element, this.frames(measure).run, { duration, easing, iterations: Infinity })
+    this.loops = this.targets().map(({ element, run }) =>
+      this.animate(element, run, { duration, easing, iterations: Infinity })
     );
     this.onState(true);
     this.syncLoop();
@@ -401,7 +478,7 @@ class Mover {
     if (on === this.on) return;
     this.on = on;
     const targets = this.targets();
-    const poses = targets.map(({ measure }) => this.frames(measure).pose);
+    const poses = targets.map(({ pose }) => pose);
     // Without an end state, turning on plays one run.
     if (poses.some((pose) => pose === undefined)) {
       if (on && !instant) this.run();
@@ -415,7 +492,9 @@ class Mover {
       this.holds = [];
       targets.forEach(({ element }, index) => {
         if (!(element instanceof SVGElement)) return;
-        element.style.transform = on ? (poses[index]?.transform ?? "") : "";
+        const pose = on ? poses[index] : undefined;
+        element.style.transform = pose?.transform ?? "";
+        element.style.opacity = pose?.opacity === undefined ? "" : String(pose.opacity);
         if (!this.dirty.includes(element)) this.dirty.push(element);
       });
       this.onState(false);
@@ -424,19 +503,16 @@ class Mover {
 
     if (this.holds.length === 0) {
       const { duration, easing } = this.timing(false);
-      this.holds = targets.map(({ element, measure }, index) => {
-        const still = this.frames(measure).run[0] ?? {};
-        const pose = poses[index] ?? {};
-        if (element instanceof SVGElement) element.style.transform = "";
-        const animation = this.animate(
-          element,
-          [{ transform: still.transform }, { transform: pose.transform }],
-          {
-            duration,
-            easing,
-            fill: "both",
-          }
-        );
+      this.holds = targets.map(({ element, rest }, index) => {
+        if (element instanceof SVGElement) {
+          element.style.transform = "";
+          element.style.opacity = "";
+        }
+        const animation = this.animate(element, [held(rest), held(poses[index] ?? {})], {
+          duration,
+          easing,
+          fill: "both",
+        });
         // An end state set without movement, by reduced motion or on mount.
         if (!on) animation.finish();
         return animation;
@@ -477,6 +553,7 @@ class Mover {
     for (const element of this.dirty) {
       if (!(element instanceof SVGElement)) continue;
       element.style.removeProperty("transform");
+      element.style.removeProperty("opacity");
       element.style.removeProperty("transform-box");
       element.style.removeProperty("transform-origin");
     }

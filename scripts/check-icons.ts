@@ -12,6 +12,12 @@ import { parseArgs } from "node:util";
 import { Ajv } from "ajv";
 
 import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
+import {
+  choreographyProblems,
+  MOTION_FOLDER,
+  readChoreographies,
+  type Choreography,
+} from "./lib/choreography.ts";
 import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
 import { toneProblems } from "./lib/duotone.ts";
 import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
@@ -31,6 +37,8 @@ function strayFiles(root: string): Problem[] {
     "exceptions.json",
     "pending.json",
     "most-used.json",
+    "motion.schema.json",
+    "motion",
     ...DRAWN_STYLES,
   ];
   const stray = readdirSync(folder)
@@ -41,6 +49,12 @@ function strayFiles(root: string): Problem[] {
     for (const name of readdirSync(path.join(folder, style))) {
       if (name.endsWith(".svg") || name === ".DS_Store") continue;
       stray.push({ file: `icons/${style}/${name}`, message: "is not an SVG" });
+    }
+  }
+  if (existsSync(path.join(root, MOTION_FOLDER))) {
+    for (const name of readdirSync(path.join(root, MOTION_FOLDER))) {
+      if (name.endsWith(".json") || name === ".DS_Store") continue;
+      stray.push({ file: `${MOTION_FOLDER}/${name}`, message: "is not a JSON file" });
     }
   }
   return stray.map((problem) => ({ ...problem, rule: "M1" }));
@@ -60,6 +74,23 @@ function schemaProblems(root: string, manifest: unknown): Problem[] {
       rule: "S1",
       message: `${where} ${message ?? "is not valid"} ${JSON.stringify(params)}`,
     };
+  });
+}
+
+/** The format of each animation by hand; its rules need a valid file. */
+function choreographySchemaProblems(
+  root: string,
+  choreographies: Map<string, Choreography>
+): Problem[] {
+  const schema = readJson(path.join(root, "icons", "motion.schema.json")) as object;
+  const validate = new Ajv({ allErrors: true }).compile(schema);
+  return [...choreographies].flatMap(([name, choreography]) => {
+    if (validate(choreography)) return [];
+    return (validate.errors ?? []).map(({ instancePath, message, params }) => ({
+      file: `${MOTION_FOLDER}/${name}.json`,
+      rule: "S1",
+      message: `${instancePath || "root"} ${message ?? "is not valid"} ${JSON.stringify(params)}`,
+    }));
   });
 }
 
@@ -87,10 +118,16 @@ function main() {
   const manifestText = readFileSync(manifestFile(root), "utf8");
   const manifest = JSON.parse(manifestText) as Manifest;
   const sources = readSources(root);
+  const choreographies = readChoreographies(root);
 
+  const invalidFiles = choreographySchemaProblems(root, choreographies);
+  // An animation in a format the rules cannot read only skips the rules of its icon.
+  const invalid = new Set(invalidFiles.map(({ file }) => path.basename(file, ".json")));
   let problems = [...strayFiles(root), ...schemaProblems(root, manifest)];
   // The other rules read the records, so they need a valid manifest.
-  if (!problems.some((problem) => problem.rule === "S1")) {
+  const validManifest = problems.length === 0 || !problems.some(({ rule }) => rule === "S1");
+  problems = problems.concat(invalidFiles);
+  if (validManifest) {
     problems = problems.concat(
       checkIcons({
         manifest,
@@ -103,9 +140,23 @@ function main() {
         sharp: sharpProblems,
         squareEnds: withSquareEnds,
         tone: toneProblems,
-        motion: motionProblems,
+        motion: (record, regular) => [
+          ...motionProblems(record, regular),
+          ...(invalid.has(record.name)
+            ? []
+            : choreographyProblems(record, regular, choreographies.get(record.name))),
+        ],
       })
     );
+    const names = new Set(manifest.icons.map((icon) => icon.name));
+    for (const name of choreographies.keys()) {
+      if (names.has(name)) continue;
+      problems.push({
+        file: `${MOTION_FOLDER}/${name}.json`,
+        rule: "A1",
+        message: `moves "${name}", which is not in the manifest`,
+      });
+    }
     const mostUsed = readMostUsed(root);
     if (mostUsed) problems = problems.concat(mostUsedProblems(mostUsed, manifest));
   }
