@@ -1,0 +1,90 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "loop",
+  "intent": "Sound goes through the bars: each one rises and falls at its own pace.",
+  "family": "audio",
+  "duration": 900,
+  "cycle": 1100,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "center",
+      "at": [0, 0.8],
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.7] },
+        { "offset": 0.4, "scale": [1, 2.1] },
+        { "offset": 0.6, "scale": [1, 0.8] },
+        { "offset": 0.8, "scale": [1, 1.5] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "center",
+      "at": [0.04, 0.84],
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.55] },
+        { "offset": 0.4, "scale": [1, 1.4] },
+        { "offset": 0.6, "scale": [1, 0.6] },
+        { "offset": 0.8, "scale": [1, 1.2] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "center",
+      "at": [0.08, 0.88],
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.72] },
+        { "offset": 0.4, "scale": [1, 0.36] },
+        { "offset": 0.6, "scale": [1, 1.05] },
+        { "offset": 0.8, "scale": [1, 0.6] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "center",
+      "at": [0.12, 0.92],
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.6] },
+        { "offset": 0.4, "scale": [1, 1.9] },
+        { "offset": 0.6, "scale": [1, 0.7] },
+        { "offset": 0.8, "scale": [1, 1.45] },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "center",
+      "at": [0.16, 0.96],
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.5] },
+        { "offset": 0.4, "scale": [1, 1.25] },
+        { "offset": 0.6, "scale": [1, 0.55] },
+        { "offset": 0.8, "scale": [1, 1.12] },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "center",
+      "at": [0.2, 1],
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.7] },
+        { "offset": 0.4, "scale": [1, 2.1] },
+        { "offset": 0.6, "scale": [1, 0.8] },
+        { "offset": 0.8, "scale": [1, 1.4] },
+        {}
+      ]
+    }
+  ]
+}

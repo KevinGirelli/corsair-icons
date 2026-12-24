@@ -1,0 +1,90 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "loop",
+  "intent": "The wave runs along its own line, which never breaks.",
+  "family": "audio",
+  "duration": 1100,
+  "cycle": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "sharp": "static" },
+  "split": [
+    {
+      "part": 0,
+      "segments": [
+        "M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 2-2",
+        "M6 5a2 2 0 0 1 2 2v13a2 2 0 0 0 2 2",
+        "M10 22a2 2 0 0 0 2-2V4a2 2 0 0 1 2-2",
+        "M14 2a2 2 0 0 1 2 2v13a2 2 0 0 0 2 2",
+        "M18 19a2 2 0 0 0 2-2v-4a2 2 0 0 1 2-2"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "parts": ["0.0"],
+      "origin": "12 0",
+      "frames": [
+        {},
+        { "offset": 0.14, "y": -1.838, "scale": [1, 1.188] },
+        { "offset": 0.29, "y": 3.388, "scale": [1, 0.812] },
+        { "offset": 0.44, "y": 1.2, "scale": [1, 0.85] },
+        { "offset": 0.59, "y": -3.562, "scale": [1, 1.213] },
+        { "offset": 0.76, "y": -0.344, "scale": [1, 1.069] },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.1"],
+      "origin": "12 0",
+      "frames": [
+        {},
+        { "offset": 0.14, "y": -0.282, "scale": [1, 0.876] },
+        { "offset": 0.29, "y": 2.774, "scale": [1, 0.935] },
+        { "offset": 0.44, "y": -0.241, "scale": [1, 1.138] },
+        { "offset": 0.59, "y": -2.691, "scale": [1, 1.038] },
+        { "offset": 0.76, "y": 0.441, "scale": [1, 0.912] },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.2"],
+      "origin": "12 0",
+      "frames": [
+        {},
+        { "offset": 0.14, "y": -2.78, "scale": [1, 0.99] },
+        { "offset": 0.29, "y": -1.62, "scale": [1, 1.135] },
+        { "offset": 0.44, "y": 3.02, "scale": [1, 0.99] },
+        { "offset": 0.59, "y": 1.12, "scale": [1, 0.865] },
+        { "offset": 0.76, "y": -1.94, "scale": [1, 1.02] },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.3"],
+      "origin": "12 0",
+      "frames": [
+        {},
+        { "offset": 0.14, "y": -3.076, "scale": [1, 1.138] },
+        { "offset": 0.29, "y": -1.221, "scale": [1, 0.935] },
+        { "offset": 0.44, "y": 3.247, "scale": [1, 0.876] },
+        { "offset": 0.59, "y": 0.679, "scale": [1, 1.085] },
+        { "offset": 0.76, "y": -2.029, "scale": [1, 1.065] },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.4"],
+      "origin": "12 0",
+      "frames": [
+        {},
+        { "offset": 0.14, "y": 2.4, "scale": [1, 0.85] },
+        { "offset": 0.29, "y": 1.113, "scale": [1, 0.813] },
+        { "offset": 0.44, "y": -2.662, "scale": [1, 1.187] },
+        { "offset": 0.59, "y": -0.669, "scale": [1, 1.156] },
+        { "offset": 0.76, "y": 1.694, "scale": [1, 0.869] },
+        {}
+      ]
+    }
+  ]
+}
