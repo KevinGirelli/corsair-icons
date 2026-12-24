@@ -35896,12 +35896,13 @@
       "name": "animated-arrow-right",
       "type": "registry:component",
       "title": "Arrow right, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "arrow-right"
+        "variantOf": "arrow-right",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -36644,12 +36645,13 @@
       "name": "animated-badge-check",
       "type": "registry:component",
       "title": "Badge check, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "badge-check"
+        "variantOf": "badge-check",
+        "trigger": "click"
       },
       "files": [
         {
@@ -40032,12 +40034,13 @@
       "name": "animated-calendar",
       "type": "registry:component",
       "title": "Calendar, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "calendar"
+        "variantOf": "calendar",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -41682,12 +41685,13 @@
       "name": "animated-check",
       "type": "registry:component",
       "title": "Check, animated",
-      "description": "Icon that moves (scale) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "check"
+        "variantOf": "check",
+        "trigger": "click"
       },
       "files": [
         {
@@ -41924,12 +41928,13 @@
       "name": "animated-chevron-down",
       "type": "registry:component",
       "title": "Chevron down, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for active. Also on hover, click, focus or loop.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "chevron-down"
+        "variantOf": "chevron-down",
+        "trigger": "active"
       },
       "files": [
         {
@@ -41990,12 +41995,13 @@
       "name": "animated-chevron-left",
       "type": "registry:component",
       "title": "Chevron left, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "chevron-left"
+        "variantOf": "chevron-left",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -42012,12 +42018,13 @@
       "name": "animated-chevron-right",
       "type": "registry:component",
       "title": "Chevron right, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "chevron-right"
+        "variantOf": "chevron-right",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -42232,12 +42239,13 @@
       "name": "animated-chevrons-up-down",
       "type": "registry:component",
       "title": "Chevrons up down, animated",
-      "description": "Icon that moves (shift) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "chevrons-up-down"
+        "variantOf": "chevrons-up-down",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -42320,12 +42328,13 @@
       "name": "animated-circle",
       "type": "registry:component",
       "title": "Circle, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "circle"
+        "variantOf": "circle",
+        "trigger": "click"
       },
       "files": [
         {
@@ -42342,12 +42351,13 @@
       "name": "animated-circle-alert",
       "type": "registry:component",
       "title": "Circle alert, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "circle-alert"
+        "variantOf": "circle-alert",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -42540,12 +42550,13 @@
       "name": "animated-circle-check",
       "type": "registry:component",
       "title": "Circle check, animated",
-      "description": "Icon that moves (scale) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "circle-check"
+        "variantOf": "circle-check",
+        "trigger": "click"
       },
       "files": [
         {
@@ -43772,12 +43783,13 @@
       "name": "animated-clock",
       "type": "registry:component",
       "title": "Clock, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "clock"
+        "variantOf": "clock",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -47490,12 +47502,13 @@
       "name": "animated-ellipsis",
       "type": "registry:component",
       "title": "Ellipsis, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "ellipsis"
+        "variantOf": "ellipsis",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -55058,12 +55071,13 @@
       "name": "animated-life-buoy",
       "type": "registry:component",
       "title": "Life buoy, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "life-buoy"
+        "variantOf": "life-buoy",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -55300,12 +55314,13 @@
       "name": "animated-link",
       "type": "registry:component",
       "title": "Link, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "link"
+        "variantOf": "link",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -56246,12 +56261,13 @@
       "name": "animated-mail",
       "type": "registry:component",
       "title": "Mail, animated",
-      "description": "Icon that moves (open) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "mail"
+        "variantOf": "mail",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -58204,12 +58220,13 @@
       "name": "animated-minus",
       "type": "registry:component",
       "title": "Minus, animated",
-      "description": "Icon that moves (scale) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "minus"
+        "variantOf": "minus",
+        "trigger": "click"
       },
       "files": [
         {
@@ -61878,12 +61895,13 @@
       "name": "animated-play",
       "type": "registry:component",
       "title": "Play, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "play"
+        "variantOf": "play",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -62054,12 +62072,13 @@
       "name": "animated-plus",
       "type": "registry:component",
       "title": "Plus, animated",
-      "description": "Icon that moves (scale) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "plus"
+        "variantOf": "plus",
+        "trigger": "click"
       },
       "files": [
         {
@@ -64914,12 +64933,13 @@
       "name": "animated-search",
       "type": "registry:component",
       "title": "Search, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "search"
+        "variantOf": "search",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -65288,12 +65308,13 @@
       "name": "animated-settings",
       "type": "registry:component",
       "title": "Settings, animated",
-      "description": "Icon that moves (spin) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "settings"
+        "variantOf": "settings",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -69028,12 +69049,13 @@
       "name": "animated-star",
       "type": "registry:component",
       "title": "Star, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "star"
+        "variantOf": "star",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -73208,12 +73230,13 @@
       "name": "animated-users",
       "type": "registry:component",
       "title": "Users, animated",
-      "description": "Icon that moves (pulse) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "users"
+        "variantOf": "users",
+        "trigger": "hover"
       },
       "files": [
         {
@@ -74792,12 +74815,13 @@
       "name": "animated-x",
       "type": "registry:component",
       "title": "X, animated",
-      "description": "Icon that moves (scale) on hover, click, focus, loop or active.",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
       "categories": [
         "motion"
       ],
       "meta": {
-        "variantOf": "x"
+        "variantOf": "x",
+        "trigger": "hover"
       },
       "files": [
         {

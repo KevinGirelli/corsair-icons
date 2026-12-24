@@ -38,6 +38,8 @@ const SHADCN = process.env.SHADCN_BIN ?? path.join(ROOT, "node_modules", ".bin",
 const ENV = { ...process.env, CI: "1", EXPO_NO_TELEMETRY: "1" };
 
 const ICON = "bell";
+/** One archetype and one animation by hand. */
+const ANIMATED = [ICON, "check"];
 const CATEGORY = "weather";
 
 /** Async on purpose: the registry server runs in this process. */
@@ -111,10 +113,12 @@ async function verify(fixture: string, url: string) {
   await add("all", ["icon", ...icons.map(({ name }) => name)]);
   if (!native) {
     // An animated icon brings the engine and the static icon; React 18 has to typecheck it too.
-    await run(SHADCN, ["add", `${namespace}/animated-${ICON}`, "--yes"], workdir);
-    for (const file of ["icon", ICON]) {
-      if (!existsSync(path.join(installed, "animated", `${file}.tsx`))) {
-        throw new Error(`"animated-${ICON}" did not leave animated/${file}.tsx`);
+    for (const name of ANIMATED) {
+      await run(SHADCN, ["add", `${namespace}/animated-${name}`, "--yes"], workdir);
+      for (const file of ["icon", name]) {
+        if (!existsSync(path.join(installed, "animated", `${file}.tsx`))) {
+          throw new Error(`"animated-${name}" did not leave animated/${file}.tsx`);
+        }
       }
     }
   }
