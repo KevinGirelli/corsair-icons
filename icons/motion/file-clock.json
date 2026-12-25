@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Time is up: the clock rattles like an alarm, and the sheet jumps back in fright.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "8 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": -1, "rotate": -8 },
+        { "offset": 0.22, "x": 0.7, "rotate": 8 },
+        { "offset": 0.34, "x": -0.9, "rotate": -7 },
+        { "offset": 0.46, "x": 0.5, "rotate": 5 },
+        { "offset": 0.6, "x": -0.3, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "20 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 1, "y": -0.4, "rotate": 3 },
+        { "offset": 0.46, "x": 0.8, "rotate": 2.5 },
+        { "offset": 0.66, "x": -0.2, "rotate": -0.8 },
+        {}
+      ]
+    }
+  ]
+}

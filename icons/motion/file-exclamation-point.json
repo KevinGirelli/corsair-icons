@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The mark takes a breath and shouts: the bar shoots up, the dot is pushed down, and the sheet shakes with the shout.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -0.4, "scale": [1, 0.45], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "scale": [1, 1.4] },
+        { "offset": 0.54, "scale": [1, 1.34] },
+        { "offset": 0.7, "scale": [1, 0.94] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -1, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "y": 0.7 },
+        { "offset": 0.54, "y": 0.7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "x": 1.1 },
+        { "offset": 0.47, "x": -1.1 },
+        { "offset": 0.58, "x": 0.8 },
+        { "offset": 0.7, "x": -0.4 },
+        {}
+      ]
+    }
+  ]
+}
