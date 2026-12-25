@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A finger runs down the tabs: each one pops out, and the spiral answers on the other side.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [6, 7, 8],
+      "origin": "15 12",
+      "spring": "lively",
+      "at": [0, 0.62],
+      "stagger": 0.16,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": [1.25, 1] },
+        { "offset": 0.58, "scale": [0.92, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2, 3],
+      "spring": "lively",
+      "at": [0, 0.6],
+      "stagger": 0.12,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "x": -1.1 },
+        { "offset": 0.7, "x": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The open folder takes a breath: it stretches up, sags and settles.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "11 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "rotate": -2, "scale": [0.95, 1.08] },
+        { "offset": 0.46, "rotate": 1.5, "scale": [1.06, 0.91] },
+        { "offset": 0.64, "scale": [0.98, 1.03] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "One new entry per line: the mark steps, the time hops and the message is written.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "spring": "lively",
+      "at": [0, 0.6],
+      "stagger": 0.17,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": -1.1 },
+        { "offset": 0.5, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4, 5],
+      "spring": "lively",
+      "at": [0, 0.6],
+      "stagger": 0.17,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.58, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [6, 7, 8],
+      "origin": "13 12",
+      "spring": "lively",
+      "at": [0, 0.6],
+      "stagger": 0.17,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.3, "scale": [0.1, 1], "opacity": 0, "easing": "linear" },
+        { "offset": 0.32, "scale": [0.16, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": [1.08, 1] },
+        {}
+      ]
+    }
+  ]
+}
