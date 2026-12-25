@@ -35350,6 +35350,29 @@
       ]
     },
     {
+      "name": "animated-arrow-down-left",
+      "type": "registry:component",
+      "title": "Arrow down left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-down-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-down-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-down-left"
+      ]
+    },
+    {
       "name": "animated-arrow-down-narrow-wide",
       "type": "registry:component",
       "title": "Arrow down narrow wide, animated",
@@ -35370,6 +35393,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/arrow-down-narrow-wide"
+      ]
+    },
+    {
+      "name": "animated-arrow-down-right",
+      "type": "registry:component",
+      "title": "Arrow down right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-down-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-down-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-down-right"
       ]
     },
     {
@@ -35416,6 +35462,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/arrow-down-to-line"
+      ]
+    },
+    {
+      "name": "animated-arrow-down-up",
+      "type": "registry:component",
+      "title": "Arrow down up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-down-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-down-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-down-up"
       ]
     },
     {
@@ -35508,6 +35577,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/arrow-left-from-line"
+      ]
+    },
+    {
+      "name": "animated-arrow-left-right",
+      "type": "registry:component",
+      "title": "Arrow left right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-left-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-left-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-left-right"
       ]
     },
     {
@@ -35718,6 +35810,29 @@
       ]
     },
     {
+      "name": "animated-arrow-up-down",
+      "type": "registry:component",
+      "title": "Arrow up down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-up-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-up-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-up-down"
+      ]
+    },
+    {
       "name": "animated-arrow-up-from-dot",
       "type": "registry:component",
       "title": "Arrow up from dot, animated",
@@ -35764,6 +35879,29 @@
       ]
     },
     {
+      "name": "animated-arrow-up-left",
+      "type": "registry:component",
+      "title": "Arrow up left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-up-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-up-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-up-left"
+      ]
+    },
+    {
       "name": "animated-arrow-up-narrow-wide",
       "type": "registry:component",
       "title": "Arrow up narrow wide, animated",
@@ -35784,6 +35922,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/arrow-up-narrow-wide"
+      ]
+    },
+    {
+      "name": "animated-arrow-up-right",
+      "type": "registry:component",
+      "title": "Arrow up right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "arrow-up-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/arrow-up-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/arrow-up-right"
       ]
     },
     {
@@ -38294,6 +38455,29 @@
       ]
     },
     {
+      "name": "animated-chevrons-down-up",
+      "type": "registry:component",
+      "title": "Chevrons down up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chevrons-down-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chevrons-down-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chevrons-down-up"
+      ]
+    },
+    {
       "name": "animated-chevrons-left",
       "type": "registry:component",
       "title": "Chevrons left, animated",
@@ -38317,6 +38501,52 @@
       ]
     },
     {
+      "name": "animated-chevrons-left-right",
+      "type": "registry:component",
+      "title": "Chevrons left right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chevrons-left-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chevrons-left-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chevrons-left-right"
+      ]
+    },
+    {
+      "name": "animated-chevrons-left-right-ellipsis",
+      "type": "registry:component",
+      "title": "Chevrons left right ellipsis, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chevrons-left-right-ellipsis",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chevrons-left-right-ellipsis.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chevrons-left-right-ellipsis"
+      ]
+    },
+    {
       "name": "animated-chevrons-right",
       "type": "registry:component",
       "title": "Chevrons right, animated",
@@ -38337,6 +38567,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/chevrons-right"
+      ]
+    },
+    {
+      "name": "animated-chevrons-right-left",
+      "type": "registry:component",
+      "title": "Chevrons right left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chevrons-right-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chevrons-right-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chevrons-right-left"
       ]
     },
     {
@@ -47054,6 +47307,282 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/move-3d"
+      ]
+    },
+    {
+      "name": "animated-move-diagonal",
+      "type": "registry:component",
+      "title": "Move diagonal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-diagonal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-diagonal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-diagonal"
+      ]
+    },
+    {
+      "name": "animated-move-diagonal-2",
+      "type": "registry:component",
+      "title": "Move diagonal 2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-diagonal-2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-diagonal-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-diagonal-2"
+      ]
+    },
+    {
+      "name": "animated-move-down",
+      "type": "registry:component",
+      "title": "Move down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-down"
+      ]
+    },
+    {
+      "name": "animated-move-down-left",
+      "type": "registry:component",
+      "title": "Move down left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-down-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-down-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-down-left"
+      ]
+    },
+    {
+      "name": "animated-move-down-right",
+      "type": "registry:component",
+      "title": "Move down right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-down-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-down-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-down-right"
+      ]
+    },
+    {
+      "name": "animated-move-horizontal",
+      "type": "registry:component",
+      "title": "Move horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-horizontal"
+      ]
+    },
+    {
+      "name": "animated-move-left",
+      "type": "registry:component",
+      "title": "Move left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-left"
+      ]
+    },
+    {
+      "name": "animated-move-right",
+      "type": "registry:component",
+      "title": "Move right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-right"
+      ]
+    },
+    {
+      "name": "animated-move-up",
+      "type": "registry:component",
+      "title": "Move up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-up"
+      ]
+    },
+    {
+      "name": "animated-move-up-left",
+      "type": "registry:component",
+      "title": "Move up left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-up-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-up-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-up-left"
+      ]
+    },
+    {
+      "name": "animated-move-up-right",
+      "type": "registry:component",
+      "title": "Move up right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-up-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-up-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-up-right"
+      ]
+    },
+    {
+      "name": "animated-move-vertical",
+      "type": "registry:component",
+      "title": "Move vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "move-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/move-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/move-vertical"
       ]
     },
     {
