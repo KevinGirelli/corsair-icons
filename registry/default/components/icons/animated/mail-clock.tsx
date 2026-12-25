@@ -10,23 +10,12 @@ export const MailClock = /* @__PURE__ */ createAnimatedIcon(MailClockStatic, {
   rests: true,
   tracks: [
     {
-      parts: [5],
+      parts: [0],
       origin: [16, 16.2],
       run: [
         [0, 0, 0, -360],
         [0.14, 0, 0, -385],
         [0.62, 0, 0, 14],
-        [1],
-      ],
-      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", 0.5],
-    },
-    {
-      parts: [6],
-      origin: [16, 16.2],
-      run: [
-        [0],
-        [0.16, 0, 0, -26],
-        [0.64, 0, 0, 12],
         [1],
       ],
       easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", 0.5],
@@ -53,23 +42,6 @@ export const MailClock = /* @__PURE__ */ createAnimatedIcon(MailClockStatic, {
       ],
       easing: ["linear", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", 0.5],
     },
-    {
-      parts: [0],
-      run: [
-        [0, 0, 0, 0, 1, 1, 0],
-        [1, 0, 0, 0, 1, 1, 0],
-      ],
-    },
-  ],
-  add: [
-    [
-      "path",
-      { d: "M16 14v2.2", opacity: "0" },
-    ],
-    [
-      "path",
-      { d: "M16 16.2l1.6 1", opacity: "0" },
-    ],
   ],
 });
 export { MailClock as MailClockIcon };

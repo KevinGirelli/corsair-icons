@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The triangle sets off, the slash cuts it halfway and it backs up.",
+  "family": "media",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "2 2",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.2, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.22, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 2 },
+        { "offset": 0.34, "x": 1.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "x": -1.2 },
+        { "offset": 0.7, "x": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
