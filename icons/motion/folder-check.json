@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The check mark is drawn, and the folder puffs out its chest and lets the air go.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 1, "segments": ["M15 11 11 15", "M11 15 9 13"] }],
+  "tracks": [
+    {
+      "parts": ["1.1"],
+      "origin": "9 13",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.08, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.1, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.16 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.0"],
+      "origin": "11 15",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.16, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.18, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": 1.1 },
+        {}
+      ],
+      "spring": "lively"
+    },
+    {
+      "parts": [0],
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "scale": [1.04, 1.09] },
+        { "offset": 0.52, "scale": [1.04, 1.08] },
+        { "offset": 0.7, "scale": [0.99, 0.97] },
+        {}
+      ]
+    }
+  ]
+}
