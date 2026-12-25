@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A cuckoo clock: the bird hides in its house, comes out and sings, hides and sings again, and the clock swings with each call.",
+  "family": "arrows",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -3.2 },
+        { "offset": 0.24, "x": -3.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.35, "x": 1.2 },
+        { "offset": 0.43, "x": 1 },
+        { "offset": 0.54, "x": -3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "x": 1.2 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 3",
+      "spring": "loose",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.25, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "rotate": 6 },
+        { "offset": 0.54, "rotate": -5 },
+        { "offset": 0.7, "rotate": 6 },
+        {}
+      ]
+    }
+  ]
+}

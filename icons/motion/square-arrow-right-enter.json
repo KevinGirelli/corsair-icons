@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A crumpled note: it goes into the machine, the machine spits it out, it goes in again, and this time the machine swallows it.",
+  "family": "arrows",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -2.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.32, "x": 1.6 },
+        { "offset": 0.38, "x": 1.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "x": -3, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.72, "x": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.34, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.41, "x": 1 },
+        { "offset": 0.5 },
+        { "offset": 0.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.74, "scale": [0.93, 1.06] },
+        {}
+      ]
+    }
+  ]
+}

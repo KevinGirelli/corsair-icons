@@ -52324,6 +52324,328 @@
       ]
     },
     {
+      "name": "animated-square-arrow-down",
+      "type": "registry:component",
+      "title": "Square arrow down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-down"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-down-left",
+      "type": "registry:component",
+      "title": "Square arrow down left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-down-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-down-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-down-left"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-down-right",
+      "type": "registry:component",
+      "title": "Square arrow down right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-down-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-down-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-down-right"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-left",
+      "type": "registry:component",
+      "title": "Square arrow left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-left"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-out-down-left",
+      "type": "registry:component",
+      "title": "Square arrow out down left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-out-down-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-out-down-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-out-down-left"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-out-down-right",
+      "type": "registry:component",
+      "title": "Square arrow out down right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-out-down-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-out-down-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-out-down-right"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-out-up-left",
+      "type": "registry:component",
+      "title": "Square arrow out up left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-out-up-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-out-up-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-out-up-left"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-out-up-right",
+      "type": "registry:component",
+      "title": "Square arrow out up right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-out-up-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-out-up-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-out-up-right"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-right",
+      "type": "registry:component",
+      "title": "Square arrow right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-right"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-right-enter",
+      "type": "registry:component",
+      "title": "Square arrow right enter, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-right-enter",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-right-enter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-right-enter"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-right-exit",
+      "type": "registry:component",
+      "title": "Square arrow right exit, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-right-exit",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-right-exit.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-right-exit"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-up",
+      "type": "registry:component",
+      "title": "Square arrow up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-up"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-up-left",
+      "type": "registry:component",
+      "title": "Square arrow up left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-up-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-up-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-up-left"
+      ]
+    },
+    {
+      "name": "animated-square-arrow-up-right",
+      "type": "registry:component",
+      "title": "Square arrow up right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-arrow-up-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-arrow-up-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-arrow-up-right"
+      ]
+    },
+    {
       "name": "animated-square-asterisk",
       "type": "registry:component",
       "title": "Square asterisk, animated",
@@ -52436,6 +52758,98 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-check-big"
+      ]
+    },
+    {
+      "name": "animated-square-chevron-down",
+      "type": "registry:component",
+      "title": "Square chevron down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-chevron-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-chevron-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-chevron-down"
+      ]
+    },
+    {
+      "name": "animated-square-chevron-left",
+      "type": "registry:component",
+      "title": "Square chevron left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-chevron-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-chevron-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-chevron-left"
+      ]
+    },
+    {
+      "name": "animated-square-chevron-right",
+      "type": "registry:component",
+      "title": "Square chevron right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-chevron-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-chevron-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-chevron-right"
+      ]
+    },
+    {
+      "name": "animated-square-chevron-up",
+      "type": "registry:component",
+      "title": "Square chevron up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-chevron-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-chevron-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-chevron-up"
       ]
     },
     {
@@ -54302,6 +54716,29 @@
       ]
     },
     {
+      "name": "animated-trending-up-down",
+      "type": "registry:component",
+      "title": "Trending up down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "trending-up-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/trending-up-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/trending-up-down"
+      ]
+    },
+    {
       "name": "animated-triangle-alert",
       "type": "registry:component",
       "title": "Triangle alert, animated",
@@ -54322,6 +54759,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/triangle-alert"
+      ]
+    },
+    {
+      "name": "animated-triangle-right",
+      "type": "registry:component",
+      "title": "Triangle right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "triangle-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/triangle-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/triangle-right"
       ]
     },
     {
