@@ -1,0 +1,42 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The frame leaves the corner, shrinks to enter the sheet, reads it from top to bottom, and goes back.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3, 4, 5],
+      "origin": "18 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": -6, "y": -4.2, "scale": 0.7 },
+        { "offset": 0.42, "x": -7, "y": -2.2, "scale": 0.7 },
+        {
+          "offset": 0.56,
+          "x": -6,
+          "y": -4.2,
+          "scale": 0.7,
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
+        },
+        { "offset": 0.76, "x": 0.4, "y": 0.3, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": -1, "y": -0.6 },
+        { "offset": 0.56, "x": -1, "y": -0.6 },
+        { "offset": 0.8, "x": 0.2 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The two knobs run together from end to end, and the sheet stretches and widens, like an image being adjusted.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 3.1 },
+        { "offset": 0.36, "x": 3.1 },
+        { "offset": 0.6, "x": -1.5 },
+        { "offset": 0.78, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 2 },
+        { "offset": 0.36, "x": 2 },
+        { "offset": 0.6, "x": -3.8 },
+        { "offset": 0.78, "x": 0.4 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "scale": [0.96, 1.08] },
+        { "offset": 0.38, "scale": [0.96, 1.08] },
+        { "offset": 0.62, "scale": [1.05, 0.97] },
+        { "offset": 0.8, "scale": [0.99, 1.01] },
+        {}
+      ]
+    }
+  ]
+}

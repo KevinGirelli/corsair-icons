@@ -38409,6 +38409,52 @@
       ]
     },
     {
+      "name": "animated-file-archive",
+      "type": "registry:component",
+      "title": "File archive, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-archive",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-archive.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-archive"
+      ]
+    },
+    {
+      "name": "animated-file-axis-3d",
+      "type": "registry:component",
+      "title": "File axis 3d, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-axis-3d",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-axis-3d.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-axis-3d"
+      ]
+    },
+    {
       "name": "animated-file-badge",
       "type": "registry:component",
       "title": "File badge, animated",
@@ -38429,6 +38475,167 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-badge"
+      ]
+    },
+    {
+      "name": "animated-file-box",
+      "type": "registry:component",
+      "title": "File box, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-box",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-box.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-box"
+      ]
+    },
+    {
+      "name": "animated-file-braces",
+      "type": "registry:component",
+      "title": "File braces, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-braces",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-braces.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-braces"
+      ]
+    },
+    {
+      "name": "animated-file-braces-corner",
+      "type": "registry:component",
+      "title": "File braces corner, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-braces-corner",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-braces-corner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-braces-corner"
+      ]
+    },
+    {
+      "name": "animated-file-chart-column",
+      "type": "registry:component",
+      "title": "File chart column, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-chart-column",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-chart-column.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-chart-column"
+      ]
+    },
+    {
+      "name": "animated-file-chart-column-increasing",
+      "type": "registry:component",
+      "title": "File chart column increasing, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-chart-column-increasing",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-chart-column-increasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-chart-column-increasing"
+      ]
+    },
+    {
+      "name": "animated-file-chart-line",
+      "type": "registry:component",
+      "title": "File chart line, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-chart-line",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-chart-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-chart-line"
+      ]
+    },
+    {
+      "name": "animated-file-chart-pie",
+      "type": "registry:component",
+      "title": "File chart pie, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-chart-pie",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-chart-pie.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-chart-pie"
       ]
     },
     {
@@ -38501,6 +38708,52 @@
       ]
     },
     {
+      "name": "animated-file-code",
+      "type": "registry:component",
+      "title": "File code, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-code",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-code.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-code"
+      ]
+    },
+    {
+      "name": "animated-file-code-corner",
+      "type": "registry:component",
+      "title": "File code corner, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-code-corner",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-code-corner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-code-corner"
+      ]
+    },
+    {
       "name": "animated-file-cog",
       "type": "registry:component",
       "title": "File cog, animated",
@@ -38544,6 +38797,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-diff"
+      ]
+    },
+    {
+      "name": "animated-file-digit",
+      "type": "registry:component",
+      "title": "File digit, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-digit",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-digit.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-digit"
       ]
     },
     {
@@ -38593,6 +38869,29 @@
       ]
     },
     {
+      "name": "animated-file-headphone",
+      "type": "registry:component",
+      "title": "File headphone, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-headphone",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-headphone.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-headphone"
+      ]
+    },
+    {
       "name": "animated-file-heart",
       "type": "registry:component",
       "title": "File heart, animated",
@@ -38613,6 +38912,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-heart"
+      ]
+    },
+    {
+      "name": "animated-file-image",
+      "type": "registry:component",
+      "title": "File image, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-image",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-image"
       ]
     },
     {
@@ -38731,6 +39053,29 @@
       ]
     },
     {
+      "name": "animated-file-music",
+      "type": "registry:component",
+      "title": "File music, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-music",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-music.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-music"
+      ]
+    },
+    {
       "name": "animated-file-output",
       "type": "registry:component",
       "title": "File output, animated",
@@ -38797,6 +39142,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-pen-line"
+      ]
+    },
+    {
+      "name": "animated-file-play",
+      "type": "registry:component",
+      "title": "File play, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-play",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-play.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-play"
       ]
     },
     {
@@ -38869,6 +39237,29 @@
       ]
     },
     {
+      "name": "animated-file-scan",
+      "type": "registry:component",
+      "title": "File scan, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-scan",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-scan.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-scan"
+      ]
+    },
+    {
       "name": "animated-file-search",
       "type": "registry:component",
       "title": "File search, animated",
@@ -38912,6 +39303,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-search-corner"
+      ]
+    },
+    {
+      "name": "animated-file-signal",
+      "type": "registry:component",
+      "title": "File signal, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-signal",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-signal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-signal"
+      ]
+    },
+    {
+      "name": "animated-file-sliders",
+      "type": "registry:component",
+      "title": "File sliders, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-sliders",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-sliders.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-sliders"
+      ]
+    },
+    {
+      "name": "animated-file-spreadsheet",
+      "type": "registry:component",
+      "title": "File spreadsheet, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-spreadsheet",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-spreadsheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-spreadsheet"
       ]
     },
     {
@@ -38961,6 +39421,29 @@
       ]
     },
     {
+      "name": "animated-file-terminal",
+      "type": "registry:component",
+      "title": "File terminal, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-terminal",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-terminal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-terminal"
+      ]
+    },
+    {
       "name": "animated-file-text",
       "type": "registry:component",
       "title": "File text, animated",
@@ -38981,6 +39464,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-text"
+      ]
+    },
+    {
+      "name": "animated-file-type",
+      "type": "registry:component",
+      "title": "File type, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-type",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-type"
+      ]
+    },
+    {
+      "name": "animated-file-type-corner",
+      "type": "registry:component",
+      "title": "File type corner, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-type-corner",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-type-corner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-type-corner"
       ]
     },
     {
@@ -39027,6 +39556,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/file-user"
+      ]
+    },
+    {
+      "name": "animated-file-video-camera",
+      "type": "registry:component",
+      "title": "File video camera, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-video-camera",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-video-camera.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-video-camera"
+      ]
+    },
+    {
+      "name": "animated-file-volume",
+      "type": "registry:component",
+      "title": "File volume, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "file-volume",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/file-volume.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/file-volume"
       ]
     },
     {

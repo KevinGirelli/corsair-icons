@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A tracking shot: the camera rolls back and lifts its lens, and the sheet slides the other way, like scenery.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "3 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": -1.2 },
+        { "offset": 0.44, "x": 0.3, "rotate": -6 },
+        { "offset": 0.58, "x": 0.3, "rotate": -5.5 },
+        { "offset": 0.76, "rotate": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 1.2 },
+        { "offset": 0.46, "x": 0.3, "y": 0.4 },
+        { "offset": 0.58, "x": 0.3, "y": 0.4 },
+        { "offset": 0.78, "y": -0.2 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The camera orbits the axes: the diagonal rises and lies down, while the other two shorten and stretch.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "8 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": -13 },
+        { "offset": 0.5, "rotate": 15 },
+        { "offset": 0.7, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "8 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": [0.86, 1.05] },
+        { "offset": 0.5, "scale": [1.05, 0.86] },
+        { "offset": 0.7, "scale": [0.98, 1.02] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": 1.1, "rotate": -3 },
+        { "offset": 0.5, "y": -0.1, "rotate": 3 },
+        { "offset": 0.7, "rotate": -0.8 },
+        {}
+      ]
+    }
+  ]
+}
