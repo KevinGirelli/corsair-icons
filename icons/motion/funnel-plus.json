@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A juggler: the funnel dips, tosses the plus up, it turns in the air, and the funnel softens the landing.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "origin": "19 6",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "y": 1.2, "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.42,
+          "x": 0.4,
+          "y": -2.4,
+          "rotate": -45,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.62, "y": 1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.16,
+          "y": 1.2,
+          "scale": [1, 0.95],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.32, "y": -0.9, "scale": [1, 1.03] },
+        { "offset": 0.56, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "y": 1, "scale": [1, 0.95] },
+        {}
+      ]
+    }
+  ]
+}

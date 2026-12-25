@@ -35511,6 +35511,52 @@
       ]
     },
     {
+      "name": "animated-badge-minus",
+      "type": "registry:component",
+      "title": "Badge minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "badge-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/badge-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/badge-minus"
+      ]
+    },
+    {
+      "name": "animated-badge-plus",
+      "type": "registry:component",
+      "title": "Badge plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "badge-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/badge-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/badge-plus"
+      ]
+    },
+    {
       "name": "animated-badge-question-mark",
       "type": "registry:component",
       "title": "Badge question mark, animated",
@@ -36730,6 +36776,121 @@
       ]
     },
     {
+      "name": "animated-bookmark-check",
+      "type": "registry:component",
+      "title": "Bookmark check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bookmark-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bookmark-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bookmark-check"
+      ]
+    },
+    {
+      "name": "animated-bookmark-minus",
+      "type": "registry:component",
+      "title": "Bookmark minus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bookmark-minus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bookmark-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bookmark-minus"
+      ]
+    },
+    {
+      "name": "animated-bookmark-off",
+      "type": "registry:component",
+      "title": "Bookmark off, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bookmark-off",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bookmark-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bookmark-off"
+      ]
+    },
+    {
+      "name": "animated-bookmark-plus",
+      "type": "registry:component",
+      "title": "Bookmark plus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bookmark-plus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bookmark-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bookmark-plus"
+      ]
+    },
+    {
+      "name": "animated-bookmark-x",
+      "type": "registry:component",
+      "title": "Bookmark x, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bookmark-x",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bookmark-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bookmark-x"
+      ]
+    },
+    {
       "name": "animated-boom-box",
       "type": "registry:component",
       "title": "Boom box, animated",
@@ -37765,6 +37926,52 @@
       ]
     },
     {
+      "name": "animated-circle-fading-plus",
+      "type": "registry:component",
+      "title": "Circle fading plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-fading-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-fading-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-fading-plus"
+      ]
+    },
+    {
+      "name": "animated-circle-minus",
+      "type": "registry:component",
+      "title": "Circle minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-minus"
+      ]
+    },
+    {
       "name": "animated-circle-pause",
       "type": "registry:component",
       "title": "Circle pause, animated",
@@ -37808,6 +38015,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/circle-play"
+      ]
+    },
+    {
+      "name": "animated-circle-plus",
+      "type": "registry:component",
+      "title": "Circle plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-plus"
       ]
     },
     {
@@ -38616,6 +38846,121 @@
       ]
     },
     {
+      "name": "animated-copy-check",
+      "type": "registry:component",
+      "title": "Copy check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copy-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copy-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copy-check"
+      ]
+    },
+    {
+      "name": "animated-copy-minus",
+      "type": "registry:component",
+      "title": "Copy minus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copy-minus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copy-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copy-minus"
+      ]
+    },
+    {
+      "name": "animated-copy-plus",
+      "type": "registry:component",
+      "title": "Copy plus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copy-plus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copy-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copy-plus"
+      ]
+    },
+    {
+      "name": "animated-copy-slash",
+      "type": "registry:component",
+      "title": "Copy slash, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copy-slash",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copy-slash.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copy-slash"
+      ]
+    },
+    {
+      "name": "animated-copy-x",
+      "type": "registry:component",
+      "title": "Copy x, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copy-x",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copy-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copy-x"
+      ]
+    },
+    {
       "name": "animated-corner-down-left",
       "type": "registry:component",
       "title": "Corner down left, animated",
@@ -38866,6 +39211,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/delete"
+      ]
+    },
+    {
+      "name": "animated-diamond-minus",
+      "type": "registry:component",
+      "title": "Diamond minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "diamond-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/diamond-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/diamond-minus"
+      ]
+    },
+    {
+      "name": "animated-diamond-plus",
+      "type": "registry:component",
+      "title": "Diamond plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "diamond-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/diamond-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/diamond-plus"
       ]
     },
     {
@@ -41603,6 +41994,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/funnel"
+      ]
+    },
+    {
+      "name": "animated-funnel-plus",
+      "type": "registry:component",
+      "title": "Funnel plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "funnel-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/funnel-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/funnel-plus"
+      ]
+    },
+    {
+      "name": "animated-funnel-x",
+      "type": "registry:component",
+      "title": "Funnel x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "funnel-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/funnel-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/funnel-x"
       ]
     },
     {
@@ -46390,6 +46827,29 @@
       ]
     },
     {
+      "name": "animated-octagon-minus",
+      "type": "registry:component",
+      "title": "Octagon minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "octagon-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/octagon-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/octagon-minus"
+      ]
+    },
+    {
       "name": "animated-octagon-pause",
       "type": "registry:component",
       "title": "Octagon pause, animated",
@@ -49472,6 +49932,29 @@
       ]
     },
     {
+      "name": "animated-square-bookmark",
+      "type": "registry:component",
+      "title": "Square bookmark, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-bookmark",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-bookmark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-bookmark"
+      ]
+    },
+    {
       "name": "animated-square-check",
       "type": "registry:component",
       "title": "Square check, animated",
@@ -49515,6 +49998,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-check-big"
+      ]
+    },
+    {
+      "name": "animated-square-dashed-plus",
+      "type": "registry:component",
+      "title": "Square dashed plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dashed-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dashed-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dashed-plus"
       ]
     },
     {
@@ -49656,6 +50162,29 @@
       ]
     },
     {
+      "name": "animated-square-minus",
+      "type": "registry:component",
+      "title": "Square minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-minus"
+      ]
+    },
+    {
       "name": "animated-square-pause",
       "type": "registry:component",
       "title": "Square pause, animated",
@@ -49745,6 +50274,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-play"
+      ]
+    },
+    {
+      "name": "animated-square-plus",
+      "type": "registry:component",
+      "title": "Square plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-plus"
       ]
     },
     {

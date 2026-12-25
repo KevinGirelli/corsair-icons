@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A trampoline: the plus drops on the point of the ribbon, which gives, and throws it up with a quarter turn.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -0.7, "rotate": -90, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.28, "y": 1.7, "rotate": -90 },
+        { "offset": 0.36, "y": 1.9, "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "y": -0.9, "rotate": -20 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 3",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "scale": [0.97, 1.08], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "scale": [1.03, 0.93] },
+        {}
+      ]
+    }
+  ]
+}
