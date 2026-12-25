@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The minus goes back and forth like an eraser, and the clipboard is dragged along, a little behind.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.32, "x": 1.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.5, "x": -1.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.66, "x": 0.7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.38, "x": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.56, "x": -0.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.72, "x": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

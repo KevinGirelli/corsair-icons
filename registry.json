@@ -35373,6 +35373,98 @@
       ]
     },
     {
+      "name": "animated-book-alert",
+      "type": "registry:component",
+      "title": "Book alert, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-alert",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-alert.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-alert"
+      ]
+    },
+    {
+      "name": "animated-book-audio",
+      "type": "registry:component",
+      "title": "Book audio, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-audio",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-audio.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-audio"
+      ]
+    },
+    {
+      "name": "animated-book-bookmark",
+      "type": "registry:component",
+      "title": "Book bookmark, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-bookmark",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-bookmark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-bookmark"
+      ]
+    },
+    {
+      "name": "animated-book-check",
+      "type": "registry:component",
+      "title": "Book check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-check"
+      ]
+    },
+    {
       "name": "animated-book-copy",
       "type": "registry:component",
       "title": "Book copy, animated",
@@ -35419,6 +35511,167 @@
       ]
     },
     {
+      "name": "animated-book-down",
+      "type": "registry:component",
+      "title": "Book down, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-down",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-down"
+      ]
+    },
+    {
+      "name": "animated-book-headphones",
+      "type": "registry:component",
+      "title": "Book headphones, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-headphones",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-headphones.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-headphones"
+      ]
+    },
+    {
+      "name": "animated-book-heart",
+      "type": "registry:component",
+      "title": "Book heart, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-heart",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-heart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-heart"
+      ]
+    },
+    {
+      "name": "animated-book-image",
+      "type": "registry:component",
+      "title": "Book image, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-image",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-image"
+      ]
+    },
+    {
+      "name": "animated-book-key",
+      "type": "registry:component",
+      "title": "Book key, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-key",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-key.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-key"
+      ]
+    },
+    {
+      "name": "animated-book-lock",
+      "type": "registry:component",
+      "title": "Book lock, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-lock",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-lock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-lock"
+      ]
+    },
+    {
+      "name": "animated-book-minus",
+      "type": "registry:component",
+      "title": "Book minus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-minus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-minus"
+      ]
+    },
+    {
       "name": "animated-book-open",
       "type": "registry:component",
       "title": "Book open, animated",
@@ -35442,6 +35695,29 @@
       ]
     },
     {
+      "name": "animated-book-open-check",
+      "type": "registry:component",
+      "title": "Book open check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-open-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-open-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-open-check"
+      ]
+    },
+    {
       "name": "animated-book-open-text",
       "type": "registry:component",
       "title": "Book open text, animated",
@@ -35462,6 +35738,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/book-open-text"
+      ]
+    },
+    {
+      "name": "animated-book-plus",
+      "type": "registry:component",
+      "title": "Book plus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-plus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-plus"
+      ]
+    },
+    {
+      "name": "animated-book-search",
+      "type": "registry:component",
+      "title": "Book search, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-search",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-search"
       ]
     },
     {
@@ -35508,6 +35830,98 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/book-type"
+      ]
+    },
+    {
+      "name": "animated-book-up",
+      "type": "registry:component",
+      "title": "Book up, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-up",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-up"
+      ]
+    },
+    {
+      "name": "animated-book-up-2",
+      "type": "registry:component",
+      "title": "Book up 2, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-up-2",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-up-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-up-2"
+      ]
+    },
+    {
+      "name": "animated-book-user",
+      "type": "registry:component",
+      "title": "Book user, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-user",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-user.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-user"
+      ]
+    },
+    {
+      "name": "animated-book-x",
+      "type": "registry:component",
+      "title": "Book x, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "book-x",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/book-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/book-x"
       ]
     },
     {
@@ -35577,6 +35991,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/bot-message-square"
+      ]
+    },
+    {
+      "name": "animated-box",
+      "type": "registry:component",
+      "title": "Box, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "box",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/box.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/box"
+      ]
+    },
+    {
+      "name": "animated-boxes",
+      "type": "registry:component",
+      "title": "Boxes, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "boxes",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/boxes.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/boxes"
       ]
     },
     {
@@ -36707,6 +37167,75 @@
       ]
     },
     {
+      "name": "animated-clipboard-check",
+      "type": "registry:component",
+      "title": "Clipboard check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-check"
+      ]
+    },
+    {
+      "name": "animated-clipboard-clock",
+      "type": "registry:component",
+      "title": "Clipboard clock, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-clock",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-clock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-clock"
+      ]
+    },
+    {
+      "name": "animated-clipboard-copy",
+      "type": "registry:component",
+      "title": "Clipboard copy, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-copy",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-copy.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-copy"
+      ]
+    },
+    {
       "name": "animated-clipboard-list",
       "type": "registry:component",
       "title": "Clipboard list, animated",
@@ -36727,6 +37256,167 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/clipboard-list"
+      ]
+    },
+    {
+      "name": "animated-clipboard-minus",
+      "type": "registry:component",
+      "title": "Clipboard minus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-minus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-minus"
+      ]
+    },
+    {
+      "name": "animated-clipboard-paste",
+      "type": "registry:component",
+      "title": "Clipboard paste, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-paste",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-paste.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-paste"
+      ]
+    },
+    {
+      "name": "animated-clipboard-pen",
+      "type": "registry:component",
+      "title": "Clipboard pen, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-pen",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-pen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-pen"
+      ]
+    },
+    {
+      "name": "animated-clipboard-pen-line",
+      "type": "registry:component",
+      "title": "Clipboard pen line, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-pen-line",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-pen-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-pen-line"
+      ]
+    },
+    {
+      "name": "animated-clipboard-plus",
+      "type": "registry:component",
+      "title": "Clipboard plus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-plus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-plus"
+      ]
+    },
+    {
+      "name": "animated-clipboard-type",
+      "type": "registry:component",
+      "title": "Clipboard type, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-type",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-type.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-type"
+      ]
+    },
+    {
+      "name": "animated-clipboard-x",
+      "type": "registry:component",
+      "title": "Clipboard x, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clipboard-x",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clipboard-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clipboard-x"
       ]
     },
     {
@@ -38179,6 +38869,29 @@
       ]
     },
     {
+      "name": "animated-graduation-cap",
+      "type": "registry:component",
+      "title": "Graduation cap, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "graduation-cap",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/graduation-cap.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/graduation-cap"
+      ]
+    },
+    {
       "name": "animated-grip-vertical",
       "type": "registry:component",
       "title": "Grip vertical, animated",
@@ -38498,6 +39211,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/houses"
+      ]
+    },
+    {
+      "name": "animated-id-card",
+      "type": "registry:component",
+      "title": "Id card, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "id-card",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/id-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/id-card"
+      ]
+    },
+    {
+      "name": "animated-id-card-lanyard",
+      "type": "registry:component",
+      "title": "Id card lanyard, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "id-card-lanyard",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/id-card-lanyard.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/id-card-lanyard"
       ]
     },
     {
@@ -38981,6 +39740,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/layout-dashboard"
+      ]
+    },
+    {
+      "name": "animated-lectern",
+      "type": "registry:component",
+      "title": "Lectern, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lectern",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lectern.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lectern"
       ]
     },
     {
@@ -44225,6 +45007,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/sticky-note"
+      ]
+    },
+    {
+      "name": "animated-sticky-note-check",
+      "type": "registry:component",
+      "title": "Sticky note check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sticky-note-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sticky-note-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sticky-note-check"
+      ]
+    },
+    {
+      "name": "animated-sticky-note-minus",
+      "type": "registry:component",
+      "title": "Sticky note minus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sticky-note-minus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sticky-note-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sticky-note-minus"
+      ]
+    },
+    {
+      "name": "animated-sticky-note-off",
+      "type": "registry:component",
+      "title": "Sticky note off, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sticky-note-off",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sticky-note-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sticky-note-off"
+      ]
+    },
+    {
+      "name": "animated-sticky-note-plus",
+      "type": "registry:component",
+      "title": "Sticky note plus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sticky-note-plus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sticky-note-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sticky-note-plus"
+      ]
+    },
+    {
+      "name": "animated-sticky-note-x",
+      "type": "registry:component",
+      "title": "Sticky note x, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sticky-note-x",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sticky-note-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sticky-note-x"
       ]
     },
     {

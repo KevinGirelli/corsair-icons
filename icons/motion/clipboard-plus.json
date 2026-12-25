@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The plus is put together, the flat stroke first and the upright one next, and the clip presses the sheet.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "9 14",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.08, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.1, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 1.12 },
+        {}
+      ],
+      "spring": "lively"
+    },
+    {
+      "parts": [3],
+      "origin": "12 11",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.28, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.3, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44, "scale": 1.12 },
+        {}
+      ],
+      "spring": "lively"
+    },
+    {
+      "parts": [0],
+      "origin": "12 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.38, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": 0.8, "scale": [1.06, 0.88] },
+        { "offset": 0.68, "y": -0.4 },
+        {}
+      ]
+    }
+  ]
+}

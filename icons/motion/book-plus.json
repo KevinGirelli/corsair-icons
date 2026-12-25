@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The plus shrinks, opens its arms, and the book gains a few pages.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 2],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.5, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "scale": 1.25 },
+        { "offset": 0.58, "scale": 0.92 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": [0.96, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "scale": [1.1, 1.02] },
+        { "offset": 0.62, "scale": [0.98, 1] },
+        {}
+      ]
+    }
+  ]
+}

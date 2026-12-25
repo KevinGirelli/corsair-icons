@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The badge swings on its lanyard, and the person in the photo always arrives a little late.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 1",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 6 },
+        { "offset": 0.38, "rotate": -5 },
+        { "offset": 0.56, "rotate": 3 },
+        { "offset": 0.72, "rotate": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": 1.1 },
+        { "offset": 0.46, "x": -1 },
+        { "offset": 0.64, "x": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The cap is thrown in the air, its tassel swings, and it comes back to the head.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.8, "scale": [1.02, 0.95] },
+        { "offset": 0.34, "y": -2.2, "rotate": -5 },
+        { "offset": 0.42, "y": -2.1, "rotate": -4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.6, "y": 0.7, "scale": [1.02, 0.96] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "22 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.16, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "rotate": 8 },
+        { "offset": 0.52, "rotate": -14 },
+        { "offset": 0.68, "rotate": 6 },
+        {}
+      ]
+    }
+  ]
+}
