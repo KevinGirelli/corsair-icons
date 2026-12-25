@@ -6804,8 +6804,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "archetype": "custom",
-      "partsHash": "sha256:2b1384a5c2166150e6a47995f67c5b6963ac8d89ae77c6e00713b6c1fc2eb180",
-      "hash": "sha256:6c059222d97301cc5fbb80839b6c4c47b18398d68f0e5b361eb606339ee25cb4"
+      "partsHash": "sha256:68476689cd5dba08da7a1b1d9676bd078354a1ce0205c908e76056d955feacbc",
+      "hash": "sha256:9fc731eec61970b3a0431155c507504cb348e7eeac4dca08221e5fc6eccef348"
     },
     {
       "name": "drill",
