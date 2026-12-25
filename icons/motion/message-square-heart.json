@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The heart winds up, rises swaying, and the balloon jumps after it.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.84, "rotate": -9 },
+        { "offset": 0.32, "y": -1.4, "scale": 1.04, "rotate": 12 },
+        { "offset": 0.56, "y": 0.1, "scale": 0.93, "rotate": -8 },
+        { "offset": 0.7, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 19",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": [1.03, 0.94] },
+        { "offset": 0.34, "y": -1.7, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.54, "scale": [1.04, 0.92] },
+        {}
+      ]
+    }
+  ]
+}
