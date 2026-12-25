@@ -8,7 +8,7 @@
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
   "tracks": [
     {
-      "parts": [2, 3, 4],
+      "parts": [2, 3],
       "origin": "18 18",
       "spring": "lively",
       "touch": true,
