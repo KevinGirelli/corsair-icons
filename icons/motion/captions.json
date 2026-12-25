@@ -1,0 +1,96 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The caption is spoken: the words appear one by one, line by line.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 1, "segments": ["M7 11h2", "M13 11h4", "M7 15h4", "M15 15h2"] }],
+  "tracks": [
+    {
+      "parts": ["1.0"],
+      "origin": "7 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.1, "scale": [0.3, 1], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.12,
+          "scale": [0.3, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.24, "scale": [1.15, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.1"],
+      "origin": "13 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.24, "scale": [0.3, 1], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.26,
+          "scale": [0.3, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.38, "scale": [1.15, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.2"],
+      "origin": "7 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.42, "scale": [0.3, 1], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.44,
+          "scale": [0.3, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.56, "scale": [1.15, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.3"],
+      "origin": "15 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.58, "scale": [0.3, 1], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.6,
+          "scale": [0.3, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.72, "scale": [1.15, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "y": -1 },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "y": -1 },
+        {}
+      ]
+    }
+  ]
+}

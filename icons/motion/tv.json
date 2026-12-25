@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The antenna looks for the signal on one side and the other, and the picture shakes until it catches.",
+  "family": "devices",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": -14 },
+        { "offset": 0.4, "rotate": 13 },
+        { "offset": 0.58, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "x": -1.2 },
+        { "offset": 0.57, "x": 1.2 },
+        { "offset": 0.66, "x": -0.8 },
+        { "offset": 0.75, "x": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

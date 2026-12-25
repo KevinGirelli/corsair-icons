@@ -1,0 +1,46 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The sign flashes: the letter A jumps, the D jumps next, and the board grows at the end.",
+  "family": "media",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "8 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.34, "scale": [1.08, 0.88], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "15.75 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.54, "scale": [1.08, 0.88] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "scale": 1.08 },
+        {}
+      ]
+    }
+  ]
+}

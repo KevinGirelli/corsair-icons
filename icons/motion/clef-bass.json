@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The head of the clef thumps the bass, and the two dots jump out, one and then the other.",
+  "family": "audio",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "7 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -8 },
+        { "offset": 0.32, "rotate": 5 },
+        { "offset": 0.48, "rotate": -7 },
+        { "offset": 0.66, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "19 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": 1.9, "scale": 1.4 },
+        { "offset": 0.44, "x": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "19 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.34, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "x": 1.9, "scale": 1.4 },
+        { "offset": 0.66, "x": -0.4 },
+        {}
+      ]
+    }
+  ]
+}
