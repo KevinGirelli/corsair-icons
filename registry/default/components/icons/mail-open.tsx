@@ -10,7 +10,7 @@ export const MailOpen = /* @__PURE__ */ createIcon("mail-open", {
   ),
   sharp: (
     <>
-      <path d="M21.2 8.4C21.7 8.78 22 9.37 22 10L22 22L2 22L2 9L12 1.5L21.2 8.4Z" />
+      <path d="M21.2 8.4L22 9L22 22L2 22L2 9L12 1.5L21.2 8.4Z" />
       <path d="M22 10L12 16.355L2 10" />
     </>
   ),

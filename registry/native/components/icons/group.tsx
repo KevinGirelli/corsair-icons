@@ -16,10 +16,10 @@ export const Group = /* @__PURE__ */ createIcon("group", {
   ),
   sharp: (
     <>
-      <Path d="M3 7V5c0-1.1.9-2 2-2h2" />
-      <Path d="M17 3h2c1.1 0 2 .9 2 2v2" />
-      <Path d="M21 17v2c0 1.1-.9 2-2 2h-2" />
-      <Path d="M7 21H5c-1.1 0-2-.9-2-2v-2" />
+      <Path d="M3 7L3 3L7 3" />
+      <Path d="M17 3L21 3L21 7" />
+      <Path d="M21 17L21 21L17 21" />
+      <Path d="M7 21L3 21L3 17" />
       <Rect x="7" y="7" width="7" height="5" />
       <Rect x="10" y="12" width="7" height="5" />
     </>

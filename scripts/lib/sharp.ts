@@ -5,8 +5,10 @@
  * corners becomes a point where the two lines meet.
  *
  * Only a small arc that joins two straight lines, touching both, is a corner.
- * Anything else is part of the drawing and stays: circles, curves, large arcs,
- * an arc next to a curve, and the half circle at the end of a line.
+ * Some drawings write that arc as a cubic curve: it is the same corner when it
+ * follows the arc that touches both lines. Anything else is part of the drawing
+ * and stays: circles, other curves, large arcs, an arc next to a curve, and the
+ * half circle at the end of a line.
  */
 import { parsePath, round } from "./path.ts";
 import { parseSvg, writeSvg, type Shape } from "./svg.ts";
@@ -20,6 +22,13 @@ export const CORNER_RADIUS = 3;
  * angle, about 3.7 at 30 degrees. Lines closer to turning back stay round.
  */
 const MAX_REACH = 4;
+
+/**
+ * How far a cubic curve may be from the arc that touches both lines and still
+ * be a rounded corner, on the grid. The drawings write a corner of 2 as
+ * `c0 1.1.9 2 2 2`: one decimal puts each point up to 0.07 off.
+ */
+export const CURVE_TOLERANCE = 0.1;
 
 /** How far from parallel two directions may be, in radians: coordinates have 3 decimals. */
 const ANGLE_TOLERANCE = 0.02;
@@ -46,6 +55,8 @@ type Segment =
       to: Point;
     }
   | { kind: "Z"; from: Point; to: Point };
+
+type Curve = Extract<Segment, { kind: "C" }>;
 
 /** A straight segment: a line, or the line that closes a path. */
 type Line = Extract<Segment, { kind: "L" | "Z" }>;
@@ -223,37 +234,57 @@ function meet(a: Point, u: Point, b: Point, v: Point): Point | undefined {
   return { x: a.x + t * u.x, y: a.y + t * u.y };
 }
 
-/** The point an arc rounds off, or nothing when the arc is not a rounded corner. */
-function cornerOf(segments: Segment[], index: number): Point | undefined {
-  const arc = segments[index];
-  if (arc?.kind !== "A") return undefined;
-  const { from, to, rx, ry, large, sweep } = arc;
-  const r = Math.abs(rx);
-  if (large || r === 0 || r > CORNER_RADIUS || Math.abs(r - Math.abs(ry)) > 1e-6) return undefined;
+/** Whether a curve stays on the arc of radius `r` that touches both lines, `leg` before and after `corner`. */
+function followsArc(curve: Curve, corner: Point, u: Point, v: Point, leg: number, r: number) {
+  const { from, c1, c2, to } = curve;
+  const start = { x: corner.x - leg * u.x, y: corner.y - leg * u.y };
+  const side = Math.sign(cross(u, v));
+  const center = { x: start.x - side * r * u.y, y: start.y + side * r * u.x };
+  for (let step = 0; step <= 8; step++) {
+    const t = step / 8;
+    const at = (a: number, b: number, c: number, d: number) =>
+      (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d;
+    const point = { x: at(from.x, c1.x, c2.x, to.x), y: at(from.y, c1.y, c2.y, to.y) };
+    if (Math.abs(length(minus(point, center)) - r) > CURVE_TOLERANCE) return false;
+  }
+  return true;
+}
 
+/** The point an arc or a curve rounds off, or nothing when it is not a rounded corner. */
+function cornerOf(segments: Segment[], index: number): Point | undefined {
+  const segment = segments[index];
+  if (segment?.kind !== "A" && segment?.kind !== "C") return undefined;
+  const { from, to } = segment;
   const before = lineBefore(segments, index);
   const after = lineAfter(segments, index);
   if (!before || !after) return undefined;
   const u = unit(minus(before.to, before.from));
   const v = unit(minus(after.to, after.from));
   if (![u.x, u.y, v.x, v.y].every(Number.isFinite)) return undefined;
-
-  const center = arcCenter(from, to, r, large, sweep);
-  if (!same(u, arcTangent(center, from, sweep)) || !same(v, arcTangent(center, to, sweep))) {
-    return undefined;
-  }
   const corner = meet(from, u, to, v);
-  // The corner lies ahead of the line before and behind the line after, and
-  // near the arc: lines that almost turn back would meet far away.
-  if (
-    !corner ||
-    dot(minus(corner, from), u) < 0 ||
-    dot(minus(to, corner), v) < 0 ||
-    length(minus(corner, from)) > MAX_REACH * r
-  ) {
-    return undefined;
+  if (!corner) return undefined;
+  // The corner lies ahead of the line before and behind the line after.
+  const legs = [dot(minus(corner, from), u), dot(minus(to, corner), v)] as const;
+  if (Math.min(...legs) < 0) return undefined;
+
+  let r: number;
+  if (segment.kind === "A") {
+    const { rx, ry, large, sweep } = segment;
+    r = Math.abs(rx);
+    if (large || r === 0 || Math.abs(r - Math.abs(ry)) > 1e-6) return undefined;
+    const center = arcCenter(from, to, r, large, sweep);
+    if (!same(u, arcTangent(center, from, sweep)) || !same(v, arcTangent(center, to, sweep))) {
+      return undefined;
+    }
+  } else {
+    const leg = (legs[0] + legs[1]) / 2;
+    r = leg / Math.tan(Math.acos(Math.max(-1, Math.min(1, dot(u, v)))) / 2);
+    if (Math.abs(legs[0] - legs[1]) / 2 > CURVE_TOLERANCE) return undefined;
+    if (!followsArc(segment, corner, u, v, leg, r)) return undefined;
   }
-  return corner;
+  // The corner is near the arc: lines that almost turn back would meet far away.
+  if (r > CORNER_RADIUS + 1e-6) return undefined;
+  return length(minus(corner, from)) > MAX_REACH * r ? undefined : corner;
 }
 
 /** The path with each rounded corner turned into a point. The same text when none is. */
@@ -264,7 +295,7 @@ export function sharpenPath(data: string): string {
 
   const sharp = segments.flatMap((segment, index): Segment[] => {
     const corner = corners[index];
-    if (!corner || segment.kind !== "A") return [segment];
+    if (!corner || (segment.kind !== "A" && segment.kind !== "C")) return [segment];
     return [
       { kind: "L", from: segment.from, to: corner },
       { kind: "L", from: corner, to: segment.to },

@@ -14,7 +14,7 @@ export const MailWarning = /* @__PURE__ */ createIcon("mail-warning", {
   ),
   sharp: (
     <>
-      <Path d="M22 10.5L22 4L2 4L2 18C2 19.1 2.9 20 4 20L16.5 20" />
+      <Path d="M22 10.5L22 4L2 4L2 20L16.5 20" />
       <Path d="M22 7L12 13.355L2 7" />
       <Path d="M20 14v4" />
       <Path d="M20 22v.01" />

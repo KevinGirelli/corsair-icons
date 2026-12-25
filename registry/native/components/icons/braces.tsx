@@ -12,7 +12,7 @@ export const Braces = /* @__PURE__ */ createIcon("braces", {
   ),
   sharp: (
     <>
-      <Path d="M8 3L5 3L5 10A2 2 0 0 1 3 12A2 2 0 0 1 5 14L5 19C5 20.1 5.9 21 7 21L8 21" />
+      <Path d="M8 3L5 3L5 10A2 2 0 0 1 3 12A2 2 0 0 1 5 14L5 21L8 21" />
       <Path d="M16 21L19 21L19 14C19 12.9 19.9 12 21 12A2 2 0 0 1 19 10L19 3L16 3" />
     </>
   ),

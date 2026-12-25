@@ -22,6 +22,12 @@ test.each([
   ],
   ["an open corner", "M4 4v14a2 2 0 0 0 2 2h14", "M4 4L4 20L20 20"],
   ["a corner that opens the path", "M3 5a2 2 0 0 1 2-2h14v18H3z", "M3 5L3 3L19 3L19 21L3 21Z"],
+  ["a corner drawn as a curve", "M4 4v14c0 1.1.9 2 2 2h14", "M4 4L4 20L20 20"],
+  ["a curve that opens the path", "M3 5c0-1.1.9-2 2-2h14v18H3z", "M3 5L3 3L19 3L19 21L3 21Z"],
+  ["a curve of radius 3", "M4 4v13c0 1.66 1.34 3 3 3h13", "M4 4L4 20L20 20"],
+  // The points of these curves are a little off, with one decimal: popsicle and popcorn.
+  ["a curve in a slanted corner", "M10 10l8.1 8.1c.9.7 2.1.7 2.9-.1l5-5", "M10 10L19.5 19.5L26 13"],
+  ["a curve that is not a right angle", "M4 8h16c.5 0 .9.4.8 1l-2.6 12", "M4 8L21.017 8L18.2 21"],
 ])("%s becomes a point", (_, path, sharp) => {
   expect(sharpenPath(path)).toBe(sharp);
 });
@@ -34,8 +40,24 @@ test.each([
   ["lines that almost turn back", "M4 4L20 5a1 1 0 0 1 0 2L4 8"],
   ["a path without arcs", "M4 4h16v16"],
   ["an arc at the open end of a path", "M19 3H5a2 2 0 0 0-2 2"],
+  ["a curve at the open end of a path", "M4 4h10c1.1 0 2 .9 2 2"],
+  ["a large curve", "M4 4v12c0 2.2 1.8 4 4 4h12"],
+  ["a curve longer on one side", "M4 4v14c0 1.1 1.5 2 4 2h12"],
+  ["a curve flatter than a corner", "M4 4v14c0 .2 1.8 2 2 2h14"],
+  ["a curve that does not touch its lines", "M4 4v14c1.1 0 2 .9 2 2h14"],
+  ["a curve that turns the other way", "M4 4h8c0 1.1.9 2 2 2v8"],
+  ["the tip of a knife, as in utensils", "M21 15V2a5 5 0 0 0-5 5v6"],
 ])("%s stays as it is", (_, path) => {
   expect(sharpenPath(path)).toBe(path);
+});
+
+test("a drawing loses its corners and keeps the curves of its shape", () => {
+  // The shirt: its collar is a half circle, its hem has an arc on one side and a curve on the other.
+  const shirt = "M20 4L16 2a4 4 0 0 1-8 0L4 4V10H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10H20z";
+  expect(sharpenPath(shirt)).toBe("M20 4L16 2A4 4 0 0 1 8 2L4 4L4 10L6 10L6 22L18 22L18 10L20 10Z");
+  // The hook of a question mark, all curves.
+  const mark = "M9 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3";
+  expect(sharpenPath(mark)).toBe(mark);
 });
 
 test("a rect loses small rounded corners and keeps large ones", () => {

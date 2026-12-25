@@ -10,7 +10,7 @@ export const FolderOpenDot = /* @__PURE__ */ createIcon("folder-open-dot", {
   ),
   sharp: (
     <>
-      <path d="M6 14L8 10L22.586 10L20.003 20L2 20L2 5C2 3.9 2.9 3 4 3L8.975 3L11.025 6L20 6L20 10" />
+      <path d="M6 14L8 10L22.586 10L20.003 20L2 20L2 3L8.975 3L11.025 6L20 6L20 10" />
       <circle cx="14" cy="15" r="1" fill="currentColor" />
     </>
   ),

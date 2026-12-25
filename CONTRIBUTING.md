@@ -103,12 +103,12 @@ Look at the icon with `pnpm icons:sheet --icons <name> --variants thin,light,reg
 
 `sharp` draws the regular icon with square ends and mitred corners. `pnpm icons:build` writes it from the regular drawing:
 
-- An arc of radius 3 or less that joins two straight lines, touching both, becomes the point where the lines meet. A `rect` with `rx` of 3 or less loses it. Circles, curves, larger arcs and half circles stay.
+- An arc of radius 3 or less that joins two straight lines, touching both, becomes the point where the lines meet. A cubic curve counts as that arc when it stays within 0.1 of it, so `c0 1.1.9 2 2 2` is a corner like `a2 2 0 0 0 2 2`. A `rect` with `rx` of 3 or less loses it. Circles, other curves, larger arcs, half circles and a corner at the open end of a line stay.
 - When that changes the drawing, it goes to `icons/sharp/<name>.svg`. Otherwise the component draws the regular shapes with square ends.
 - A narrow corner reaches far past its line. When the paint leaves the canvas, the shapes get `stroke-miterlimit="2"`, which cuts corners under 60 degrees flat.
 - When it still leaves the canvas, or the shape changes (W4) without an exception, the icon has no `sharp` until someone draws one. `variant="sharp"` is then a TypeScript error on it, `variants` in the manifest leaves it out, and `icons/pending.json` lists it with the reason.
 
-To draw one by hand, save it as `icons/sharp/<name>.svg` and add `"generated": false` to the icon's record. `pnpm icons:build` then keeps the file, and `pnpm icons:check` checks it like a generated one.
+To draw one by hand, save it as `icons/sharp/<name>.svg` and add `"generated": false` to the icon's record. `pnpm icons:build` then keeps the file, and `pnpm icons:check` checks it like a generated one. Two icons do this: `container`, whose top and bottom corners join a curve that the rule leaves round while the other four are points, and `party-popper`, whose streamers are curves by nature.
 
 | Rule | What it asks for                                                         |
 | ---- | ------------------------------------------------------------------------ |

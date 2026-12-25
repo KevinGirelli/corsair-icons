@@ -16,9 +16,9 @@ export const AlignCenterVertical = /* @__PURE__ */ createIcon("align-center-vert
   sharp: (
     <>
       <Path d="M12 2v20" />
-      <Path d="M8 10L2 10L2 6C2 4.9 2.9 4 4 4L8 4" />
+      <Path d="M8 10L2 10L2 4L8 4" />
       <Path d="M16 10L22 10L22 4L16 4" />
-      <Path d="M8 20L5 20L5 16C5 14.9 5.9 14 7 14L8 14" />
+      <Path d="M8 20L5 20L5 14L8 14" />
       <Path d="M16 14L19 14L19 20L16 20" />
     </>
   ),

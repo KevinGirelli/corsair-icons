@@ -12,6 +12,13 @@ export const Car = /* @__PURE__ */ createIcon("car", {
       <Circle cx="17" cy="17" r="2" />
     </>
   ),
-  sharp: true,
+  sharp: (
+    <>
+      <Path d="M19 17L22 17L22 13C22 12.1 21.3 11.3 20.5 11.1C18.7 10.6 16 10 16 10C16 10 14.7 8.6 13.8 7.7C13.3 7.3 12.7 7 12 7L4.034 7L2.2 10.8A3.7 3.7 0 0 0 2 12L2 17L5 17" />
+      <Circle cx="7" cy="17" r="2" />
+      <Path d="M9 17h6" />
+      <Circle cx="17" cy="17" r="2" />
+    </>
+  ),
 });
 export { Car as CarIcon };

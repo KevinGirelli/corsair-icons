@@ -15,7 +15,7 @@ export const Clapperboard = /* @__PURE__ */ createIcon("clapperboard", {
   sharp: (
     <>
       <Path d="m12.296 3.464 3.02 3.956" />
-      <Path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+      <Path d="M20.2 6L3 11L1.386 6.697L18.825 1.53L19.4 3.4Z" />
       <Path d="M3 11L21 11L21 21L3 21L3 19Z" />
       <Path d="m6.18 5.276 3.1 3.899" />
     </>

@@ -12,7 +12,7 @@ export const FolderKanban = /* @__PURE__ */ createIcon("folder-kanban", {
   ),
   sharp: (
     <>
-      <path d="M4 20L22 20L22 6L11.025 6L8.975 3L2 3L2 18C2 19.1 2.9 20 4 20Z" />
+      <path d="M4 20L22 20L22 6L11.025 6L8.975 3L2 3L2 20L4 20Z" />
       <path d="M8 10v4" />
       <path d="M12 10v2" />
       <path d="M16 10v6" />

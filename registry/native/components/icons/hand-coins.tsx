@@ -13,6 +13,14 @@ export const HandCoins = /* @__PURE__ */ createIcon("hand-coins", {
       <Circle cx="6" cy="5" r="3" />
     </>
   ),
-  sharp: true,
+  sharp: (
+    <>
+      <Path d="M11 15L13 15A2 2 0 1 0 13 11L9.222 11L3 17" />
+      <Path d="M7 21L9.286 19L14 19C15.1 19 16.1 18.6 16.8 17.8L21.4 13.4A2 2 0 0 0 18.65 10.49L14.45 14.39" />
+      <Path d="m2 16 6 6" />
+      <Circle cx="16" cy="9" r="2.9" />
+      <Circle cx="6" cy="5" r="3" />
+    </>
+  ),
 });
 export { HandCoins as HandCoinsIcon };

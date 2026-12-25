@@ -3,6 +3,6 @@ import { createIcon } from "@/registry/default/components/icons/icon";
 
 export const Space = /* @__PURE__ */ createIcon("space", {
   regular: <path d="M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1" />,
-  sharp: true,
+  sharp: <path d="M22 17L22 19L2 19L2 17" />,
 });
 export { Space as SpaceIcon };
