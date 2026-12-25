@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The note becomes a baton and conducts three beats, and the sheet leans where it points.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "6 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": 13 },
+        { "offset": 0.34, "rotate": -10 },
+        { "offset": 0.52, "rotate": 9 },
+        { "offset": 0.7, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.04, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 0.3, "y": -1.1, "rotate": 3 },
+        { "offset": 0.38, "x": -0.4, "rotate": -4 },
+        { "offset": 0.56, "x": 0.3, "rotate": 2.5 },
+        { "offset": 0.74, "rotate": -0.8 },
+        {}
+      ]
+    }
+  ]
+}

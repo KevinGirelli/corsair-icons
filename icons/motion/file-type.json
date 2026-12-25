@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The T is a tightrope walker: its top bar is the pole, tipping one way and the other as the sheet compensates.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 13 },
+        { "offset": 0.38, "rotate": -11 },
+        { "offset": 0.56, "rotate": 7 },
+        { "offset": 0.72, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.04, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": -1, "rotate": -3 },
+        { "offset": 0.42, "x": 0.8, "rotate": 3 },
+        { "offset": 0.6, "x": -0.3, "rotate": -1.5 },
+        {}
+      ]
+    }
+  ]
+}
