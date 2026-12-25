@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A tune runs along the keys, one at a time, and the lights come on with the notes.",
+  "family": "audio",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [5, 7, 6, 8],
+      "origin": "12 11",
+      "spring": "lively",
+      "at": [0, 0.6],
+      "stagger": 0.12,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": [1, 1.2] },
+        { "offset": 0.46, "scale": [1, 0.92] },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "center",
+      "spring": "lively",
+      "at": [0.06, 0.62],
+      "stagger": 0.24,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "y": -0.6, "scale": 1.4 },
+        { "offset": 0.48, "y": 0.4, "scale": 0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.2 },
+        { "offset": 0.4, "x": 0.7 },
+        { "offset": 0.6, "x": -0.5 },
+        {}
+      ]
+    }
+  ]
+}

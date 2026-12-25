@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arm lifts, lands on the edge of the record, and the DJ scratches back and forth.",
+  "family": "media",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "18 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": -9, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.36, "rotate": 8 },
+        { "offset": 0.72, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "x": -1.1 },
+        { "offset": 0.56, "x": 0.3 },
+        { "offset": 0.66, "x": -1 },
+        { "offset": 0.76, "x": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "x": -1.8, "y": 0.4 },
+        { "offset": 0.56, "x": 0.9, "y": -0.3 },
+        { "offset": 0.66, "x": -1.6, "y": 0.3 },
+        { "offset": 0.76, "x": 0.6 },
+        {}
+      ]
+    }
+  ]
+}

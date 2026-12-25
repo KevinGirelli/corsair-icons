@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The disc settles on the tray, and a glint makes half a turn on it.",
+  "family": "media",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M6.2 10.2a6 6 0 0 1 4-4\"/>", "<path d=\"M17.8 13.8a6 6 0 0 1-4 4\"/>"],
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.91 },
+        { "offset": 0.4, "scale": 1.03 },
+        { "offset": 0.6, "scale": 0.99 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0", "e1"],
+      "origin": "12 12",
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.08, "rotate": -40, "opacity": 0, "easing": "linear" },
+        { "offset": 0.2, "rotate": -15, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "rotate": 100, "opacity": 1 },
+        { "offset": 0.82, "rotate": 120, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    }
+  ]
+}

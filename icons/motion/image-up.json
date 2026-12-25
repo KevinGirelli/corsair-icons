@@ -1,0 +1,44 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arrow ducks, shoots up and tosses the picture and the sun into the air.",
+  "family": "media",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": 1.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "y": -1.7 },
+        { "offset": 0.56, "y": -1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44, "y": -1.4 },
+        { "offset": 0.62, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": -2.3 },
+        { "offset": 0.66, "y": -1.2 },
+        {}
+      ]
+    }
+  ]
+}

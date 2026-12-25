@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two chords: one pair of keys goes down, then the other, and the body of the piano fills with sound.",
+  "family": "audio",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [5, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 1.2] },
+        { "offset": 0.28, "scale": [1, 1.2], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "scale": [1, 1.2] },
+        { "offset": 0.58, "scale": [1, 1.2] },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": [1.02, 1.08] },
+        { "offset": 0.32 },
+        { "offset": 0.48, "scale": [1.03, 1.09] },
+        { "offset": 0.7 },
+        {}
+      ]
+    }
+  ]
+}

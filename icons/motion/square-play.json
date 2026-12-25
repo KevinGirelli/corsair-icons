@@ -15,7 +15,7 @@
         { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
         { "offset": 0.2, "scale": 0.91 },
         { "offset": 0.3, "scale": 0.91, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
-        { "offset": 0.5, "scale": 1.03 },
+        { "offset": 0.5, "scale": 1.05 },
         {}
       ]
     },
@@ -25,9 +25,9 @@
       "spring": "lively",
       "frames": [
         { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
-        { "offset": 0.2, "scale": 0.84 },
-        { "offset": 0.3, "scale": 0.84, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
-        { "offset": 0.5, "x": 1.2, "scale": 1.08 },
+        { "offset": 0.2, "x": -0.8, "scale": 0.86 },
+        { "offset": 0.3, "x": -0.8, "scale": 0.86, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "x": 0.8, "scale": 1.02 },
         {}
       ]
     }

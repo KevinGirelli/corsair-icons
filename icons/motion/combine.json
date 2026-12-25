@@ -35,8 +35,8 @@
       "at": [0.14, 0.9],
       "frames": [
         { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
-        { "offset": 0.2, "x": -0.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
-        { "offset": 0.5, "x": 1.2 },
+        { "offset": 0.2, "x": -1.2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "x": 0.7 },
         {}
       ]
     },
@@ -47,8 +47,8 @@
       "at": [0.1, 1],
       "frames": [
         { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
-        { "offset": 0.3, "scale": 0.72, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
-        { "offset": 0.62, "scale": 1.1 },
+        { "offset": 0.3, "x": 0.6, "scale": 0.72, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "x": 0.9, "scale": 1.1 },
         {}
       ]
     }
