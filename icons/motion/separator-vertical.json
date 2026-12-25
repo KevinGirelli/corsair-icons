@@ -1,0 +1,44 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Someone drags the separator: the line goes to one side and the other, pushing the arrows, and stays in the center.",
+  "family": "layout",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 3 },
+        { "offset": 0.46, "x": -2.6 },
+        { "offset": 0.68, "x": 0.7 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 2.8 },
+        { "offset": 0.5, "x": -1.7 },
+        { "offset": 0.72, "x": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": 1.8 },
+        { "offset": 0.46, "x": -2.8 },
+        { "offset": 0.7, "x": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

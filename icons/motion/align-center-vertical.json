@@ -1,0 +1,46 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Beads on a string: the lower one slides, the upper one drops after it, and a tug brings both back.",
+  "family": "layout",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3, 4],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.24, "y": 3 },
+        { "offset": 0.42, "y": 3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "y": -1.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.3, "y": 2.8 },
+        { "offset": 0.41, "y": 2.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "y": -2.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.34, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44, "scale": [1, 0.94], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "scale": [1, 1.12] },
+        {}
+      ]
+    }
+  ]
+}
