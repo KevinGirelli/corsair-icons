@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A curious queue: the two at the back stretch to peek, one after the other, and the front card turns to see who it is.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "6 19",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": [1, 1.24] },
+        { "offset": 0.5, "scale": [1, 1.24], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.68, "scale": [1, 0.9] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "2 17",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "scale": [1, 1.5] },
+        { "offset": 0.52, "scale": [1, 1.5], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.72, "scale": [1, 0.85] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "16 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.32, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.48, "rotate": 6.5 },
+        { "offset": 0.62, "rotate": 6.5, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

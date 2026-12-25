@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A typewriter: the label runs, the field travels with it and returns at the end of the line; then the lower one goes.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "4 2",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.2, 1] },
+        { "offset": 0.18, "scale": [0.2, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "scale": [1.06, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -2 },
+        { "offset": 0.18, "x": -2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "x": 1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "4 14",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "scale": [0.25, 1] },
+        { "offset": 0.54, "scale": [0.25, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.76, "scale": [1.08, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "x": -2 },
+        { "offset": 0.54, "x": -2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.76, "x": 1.4 },
+        {}
+      ]
+    }
+  ]
+}

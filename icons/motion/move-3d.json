@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A trip through space: the axes go right, go up, and come back through depth; the tip on each side pulls in its turn.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "x": 2.3 },
+        { "offset": 0.32, "x": 2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "x": 2.3, "y": -2.3 },
+        { "offset": 0.58, "x": 2.3, "y": -2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.78, "x": -0.4, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.2, "x": 2.9 },
+        { "offset": 0.32, "x": 2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "x": 2.3, "y": -2.3 },
+        { "offset": 0.58, "x": 2.3, "y": -2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.78, "x": -0.4, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "x": 2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "x": 2.3, "y": -2.9 },
+        { "offset": 0.58, "x": 2.3, "y": -2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.78, "x": -0.4, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
