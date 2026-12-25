@@ -462,9 +462,9 @@
       "ref": "#31"
     },
     "camera": {
-      "hash": "sha256:aab04d78184937d93234533f5e36dca3c3631c4e485152d456743f4093ec2e4f",
+      "hash": "sha256:9db441b5aec988aa1ce7866edb4c9a134239a73c73a12d31d4e8da715e30f31c",
       "by": ["Mary Read"],
-      "ref": "#40"
+      "ref": "#52"
     },
     "camera-off": {
       "hash": "sha256:52e27b6718898abf6365af1b7ec3d4659fcf916f6f8e1a1e337acdfb698db46b",
@@ -1542,9 +1542,9 @@
       "ref": "#43"
     },
     "import": {
-      "hash": "sha256:fe17363475beef7fb98941d3bfde8adb026b9b083fc14967910dc7192c3f7203",
+      "hash": "sha256:f4092998f440863116cfe4fce5a35f7cf1bf984798e001e2b1d924ffae3b7966",
       "by": ["Mary Read"],
-      "ref": "#35"
+      "ref": "#52"
     },
     "inbox": {
       "hash": "sha256:8fbf6e610e6ad0789771e7e9403f55da33073de8fe511962e0bbd50b2d6f4ca7",
@@ -2942,9 +2942,9 @@
       "ref": "#40"
     },
     "video-off": {
-      "hash": "sha256:7cb1de913f2ea2006b5c38a4b7743b6b71b4a46defb40bd9710a62d5c0536302",
+      "hash": "sha256:c09fd94c1e5287d739910d3b26bd3feabe8cc71cc53fb16e5c9b01d2503fed3c",
       "by": ["Mary Read"],
-      "ref": "#40"
+      "ref": "#52"
     },
     "videotape": {
       "hash": "sha256:17f7c35d13be4d609a03248cb83953b29bb57884492732a2cdb7e438e67d70f6",
