@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A skateboard trick: the pilcrow crouches, the board tips up, both fly together and land softly.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "15 14",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": [1, 0.84], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "y": -2.4, "rotate": 7 },
+        { "offset": 0.5, "y": -2.2, "rotate": -3, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "scale": [1, 0.86], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.8, "y": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4],
+      "origin": "20 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 1.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "y": -0.6, "rotate": 8 },
+        { "offset": 0.5, "x": -1.4, "y": -1.8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "x": -1, "y": 0.7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.8, "x": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

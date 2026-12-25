@@ -1,0 +1,66 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A ship at sea: the deck tips to the right and the lines slide to the wall, tips to the left and they come back.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 7 },
+        { "offset": 0.44, "rotate": 7 },
+        { "offset": 0.62, "rotate": -6 },
+        { "offset": 0.76, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 7 },
+        { "offset": 0.34, "x": 2.7, "y": 0.329, "rotate": 7 },
+        { "offset": 0.44, "x": 2.7, "y": 0.329, "rotate": 7 },
+        { "offset": 0.62, "x": 0.81, "y": -0.081, "rotate": -6 },
+        { "offset": 0.76, "x": -1, "y": 0.1, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 7 },
+        { "offset": 0.34, "x": 0.7, "y": 0.085, "rotate": 7 },
+        { "offset": 0.44, "x": 0.7, "y": 0.085, "rotate": 7 },
+        { "offset": 0.62, "x": 0.21, "y": -0.021, "rotate": -6 },
+        { "offset": 0.76, "x": -1, "y": 0.1, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 7 },
+        { "offset": 0.34, "x": 4.5, "y": 0.549, "rotate": 7 },
+        { "offset": 0.44, "x": 4.5, "y": 0.549, "rotate": 7 },
+        { "offset": 0.62, "x": 1.35, "y": -0.135, "rotate": -6 },
+        { "offset": 0.76, "x": -1, "y": 0.1, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

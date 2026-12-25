@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A carousel: one little horse rises while the other goes down, they trade places, and stop at the same height.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "6 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -2, "rotate": -7 },
+        { "offset": 0.48, "y": 2, "rotate": 6 },
+        { "offset": 0.74, "y": -1.1, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "18 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": 2, "rotate": 6 },
+        { "offset": 0.48, "y": -2, "rotate": -7 },
+        { "offset": 0.74, "y": 1.1, "rotate": 3 },
+        {}
+      ]
+    }
+  ]
+}

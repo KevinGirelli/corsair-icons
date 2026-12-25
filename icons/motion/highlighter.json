@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It highlights the sentence: sets the tip down, presses, pulls a straight stripe behind it, lifts, and the ink dries.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M3 22h12\"/>"],
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "3 20",
+      "spring": "firm",
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -2, "y": -0.8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        {
+          "offset": 0.24,
+          "x": -2,
+          "y": 0.1,
+          "scale": 0.93,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.54,
+          "x": 2.6,
+          "y": 0.1,
+          "scale": 0.93,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.68, "x": 2.2, "y": -1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -2, "y": -0.8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.24, "x": -2.53, "y": 0.63, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.54, "x": 2.07, "y": 0.63, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "x": 2.2, "y": -1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "3 22",
+      "touch": true,
+      "frames": [
+        { "opacity": 0, "scale": [0.1, 1], "easing": "steps(1, end)" },
+        { "offset": 0.24, "scale": [0.1, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.54, "easing": "steps(1, end)" },
+        { "offset": 0.64, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.86, "x": 11.2, "scale": [0.06, 1], "easing": "steps(1, end)" },
+        { "offset": 0.87, "opacity": 0, "x": 11.2, "scale": [0.06, 1], "easing": "steps(1, end)" },
+        { "opacity": 0 }
+      ]
+    }
+  ]
+}

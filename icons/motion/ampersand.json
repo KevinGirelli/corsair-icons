@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A rocking chair: the sign rocks back and forth on its round base, and the hand swings loose on the arm.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "10 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -0.8, "rotate": -9 },
+        { "offset": 0.42, "x": 0.7, "rotate": 8 },
+        { "offset": 0.62, "x": -0.4, "rotate": -5 },
+        { "offset": 0.8, "x": 0.2, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "17.5 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -2.144, "y": -1.075, "rotate": 10 },
+        { "offset": 0.42, "x": 1.74, "y": 1.122, "rotate": 2 },
+        { "offset": 0.62, "x": -1.126, "y": -0.623, "rotate": -12 },
+        { "offset": 0.8, "x": 0.608, "y": 0.403, "rotate": 8 },
+        {}
+      ]
+    }
+  ]
+}
