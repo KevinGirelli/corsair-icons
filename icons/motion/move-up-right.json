@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A handrail: the arrow goes up two stairs, a step to the right and a step up for each one, and slides back.",
+  "family": "arrows",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -2.4, "y": 2.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.26, "x": 0.5, "y": 2.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38, "x": 0.5, "y": -0.5, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "x": 3.4, "y": -0.5, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "x": 3.4, "y": -3.4 },
+        { "offset": 0.69, "x": 3.2, "y": -3.2 },
+        {}
+      ]
+    }
+  ]
+}

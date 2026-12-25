@@ -1,0 +1,29 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Juggling: the baton winds up, goes up in a half turn, lands in the hand and sways with the weight.",
+  "family": "arrows",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "rotate": -180, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.18,
+          "y": 1.4,
+          "rotate": -198,
+          "scale": 0.94,
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
+        },
+        { "offset": 0.46, "y": -2, "rotate": -50 },
+        { "offset": 0.6, "y": 1.6, "rotate": 12, "scale": 0.96 },
+        {}
+      ]
+    }
+  ]
+}
