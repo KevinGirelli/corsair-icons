@@ -37765,6 +37765,98 @@
       ]
     },
     {
+      "name": "animated-mail-badge",
+      "type": "registry:component",
+      "title": "Mail badge, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-badge",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-badge"
+      ]
+    },
+    {
+      "name": "animated-mail-check",
+      "type": "registry:component",
+      "title": "Mail check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-check"
+      ]
+    },
+    {
+      "name": "animated-mail-clock",
+      "type": "registry:component",
+      "title": "Mail clock, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-clock",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-clock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-clock"
+      ]
+    },
+    {
+      "name": "animated-mail-minus",
+      "type": "registry:component",
+      "title": "Mail minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-minus"
+      ]
+    },
+    {
       "name": "animated-mail-open",
       "type": "registry:component",
       "title": "Mail open, animated",
@@ -37785,6 +37877,144 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/mail-open"
+      ]
+    },
+    {
+      "name": "animated-mail-pen",
+      "type": "registry:component",
+      "title": "Mail pen, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-pen",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-pen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-pen"
+      ]
+    },
+    {
+      "name": "animated-mail-plus",
+      "type": "registry:component",
+      "title": "Mail plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-plus"
+      ]
+    },
+    {
+      "name": "animated-mail-question-mark",
+      "type": "registry:component",
+      "title": "Mail question mark, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-question-mark",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-question-mark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-question-mark"
+      ]
+    },
+    {
+      "name": "animated-mail-search",
+      "type": "registry:component",
+      "title": "Mail search, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-search",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-search"
+      ]
+    },
+    {
+      "name": "animated-mail-warning",
+      "type": "registry:component",
+      "title": "Mail warning, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-warning",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-warning.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-warning"
+      ]
+    },
+    {
+      "name": "animated-mail-x",
+      "type": "registry:component",
+      "title": "Mail x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mail-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mail-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mail-x"
       ]
     },
     {
@@ -38018,6 +38248,282 @@
       ]
     },
     {
+      "name": "animated-message-circle-check",
+      "type": "registry:component",
+      "title": "Message circle check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-check"
+      ]
+    },
+    {
+      "name": "animated-message-circle-code",
+      "type": "registry:component",
+      "title": "Message circle code, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-code",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-code.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-code"
+      ]
+    },
+    {
+      "name": "animated-message-circle-dashed",
+      "type": "registry:component",
+      "title": "Message circle dashed, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-dashed",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-dashed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-dashed"
+      ]
+    },
+    {
+      "name": "animated-message-circle-dashed-check",
+      "type": "registry:component",
+      "title": "Message circle dashed check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-dashed-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-dashed-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-dashed-check"
+      ]
+    },
+    {
+      "name": "animated-message-circle-heart",
+      "type": "registry:component",
+      "title": "Message circle heart, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-heart",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-heart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-heart"
+      ]
+    },
+    {
+      "name": "animated-message-circle-more",
+      "type": "registry:component",
+      "title": "Message circle more, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-more",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-more.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-more"
+      ]
+    },
+    {
+      "name": "animated-message-circle-off",
+      "type": "registry:component",
+      "title": "Message circle off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-off"
+      ]
+    },
+    {
+      "name": "animated-message-circle-plus",
+      "type": "registry:component",
+      "title": "Message circle plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-plus"
+      ]
+    },
+    {
+      "name": "animated-message-circle-question-mark",
+      "type": "registry:component",
+      "title": "Message circle question mark, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-question-mark",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-question-mark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-question-mark"
+      ]
+    },
+    {
+      "name": "animated-message-circle-reply",
+      "type": "registry:component",
+      "title": "Message circle reply, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-reply",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-reply.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-reply"
+      ]
+    },
+    {
+      "name": "animated-message-circle-warning",
+      "type": "registry:component",
+      "title": "Message circle warning, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-warning",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-warning.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-warning"
+      ]
+    },
+    {
+      "name": "animated-message-circle-x",
+      "type": "registry:component",
+      "title": "Message circle x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-circle-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-circle-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-circle-x"
+      ]
+    },
+    {
       "name": "animated-message-square",
       "type": "registry:component",
       "title": "Message square, animated",
@@ -38038,6 +38544,374 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/message-square"
+      ]
+    },
+    {
+      "name": "animated-message-square-check",
+      "type": "registry:component",
+      "title": "Message square check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-check"
+      ]
+    },
+    {
+      "name": "animated-message-square-code",
+      "type": "registry:component",
+      "title": "Message square code, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-code",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-code.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-code"
+      ]
+    },
+    {
+      "name": "animated-message-square-dashed",
+      "type": "registry:component",
+      "title": "Message square dashed, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-dashed",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-dashed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-dashed"
+      ]
+    },
+    {
+      "name": "animated-message-square-diff",
+      "type": "registry:component",
+      "title": "Message square diff, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-diff",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-diff.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-diff"
+      ]
+    },
+    {
+      "name": "animated-message-square-dot",
+      "type": "registry:component",
+      "title": "Message square dot, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-dot",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-dot.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-dot"
+      ]
+    },
+    {
+      "name": "animated-message-square-heart",
+      "type": "registry:component",
+      "title": "Message square heart, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-heart",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-heart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-heart"
+      ]
+    },
+    {
+      "name": "animated-message-square-lock",
+      "type": "registry:component",
+      "title": "Message square lock, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-lock",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-lock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-lock"
+      ]
+    },
+    {
+      "name": "animated-message-square-more",
+      "type": "registry:component",
+      "title": "Message square more, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-more",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-more.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-more"
+      ]
+    },
+    {
+      "name": "animated-message-square-off",
+      "type": "registry:component",
+      "title": "Message square off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-off"
+      ]
+    },
+    {
+      "name": "animated-message-square-plus",
+      "type": "registry:component",
+      "title": "Message square plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-plus"
+      ]
+    },
+    {
+      "name": "animated-message-square-quote",
+      "type": "registry:component",
+      "title": "Message square quote, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-quote",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-quote.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-quote"
+      ]
+    },
+    {
+      "name": "animated-message-square-reply",
+      "type": "registry:component",
+      "title": "Message square reply, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-reply",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-reply.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-reply"
+      ]
+    },
+    {
+      "name": "animated-message-square-share",
+      "type": "registry:component",
+      "title": "Message square share, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-share",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-share.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-share"
+      ]
+    },
+    {
+      "name": "animated-message-square-text",
+      "type": "registry:component",
+      "title": "Message square text, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-text",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-text"
+      ]
+    },
+    {
+      "name": "animated-message-square-warning",
+      "type": "registry:component",
+      "title": "Message square warning, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-warning",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-warning.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-warning"
+      ]
+    },
+    {
+      "name": "animated-message-square-x",
+      "type": "registry:component",
+      "title": "Message square x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "message-square-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/message-square-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/message-square-x"
       ]
     },
     {

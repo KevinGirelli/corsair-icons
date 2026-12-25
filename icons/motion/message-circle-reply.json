@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arrow backs up, gathers speed and hits the side of the balloon, which leans with it.",
+  "family": "communication",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "x": 1.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "x": -1.8 },
+        { "offset": 0.46, "x": -1.6 },
+        { "offset": 0.64, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "2 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.29, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "rotate": -6 },
+        { "offset": 0.62, "rotate": 2.5 },
+        {}
+      ]
+    }
+  ]
+}

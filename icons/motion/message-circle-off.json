@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The slash crosses the balloon from end to end, and the halves open and fit together again.",
+  "family": "communication",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "2 2",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.08, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.1, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.28 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "2 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.16, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "x": -1.2, "y": 1 },
+        { "offset": 0.44, "x": -1.2, "y": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "x": 1.2, "y": -1 },
+        { "offset": 0.48, "x": 1.2, "y": -1 },
+        {}
+      ]
+    }
+  ]
+}

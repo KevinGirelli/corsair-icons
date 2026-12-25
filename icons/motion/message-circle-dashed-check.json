@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The dashes go out and light up all around and, once the balloon is closed, the check is drawn.",
+  "family": "communication",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 8, "segments": ["M16 9 10.5 14.5", "M10.5 14.5 8 12"] }],
+  "tracks": [
+    {
+      "parts": [3, 6, 0, 2, 5, 4, 1, 7],
+      "origin": "12 12",
+      "spring": "lively",
+      "at": [0, 0.3],
+      "stagger": 0.045,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.24,
+          "scale": 0.92,
+          "opacity": 0.1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "scale": 1.06, "opacity": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": ["8.1"],
+      "origin": "8 12",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.54, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.56, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.62 },
+        {}
+      ]
+    },
+    {
+      "parts": ["8.0"],
+      "origin": "10.5 14.5",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.62, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.64, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.76, "scale": 1.12 },
+        {}
+      ],
+      "spring": "lively"
+    }
+  ]
+}
