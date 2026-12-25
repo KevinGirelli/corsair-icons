@@ -2906,6 +2906,16 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "pen-line": {
+      "hash": "sha256:9d4bb58df9718ae1fb253d09ae733107ea26e8cf1ee96ae07f17b83142308756",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "pen-off": {
+      "hash": "sha256:abef5b425ae9262299d914ac3ed554ee022566baaf4ca57bb3132bf2ac612c47",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "pen-tool": {
       "hash": "sha256:accbde569345206ae41970b75de0d45794f1cd21a0ac3d96403d99d375318fb3",
       "by": ["Mary Read"],
@@ -2915,6 +2925,26 @@
       "hash": "sha256:a0664bdc41f07522ba2dc2268e82703856024a38a2d77766f389053184086ff6",
       "by": ["Mary Read"],
       "ref": "#34"
+    },
+    "pencil-line": {
+      "hash": "sha256:07d84d0291401a0c0f68e33d676ff16194941a0065ef301a079532efa118ec7b",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "pencil-off": {
+      "hash": "sha256:5fca1f5d54780ef421cf8400a048058289d2b0d4ce4f47cd2ec10a6ee9ec68f8",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "pencil-ruler": {
+      "hash": "sha256:b8e5c8f7c30b5b05ffdcf90b165b928c51f8c318b2a8699a06c16cfe9dc6f899",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "pencil-sparkles": {
+      "hash": "sha256:61d5de1158c949362dfd6333aadbfbc375864b8f8b461f9bbf510faa80f766cc",
+      "by": ["Mary Read"],
+      "ref": "#61"
     },
     "phone": {
       "hash": "sha256:3cca1fe3748578ed64fe9d52bfb05a0605150e6b8471781ee6d194f2092462a5",
@@ -2986,6 +3016,11 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "pin-off": {
+      "hash": "sha256:9894ab1090e29dc505c65cef11aef9182ba0bb209e657ab25a1697da550aad03",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "pipette": {
       "hash": "sha256:b696d4e9e03857b58a84895663ccd4b3855aef3e72df1aac544596d35ac5fc7a",
       "by": ["Mary Read"],
@@ -3010,6 +3045,11 @@
       "hash": "sha256:c378f67a56e0e67666bd6df4ef6a93bf1278805b8889b47c414174d73e5123a1",
       "by": ["Mary Read"],
       "ref": "#34"
+    },
+    "pointer-off": {
+      "hash": "sha256:7c7130d7934f7a52be49ddec96097bfaab99c64ce135a5e69de987506978023e",
+      "by": ["Mary Read"],
+      "ref": "#61"
     },
     "power": {
       "hash": "sha256:676b169dfa920d3f6cde450f9b03e13e06823a6e2d7899fe5a1e2322f425d4f6",
@@ -3186,6 +3226,31 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "save-all": {
+      "hash": "sha256:75bea07f09907478caeacb7ddf6a00e165fc38206f9a0f92ee4b0ec4b7fc212d",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "save-check": {
+      "hash": "sha256:1752fdf8e1f6ce71a9e3af552d114f0c16b2e64688dc66639c6e077dd755c603",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "save-off": {
+      "hash": "sha256:e21a2e9d11c3179331dd77ff5ded9820ba404d730352ac7a09f2fe1fc148946c",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "save-pen": {
+      "hash": "sha256:ee20b5cd2dde4987c36add0e00c602121ff7a785b49d0bb02fe8ac7feb97eb37",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
+    "save-plus": {
+      "hash": "sha256:2f33c96c3e53d2095c4bab20cd6602a58a8b9a5eef50edfce29851655ec097ae",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "scale": {
       "hash": "sha256:d024f69412d677fc58f96972ea81a79f8126d7f0b24ca5dfd91fde8431bb5d17",
       "by": ["Mary Read"],
@@ -3210,6 +3275,11 @@
       "hash": "sha256:0cf4f3dbe16d2dcc893e3bb1522cff482e67602568a01863c6fe99669133a8c6",
       "by": ["Mary Read"],
       "ref": "#34"
+    },
+    "scissors-line-dashed": {
+      "hash": "sha256:e959fdff5ac4947d37408756d171a231a46a3a17d0d081f92ca7708d9d351a68",
+      "by": ["Mary Read"],
+      "ref": "#61"
     },
     "scroll": {
       "hash": "sha256:9a2fde352ff9e9f68f0f2f364c4e2a3786a183ddec76849b2137a48a439ae71a",
@@ -3431,6 +3501,11 @@
       "by": ["Mary Read"],
       "ref": "#60"
     },
+    "square-bottom-dashed-scissors": {
+      "hash": "sha256:f4408b6dcbc71b08c60262f7c6c1850f0d08d32ee57a7ce5eb416593c62edac9",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "square-check": {
       "hash": "sha256:f1116086577cd96a6dcedfe0691255bd0f0b0f2a9aacac525b57f1c445e6b3b2",
       "by": ["Mary Read"],
@@ -3486,6 +3561,11 @@
       "by": ["Mary Read"],
       "ref": "#40"
     },
+    "square-pen": {
+      "hash": "sha256:782ace4c6c746d3979126d8267b86f9a6007452fd4989a103197ca618c369762",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "square-pi": {
       "hash": "sha256:824fcd4d06d532019dbe5d78e6cfaba1e8c5dff4a06e8519c5fcfc22ba0d269e",
       "by": ["Mary Read"],
@@ -3516,10 +3596,20 @@
       "by": ["Mary Read"],
       "ref": "#59"
     },
+    "square-scissors": {
+      "hash": "sha256:197ac5648dc3fa511d79788265312f460f6681bc9dbe4c85cf4a3c611b97c471",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "square-sigma": {
       "hash": "sha256:92719973b074b077750e566f09a1716ae7bd425e1ad8fbd1a175fdbf69febacf",
       "by": ["Mary Read"],
       "ref": "#59"
+    },
+    "square-sparkles": {
+      "hash": "sha256:7731d3ab96bcb4e70aeb46a6d09035e70f070c6e5898cdf3343a3f7874096f00",
+      "by": ["Mary Read"],
+      "ref": "#61"
     },
     "square-stop": {
       "hash": "sha256:69c02f3a0009159663a7886afae3f9c853a120dd28a7b9b9326cd564a993a442",
@@ -3786,6 +3876,11 @@
       "by": ["Mary Read"],
       "ref": "#35"
     },
+    "touchpad-off": {
+      "hash": "sha256:dbbfefd5a1979c018df48935e7fb6fbc6a933efdc2e1513dc3055861ea04fdb1",
+      "by": ["Mary Read"],
+      "ref": "#61"
+    },
     "traffic-cone": {
       "hash": "sha256:656a0919c00afa7d9bcccd22934c53ff9807d1edd56d5ab67996fa448786fad1",
       "by": ["Mary Read"],
@@ -3795,6 +3890,11 @@
       "hash": "sha256:e7dedc062080d983764f580a70e3aa70966f328880578844aa07fba617470a36",
       "by": ["Mary Read"],
       "ref": "#28"
+    },
+    "trash-off": {
+      "hash": "sha256:2a37460503a13cf5418726ae294c4f78a1b01e3cbca185687329877646b0b758",
+      "by": ["Mary Read"],
+      "ref": "#61"
     },
     "trending-down": {
       "hash": "sha256:35477fc24938e29d13dc36efa2ba76dd74992faea053d8f9a16359c3b67e4b87",

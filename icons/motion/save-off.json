@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A disk that chokes the drive: it goes in, the drive tries to read it in jerks, and spits it out crooked and open.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": 1.8 },
+        { "offset": 0.23, "y": 0.9, "rotate": 3 },
+        { "offset": 0.33, "y": 1.8, "rotate": -3 },
+        { "offset": 0.43, "y": 0.9, "rotate": 3 },
+        { "offset": 0.52, "y": 1.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "y": -1.4, "rotate": -8 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 5],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.52, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "x": 0.919, "y": -0.919 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2, 4],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.52, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "x": -0.849, "y": 0.849 },
+        {}
+      ]
+    }
+  ]
+}

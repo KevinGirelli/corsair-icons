@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A slide trombone: the pencil slides out, comes back, goes even further, and everything sways to the music.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4, 5],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 1.626, "y": -1.626 },
+        { "offset": 0.26, "x": 1.414, "y": -1.414 },
+        { "offset": 0.42, "x": -0.141, "y": 0.141 },
+        { "offset": 0.58, "x": 1.98, "y": -1.98 },
+        { "offset": 0.7, "x": 1.202, "y": -1.202 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": -6 },
+        { "offset": 0.42, "rotate": 6 },
+        { "offset": 0.6, "rotate": -7 },
+        {}
+      ]
+    }
+  ]
+}
