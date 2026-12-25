@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A fish in a bowl: the arrow flicks its tail twice, swims right, bumps its nose on the glass, and the bowl sways.",
+  "family": "arrows",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "origin": "16 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.4, "rotate": 15 },
+        { "offset": 0.28, "x": -0.4, "rotate": -15, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "x": 2.4, "rotate": 5 },
+        { "offset": 0.56, "x": 0.4, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "loose",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "x": 1.4 },
+        { "offset": 0.64, "x": -0.6 },
+        {}
+      ]
+    }
+  ]
+}

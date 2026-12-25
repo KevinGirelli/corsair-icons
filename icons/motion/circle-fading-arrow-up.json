@@ -1,0 +1,85 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A strength tester: the hammer hits, the dashes light up one by one to the top, and the arrow climbs after them and rings the bell.",
+  "family": "arrows",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [6],
+      "origin": "12 12",
+      "spring": "loose",
+      "at": [0.08, 0.55],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 1.18 },
+        { "offset": 0.6, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "12 12",
+      "spring": "loose",
+      "at": [0.17, 0.64],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 1.18 },
+        { "offset": 0.6, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "loose",
+      "at": [0.26, 0.73],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 1.18 },
+        { "offset": 0.6, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "12 12",
+      "spring": "loose",
+      "at": [0.35, 0.82],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 1.18 },
+        { "offset": 0.6, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 16",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": 1.8, "scale": [1.1, 0.86] },
+        { "offset": 0.3, "y": 1, "scale": [1.05, 0.93], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.54, "y": -2.4 },
+        { "offset": 0.66, "y": -1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.57, "y": -1, "rotate": 5 },
+        { "offset": 0.66, "rotate": -5 },
+        { "offset": 0.75, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}

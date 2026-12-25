@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A heavy box: the arrow backs up and pushes, the box lifts on one corner, rocks on the edge, and drops back with a thud.",
+  "family": "arrows",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "4 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "rotate": -10 },
+        { "offset": 0.44, "rotate": -8 },
+        { "offset": 0.54, "rotate": -11, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.68, "scale": [1.04, 0.93] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 1.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.24, "x": -0.6 },
+        { "offset": 0.54, "x": -0.4 },
+        {}
+      ]
+    }
+  ]
+}
