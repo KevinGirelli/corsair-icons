@@ -5,6 +5,7 @@ import { choreographyProblems, movementOf, type Choreography } from "./choreogra
 import { settled } from "./ink.ts";
 import type { IconRecord, IconSources } from "./manifest.ts";
 import { qualityFindings } from "./quality.ts";
+import { unreadable } from "./svg.ts";
 
 export type Findings = { rule: string; message: string }[];
 
@@ -42,12 +43,17 @@ export async function measure(
   choreographies: Map<string, Choreography>
 ): Promise<Measured[]> {
   const readable = new Map([...choreographies].filter(([name]) => !invalid.has(name)));
+  const drawn = (name: string) =>
+    Object.values(sources.get(name) ?? {}).every((source) => unreadable(source) === undefined);
   const measured: Measured[] = [];
   for (const record of records) {
     const { name } = record;
     const regular = sources.get(name)?.regular;
     // Without a drawing, or with a movement the rules cannot read, nothing is measured.
     if (regular === undefined || invalid.has(name)) continue;
+    // G5 says which drawing cannot be read, of the icon or of its base.
+    const base = readable.get(name)?.base;
+    if (!drawn(name) || (base && !drawn(base))) continue;
     const movement = movementOf(record, readable, sources);
     const findings: Findings = choreographyProblems(
       record,

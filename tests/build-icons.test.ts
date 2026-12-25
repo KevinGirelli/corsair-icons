@@ -26,8 +26,8 @@ function build(text = checkInput({ ring, circle }).manifestText) {
   return buildFiles(root);
 }
 
-test("one component per icon and platform", () => {
-  const files = build();
+test("one component per icon and platform", async () => {
+  const files = await build();
   expect(files.get("registry/default/components/icons/circle.tsx")).toMatchInlineSnapshot(`
     "// Generated from icons/regular/circle.svg. Edit the SVG instead.
     import { createIcon } from "@/registry/default/components/icons/icon";
@@ -70,8 +70,8 @@ test.each([
   ["registry.json", "registry/default", "@corsair-icons", true],
   // React Native gets the animated icons after a prototype on devices.
   ["registry/native/registry.json", "registry/native", "@corsair-icons-native", false],
-])("%s has the icons, the categories and everything", (file, folder, namespace, animated) => {
-  const { items } = JSON.parse(build().get(file) ?? "") as {
+])("%s has the icons, the categories and everything", async (file, folder, namespace, animated) => {
+  const { items } = JSON.parse((await build()).get(file) ?? "") as {
     items: {
       name: string;
       files: { path: string }[];
@@ -114,12 +114,12 @@ test.each([
   }
 });
 
-test("an icon without an animation by hand has no animated copy", () => {
-  const files = build(checkInput({ ring, circle }).manifestText);
+test("an icon without an animation by hand has no animated copy", async () => {
+  const files = await build(checkInput({ ring, circle }).manifestText);
   expect([...files.keys()].filter((name) => name.includes("/animated/"))).toEqual([]);
 });
 
-test("an animation by hand comes from icons/motion/<name>.json, with its trigger in the registry", () => {
+test("an animation by hand comes from icons/motion/<name>.json, with its trigger in the registry", async () => {
   const text = checkInput({ ring, circle }, (records) => {
     const record = records.find(({ name }) => name === "circle");
     if (record) Object.assign(record, { archetype: "custom" });
@@ -139,7 +139,7 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
     "icons/motion/circle.json": JSON.stringify(motion),
     "icons/motion/approved.json": approvedFile({ circle: { motion, drawings: circle } }),
   });
-  const files = buildFiles(root);
+  const files = await buildFiles(root);
   expect(files.get("registry/default/components/icons/animated/circle.tsx")).toMatchInlineSnapshot(`
     ""use client";
     // Generated from icons/motion/circle.json, an animation by hand. Edit that file instead.
@@ -185,24 +185,24 @@ test("an animation by hand comes from icons/motion/<name>.json, with its trigger
     path.join(root, "icons/motion/circle.json"),
     JSON.stringify({ ...motion, duration: 400 })
   );
-  const changed = buildFiles(root);
+  const changed = await buildFiles(root);
   expect(changed.has("registry/default/components/icons/animated/circle.tsx")).toBe(false);
   expect(changed.get("registry.json")).not.toContain("animated-circle");
 
   rmSync(path.join(root, "icons/motion/circle.json"));
-  expect(() => buildFiles(root)).toThrow("has no icons/motion/circle.json");
+  await expect(buildFiles(root)).rejects.toThrow("has no icons/motion/circle.json");
 });
 
-test("it fills in what follows from the drawings, and is stable", () => {
+test("it fills in what follows from the drawings, and is stable", async () => {
   const { manifest } = checkInput({ ring, circle });
   for (const icon of manifest.icons) Object.assign(icon, { component: "", variants: [], hash: "" });
-  const files = build(formatManifest(manifest));
+  const files = await build(formatManifest(manifest));
   // Both have `sharp`: their corners are already square.
   const expected = checkInput({ ring, circle }, (records) => {
     for (const record of records) record.variants.splice(4, 0, "sharp");
   });
   expect(files.get("icons/manifest.json")).toBe(expected.manifestText);
-  expect(build(files.get("icons/manifest.json"))).toEqual(files);
+  expect(await build(files.get("icons/manifest.json"))).toEqual(files);
 });
 
 test("the manifest schema knows every category and refuses an unknown field", () => {
@@ -216,7 +216,7 @@ test("the manifest schema knows every category and refuses an unknown field", ()
   expect(validate({ ...manifest, icons: [{ ...icon, colour: "red" }] })).toBe(false);
 });
 
-test("sharp: a drawing when the corners change, none when they would leave the canvas", () => {
+test("sharp: a drawing when the corners change, none when they would leave the canvas", async () => {
   const rounded = svg('<rect x="3" y="3" width="18" height="18" rx="2" />');
   const spike = svg('<path d="M.5 12V.5H12" />');
   const icons = { rounded: { regular: rounded }, spike: { regular: spike } };
@@ -227,7 +227,7 @@ test("sharp: a drawing when the corners change, none when they would leave the c
     // Left from an older drawing.
     "icons/sharp/spike.svg": svg('<path d="M.5 12V.5H12" />', "sharp"),
   });
-  const files = buildFiles(root);
+  const files = await buildFiles(root);
   expect(files.get("icons/sharp/rounded.svg")).toBe(
     svg('<rect x="3" y="3" width="18" height="18" />', "sharp")
   );
@@ -242,7 +242,7 @@ test("sharp: a drawing when the corners change, none when they would leave the c
   expect(manifest.icons.map(({ variants }) => variants.includes("sharp"))).toEqual([true, false]);
 });
 
-test("the icons without sharp are listed, and a sharp drawn by hand is kept", () => {
+test("the icons without sharp are listed, and a sharp drawn by hand is kept", async () => {
   const spike = svg('<path d="M.5 12V.5H12" />');
   const drawn = svg('<path d="M1 12V1h11" />', "sharp");
   const icons = { kept: { regular: spike, sharp: drawn }, spike: { regular: spike } };
@@ -255,7 +255,7 @@ test("the icons without sharp are listed, and a sharp drawn by hand is kept", ()
     "icons/sharp/kept.svg": drawn,
     "icons/regular/spike.svg": spike,
   });
-  const files = buildFiles(root);
+  const files = await buildFiles(root);
   expect(files.get("icons/sharp/kept.svg")).toBe(drawn);
   expect(files.get("registry/default/components/icons/kept.tsx")).toContain(
     'sharp: <path d="M1 12V1h11" />,'
@@ -266,5 +266,15 @@ test("the icons without sharp are listed, and a sharp drawn by hand is kept", ()
   );
 
   rmSync(path.join(root, "icons/sharp/kept.svg"));
-  expect(() => buildFiles(root)).toThrow('"kept" says "generated": false');
+  await expect(buildFiles(root)).rejects.toThrow('"kept" says "generated": false');
+});
+
+test("a drawing that cannot be read is named", async () => {
+  const root = tempFolder({
+    "icons/manifest.json": checkInput({ ring }).manifestText,
+    "icons/regular/ring.svg": ring.regular.replace(CIRCLE, `<g>${CIRCLE}</g>`),
+  });
+  await expect(buildFiles(root)).rejects.toThrow(
+    "icons/regular/ring.svg cannot be read: <g> is not allowed"
+  );
 });
