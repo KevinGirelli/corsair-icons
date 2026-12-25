@@ -1,0 +1,43 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A claw machine: the claw goes down open, closes, lifts the prize slowly, and lets go right at the top.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "6 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "rotate": 14 },
+        { "offset": 0.36, "rotate": 14, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "rotate": -13 },
+        { "offset": 0.72, "rotate": -11 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "14 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "x": -0.238, "y": 1.935, "rotate": 2 },
+        {
+          "offset": 0.36,
+          "x": -0.238,
+          "y": 1.935,
+          "rotate": 22,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.6, "x": -0.205, "y": -1.8, "rotate": -5 },
+        { "offset": 0.72, "x": -0.147, "y": -1.526, "rotate": -23 },
+        {}
+      ]
+    }
+  ]
+}

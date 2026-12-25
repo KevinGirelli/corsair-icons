@@ -1,0 +1,32 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A cat's pounce: it crouches, wiggles its hind end, takes aim, and leaps on its prey.",
+  "family": "devices",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "4 4",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 1.2, "y": 1.2, "scale": 0.94 },
+        { "offset": 0.21, "x": 1.2, "y": 1.2, "scale": 0.94, "rotate": -6 },
+        { "offset": 0.3, "x": 1.2, "y": 1.2, "scale": 0.94, "rotate": 6 },
+        { "offset": 0.38, "x": 1.2, "y": 1.2, "scale": 0.94, "rotate": -6 },
+        {
+          "offset": 0.46,
+          "x": 1.6,
+          "y": 1.6,
+          "scale": 0.92,
+          "rotate": 4,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.6, "x": -1.9, "y": -1.9, "scale": 1.05 },
+        {}
+      ]
+    }
+  ]
+}

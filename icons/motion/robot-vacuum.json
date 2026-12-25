@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A stubborn vacuum: it bumps the baseboard, backs off dizzy, looks both ways, and goes to bump the same spot.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -0.8, "rotate": -5 },
+        { "offset": 0.46, "x": -0.8, "rotate": -5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.56, "x": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "x": -1, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 1.2 },
+        { "offset": 0.24, "x": -1, "rotate": -14 },
+        { "offset": 0.36, "x": 1, "rotate": 14 },
+        { "offset": 0.46 },
+        { "offset": 0.58, "x": 1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 5],
+      "origin": "19 5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -14 },
+        { "offset": 0.22, "rotate": 8 },
+        { "offset": 0.46 },
+        { "offset": 0.56, "rotate": -14 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 6],
+      "origin": "5 5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 10 },
+        { "offset": 0.22, "rotate": -10 },
+        { "offset": 0.46 },
+        { "offset": 0.56, "rotate": 10 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A sharp turn: the player tilts the controller with the car, to one side, to the other, and floors the button on the straight.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.22, "x": -1.6, "rotate": -8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.48, "x": 1.6, "rotate": 8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.64, "y": 0.6 },
+        { "offset": 0.76, "y": -1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "8 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.16, "rotate": -12, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.42, "rotate": 12, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "center",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "y": 0.8, "scale": 0.8 },
+        { "offset": 0.74, "y": 0.8, "scale": 0.8 },
+        {}
+      ]
+    }
+  ]
+}
