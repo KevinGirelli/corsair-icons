@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Surfing: the wave of the spell checker runs underneath, and the A rides up and down, leaning into it.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.2, "x": 1.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.44, "x": -2, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "x": 1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.2,
+          "x": 0.6,
+          "y": -1.5,
+          "rotate": 7,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.32, "y": -0.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.44,
+          "x": -0.8,
+          "y": -1.5,
+          "rotate": -8,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.56, "y": -0.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "x": 0.5, "y": -1.1, "rotate": 5 },
+        {}
+      ]
+    }
+  ]
+}

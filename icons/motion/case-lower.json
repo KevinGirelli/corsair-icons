@@ -1,0 +1,65 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two frogs: the a puffs its throat and croaks, the b answers, and they finish together.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "10 12.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 0.84 },
+        { "offset": 0.24, "scale": 1.2 },
+        { "offset": 0.38, "scale": 0.96 },
+        { "offset": 0.6, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.5 },
+        { "offset": 0.26, "y": -1.2 },
+        { "offset": 0.4 },
+        { "offset": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "14 12.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "scale": 0.84 },
+        { "offset": 0.47, "scale": 1.2 },
+        { "offset": 0.6, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "y": 0.5 },
+        { "offset": 0.48, "y": -1.2 },
+        { "offset": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "y": -1 },
+        {}
+      ]
+    }
+  ]
+}

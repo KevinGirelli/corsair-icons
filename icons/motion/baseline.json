@@ -1,0 +1,71 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A tightrope: the A balances on the line, its crossbar grows into a pole, and the two swing opposite ways.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "y": -0.6, "rotate": -8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.4, "y": -0.6, "rotate": 8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "y": -0.4, "rotate": -5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.78, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.18,
+          "x": -0.55,
+          "y": -0.5,
+          "rotate": 7,
+          "scale": [1.5, 1],
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.4,
+          "x": 0.55,
+          "y": -0.5,
+          "rotate": -7,
+          "scale": [1.5, 1],
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.6,
+          "x": -0.35,
+          "y": -0.4,
+          "rotate": 4,
+          "scale": [1.4, 1],
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.78, "x": 0.15, "scale": [1.05, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "y": 1.1, "rotate": -2, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.4, "y": 1.1, "rotate": 2, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "y": 0.6, "rotate": -1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.78, "y": -0.2 },
+        {}
+      ]
+    }
+  ]
+}

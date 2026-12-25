@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Holding hands: one leg of the H goes up, the other goes down, and the crossbar tilts between them without letting go.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "y": -1.25, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.4, "y": 1.25, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "y": -0.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.78, "y": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "y": 1.25, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.4, "y": -1.25, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "y": 0.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.78, "y": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "rotate": 11.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.4, "rotate": -11.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "rotate": 7.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.78, "rotate": -2.9 },
+        {}
+      ]
+    }
+  ]
+}

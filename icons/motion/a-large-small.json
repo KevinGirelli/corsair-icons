@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Who is taller: the small A stands on tiptoe and passes the big one, which crouches to be kind.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "18.5 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.92 },
+        { "offset": 0.32, "x": 0.3, "scale": 1.18 },
+        {
+          "offset": 0.42,
+          "x": 0.3,
+          "scale": 1.16,
+          "rotate": 4,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.52,
+          "x": 0.3,
+          "scale": 1.18,
+          "rotate": -4,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.6, "x": 0.3, "scale": 1.16, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.78, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "6.5 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "x": -0.6, "scale": [1, 0.79] },
+        { "offset": 0.62, "x": -0.6, "scale": [1, 0.79], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "scale": [1, 1.03] },
+        {}
+      ]
+    }
+  ]
+}

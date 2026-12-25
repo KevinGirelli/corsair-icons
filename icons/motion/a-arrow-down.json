@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Three clicks on smaller: the arrow tugs three times, and on each tug the A drops a size; then it fills out again.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 1.2 },
+        { "offset": 0.24, "y": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "y": 1.6 },
+        { "offset": 0.48, "y": 0.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "y": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "6.5 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.9 },
+        { "offset": 0.24, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "scale": 0.8 },
+        { "offset": 0.48, "scale": 0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "scale": 0.7 },
+        { "offset": 0.74, "scale": 0.7 },
+        {}
+      ]
+    }
+  ]
+}

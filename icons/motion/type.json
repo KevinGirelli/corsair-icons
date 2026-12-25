@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A bicycle pump: the top of the T goes up and down twice, and the foot inflates with each stroke.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -1.5 },
+        { "offset": 0.26, "y": 2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "y": -1.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "y": 2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.72, "y": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 1.094] },
+        { "offset": 0.26, "scale": [1, 0.875], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "scale": [1, 1.094], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "scale": [1, 0.875], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.72, "scale": [1, 1.038] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.8, 1] },
+        { "offset": 0.26, "scale": [1.35, 1] },
+        { "offset": 0.4, "scale": [1.2, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "scale": [1.7, 1] },
+        { "offset": 0.72, "scale": [0.94, 1] },
+        {}
+      ]
+    }
+  ]
+}
