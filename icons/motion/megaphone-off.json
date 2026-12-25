@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The megaphone rises to shout, the slash cuts it, and the halves jump apart.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "6 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -9 },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "x": 0.9, "y": -0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 3, 4],
+      "origin": "6 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -9 },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "x": -0.9, "y": 0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "2 2",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.24, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.26, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.38 },
+        {}
+      ]
+    }
+  ]
+}

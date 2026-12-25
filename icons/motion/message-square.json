@@ -1,0 +1,24 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The balloon jumps, lands on its feet and bounces once, like someone calling.",
+  "family": "communication",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 19",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "y": -2.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.34, "scale": [1.07, 0.88], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "scale": [1.03, 0.95] },
+        {}
+      ]
+    }
+  ]
+}

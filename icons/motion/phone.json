@@ -1,0 +1,29 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The handset leaves the hook, listens for a moment and goes back with a knock.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 1, "y": -1.2, "rotate": -16 },
+        {
+          "offset": 0.46,
+          "x": 1,
+          "y": -1.2,
+          "rotate": -12,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.6, "x": -0.3, "y": 0.6, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}

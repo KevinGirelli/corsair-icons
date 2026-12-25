@@ -1,0 +1,65 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The plus comes in two strokes, and the bell answers each one with a ring.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "15 8",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.08, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.1, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 5",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.44, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.46, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.56 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 10 },
+        { "offset": 0.4, "rotate": -5 },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "rotate": 10 },
+        { "offset": 0.78, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 3",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "rotate": 13 },
+        { "offset": 0.46, "rotate": -7 },
+        { "offset": 0.56, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "rotate": 13 },
+        { "offset": 0.84, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

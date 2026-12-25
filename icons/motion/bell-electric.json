@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The hammer hits the gong twice; the gong shakes and lets the wave go.",
+  "family": "communication",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 3],
+      "origin": "14 19",
+      "spring": "lively",
+      "touch": true,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.22, "rotate": -17, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "rotate": 5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "rotate": -17, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.21, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.29, "x": -1, "y": -0.7 },
+        { "offset": 0.38, "x": 0.2, "y": 0.1 },
+        { "offset": 0.45, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "x": -1, "y": -0.7 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.21, "scale": 0.86, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "scale": 1.06, "opacity": 1 },
+        { "offset": 0.45, "scale": 0.96, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "scale": 1.06, "opacity": 1 },
+        {}
+      ]
+    }
+  ]
+}

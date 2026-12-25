@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arrow backs into the bend, gathers speed and shoots to the right.",
+  "family": "communication",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "4 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "scale": [0.86, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "scale": [1.12, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "20 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.22,
+          "x": -2.24,
+          "scale": [1, 0.88],
+          "easing": "cubic-bezier(0.3, 0, 0.2, 1)"
+        },
+        { "offset": 0.5, "x": 1.92, "scale": [1, 1.06] },
+        {}
+      ]
+    }
+  ]
+}

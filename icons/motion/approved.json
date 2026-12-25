@@ -11,6 +11,11 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "antenna": {
+      "hash": "sha256:25bbd98638fd5209ef8b20e35e96af2e7d302d7df548811155f1c3e889aca857",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "app-window": {
       "hash": "sha256:570a1156819ddd12bd5fa258a47c3eaddbd48b5b247761c5884b75d600d9275e",
       "by": ["Mary Read"],
@@ -161,6 +166,41 @@
       "by": ["Mary Read"],
       "ref": "#28"
     },
+    "bell-check": {
+      "hash": "sha256:611784893c7ee8f3da35ebdc074462c37dd1f5c7596e65471db2da15964925e1",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "bell-dot": {
+      "hash": "sha256:20e58c21ec5aec2476643b51eeba1a0c16f064d90fd4296cf87f5700db523c4b",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "bell-electric": {
+      "hash": "sha256:58d5ac87633340787d53bc22deec49fbcbd9576e3fc45829604a6c00187629ef",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "bell-minus": {
+      "hash": "sha256:797478f1fda88c8419fb4a502c8c65f50fc97a1aeb2f03cebd16deaebe66f501",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "bell-off": {
+      "hash": "sha256:e6450a11f185002a37ffcadeade5c0a8cb5f45a80293397160a4c24b75ca4c2a",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "bell-plus": {
+      "hash": "sha256:240191749be9fbe733c798a2fb944cbc9ce6b1126df5d8db14f07fd8872726e7",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "bell-ring": {
+      "hash": "sha256:7aca543bd7e4da7fc4385623bdb5aee8f12bcc652767e22c6035efd1ea07c578",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "biohazard": {
       "hash": "sha256:49a5ee9347a20bf5a6139448d6db2212f280274bf82a2afcf184dfd69a5131f6",
       "by": ["Mary Read"],
@@ -175,6 +215,11 @@
       "hash": "sha256:5b5ff97639627a9628f1bc56126fbac87b23895346f3e854b634a59a24e0fd82",
       "by": ["Mary Read"],
       "ref": "#30"
+    },
+    "bot-message-square": {
+      "hash": "sha256:28df35d4f46f240a5afb75d3139e590271e5300b1b65c7fbfad84126dca2438d",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "bring-to-front": {
       "hash": "sha256:aba32003917b030d52435ec50c5c7c54366b0750a5c0d9f3cbaece8031cc4dd4",
@@ -336,6 +381,11 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "closed-caption": {
+      "hash": "sha256:60e1096a1d1a628c8e507009ad6a79ebd67b5e2bc9ba21079614bc28a6966020",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "cog": {
       "hash": "sha256:e4e6b15d3ae6e7c5e955b1130f7435e90078b5c2266c56eefa6b80243e0eba92",
       "by": ["Mary Read"],
@@ -356,10 +406,25 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "concierge-bell": {
+      "hash": "sha256:e78a1f87854347524b3122e318fe6a4b420c3d2afbefd3ad87ae9582ba16e902",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "construction": {
       "hash": "sha256:4434d0b3d0e870ce64834eb1b5cfee207e8a5ca1e3284deb9bc94962a381fa15",
       "by": ["Mary Read"],
       "ref": "#36"
+    },
+    "contact": {
+      "hash": "sha256:741c4f559d23a5983e2605bf1c35846d9ddc6a0cb1937b9d8490881caab1e0db",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "contact-round": {
+      "hash": "sha256:5f4b4e235c1d317ce179482f90843afd15ca3c06167007f40ade6cd15e045fa5",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "copy": {
       "hash": "sha256:cedf191651a00afc3d864acfca57f5c03ad9ea8629c1648a3c8b9696d2caafd8",
@@ -521,6 +586,11 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "forward": {
+      "hash": "sha256:afafbf35489651bb9b2dd8a5b4f8c3d6391c9be561ed6cd243bb3b4ac8073fac",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "funnel": {
       "hash": "sha256:188e9a4f8ae970ff5e4a819a9bc1b8c0d84bc4b7ba0e8210c5674000ab7759ac",
       "by": ["Mary Read"],
@@ -555,6 +625,11 @@
       "hash": "sha256:85cd655a59c88df70c111dbc6dcd1e61fc4d0df85ed2e6e0b34cc3f2d3ca23df",
       "by": ["Mary Read"],
       "ref": "#35"
+    },
+    "headset": {
+      "hash": "sha256:4ded4b5369e2d90752d4be0ba174ec0865e3c367e8776dca2c8d5d4e2fc209e8",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "heart": {
       "hash": "sha256:795fb17dadc56fc6d8e3eaf1d1641468bd6fa0e1baa6d6de4b69778551d901b5",
@@ -706,6 +781,21 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "mail-open": {
+      "hash": "sha256:c7da5a56db2ed043bec40c79119d93665fa3dec018882ecd5ac94e47c9f08333",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "mailbox": {
+      "hash": "sha256:1800d8aa996620283340c8f3504c274bc1fc8cc45f6a7b36dbebb20a88e190bc",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "mails": {
+      "hash": "sha256:2929411fe6d55c4002bbb91c5a837b36dcdc94f305e19351db9dd3e6b40ff9c2",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "map": {
       "hash": "sha256:48f5a4e46326bcf37f864afdd2cc851a37417499194150ee52d0c6e7e93a228e",
       "by": ["Mary Read"],
@@ -721,6 +811,16 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "megaphone": {
+      "hash": "sha256:9381e136c047efad558f5891d91e5145a64594d008a095d6b51ffdf63fb4aff6",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "megaphone-off": {
+      "hash": "sha256:2d4ae24ef712e0b7a90173fef38a207773feca398273b6132d5e189285a20a4e",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "menu": {
       "hash": "sha256:01b6181da9611382b86d6d0dd3ace7edede43bdf94eb5a9a86d74e38ce2c9c1f",
       "by": ["Mary Read"],
@@ -730,6 +830,26 @@
       "hash": "sha256:a8653e54341087988a166b0588f3ef129f18a4fd8510c5d32ce40323829d843c",
       "by": ["Mary Read"],
       "ref": "#35"
+    },
+    "message-circle": {
+      "hash": "sha256:d4dda4fe4f728d0c4faa42171419786bf8ff6839f654472cea30fcf6715a91ef",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "message-square": {
+      "hash": "sha256:980caa7d884ddb26f5b1b7a5c3a0bd466fce0d123e71676f3471f992b867b08e",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "messages-circle": {
+      "hash": "sha256:b414b5d1bc091090de8c157347d53d63f21f345a38a5c84c34252f4543f9d770",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "messages-square": {
+      "hash": "sha256:f6caf9912f8b1fdcc07daf1d147cf4a7a01711abf7f71343e79f34f7893224da",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "mic": {
       "hash": "sha256:4f77212cdabfed811c5581a4255dc3d6d93e7781f252ad1c2a55e84c52bf1b34",
@@ -946,6 +1066,41 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "phone": {
+      "hash": "sha256:3cca1fe3748578ed64fe9d52bfb05a0605150e6b8471781ee6d194f2092462a5",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "phone-call": {
+      "hash": "sha256:5b895faaa08a7cb7bbc77018d3fce4efc1140faa1e2b6e3eb37a1256ddc292be",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "phone-forwarded": {
+      "hash": "sha256:b4c8dc87ff7aa99ba4d40df0eace5398a2fc55d427dc5bde4fee73b3e8e63fc1",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "phone-incoming": {
+      "hash": "sha256:2c6632276866dff0b41df88a1ac552b0af5a5297955175f2474a9874a4967489",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "phone-missed": {
+      "hash": "sha256:07d9f137ca6dff8d5d3361b756bbfb94efa4b7816cff6f5b78b3dfb7ad8c828e",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "phone-off": {
+      "hash": "sha256:53ca0441bc32afadbf316295667bb4626ea4680e99067d84e1a1fdf289577264",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "phone-outgoing": {
+      "hash": "sha256:5bae0f1605e679ca9d9f0a5085acfaed1c01aa22431691e6c772fcf60ffb41fa",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "pin": {
       "hash": "sha256:79524548936c2e21d758088a4e9f7bbcb4e29661d370b60f186edb6b39a1f19c",
       "by": ["Mary Read"],
@@ -1036,6 +1191,16 @@
       "by": ["Mary Read"],
       "ref": "#35"
     },
+    "reply": {
+      "hash": "sha256:1a1958feeacfe93c62201e100536de6e4e76cab15de3bb7504d880c7e7fe684e",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "reply-all": {
+      "hash": "sha256:e37e9036a1340d441960dd025ce87038bcba7ee52ef29e873bd0455936e8c2ca",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "rotate-3d": {
       "hash": "sha256:6026d5940f4927143ae18b62a299e3e978b1c666502ee914c2c3354f4aa36384",
       "by": ["Mary Read"],
@@ -1051,10 +1216,25 @@
       "by": ["Mary Read"],
       "ref": "#33"
     },
+    "rss": {
+      "hash": "sha256:cf7d9d6a1677ecd4fad921aaa3e09429ab295a07a1cf16f54af25494945df302",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
     "sailboat": {
       "hash": "sha256:41f1069658797935095ae1561fb0b83bc7f3b82e85f14504db5a0fc093610178",
       "by": ["Mary Read"],
       "ref": "#28"
+    },
+    "satellite": {
+      "hash": "sha256:560a8886fb6fddb6f3a12972ae179e40673eddf0fdd13c9d4c893bedc4b393fa",
+      "by": ["Mary Read"],
+      "ref": "#38"
+    },
+    "satellite-dish": {
+      "hash": "sha256:01d6ced5fa1b834806f6e4b126e911b06fc98152a03f9ea81c8eaad3c55256c8",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "save": {
       "hash": "sha256:60d52d8d39278fe2eba038784c7b9378d883b377b133a359be9e99e41cf11f6a",
@@ -1215,6 +1395,11 @@
       "hash": "sha256:8ea381dadb670ad81bfeb0c7c965420385ffb6e7c6f91f30099d9a4bd59f695f",
       "by": ["Mary Read"],
       "ref": "#32"
+    },
+    "speech": {
+      "hash": "sha256:948c93c0239b184241c781beee4566ca653ff1eca67ea552ee312b8a531685a7",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "split": {
       "hash": "sha256:7f937c4ad4a15cc724deea372f0140883cdc6cf8681aed38a883e10fee5253a8",
@@ -1400,6 +1585,11 @@
       "hash": "sha256:3a1d8813478f1989ff9bc21f302ae93ba257a05a14be3e409c4ce252191b0db6",
       "by": ["Mary Read"],
       "ref": "#35"
+    },
+    "voicemail": {
+      "hash": "sha256:734b98a7d167d79a0020601e732ed00d6956cce1ffd92d7db263b0d3fe6ff85a",
+      "by": ["Mary Read"],
+      "ref": "#38"
     },
     "volume-2": {
       "hash": "sha256:a2583168f43cf0670d894a10c984b83b3f437886ef98f24d29b195154b050f96",

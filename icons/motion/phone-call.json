@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The phone shakes as it rings, and the waves come out one behind the other.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "10 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.07, "rotate": -7 },
+        { "offset": 0.17, "rotate": 7 },
+        { "offset": 0.27, "rotate": -7 },
+        { "offset": 0.37, "rotate": 5 },
+        { "offset": 0.48, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "13 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.14, "scale": 0.5, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "scale": 1.07, "opacity": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "13 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.32, "scale": 0.88, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "scale": 1.07, "opacity": 1 },
+        {}
+      ]
+    }
+  ]
+}
