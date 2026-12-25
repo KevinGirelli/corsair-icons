@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A conveyor belt: the arrow pulls, the lower block leaves, the upper one takes its place, and another comes in on top.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "y": -11, "easing": "linear" },
+        { "offset": 0.2, "y": -11, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "y": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "y": 11, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.2, "y": 13, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.46, "y": -2.4, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 3",
+      "spring": "firm",
+      "frames": [
+        {},
+        { "offset": 0.2, "scale": [1, 0.806], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "scale": [1, 1.067] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "18 21",
+      "spring": "firm",
+      "frames": [
+        {},
+        { "offset": 0.2, "y": -3.5, "scale": [1.1, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "y": 1.2, "scale": [0.92, 1] },
+        {}
+      ]
+    }
+  ]
+}

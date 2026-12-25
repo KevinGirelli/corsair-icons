@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A train: the arrow pulls away, the front car follows, the last one lags, and on braking it almost bumps the one ahead.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.5 },
+        { "offset": 0.3, "x": 2 },
+        { "offset": 0.58, "x": 2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.78, "x": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "17.5 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 0.5, "rotate": -7 },
+        { "offset": 0.42, "x": 1.8 },
+        { "offset": 0.64, "x": 1.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.84, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "6.5 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "x": 0.4, "rotate": -9 },
+        { "offset": 0.54, "x": 2.4 },
+        { "offset": 0.6, "x": 2.3, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "x": -0.4 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A walk through the gallery: each thumbnail lights up in turn, and the big photo follows from one side to the other.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2, 3, 4],
+      "origin": "center",
+      "spring": "firm",
+      "at": [0, 0.48],
+      "stagger": 0.17,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "y": 1, "scale": 1.15 },
+        { "offset": 0.4, "y": 1, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.8 },
+        { "offset": 0.22, "x": -1.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "x": 1.8 },
+        { "offset": 0.7, "x": 1.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.86, "x": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A stuck drawer: the arrow tugs and the sheet barely moves; on the second tug it gives way and comes down too.",
+  "family": "layout",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "y": 0.5 },
+        { "offset": 0.3, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.48, "y": 2.2 },
+        { "offset": 0.6, "y": 2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "y": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 10",
+      "spring": "firm",
+      "frames": [
+        {},
+        { "offset": 0.14, "scale": [1, 1.2] },
+        { "offset": 0.3, "scale": [1, 1], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "y": 2, "scale": [1, 1.16] },
+        { "offset": 0.6, "y": 2, "scale": [1, 1.04], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "y": -0.3, "scale": [1, 0.99] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        {},
+        { "offset": 0.14, "y": 2, "scale": [0.9, 1] },
+        { "offset": 0.3, "scale": [1.1, 1], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.46, "y": 3.6, "scale": [0.9, 1] },
+        { "offset": 0.6, "y": 2.4, "scale": [1, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "y": -0.4, "scale": [1, 1] },
+        {}
+      ]
+    }
+  ]
+}

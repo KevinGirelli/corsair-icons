@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The two formats turn against each other, become one halfway, and each stops in the other's place.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.28, "rotate": -45, "scale": 0.94 },
+        { "offset": 0.44, "rotate": -45, "scale": 0.94, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.7, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "rotate": 90, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.28, "rotate": 45, "scale": 0.94 },
+        { "offset": 0.44, "rotate": 45, "scale": 0.94, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.7, "rotate": -5 },
+        {}
+      ]
+    }
+  ]
+}

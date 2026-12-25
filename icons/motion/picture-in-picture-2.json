@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A magnet: the little window is dragged to the middle of the screen, let go, and it sticks back to the corner.",
+  "family": "layout",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "17 16.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.1,
+          "x": -0.6,
+          "y": -0.7,
+          "scale": 0.8,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.3, "x": -4.4, "y": -5, "scale": 0.75 },
+        {
+          "offset": 0.46,
+          "x": -4.4,
+          "y": -5,
+          "scale": 0.75,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.6, "x": -0.6, "y": -0.7, "scale": 0.8, "easing": "linear" },
+        { "offset": 0.68, "x": 0.8, "y": 0.8, "scale": 1.04 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.64, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "x": 0.9, "y": 0.9 },
+        { "offset": 0.86, "x": -0.3, "y": -0.3 },
+        {}
+      ]
+    }
+  ]
+}
