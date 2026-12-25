@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A handsaw: the slash goes back and forth through the ribbon, which shakes along, and the two halves come loose on the last stroke.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.2, "y": -1.2 },
+        { "offset": 0.27, "x": 1.2, "y": 1.2 },
+        { "offset": 0.41, "x": -1.2, "y": -1.2 },
+        { "offset": 0.56, "x": 1.2, "y": 1.2 },
+        { "offset": 0.72, "x": 1, "y": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12 },
+        { "offset": 0.27, "x": 0.4, "y": 0.4 },
+        { "offset": 0.41, "x": -0.4, "y": -0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "x": -1.2, "y": 1.2 },
+        { "offset": 0.72, "x": -0.9, "y": 0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "19 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12 },
+        { "offset": 0.27, "x": 0.4, "y": 0.4 },
+        { "offset": 0.41, "x": -0.4, "y": -0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "x": 1.4, "y": -1.2, "rotate": 7 },
+        { "offset": 0.72, "x": 1.1, "y": -0.9, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}

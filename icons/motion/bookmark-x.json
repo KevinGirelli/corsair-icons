@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A corset: the X is the lace, it pulls once and then harder, the ribbon narrows at the waist and breathes when it lets go.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -6 },
+        { "offset": 0.28, "rotate": 11 },
+        { "offset": 0.38, "rotate": 6 },
+        { "offset": 0.54, "rotate": 17 },
+        { "offset": 0.64, "rotate": 16 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 6 },
+        { "offset": 0.28, "rotate": -11 },
+        { "offset": 0.38, "rotate": -6 },
+        { "offset": 0.54, "rotate": -17 },
+        { "offset": 0.64, "rotate": -16 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.02, 1] },
+        { "offset": 0.28, "scale": [0.92, 1] },
+        { "offset": 0.38, "scale": [0.95, 1] },
+        { "offset": 0.54, "scale": [0.85, 1.03] },
+        { "offset": 0.64, "scale": [0.86, 1.03] },
+        {}
+      ]
+    }
+  ]
+}
