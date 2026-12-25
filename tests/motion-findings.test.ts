@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { expect, test } from "vitest";
@@ -91,10 +91,31 @@ test("a file that is not JSON stops no thread, and its icon is not measured", as
   expect([...findings.keys()]).toEqual(["bar", "line", "lost", "still"]);
 }, 60_000);
 
-test("a thread that fails fails the check", async () => {
+test("a drawing that cannot be read stops no thread, and its icon is not measured", async () => {
   const root = checkout();
   writeFileSync(path.join(root, "icons/regular/ring.svg"), "not a drawing");
-  await expect(run(root, 2)).rejects.toThrow();
+  for (const threads of [1, 2]) {
+    const { findings } = await run(root, threads);
+    expect([...findings.keys()]).toEqual(["bar", "line", "lost", "still"]);
+  }
+}, 60_000);
+
+test("nor is an icon whose base cannot be read", async () => {
+  const root = checkout();
+  const file = path.join(root, "icons/motion/line.json");
+  writeFileSync(file, JSON.stringify({ ...motions.line, version: 2, base: "ring" }));
+  writeFileSync(path.join(root, "icons/regular/ring.svg"), "not a drawing");
+  const { findings } = await run(root, 1);
+  expect([...findings.keys()]).toEqual(["bar", "lost", "still"]);
+});
+
+test("a thread that fails fails the check", async () => {
+  const root = checkout();
+  const read = [readManifest(root).icons, readSources(root), readChoreographies(root)] as const;
+  // The threads read the files again, and this one is a folder by then.
+  rmSync(path.join(root, "icons/regular/ring.svg"));
+  mkdirSync(path.join(root, "icons/regular/ring.svg"));
+  await expect(motionFindings(root, ...read, new Set(), 2)).rejects.toThrow("EISDIR");
 }, 60_000);
 
 test("a computer with little memory gets few threads, whatever its cores", () => {

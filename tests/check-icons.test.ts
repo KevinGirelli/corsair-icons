@@ -36,6 +36,25 @@ test.each([
   expect(drawn(regular)).toContain(rule);
 });
 
+test("a drawing that cannot be read is only G5: nothing measures it, and its exceptions stay", () => {
+  const measured: string[] = [];
+  const measure = (what: string) => () => {
+    measured.push(what);
+    return [];
+  };
+  const input: CheckInput = {
+    ...checkInput({ ring: { regular: ring.regular.replace(CIRCLE, `<g>${CIRCLE}</g>`) } }),
+    exceptions: [{ icon: "ring", rule: "W3", reason: "the lines are close" }],
+    weights: measure("weights"),
+    sharp: measure("sharp"),
+    tone: measure("tone"),
+  };
+  expect(checkIcons(input).map(({ file, rule }) => [file, rule])).toEqual([
+    ["icons/regular/ring.svg", "G5"],
+  ]);
+  expect(measured).toEqual([]);
+});
+
 test("a filled drawing follows the same rules, with its own limits", () => {
   const same = svg('<path d="M3 3h18v18H3z" />', "filled");
   expect(drawn(ring.regular, same)).toEqual([]);

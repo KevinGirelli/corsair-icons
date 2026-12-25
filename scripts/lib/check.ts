@@ -18,6 +18,7 @@ import {
   paintedBox,
   parseSvg,
   ROOT_ATTRIBUTES,
+  unreadable,
   writeSvg,
   type Drawing,
   type DrawnStyle,
@@ -165,13 +166,10 @@ function checkDrawing(style: DrawnStyle, source: string, report: Report) {
 
 /** `filled` covers the same box as `regular`, so a toggle does not move the icon. */
 function checkFilled(regular: string, filled: string, report: Report) {
-  let boxes;
-  try {
-    boxes = [regular, filled].map((source) => paintedBox(parseSvg(source).shapes));
-  } catch {
-    return; // G5 already says why the drawing cannot be read.
-  }
-  const [a, b] = boxes as [Box, Box];
+  const [a, b] = [regular, filled].map((source) => paintedBox(parseSvg(source).shapes)) as [
+    Box,
+    Box,
+  ];
   const sides = ["minX", "minY", "maxX", "maxY"] as const;
   const drift = Math.max(...sides.map((side) => Math.abs(a[side] - b[side])));
   if (drift > FILLED_DRIFT + TOLERANCE) {
@@ -237,6 +235,8 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
   const used = new Set<Exception>();
   /** Icons whose movement was not measured: nothing says their exceptions are not needed. */
   const unmeasured = new Set<string>();
+  /** Icons with a drawing that cannot be read: only G5 speaks of them, and their exceptions stay. */
+  const unread = new Set<string>();
 
   const reporter = (file: string, icon: string): Report => {
     return (rule, message) => {
@@ -262,6 +262,9 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
       if (source !== undefined) checkDrawing(style, source, reporter(svgFile(style, name), name));
     }
 
+    if (Object.values(files).some((source) => unreadable(source) !== undefined)) unread.add(name);
+    const measurable = !unread.has(name);
+
     const { regular } = files;
     const record = records.get(name);
     const report = reporter(svgFile(regular === undefined ? "filled" : "regular", name), name);
@@ -272,8 +275,10 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
       const twin = drawings.get(regular);
       if (twin) report("N7", `is the same drawing as "${twin}": make it an alias`);
       else drawings.set(regular, name);
-      for (const { rule, message } of input.weights?.(regular) ?? []) report(rule, message);
-      if (files.filled !== undefined) {
+      if (measurable) {
+        for (const { rule, message } of input.weights?.(regular) ?? []) report(rule, message);
+      }
+      if (measurable && files.filled !== undefined) {
         checkFilled(regular, files.filled, reporter(svgFile("filled", name), name));
       }
     }
@@ -286,14 +291,16 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
     }
     // Without a file, the record says whether the icon has `sharp`; `pnpm icons:build --check` checks it.
     const sharp = files.sharp !== undefined || record.variants.includes("sharp");
-    const sharpSource = files.sharp ?? (sharp ? input.squareEnds?.(regular ?? "") : undefined);
+    const sharpSource = !measurable
+      ? undefined
+      : (files.sharp ?? (sharp && regular !== undefined ? input.squareEnds?.(regular) : undefined));
     if (regular !== undefined && sharpSource !== undefined) {
       const sharpReport = reporter(svgFile(files.sharp ? "sharp" : "regular", name), name);
       for (const { rule, message } of input.sharp?.(regular, sharpSource) ?? []) {
         sharpReport(rule, message);
       }
     }
-    if (record.tone !== undefined && regular !== undefined) {
+    if (measurable && record.tone !== undefined && regular !== undefined) {
       const toneReport = reporter(MANIFEST, name);
       for (const { rule, message } of input.tone?.(regular, record.tone) ?? []) {
         toneReport(rule, `${name}: ${message}`);
@@ -364,7 +371,11 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
     const report = (message: string) =>
       problems.push({ file: EXCEPTIONS, rule: "E1", message: `${label}: ${message}` });
     if (!EXCEPTIONAL_RULES.includes(rule)) report("this rule takes no exceptions");
-    else if (!used.has(exception) && !(rule.startsWith("A") && unmeasured.has(icon))) {
+    else if (
+      !used.has(exception) &&
+      !unread.has(icon) &&
+      !(rule.startsWith("A") && unmeasured.has(icon))
+    ) {
       report("is no longer needed: remove it");
     }
     if (reason.trim() === "") report("needs a reason");

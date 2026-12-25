@@ -21,6 +21,7 @@ import { isApproved, readApprovals } from "./lib/approval.ts";
 import { animatedComponent, nativeComponent, webComponent } from "./lib/components.ts";
 import { COVERAGE, coverageReport, readMostUsed } from "./lib/coverage.ts";
 import { toneCandidates } from "./lib/duotone.ts";
+import { settled } from "./lib/ink.ts";
 import {
   byName,
   derivedFields,
@@ -30,7 +31,7 @@ import {
 } from "./lib/manifest.ts";
 import { buildRegistry, NATIVE, WEB } from "./lib/registry.ts";
 import { sharpStyle } from "./lib/sharp.ts";
-import { DRAWN_STYLES, parseSvg, writeSvg } from "./lib/svg.ts";
+import { DRAWN_STYLES, parseSvg, unreadable, writeSvg } from "./lib/svg.ts";
 
 const COMPONENT_FOLDERS = ["registry/default/components/icons", "registry/native/components/icons"];
 /** The animated icons of the web. React Native gets them after the prototype on devices. */
@@ -59,8 +60,11 @@ function formatPending(sharp: { icon: string; reason: string }[]): string {
   return `{\n  "sharp": ${list}\n}\n`;
 }
 
-/** Every generated file and its text, by path from the root. */
-export function buildFiles(root: string): Map<string, string> {
+/**
+ * Every generated file and its text, by path from the root. The loop turns
+ * after each icon, to free what was drawn (see `settled`).
+ */
+export async function buildFiles(root: string): Promise<Map<string, string>> {
   const files = new Map<string, string>();
   const sources = readSources(root);
   const exceptionsFile = path.join(root, "icons", "exceptions.json");
@@ -81,9 +85,12 @@ export function buildFiles(root: string): Map<string, string> {
   /** Icons that need a `sharp` drawing by hand, and why. */
   const pending: { icon: string; reason: string }[] = [];
   for (const [name, drawings] of sources) {
+    await settled();
     for (const style of DRAWN_STYLES) {
       const source = drawings[style];
       if (source === undefined || (style === "sharp" && !handDrawn.has(name))) continue;
+      const reason = unreadable(source);
+      if (reason) throw new Error(`icons/${style}/${name}.svg cannot be read: ${reason}`);
       const formatted = writeSvg(style, parseSvg(source).shapes);
       drawings[style] = formatted;
       files.set(`icons/${style}/${name}.svg`, formatted);
@@ -120,10 +127,14 @@ export function buildFiles(root: string): Map<string, string> {
   files.set("icons/manifest.json", formatManifest(manifest));
   const mostUsed = readMostUsed(root);
   if (mostUsed) {
-    const withoutClosedShape = mostUsed.icons.filter((name) => {
+    const withoutClosedShape: string[] = [];
+    for (const name of mostUsed.icons) {
+      await settled();
       const regular = sources.get(name)?.regular;
-      return regular !== undefined && toneCandidates(regular).length === 0;
-    });
+      if (regular !== undefined && toneCandidates(regular).length === 0) {
+        withoutClosedShape.push(name);
+      }
+    }
     files.set(COVERAGE, coverageReport(manifest, mostUsed, withoutClosedShape));
   }
 
@@ -133,6 +144,7 @@ export function buildFiles(root: string): Map<string, string> {
   /** What the site previews and the docs recommend, for the animations by hand. */
   const triggers = new Map<string, Trigger>();
   for (const [name, drawings] of sources) {
+    await settled();
     // Only a `sharp` file is left of the icon: it goes with the leftovers.
     if (drawings.regular === undefined && drawings.filled === undefined) continue;
     const record = records.get(name);
@@ -177,10 +189,10 @@ function leftovers(root: string, files: Map<string, string>): string[] {
   });
 }
 
-function main() {
+async function main() {
   const { values } = parseArgs({ options: { check: { type: "boolean", default: false } } });
   const root = process.cwd();
-  const files = buildFiles(root);
+  const files = await buildFiles(root);
 
   const changed = [...files].filter(([file, text]) => {
     const full = path.join(root, file);
@@ -207,4 +219,4 @@ function main() {
   console.log(`${files.size} files, ${changed.length} written, ${stale.length} deleted`);
 }
 
-if (import.meta.main) main();
+if (import.meta.main) await main();

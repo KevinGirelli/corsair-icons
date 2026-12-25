@@ -191,3 +191,13 @@ export function paintedBox(shapes: Shape[], strokeWidth = 2): Box {
     maxY: box.maxY + half,
   };
 }
+
+/** Why the rules cannot measure a drawing, or undefined when they can. */
+export function unreadable(source: string): string | undefined {
+  try {
+    const sides = Object.values(paintedBox(parseSvg(source).shapes));
+    return sides.every(Number.isFinite) ? undefined : "it has coordinates that are not numbers";
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
