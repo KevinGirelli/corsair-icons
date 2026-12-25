@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "loop",
+  "intent": "The pinwheel turns in three gusts: it speeds up, almost stops, and another one comes.",
+  "family": "loading",
+  "duration": 1500,
+  "cycle": 1500,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "touch": true,
+      "frames": [
+        {},
+        { "offset": 0.333, "rotate": 120 },
+        { "offset": 0.667, "rotate": 240 },
+        { "rotate": 360 }
+      ]
+    }
+  ]
+}

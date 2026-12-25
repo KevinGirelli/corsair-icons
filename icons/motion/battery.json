@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The last charge crosses the battery, hits the wall and goes out, and the terminal jumps.",
+  "family": "devices",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M6 10v4\"/>"],
+  "tracks": [
+    {
+      "parts": ["e0"],
+      "origin": "6 12",
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.06, "scale": [1, 0.4], "opacity": 0, "easing": "linear" },
+        {
+          "offset": 0.14,
+          "scale": [1, 1],
+          "opacity": 1,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.42, "x": 8, "opacity": 1, "easing": "linear" },
+        { "offset": 0.5, "x": 8, "scale": [1, 0.4], "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "22 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "x": 1.2, "scale": [1, 1.15] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.38, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "x": 1.1 },
+        {}
+      ]
+    }
+  ]
+}

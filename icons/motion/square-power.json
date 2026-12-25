@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The key is pressed: the symbol sinks deeper than the frame, goes dark and comes back lit.",
+  "family": "status",
+  "duration": 550,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "scale": 0.91 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.26,
+          "scale": 0.72,
+          "opacity": 0.35,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.5, "scale": 1.12 },
+        {}
+      ]
+    }
+  ]
+}

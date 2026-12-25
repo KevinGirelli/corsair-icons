@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The check opens like a pocket knife and locks, and the box feels the click.",
+  "family": "status",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "split": [{ "part": 1, "segments": ["M16 9 10.5 14.5", "M10.5 14.5 8 12"] }],
+  "tracks": [
+    {
+      "parts": ["1.0"],
+      "origin": "10.5 14.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": -34, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.1"],
+      "origin": "10.5 14.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 34, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "rotate": -12 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "scale": 0.92 },
+        {}
+      ]
+    }
+  ]
+}

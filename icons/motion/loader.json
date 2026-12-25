@@ -1,0 +1,19 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "loop",
+  "intent": "The spokes dip toward the center one after the other, and the wave goes around.",
+  "family": "loading",
+  "duration": 1200,
+  "cycle": 1200,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 6, 7],
+      "origin": "12 12",
+      "at": [0, 0.3],
+      "stagger": 0.1,
+      "frames": [{}, { "offset": 0.4, "scale": 0.74, "opacity": 0.35 }, {}]
+    }
+  ]
+}

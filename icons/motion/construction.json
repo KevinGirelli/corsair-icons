@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The barrier drops into place, and the two signals on top take turns like hazard lights.",
+  "family": "status",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 5, 6, 7],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "y": 0.7 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": [1, 1.171], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "scale": [1, 0.9] },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "7 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "y": 0.7, "scale": [1, 0.4] },
+        { "offset": 0.46, "scale": [1, 1.25] },
+        { "offset": 0.6, "scale": [1, 0.4] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "17 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "y": 0.7 },
+        { "offset": 0.46, "scale": [1, 0.4] },
+        { "offset": 0.6, "scale": [1, 1.25] },
+        { "offset": 0.74, "scale": [1, 0.6] },
+        {}
+      ]
+    }
+  ]
+}

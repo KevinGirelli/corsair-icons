@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The beat runs along the line: it climbs, plunges and calms down again.",
+  "family": "health",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "sharp": "static" },
+  "split": [
+    {
+      "part": 0,
+      "segments": [
+        "M2 12h2.49a2 2 0 0 0 1.92-1.46l2.35-8.36a.25.25 0 0 1 .48 0",
+        "M9.24 2.18l5.52 19.64",
+        "M14.76 21.82a.25.25 0 0 0 .48 0l2.35-8.36A2 2 0 0 1 19.52 12H22"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "parts": ["0.0"],
+      "origin": "2 12",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.12, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.14, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.34 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.1"],
+      "origin": "9.24 2.18",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.33, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.35, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.48 },
+        {}
+      ]
+    },
+    {
+      "parts": ["0.2"],
+      "origin": "14.76 21.82",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.47, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.49, "scale": 0.2, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "scale": 1.06 },
+        {}
+      ]
+    }
+  ]
+}

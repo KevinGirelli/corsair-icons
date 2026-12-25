@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "It shakes its head no, and the X turns further than the sign, like a face.",
+  "family": "status",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 0.9, "scale": [0.95, 1] },
+        { "offset": 0.36, "x": -1.1, "scale": [0.95, 1] },
+        { "offset": 0.54, "x": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 2.3, "scale": [0.82, 1] },
+        { "offset": 0.38, "x": -2.3, "scale": [0.82, 1] },
+        { "offset": 0.56, "x": 1.3 },
+        {}
+      ]
+    }
+  ]
+}
