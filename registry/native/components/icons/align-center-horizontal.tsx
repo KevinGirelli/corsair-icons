@@ -19,7 +19,7 @@ export const AlignCenterHorizontal = /* @__PURE__ */ createIcon("align-center-ho
       <Path d="M10 16L10 22L4 22L4 16" />
       <Path d="M10 8L10 2L4 2L4 8" />
       <Path d="M20 16L20 19L14 19L14 16" />
-      <Path d="M14 8L14 7C14 5.9 14.9 5 16 5L20 5L20 8" />
+      <Path d="M14 8L14 5L20 5L20 8" />
     </>
   ),
 });

@@ -14,8 +14,8 @@ export const ToyBrick = /* @__PURE__ */ createIcon("toy-brick", {
   sharp: (
     <>
       <Rect x="3" y="8" width="18" height="12" />
-      <Path d="M10 8L10 5C10 4.4 9.6 4 9 4L5 4L5 8" />
-      <Path d="M19 8L19 5C19 4.4 18.6 4 18 4L14 4L14 8" />
+      <Path d="M10 8L10 4L5 4L5 8" />
+      <Path d="M19 8L19 4L14 4L14 8" />
     </>
   ),
 });

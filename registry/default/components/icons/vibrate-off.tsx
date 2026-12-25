@@ -11,6 +11,14 @@ export const VibrateOff = /* @__PURE__ */ createIcon("vibrate-off", {
       <line x1="2" y1="2" x2="22" y2="22" />
     </>
   ),
-  sharp: true,
+  sharp: (
+    <>
+      <path d="m2 8 2 2-2 2 2 2-2 2" />
+      <path d="m22 8-2 2 2 2-2 2 2 2" />
+      <path d="M8 8L8 19L16 19L16 16" />
+      <path d="M16 10.34L16 5L10.66 5" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </>
+  ),
 });
 export { VibrateOff as VibrateOffIcon };

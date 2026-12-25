@@ -14,7 +14,7 @@ export const SquareCenterlineDashedHorizontal = /* @__PURE__ */ createIcon("squa
   ),
   sharp: (
     <>
-      <path d="M8 3L3 3L3 19C3 20.1 3.9 21 5 21L8 21" />
+      <path d="M8 3L3 3L3 21L8 21" />
       <path d="M16 3L21 3L21 21L16 21" />
       <path d="M12 20v2" />
       <path d="M12 14v2" />

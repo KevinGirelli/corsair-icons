@@ -14,7 +14,7 @@ export const Vote = /* @__PURE__ */ createIcon("vote", {
   sharp: (
     <>
       <Path d="m9 12 2 2 4-4" />
-      <Path d="M5 7C5 5.9 5.9 5 7 5L19 5L19 19L5 19L5 7Z" />
+      <Path d="M5 7L5 5L19 5L19 19L5 19L5 7Z" />
       <Path d="M22 19H2" />
     </>
   ),

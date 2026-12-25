@@ -15,7 +15,7 @@ export const CopyCheck = /* @__PURE__ */ createIcon("copy-check", {
     <>
       <Path d="m12 15 2 2 4-4" />
       <Rect x="8" y="8" width="14" height="14" />
-      <Path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      <Path d="M4 16C2.9 16 2 15.1 2 14L2 2L14 2C15.1 2 16 2.9 16 4" />
     </>
   ),
 });

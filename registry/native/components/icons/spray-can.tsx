@@ -18,6 +18,19 @@ export const SprayCan = /* @__PURE__ */ createIcon("spray-can", {
       <Path d="m13 19 8-2" />
     </>
   ),
-  sharp: true,
+  sharp: (
+    <>
+      <Path d="M3 3h.01" />
+      <Path d="M7 5h.01" />
+      <Path d="M11 7h.01" />
+      <Path d="M3 7h.01" />
+      <Path d="M7 9h.01" />
+      <Path d="M3 11h.01" />
+      <Rect x="15" y="5" width="4" height="4" />
+      <Path d="M19 9L21 11L21 22L13 22L13 11L15 9" />
+      <Path d="m13 14 8-2" />
+      <Path d="m13 19 8-2" />
+    </>
+  ),
 });
 export { SprayCan as SprayCanIcon };

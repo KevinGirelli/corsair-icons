@@ -11,6 +11,14 @@ export const Container = /* @__PURE__ */ createIcon("container", {
       <path d="M18 17.5V9.4" />
     </>
   ),
-  sharp: true,
+  sharp: (
+    <>
+      <path d="M22 7.7L22 6.695L14.076 1.79L2 8.824L2 17.305L9.924 22.21L22 15.176L22 14.2Z" />
+      <path d="M10 21.9V14L2.1 9.1" />
+      <path d="m10 14 11.9-6.9" />
+      <path d="M14 19.8v-8.1" />
+      <path d="M18 17.5V9.4" />
+    </>
+  ),
 });
 export { Container as ContainerIcon };

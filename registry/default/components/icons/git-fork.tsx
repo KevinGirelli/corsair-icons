@@ -11,6 +11,14 @@ export const GitFork = /* @__PURE__ */ createIcon("git-fork", {
       <path d="M12 12v3" />
     </>
   ),
-  sharp: true,
+  sharp: (
+    <>
+      <circle cx="12" cy="18" r="3" />
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="18" cy="6" r="3" />
+      <path d="M18 9L18 12L6 12L6 9" />
+      <path d="M12 12v3" />
+    </>
+  ),
 });
 export { GitFork as GitForkIcon };
