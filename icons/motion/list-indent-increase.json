@@ -1,0 +1,57 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A mail carrier: the arrow goes up to the first line and gives it a push, down to the second, down to the third, and returns.",
+  "family": "text",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.14, "y": -7 },
+        { "offset": 0.23, "x": 1.2, "y": -7, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.38 },
+        { "offset": 0.46, "x": 1.2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.61, "y": 7 },
+        { "offset": 0.69, "x": 1.2, "y": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.17, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "x": 1.9 },
+        { "offset": 0.72, "x": 1.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.51, "x": 1.9 },
+        { "offset": 0.74, "x": 1.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.63, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "x": 1.9 },
+        {}
+      ]
+    }
+  ]
+}

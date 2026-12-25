@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A xylophone: the three keys play from low to high, the long one swings wide and slow, the short one trembles fast.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 1.8 },
+        { "offset": 0.32, "y": -1.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.52, "y": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.72, "y": -0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.22, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "y": 1.5 },
+        { "offset": 0.45, "y": -1.1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.58, "y": 0.8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.72, "y": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.44, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.51, "y": 1.2 },
+        { "offset": 0.59, "y": -0.9, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.67, "y": 0.7, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.75, "y": -0.4 },
+        {}
+      ]
+    }
+  ]
+}
