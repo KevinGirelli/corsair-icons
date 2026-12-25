@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The dashes move one place along, like a conveyor, and the two sides step apart to let them through.",
+  "family": "layout",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2, 3],
+      "spring": "firm",
+      "frames": [
+        { "y": -6, "easing": "linear" },
+        { "offset": 0.12, "y": -6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "y": 18, "easing": "linear" },
+        { "offset": 0.12, "y": 18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": 20, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.28, "y": -3, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 2.4 },
+        { "offset": 0.46, "x": 2.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "x": -0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -2.4 },
+        { "offset": 0.46, "x": -2.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "x": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

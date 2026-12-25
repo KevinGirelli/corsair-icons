@@ -34246,6 +34246,512 @@
       ]
     },
     {
+      "name": "animated-align-center-horizontal",
+      "type": "registry:component",
+      "title": "Align center horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-center-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-center-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-center-horizontal"
+      ]
+    },
+    {
+      "name": "animated-align-center-vertical",
+      "type": "registry:component",
+      "title": "Align center vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-center-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-center-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-center-vertical"
+      ]
+    },
+    {
+      "name": "animated-align-end-horizontal",
+      "type": "registry:component",
+      "title": "Align end horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-end-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-end-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-end-horizontal"
+      ]
+    },
+    {
+      "name": "animated-align-end-vertical",
+      "type": "registry:component",
+      "title": "Align end vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-end-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-end-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-end-vertical"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-distribute-center",
+      "type": "registry:component",
+      "title": "Align horizontal distribute center, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-distribute-center",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-distribute-center.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-distribute-center"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-distribute-end",
+      "type": "registry:component",
+      "title": "Align horizontal distribute end, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-distribute-end",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-distribute-end.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-distribute-end"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-distribute-start",
+      "type": "registry:component",
+      "title": "Align horizontal distribute start, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-distribute-start",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-distribute-start.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-distribute-start"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-justify-center",
+      "type": "registry:component",
+      "title": "Align horizontal justify center, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-justify-center",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-justify-center.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-justify-center"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-justify-end",
+      "type": "registry:component",
+      "title": "Align horizontal justify end, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-justify-end",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-justify-end.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-justify-end"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-justify-start",
+      "type": "registry:component",
+      "title": "Align horizontal justify start, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-justify-start",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-justify-start.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-justify-start"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-space-around",
+      "type": "registry:component",
+      "title": "Align horizontal space around, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-space-around",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-space-around.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-space-around"
+      ]
+    },
+    {
+      "name": "animated-align-horizontal-space-between",
+      "type": "registry:component",
+      "title": "Align horizontal space between, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-horizontal-space-between",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-horizontal-space-between.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-horizontal-space-between"
+      ]
+    },
+    {
+      "name": "animated-align-start-horizontal",
+      "type": "registry:component",
+      "title": "Align start horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-start-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-start-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-start-horizontal"
+      ]
+    },
+    {
+      "name": "animated-align-start-vertical",
+      "type": "registry:component",
+      "title": "Align start vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-start-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-start-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-start-vertical"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-distribute-center",
+      "type": "registry:component",
+      "title": "Align vertical distribute center, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-distribute-center",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-distribute-center.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-distribute-center"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-distribute-end",
+      "type": "registry:component",
+      "title": "Align vertical distribute end, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-distribute-end",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-distribute-end.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-distribute-end"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-distribute-start",
+      "type": "registry:component",
+      "title": "Align vertical distribute start, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-distribute-start",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-distribute-start.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-distribute-start"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-justify-center",
+      "type": "registry:component",
+      "title": "Align vertical justify center, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-justify-center",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-justify-center.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-justify-center"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-justify-end",
+      "type": "registry:component",
+      "title": "Align vertical justify end, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-justify-end",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-justify-end.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-justify-end"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-justify-start",
+      "type": "registry:component",
+      "title": "Align vertical justify start, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-justify-start",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-justify-start.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-justify-start"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-space-around",
+      "type": "registry:component",
+      "title": "Align vertical space around, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-space-around",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-space-around.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-space-around"
+      ]
+    },
+    {
+      "name": "animated-align-vertical-space-between",
+      "type": "registry:component",
+      "title": "Align vertical space between, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "align-vertical-space-between",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/align-vertical-space-between.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/align-vertical-space-between"
+      ]
+    },
+    {
       "name": "animated-anchor",
       "type": "registry:component",
       "title": "Anchor, animated",
@@ -35278,6 +35784,98 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/bell-ring"
+      ]
+    },
+    {
+      "name": "animated-between-horizontal-end",
+      "type": "registry:component",
+      "title": "Between horizontal end, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "between-horizontal-end",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/between-horizontal-end.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/between-horizontal-end"
+      ]
+    },
+    {
+      "name": "animated-between-horizontal-start",
+      "type": "registry:component",
+      "title": "Between horizontal start, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "between-horizontal-start",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/between-horizontal-start.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/between-horizontal-start"
+      ]
+    },
+    {
+      "name": "animated-between-vertical-end",
+      "type": "registry:component",
+      "title": "Between vertical end, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "between-vertical-end",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/between-vertical-end.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/between-vertical-end"
+      ]
+    },
+    {
+      "name": "animated-between-vertical-start",
+      "type": "registry:component",
+      "title": "Between vertical start, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "between-vertical-start",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/between-vertical-start.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/between-vertical-start"
       ]
     },
     {
@@ -40594,6 +41192,52 @@
       ]
     },
     {
+      "name": "animated-gap-horizontal",
+      "type": "registry:component",
+      "title": "Gap horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "gap-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/gap-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/gap-horizontal"
+      ]
+    },
+    {
+      "name": "animated-gap-vertical",
+      "type": "registry:component",
+      "title": "Gap vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "gap-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/gap-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/gap-vertical"
+      ]
+    },
+    {
       "name": "animated-gauge",
       "type": "registry:component",
       "title": "Gauge, animated",
@@ -45769,6 +46413,52 @@
       ]
     },
     {
+      "name": "animated-separator-horizontal",
+      "type": "registry:component",
+      "title": "Separator horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "separator-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/separator-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/separator-horizontal"
+      ]
+    },
+    {
+      "name": "animated-separator-vertical",
+      "type": "registry:component",
+      "title": "Separator vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "separator-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/separator-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/separator-vertical"
+      ]
+    },
+    {
       "name": "animated-settings",
       "type": "registry:component",
       "title": "Settings, animated",
@@ -46295,6 +46985,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/smartphone"
+      ]
+    },
+    {
+      "name": "animated-space",
+      "type": "registry:component",
+      "title": "Space, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "space",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/space.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/space"
       ]
     },
     {
