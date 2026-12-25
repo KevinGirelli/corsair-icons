@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Chewing gum: the arrow is stuck to the line, tugs once, tugs harder, comes unstuck, and escapes to the right.",
+  "family": "arrows",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "7 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 0.9, "scale": [1.057, 1] },
+        { "offset": 0.26, "x": 0.4, "scale": [1.007, 1] },
+        { "offset": 0.42, "x": 1.5, "scale": [1.079, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "x": 3.4, "scale": [1, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "21 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 1.7, "scale": [1, 0.92] },
+        { "offset": 0.26, "x": 0.5, "scale": [1, 1] },
+        { "offset": 0.42, "x": 2.6, "scale": [1, 0.88], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "x": 3.4, "scale": [1, 0.84] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 1 },
+        { "offset": 0.26, "x": 0.4 },
+        { "offset": 0.42, "x": 1.9, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.52, "x": -2 },
+        { "offset": 0.7, "x": -0.6 },
+        {}
+      ]
+    }
+  ]
+}
