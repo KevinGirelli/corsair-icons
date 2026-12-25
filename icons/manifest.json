@@ -11516,8 +11516,8 @@
       "since": "0.1.0",
       "source": { "kind": "imported" },
       "archetype": "custom",
-      "partsHash": "sha256:fe3e4b597246056c1e528dbc0c151cac5c0f4af1fc1139674cad2169009829f4",
-      "hash": "sha256:9ba91bff346a5640ee23d199d73c65442fefc3d06f37da9b5cce88026733d22e"
+      "partsHash": "sha256:26be9b0f85cbee4861dd71cd9e9e342e2316cad79851d1c9b6d2b91a100c29e0",
+      "hash": "sha256:0fbd12c683969e6d70e5e4fa37878e18d45adb3006210b407e663c277c2472dc"
     },
     {
       "name": "mail-warning",

@@ -10,7 +10,7 @@ export const MailSearch = /* @__PURE__ */ createAnimatedIcon(MailSearchStatic, {
   rests: true,
   tracks: [
     {
-      parts: [2, 3, 4],
+      parts: [2, 3],
       origin: [18, 18],
       run: [
         [0],
