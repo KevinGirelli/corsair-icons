@@ -43515,6 +43515,29 @@
       ]
     },
     {
+      "name": "animated-lasso-select",
+      "type": "registry:component",
+      "title": "Lasso select, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lasso-select",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lasso-select.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lasso-select"
+      ]
+    },
+    {
       "name": "animated-layer-arrow-down",
       "type": "registry:component",
       "title": "Layer arrow down, animated",
@@ -49219,6 +49242,236 @@
       ]
     },
     {
+      "name": "animated-scan-barcode",
+      "type": "registry:component",
+      "title": "Scan barcode, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-barcode",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-barcode.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-barcode"
+      ]
+    },
+    {
+      "name": "animated-scan-box",
+      "type": "registry:component",
+      "title": "Scan box, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-box",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-box.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-box"
+      ]
+    },
+    {
+      "name": "animated-scan-eye",
+      "type": "registry:component",
+      "title": "Scan eye, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-eye",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-eye.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-eye"
+      ]
+    },
+    {
+      "name": "animated-scan-face",
+      "type": "registry:component",
+      "title": "Scan face, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-face",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-face.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-face"
+      ]
+    },
+    {
+      "name": "animated-scan-heart",
+      "type": "registry:component",
+      "title": "Scan heart, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-heart",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-heart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-heart"
+      ]
+    },
+    {
+      "name": "animated-scan-line",
+      "type": "registry:component",
+      "title": "Scan line, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-line",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-line"
+      ]
+    },
+    {
+      "name": "animated-scan-qr-code",
+      "type": "registry:component",
+      "title": "Scan qr code, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-qr-code",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-qr-code.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-qr-code"
+      ]
+    },
+    {
+      "name": "animated-scan-search",
+      "type": "registry:component",
+      "title": "Scan search, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-search",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-search"
+      ]
+    },
+    {
+      "name": "animated-scan-square",
+      "type": "registry:component",
+      "title": "Scan square, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-square",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-square.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-square"
+      ]
+    },
+    {
+      "name": "animated-scan-text",
+      "type": "registry:component",
+      "title": "Scan text, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scan-text",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scan-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scan-text"
+      ]
+    },
+    {
       "name": "animated-scissors",
       "type": "registry:component",
       "title": "Scissors, animated",
@@ -49331,6 +49584,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/search"
+      ]
+    },
+    {
+      "name": "animated-search-alert",
+      "type": "registry:component",
+      "title": "Search alert, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "search-alert",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/search-alert.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/search-alert"
+      ]
+    },
+    {
+      "name": "animated-search-check",
+      "type": "registry:component",
+      "title": "Search check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "search-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/search-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/search-check"
+      ]
+    },
+    {
+      "name": "animated-search-code",
+      "type": "registry:component",
+      "title": "Search code, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "search-code",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/search-code.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/search-code"
+      ]
+    },
+    {
+      "name": "animated-search-slash",
+      "type": "registry:component",
+      "title": "Search slash, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "search-slash",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/search-slash.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/search-slash"
+      ]
+    },
+    {
+      "name": "animated-search-x",
+      "type": "registry:component",
+      "title": "Search x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "search-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/search-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/search-x"
       ]
     },
     {
@@ -50346,6 +50714,29 @@
       ]
     },
     {
+      "name": "animated-square-dashed-mouse-pointer",
+      "type": "registry:component",
+      "title": "Square dashed mouse pointer, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dashed-mouse-pointer",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dashed-mouse-pointer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dashed-mouse-pointer"
+      ]
+    },
+    {
       "name": "animated-square-dashed-plus",
       "type": "registry:component",
       "title": "Square dashed plus, animated",
@@ -50780,6 +51171,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-sparkles"
+      ]
+    },
+    {
+      "name": "animated-square-split-horizontal",
+      "type": "registry:component",
+      "title": "Square split horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-split-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-split-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-split-horizontal"
+      ]
+    },
+    {
+      "name": "animated-square-split-vertical",
+      "type": "registry:component",
+      "title": "Square split vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-split-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-split-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-split-vertical"
       ]
     },
     {

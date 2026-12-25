@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A reflection in a lake: the top half leans over to look, the bottom one leans the same in the water, it jumps, and the reflection dives.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -0.8, "y": -0.7, "rotate": -6 },
+        { "offset": 0.32, "x": 0.8, "y": -0.7, "rotate": 6 },
+        { "offset": 0.48, "y": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "y": -2.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "x": -0.8, "y": 0.7, "rotate": 6 },
+        { "offset": 0.35, "x": 0.8, "y": 0.7, "rotate": -6 },
+        { "offset": 0.5, "y": -0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "y": 2.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4 },
+        { "offset": 0.52, "scale": [0.84, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.67, "scale": [1.05, 1] },
+        {}
+      ]
+    }
+  ]
+}

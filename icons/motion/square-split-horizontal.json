@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Neighbours: one knocks twice on the wall, the other knocks back hard, and the wall shakes in between.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "5 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": 1 },
+        { "offset": 0.2, "x": -0.7 },
+        { "offset": 0.3, "x": 1.1 },
+        { "offset": 0.42 },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "x": -2, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.8 },
+        { "offset": 0.21 },
+        { "offset": 0.32, "x": 1 },
+        { "offset": 0.51, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "x": -1.7, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "19 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "x": 0.8 },
+        { "offset": 0.48, "x": 2, "rotate": 4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.58, "x": -1.7, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

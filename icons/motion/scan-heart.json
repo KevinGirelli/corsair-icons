@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Cupid: the sight wavers as it searches, locks on the heart, and the heart takes the arrow and swells.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -1.4, "y": 0.5 },
+        { "offset": 0.27, "x": 1.5, "y": -1.5 },
+        { "offset": 0.4, "x": -0.8, "y": 0.8 },
+        { "offset": 0.5, "scale": 0.93 },
+        { "offset": 0.58, "scale": 0.93, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "scale": 1.1 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.44 },
+        { "offset": 0.56, "scale": 0.84, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "scale": 1.24 },
+        {}
+      ]
+    }
+  ]
+}
