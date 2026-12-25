@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import { checkIcons, type CheckInput } from "../scripts/lib/check.ts";
+import { checkAllIcons, checkIcons, type CheckInput } from "../scripts/lib/check.ts";
 import { checkInput, CIRCLE, svg } from "./icon-files.ts";
 
 const ring = { regular: svg(CIRCLE) };
@@ -150,4 +150,22 @@ test("L1: imported drawings need the license text", () => {
     if (icon) icon.source = { kind: "imported" };
   });
   expect(rules({ ...input, hasLicenses: false })).toEqual(["L1"]);
+});
+
+test("checkAllIcons finds the same, and lets the event loop turn between two icons", async () => {
+  const seen: string[] = [];
+  const input = {
+    ...checkInput({ "Bad-name": { regular: ring.regular }, ring, square }),
+    weights: () => {
+      seen.push("drawn");
+      setImmediate(() => seen.push("freed"));
+      return [];
+    },
+  };
+  const found = checkIcons(input);
+  expect(found.length).toBeGreaterThan(0);
+  await new Promise((resolve) => setImmediate(resolve));
+  seen.length = 0;
+  expect(await checkAllIcons(input)).toEqual(found);
+  expect(seen.slice(0, 5)).toEqual(["drawn", "freed", "drawn", "freed", "drawn"]);
 });
