@@ -15,6 +15,8 @@ import {
   drawnAt,
   engineChoreography,
   movingDrawing,
+  movingIn,
+  partAt,
   placedAt,
   resolveChoreography,
   styleMotion,
@@ -29,6 +31,8 @@ import {
   type Values,
 } from "./choreography.ts";
 import { inkOf, settled } from "./ink.ts";
+import { addPoint, emptyBox, type Box } from "./path.ts";
+import { withSquareEnds } from "./sharp.ts";
 import { directionsOf, isDot } from "./split.ts";
 import { parseSvg } from "./svg.ts";
 
@@ -109,6 +113,44 @@ const TOUCHING = 2;
 /** Below this opacity a shape does not show, so it does not touch, or look stretched. */
 const SHOWS = 0.2;
 
+/**
+ * The box around an ink, on the grid, with a pixel of soft edge. None when the
+ * image does not hold all of it: an extra can rest out of the image and come in.
+ */
+function boxOfInk(ink: Uint8Array): Box | undefined {
+  const box = emptyBox();
+  ink.forEach((painted, at) => {
+    if (painted) addPoint(box, at % SIDE, Math.floor(at / SIDE));
+  });
+  const inside = box.minX > 0 && box.minY > 0 && box.maxX < SIDE - 1 && box.maxY < SIDE - 1;
+  // Without any ink the box is inside out.
+  if (!inside || box.minX > box.maxX) return undefined;
+  const grid = (pixel: number) => pixel / SCALE - PAD;
+  return {
+    minX: grid(box.minX - 1),
+    minY: grid(box.minY - 1),
+    maxX: grid(box.maxX + 2),
+    maxY: grid(box.maxY + 2),
+  };
+}
+
+/** The box around another one after a matrix. */
+function boxAfter({ minX, minY, maxX, maxY }: Box, [a, b, c, d, e, f]: Matrix): Box {
+  const box = emptyBox();
+  for (const [x, y] of [
+    [minX, minY],
+    [maxX, minY],
+    [minX, maxY],
+    [maxX, maxY],
+  ] as const) {
+    addPoint(box, a * x + c * y + e, b * x + d * y + f);
+  }
+  return box;
+}
+
+const apart = (a: Box, b: Box) =>
+  a.maxX < b.minX || b.maxX < a.minX || a.maxY < b.minY || b.maxY < a.minY;
+
 const when = (time: Moment["time"]) =>
   time === "pose"
     ? "in the pose"
@@ -116,12 +158,19 @@ const when = (time: Moment["time"]) =>
       ? "on the way to the pose"
       : `at ${Math.round(time * 100)}% of the run`;
 
+/** Two elements that come too close, and when. */
+interface Collision {
+  a: number;
+  b: number;
+  time: Moment["time"];
+}
+
 /**
- * A8: two parts that are apart at rest keep room between them at every moment,
- * unless a track says `touch`. Each line is drawn half the gap wider each side:
- * where two of them meet, the room is less than the gap.
+ * The elements apart at rest that do not keep the gap, with the first moment
+ * of each pair. Each line is drawn half the gap wider each side: where two of
+ * them meet, the room is less than the gap.
  */
-export async function collisionFindings(moving: Moving): Promise<Finding[]> {
+async function collisions(moving: Moving): Promise<Collision[]> {
   const lines = movingDrawing(moving).trim().split("\n");
   const close = lines.pop();
   const open = (lines.shift() ?? "")
@@ -151,8 +200,11 @@ export async function collisionFindings(moving: Moving): Promise<Finding[]> {
   }
   if (pairs.length === 0) return [];
 
-  const findings: Finding[] = [];
-  const found = new Set<string>();
+  const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
+  const boxes = new Map([...rest].map(([index, ink]) => [index, boxOfInk(ink)]));
+  const parts = moving.tracks.flatMap((track, index) => (track.parts ? [index] : []));
+  const ownTracks = { ...moving, tracks: parts.flatMap((index) => moving.tracks[index] ?? []) };
+  const found = new Map<string, Collision>();
   for (const moment of choreographyMoments(moving)) {
     await settled();
     const { whole, each } = placedAt(moving, moment);
@@ -163,6 +215,17 @@ export async function collisionFindings(moving: Moving): Promise<Finding[]> {
       )
     );
     for (const [part, { opacity }] of drawn) if (opacity < SHOWS) unseen.add(part);
+    const alone = drawnAt(
+      ownTracks,
+      parts.flatMap((index) => moment.values[index] ?? []),
+      { extras: true, shapes }
+    );
+    const together = drawnAt(moving, moment.values, { extras: true, shapes });
+    const boxAt = (index: number, withWhole: boolean) => {
+      const at = (withWhole ? together : alone).get(index);
+      const box = boxes.get(index);
+      return at && box ? boxAfter(box, at.matrix) : undefined;
+    };
     const ink = new Map<string, Uint8Array>();
     const inkAt = (index: number, withWhole: boolean) => {
       const transform = [withWhole && !isExtra(index) ? whole : undefined, each.get(index)]
@@ -185,13 +248,43 @@ export async function collisionFindings(moving: Moving): Promise<Finding[]> {
       if (unseen.has(a) || unseen.has(b)) continue;
       // Two drawn parts keep their distance as the whole icon moves; it only grows and shrinks.
       const withWhole = isExtra(a) !== isExtra(b);
+      // Far apart: there is nothing to draw. Without a box, only the drawing can tell.
+      const [boxA, boxB] = [boxAt(a, withWhole), boxAt(b, withWhole)];
+      if (boxA && boxB && apart(boxA, boxB)) continue;
       if (shared(inkAt(a, withWhole), inkAt(b, withWhole)) <= TOUCHING) continue;
-      found.add(key);
-      findings.push({
-        rule: "A8",
-        message: `parts ${a} and ${b} come within ${QUALITY.gap} of each other ${when(moment.time)}: keep them apart, or say "touch": true on the track`,
-      });
+      found.set(key, { a, b, time: moment.time });
     }
+  }
+  return [...found.values()];
+}
+
+/** The drawing `sharp` plays the movement on, and the order of its elements. */
+export interface SharpDrawing {
+  drawing: string;
+  order?: readonly number[];
+}
+
+/**
+ * A8: two parts that are apart at rest keep room between them at every moment,
+ * unless a track says `touch`. In `sharp` too, when it plays: its square ends
+ * reach farther. A pair that meets in both is said once.
+ */
+export async function collisionFindings(moving: Moving, sharp?: SharpDrawing): Promise<Finding[]> {
+  const finding = (parts: string, where: string, time: Moment["time"]): Finding => ({
+    rule: "A8",
+    message: `${parts} come within ${QUALITY.gap} of each other${where} ${when(time)}: keep them apart, or say "touch": true on the track`,
+  });
+  const regular = await collisions(moving);
+  const findings = regular.map(({ a, b, time }) => finding(`parts ${a} and ${b}`, "", time));
+  if (!sharp) return findings;
+  const { drawing, order } = sharp;
+  for (const { a, b, time } of await collisions(movingIn(moving, drawing, order))) {
+    const parts = [a, b].map((place) => partAt(moving, place, order));
+    if (regular.some((pair) => parts.includes(pair.a) && parts.includes(pair.b))) continue;
+    const [first, second] = parts.map((part, index) =>
+      part === undefined ? `element ${[a, b][index]} of sharp` : `part ${part}`
+    );
+    findings.push(finding(`${first} and ${second}`, " in sharp", time));
   }
   return findings;
 }
@@ -422,10 +515,14 @@ export async function qualityFindings(
   if (!moving) return { findings: [] };
   const styles = styleMotion(moving, drawings);
   const engine = engineChoreography(moving, styles);
+  const sharp =
+    variants.includes("sharp") && !styles.still.includes("sharp")
+      ? { drawing: drawings.sharp ?? withSquareEnds(moving.regular), order: styles.map.sharp }
+      : undefined;
   return {
     findings: [
       ...weightFindings(moving, engine),
-      ...(await collisionFindings(moving)),
+      ...(await collisionFindings(moving, sharp)),
       ...perceptibleFindings(moving),
       ...genericFindings(moving),
       ...strokeFindings(moving),

@@ -70,6 +70,11 @@
     "reason": "One element per tooth of the gear."
   },
   {
+    "icon": "camera",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment. The design review (Mary Read) asked for more room: the adjustment is on its way."
+  },
+  {
     "icon": "candy-cane",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
@@ -103,6 +108,16 @@
     "icon": "circle-parking-off",
     "rule": "W3",
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "circle-play",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "cog",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
   },
   {
     "icon": "cog",
@@ -186,6 +201,11 @@
   },
   {
     "icon": "headphone-off",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "headphone-off",
     "rule": "W3",
     "reason": "At 32 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
   },
@@ -210,6 +230,11 @@
     "reason": "In light, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
   },
   {
+    "icon": "import",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment. The design review (Mary Read) asked for more room: the adjustment is on its way."
+  },
+  {
     "icon": "keyboard-off",
     "rule": "W1",
     "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
@@ -228,6 +253,16 @@
     "icon": "lightbulb-off",
     "rule": "W3",
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "mail-question-mark",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "mail-warning",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
   },
   {
     "icon": "map-pin-off",
@@ -265,6 +300,46 @@
     "reason": "One element per dash."
   },
   {
+    "icon": "paintbrush",
+    "rule": "A8",
+    "reason": "In sharp, the line stays inside the outline of the bristles, which already covers that gap. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-bottom-close",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-bottom-open",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-left-close",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-left-open",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-right-close",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-right-open",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "panel-top-close",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
     "icon": "pocket-knife",
     "rule": "W3",
     "reason": "At 16 px, a space less than half a pixel wide fills in bold. The icon still reads at that size."
@@ -290,6 +365,11 @@
     "reason": "Imported drawing: a curve goes 0.05 past the safe area, inside the hard limit."
   },
   {
+    "icon": "radiation",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
+  },
+  {
     "icon": "radio-off",
     "rule": "W1",
     "reason": "In thin, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
@@ -305,9 +385,24 @@
     "reason": "Imported drawing: a curve goes 0.10 past the safe area, inside the hard limit."
   },
   {
+    "icon": "refresh-ccw",
+    "rule": "A8",
+    "reason": "In sharp, one arrow almost reaches the other in the middle of the fast turn: it is the gesture itself. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "refresh-cw",
+    "rule": "A8",
+    "reason": "In sharp, one arrow almost reaches the other in the middle of the fast turn: it is the gesture itself. Accepted in the design review (Mary Read)."
+  },
+  {
     "icon": "save-off",
     "rule": "W3",
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "shuffle",
+    "rule": "A8",
+    "reason": "In sharp, two lines come close for about 45 ms as they pass each other. Accepted in the design review (Mary Read)."
   },
   {
     "icon": "signal-low",
@@ -323,6 +418,11 @@
     "icon": "signal-zero",
     "rule": "G10",
     "reason": "Lines up with the other signal icons, which have more bars."
+  },
+  {
+    "icon": "speech",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
   },
   {
     "icon": "square-bottom-dashed-scissors",
@@ -380,6 +480,11 @@
     "reason": "Each of the four dots has a round dot in its center, so it stays solid in bold."
   },
   {
+    "icon": "video-off",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment. The design review (Mary Read) asked for more room: the adjustment is on its way."
+  },
+  {
     "icon": "virus",
     "rule": "G9",
     "reason": "One element per spike."
@@ -393,6 +498,16 @@
     "icon": "virus-off",
     "rule": "W3",
     "reason": "In bold, the slash closes the narrow gap around it and touches the drawing. It still reads as a slash."
+  },
+  {
+    "icon": "wand",
+    "rule": "A8",
+    "reason": "In sharp, the rays come close for about 25 ms, while they barely show. Accepted in the design review (Mary Read)."
+  },
+  {
+    "icon": "wand-sparkles",
+    "rule": "A8",
+    "reason": "In sharp, two square ends come closer than 0.5 for a moment, without touching. Accepted in the design review (Mary Read)."
   },
   {
     "icon": "webcam-off",

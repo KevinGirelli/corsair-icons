@@ -848,6 +848,32 @@ export function styleMotion(moving: Moving, drawings: StyleDrawings): StyleMotio
   return { still, map, ...(tone ? { tone: drawings.tone } : {}) };
 }
 
+/** Where a style draws an element of the movement: by its order (`StyleMotion.map`), or in the same place. */
+const placeIn = (order: readonly number[] | undefined, part: number) => order?.[part] ?? part;
+
+/**
+ * The movement on the drawing of another style, for the check to measure it as
+ * it does the regular one. Elements only that style has go with the whole icon.
+ */
+export function movingIn(moving: Moving, drawing: string, order?: readonly number[]): Moving {
+  const place = (part: number) => placeIn(order, part);
+  return {
+    ...moving,
+    regular: drawing,
+    count: elementLines(drawing).length,
+    hide: moving.hide.map(place),
+    tracks: moving.tracks.map((track) =>
+      track.parts ? { ...track, parts: track.parts.map(place) } : track
+    ),
+  };
+}
+
+/** The element of the movement a style draws in a place; `undefined` for one only that style has. */
+export function partAt(moving: Moving, place: number, order?: readonly number[]) {
+  const parts = Array.from({ length: moving.count + moving.add.length }, (_, part) => part);
+  return parts.find((part) => placeIn(order, part) === place);
+}
+
 /** The file and the regular drawing of a base icon. */
 export interface Base {
   name: string;
@@ -1002,6 +1028,9 @@ const atRest = ({ matrix, opacity }: Drawn) =>
 /** Holds a frame until the next one, then jumps to it. */
 const jumps = (easing: string | number | undefined) =>
   typeof easing === "string" && easing.replaceAll(" ", "") === "steps(1,end)";
+
+/** The shortest way between two frames a screen shows, in ms: one image at 120 Hz. */
+const SEEN = 8;
 
 /** Whether a jump between two frames is not seen as one: the opacity switches in place, or both are hidden. */
 const quietJump = (from: Values, to: Values) =>
@@ -1182,9 +1211,9 @@ export function choreographyProblems(
 
   // Two tracks may end away from rest and draw the static icon together.
   const ends = moving.tracks.map((track) => valuesOf(track.frames.at(-1) ?? {}));
-  const awayIn = (shapes?: Shape[]) =>
-    [...drawnAt(moving, ends, { shapes })].flatMap(([part, at]) => (atRest(at) ? [] : [part]));
-  const away = awayIn();
+  const awayIn = (drawing: Moving) =>
+    [...drawnAt(drawing, ends)].flatMap(([part, at]) => (atRest(at) ? [] : [part]));
+  const away = awayIn(moving);
   const seen = new Set<number>();
   let wholeTracks = 0;
   moving.tracks.forEach((track, index) => {
@@ -1221,6 +1250,18 @@ export function choreographyProblems(
       report(
         "A4",
         `${name} jumps in sight from frame ${twice - 1} to ${twice}: they are at the same offset`
+      );
+    }
+    const run = (end - start) * moving.duration;
+    const short = places.findIndex((place, at) => {
+      const [from, to] = [frames[at - 1], frames[at]];
+      const leg = (place - (places[at - 1] ?? 0)) * run;
+      return from && to && leg > 0 && leg < SEEN - 1e-6 && !quietJump(from, to);
+    });
+    if (short > 0) {
+      report(
+        "A4",
+        `${name} jumps in sight from frame ${short - 1} to ${short}: they are less than ${SEEN} ms apart, and no screen shows the way`
       );
     }
     const last = track.frames.at(-1);
@@ -1280,17 +1321,16 @@ export function choreographyProblems(
     for (const style of ["sharp", "filled"] as const) {
       const drawing = drawings[style];
       if (drawing === undefined || styles.still.includes(style)) continue;
-      const theirs = parseSvg(drawing).shapes;
-      const shapes = shapesOf(moving).map((shape, part) =>
-        part < moving.count ? (theirs[styles.map[style]?.[part] ?? part] ?? shape) : shape
+      const order = styles.map[style];
+      const [place] = awayIn(movingIn(moving, drawing, order));
+      if (place === undefined) continue;
+      const part = partAt(moving, place, order);
+      report(
+        "A1",
+        part === undefined
+          ? `element ${place} of ${style} ends away from the static icon: the regular drawing does not have it, so only the track of the whole icon moves it; say "${style}": "static"`
+          : `part ${part} ends away from the static icon in ${style}, where its middle is elsewhere: give its track an origin, or say "${style}": "static"`
       );
-      const [part] = awayIn(shapes);
-      if (part !== undefined) {
-        report(
-          "A1",
-          `part ${part} ends away from the static icon in ${style}, where its middle is elsewhere: give its track an origin, or say "${style}": "static"`
-        );
-      }
     }
   }
   if (wholeTracks > 1) report("A1", "two tracks move the whole icon: the second one would win");

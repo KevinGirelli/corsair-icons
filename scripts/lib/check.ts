@@ -14,11 +14,11 @@ import {
 } from "./manifest.ts";
 import type { Box } from "./path.ts";
 import {
+  allReadable,
   DRAWN_STYLES,
   paintedBox,
   parseSvg,
   ROOT_ATTRIBUTES,
-  unreadable,
   writeSvg,
   type Drawing,
   type DrawnStyle,
@@ -262,7 +262,7 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
       if (source !== undefined) checkDrawing(style, source, reporter(svgFile(style, name), name));
     }
 
-    if (Object.values(files).some((source) => unreadable(source) !== undefined)) unread.add(name);
+    if (!allReadable(files)) unread.add(name);
     const measurable = !unread.has(name);
 
     const { regular } = files;
@@ -312,6 +312,8 @@ function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
       if (!found || found.some(({ rule }) => MOTION_LIMITS.includes(rule))) unmeasured.add(name);
       for (const { rule, message } of found ?? []) motionReport(rule, `${name}: ${message}`);
     }
+    // The build that writes the fields needs the drawing first.
+    if (!measurable) continue;
     const fields = derivedFields(name, files, sharp, record.tone !== undefined);
     for (const [field, value] of Object.entries(fields)) {
       if (JSON.stringify(record[field as keyof IconRecord]) !== JSON.stringify(value)) {

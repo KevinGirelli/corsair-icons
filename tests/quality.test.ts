@@ -21,6 +21,7 @@ import {
   styleFindings,
   weightFindings,
 } from "../scripts/lib/quality.ts";
+import { withSquareEnds } from "../scripts/lib/sharp.ts";
 import { svg } from "./icon-files.ts";
 
 /** Two solid dots 4 apart, part 0 and part 1, and a line across the bottom, part 2. */
@@ -155,6 +156,95 @@ test("A8: parts that touch at rest, or that move together, are left alone", asyn
   ).toEqual([]);
   // The whole icon moves as one.
   expect(await collisionFindings(moving(hop([{ frames: [{}, { scale: 1.2 }, {}] }])))).toEqual([]);
+});
+
+test("A8: an extra that rests out of the image is measured where it comes in", async () => {
+  const line = svg('<path d="M9 9h2" />');
+  const visit = (extra: string, x: number, y = 0) =>
+    collisionFindings(
+      moving(
+        hop(
+          [
+            {
+              parts: ["e0"],
+              frames: [
+                { opacity: 0, x, y },
+                { x, y },
+                { opacity: 0, x, y },
+              ],
+            },
+          ],
+          { extras: [extra] }
+        ),
+        line
+      )
+    );
+  // Half out of the image, and all out of it, on each side.
+  expect(rules(await visit('<path d="M26 9h10" />', -25))).toEqual(["A8"]);
+  expect(rules(await visit('<path d="M40 9h2" />', -31))).toEqual(["A8"]);
+  expect(rules(await visit('<path d="M-16 9h12" />', 14))).toEqual(["A8"]);
+  expect(rules(await visit('<path d="M9 26v10" />', 0, -25))).toEqual(["A8"]);
+  expect(rules(await visit('<path d="M9 -16v12" />', 0, 14))).toEqual(["A8"]);
+  // One that comes in and stays far.
+  expect(await visit('<path d="M26 18h10" />', -25)).toEqual([]);
+});
+
+test("A8: the square ends of sharp count too, and a pair that meets in both is said once", async () => {
+  // Two short lines, end to end with 3 between them: round ends reach as far, square corners farther.
+  const ends = svg('<path d="M4 12h4" /><path d="M13 8l3 3" />');
+  const sharp = (movement: Moving) =>
+    collisionFindings(movement, { drawing: withSquareEnds(movement.regular) });
+  const slide = (x: number) => moving(hop([{ parts: [0], frames: [{}, { x, y: -3 }, {}] }]), ends);
+  expect(await sharp(slide(1))).toEqual([]);
+  expect(await collisionFindings(slide(2.5))).toEqual([]);
+  expect(await sharp(slide(2.5))).toEqual([
+    {
+      rule: "A8",
+      message: expect.stringMatching(
+        /^part 0 and part 1 come within 0.5 of each other in sharp at/
+      ),
+    },
+  ]);
+  const both = await sharp(slide(4));
+  expect(both).toEqual([
+    {
+      rule: "A8",
+      message: expect.stringMatching(/^parts 0 and 1 come within 0.5 of each other at/),
+    },
+  ]);
+  // `touch` lets them in every style.
+  expect(
+    await sharp(
+      moving(hop([{ parts: [0], touch: true, frames: [{}, { x: 2.5, y: -3 }, {}] }]), ends)
+    )
+  ).toEqual([]);
+});
+
+test("A8 names the parts of sharp as the movement does, in whatever order it draws them", async () => {
+  const meet = moving(hop([{ parts: [0], frames: [{}, { x: 5 }, {}] }]));
+  // The same dots the other way round, and one only sharp has where nothing else goes.
+  const drawing = svg(
+    '<circle cx="15" cy="16" r="1" fill="currentColor" /><path d="M4 20h16" /><circle cx="9" cy="12" r="1" fill="currentColor" /><circle cx="14" cy="12" r="1" fill="currentColor" />',
+    "sharp"
+  );
+  const still = moving(hop([{ parts: [0], frames: [{}, { y: -2 }, {}] }]));
+  expect(await collisionFindings(still, { drawing, order: [2, 0, 1] })).toEqual([]);
+  expect(rules(await collisionFindings(meet))).toEqual(["A8"]);
+  expect(await collisionFindings(meet, { drawing, order: [2, 0, 1] })).toEqual([
+    { rule: "A8", message: expect.stringMatching(/^parts 0 and 1 /) },
+    { rule: "A8", message: expect.stringMatching(/^part 0 and element 3 of sharp .* in sharp at/) },
+  ]);
+});
+
+test("A8 finds parts that meet far from where they rest", async () => {
+  // The part turns on a point away from it, half a turn, and lands on the other.
+  const far = svg('<path d="M4 4h2" /><path d="M18 20h2" />');
+  const turn = (rotate: number) =>
+    collisionFindings(
+      moving(hop([{ parts: [0], origin: "12 12", frames: [{}, { rotate }, {}] }]), far)
+    );
+  expect(rules(await turn(180))).toEqual(["A8"]);
+  expect(await turn(90)).toEqual([]);
 });
 
 test("A8 lets the event loop turn at every moment, so the drawings do not pile up", async () => {
