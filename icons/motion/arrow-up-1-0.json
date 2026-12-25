@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A birthday candle: the 0 is the mouth, breathes in, blows, and the 1 sways like the flame.",
+  "family": "arrows",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "7 4",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "y": 1.8, "scale": [1, 0.94], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "y": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "17 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "y": 1, "scale": 1.1, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "scale": 0.76 },
+        { "offset": 0.6, "scale": 0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "17 10",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "y": -0.2, "rotate": -7, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.42, "y": -1.6, "rotate": 20 },
+        { "offset": 0.53, "y": -1.4, "rotate": -15 },
+        { "offset": 0.64, "y": -0.8, "rotate": 11 },
+        {}
+      ]
+    }
+  ]
+}
