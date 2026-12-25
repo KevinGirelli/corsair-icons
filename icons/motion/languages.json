@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A language class: the ideogram leans to show how, the A repeats it to the wrong side, fixes it, and both celebrate.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3],
+      "origin": "8 14",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -8 },
+        { "offset": 0.36, "rotate": -8 },
+        { "offset": 0.46, "rotate": -12 },
+        { "offset": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "y": -1.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 5],
+      "origin": "17 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18 },
+        { "offset": 0.32, "rotate": 10 },
+        { "offset": 0.44, "rotate": 10 },
+        { "offset": 0.6, "rotate": -10 },
+        { "offset": 0.7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.81, "y": -1.8 },
+        {}
+      ]
+    }
+  ]
+}

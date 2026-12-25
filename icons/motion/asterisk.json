@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Pick-up sticks: the three gather in the hand, tap the table to line up, and scatter all at once.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.26 },
+        { "offset": 0.38, "y": -1.6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.48, "y": 1.8 },
+        { "offset": 0.56, "y": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "rotate": -58 },
+        { "offset": 0.38, "y": -1.6, "rotate": -58, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.48, "y": 1.8, "rotate": -58 },
+        { "offset": 0.56, "y": 1.2, "rotate": -58, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "rotate": 8 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "rotate": 58 },
+        { "offset": 0.38, "y": -1.6, "rotate": 58, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.48, "y": 1.8, "rotate": 58 },
+        { "offset": 0.56, "y": 1.2, "rotate": 58, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "rotate": -8 },
+        {}
+      ]
+    }
+  ]
+}
