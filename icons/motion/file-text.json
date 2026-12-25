@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Like a typewriter: a line is struck, the sheet climbs one step, and the next one comes.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 1.8, "easing": "steps(1, end)" },
+        { "offset": 0.34, "y": 1.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "y": 0.9, "easing": "steps(1, end)" },
+        { "offset": 0.54, "y": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "y": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3, 4],
+      "origin": "8 12",
+      "spring": "lively",
+      "at": [0, 0.56],
+      "stagger": 0.2,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.24, "scale": [0.1, 1], "opacity": 0, "easing": "linear" },
+        { "offset": 0.26, "scale": [0.16, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "scale": [1.05, 1] },
+        {}
+      ]
+    }
+  ]
+}

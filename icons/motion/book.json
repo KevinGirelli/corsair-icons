@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The cover turns on its spine, almost opens, and shuts again.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "4 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": [0.84, 1.02], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.48, "scale": [1.06, 0.98] },
+        { "offset": 0.66, "scale": [0.97, 1] },
+        {}
+      ]
+    }
+  ]
+}

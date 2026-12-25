@@ -1,0 +1,58 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The trunk grows, the branches stretch, and a folder sprouts at the tip of each one.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "3 3",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": 0.84 },
+        { "offset": 0.4, "scale": 1.05 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "3 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": 0.78 },
+        { "offset": 0.34, "scale": 1.14 },
+        { "offset": 0.52, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.8 },
+        { "offset": 0.4, "scale": 1.1 },
+        { "offset": 0.58, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": 0.8 },
+        { "offset": 0.52, "scale": 1.1 },
+        { "offset": 0.68, "scale": 0.97 },
+        {}
+      ]
+    }
+  ]
+}

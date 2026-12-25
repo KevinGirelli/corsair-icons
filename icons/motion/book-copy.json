@@ -1,0 +1,33 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The two copies step apart and come back together, cover to cover.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 1, "y": -1.3 },
+        { "offset": 0.46, "x": -0.5, "y": 0.5 },
+        { "offset": 0.64, "x": 0.2, "y": -0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "x": -1, "y": 1 },
+        { "offset": 0.52, "x": 0.3, "y": -0.4 },
+        {}
+      ]
+    }
+  ]
+}
