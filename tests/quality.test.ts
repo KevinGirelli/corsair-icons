@@ -2,6 +2,7 @@
 import { expect, test } from "vitest";
 
 import {
+  choreographyMoments,
   engineChoreography,
   resolveChoreography,
   styleMotion,
@@ -85,37 +86,37 @@ test("A7: the movement of an icon stays under its bytes, tracks and frames", () 
   });
 });
 
-test("A8: parts apart at rest keep room between them, unless the track says touch", () => {
+test("A8: parts apart at rest keep room between them, unless the track says touch", async () => {
   // Each dot moves 2.5 toward the other: their lines meet in the middle.
   const meet = hop([
     { parts: [0], frames: [{}, { x: 2.5 }, {}] },
     { parts: [1], frames: [{}, { x: -2.5 }, {}] },
   ]);
-  expect(collisionFindings(moving(meet))).toEqual([
+  expect(await collisionFindings(moving(meet))).toEqual([
     { rule: "A8", message: expect.stringMatching(/^parts 0 and 1 come within 0.5 of each other/) },
   ]);
   const touching = hop([
     { parts: [0], touch: true, frames: [{}, { x: 2.5 }, {}] },
     { parts: [1], frames: [{}, { x: -2.5 }, {}] },
   ]);
-  expect(collisionFindings(moving(touching))).toEqual([]);
+  expect(await collisionFindings(moving(touching))).toEqual([]);
   // The limit is a real distance: 2 between the lines of the two dots.
   const close = (x: number) =>
     collisionFindings(moving(hop([{ parts: [0], frames: [{}, { x }, {}] }])));
-  expect(close(1.5)).toEqual([]);
-  expect(rules(close(1.62))).toEqual(["A8"]);
+  expect(await close(1.5)).toEqual([]);
+  expect(rules(await close(1.62))).toEqual(["A8"]);
   // One unit each still leaves room.
   const near = hop([
     { parts: [0], frames: [{}, { x: 0.5 }, {}] },
     { parts: [1], frames: [{}, { x: -0.5 }, {}] },
   ]);
-  expect(collisionFindings(moving(near))).toEqual([]);
+  expect(await collisionFindings(moving(near))).toEqual([]);
 });
 
-test("A8: parts that touch at rest, or that move together, are left alone", () => {
+test("A8: parts that touch at rest, or that move together, are left alone", async () => {
   const joined = svg('<path d="M4 12h8" /><path d="M12 12h8" />');
   expect(
-    collisionFindings(moving(hop([{ parts: [0], frames: [{}, { y: -2 }, {}] }]), joined))
+    await collisionFindings(moving(hop([{ parts: [0], frames: [{}, { y: -2 }, {}] }]), joined))
   ).toEqual([]);
   // What does not show touches nothing: an extra before it appears, or a part that faded.
   const passing = (opacity: number) =>
@@ -124,15 +125,15 @@ test("A8: parts that touch at rest, or that move together, are left alone", () =
         extras: ['<path d="M4 15h2" />'],
       })
     );
-  expect(collisionFindings(passing(0.1))).toEqual([]);
-  expect(rules(collisionFindings(passing(1)))).toEqual(["A8"]);
+  expect(await collisionFindings(passing(0.1))).toEqual([]);
+  expect(rules(await collisionFindings(passing(1)))).toEqual(["A8"]);
   const faded = (opacity: number) =>
     moving(hop([{ parts: [0], frames: [{}, { x: 3, opacity }, { opacity: 0, offset: 0.9 }, {}] }]));
-  expect(rules(collisionFindings(faded(1)))).toEqual(["A8"]);
+  expect(rules(await collisionFindings(faded(1)))).toEqual(["A8"]);
   // The whole icon goes to an extra, which stays where it is; its drawing keeps its distances.
-  const down = (tracks: Choreography["tracks"]) =>
+  const down = async (tracks: Choreography["tracks"]) =>
     rules(
-      collisionFindings(
+      await collisionFindings(
         moving(
           hop(
             [
@@ -147,13 +148,27 @@ test("A8: parts that touch at rest, or that move together, are left alone", () =
         )
       )
     );
-  expect(down([{ frames: [{}, { y: 2 }, {}] }])).toEqual([]);
-  expect(down([{ frames: [{}, { y: -4 }, {}] }])).toEqual(["A8"]);
-  expect(down([{ frames: [{}, { y: -4, opacity: 0.1 }, {}], easing: "steps(1, end)" }])).toEqual(
-    []
-  );
+  expect(await down([{ frames: [{}, { y: 2 }, {}] }])).toEqual([]);
+  expect(await down([{ frames: [{}, { y: -4 }, {}] }])).toEqual(["A8"]);
+  expect(
+    await down([{ frames: [{}, { y: -4, opacity: 0.1 }, {}], easing: "steps(1, end)" }])
+  ).toEqual([]);
   // The whole icon moves as one.
-  expect(collisionFindings(moving(hop([{ frames: [{}, { scale: 1.2 }, {}] }])))).toEqual([]);
+  expect(await collisionFindings(moving(hop([{ frames: [{}, { scale: 1.2 }, {}] }])))).toEqual([]);
+});
+
+test("A8 lets the event loop turn at every moment, so the drawings do not pile up", async () => {
+  let turns = 0;
+  let measuring = true;
+  const count = () => {
+    turns++;
+    if (measuring) setImmediate(count);
+  };
+  setImmediate(count);
+  const movement = moving(hop([{ parts: [0], frames: [{}, { x: 1 }, {}] }]));
+  await collisionFindings(movement);
+  measuring = false;
+  expect(turns).toBeGreaterThanOrEqual(choreographyMoments(movement).length);
 });
 
 test("A9: every track moves enough to see at 24 px", () => {
@@ -427,8 +442,8 @@ test("A12: in the second format, a style that stays still says so", () => {
   expect(styleFindings({ ...first, easing: "ease-out" }, styles, ["filled"])).toEqual([]);
 });
 
-test("qualityFindings runs every rule and gives the shape of the movement", () => {
-  const { findings, shape } = qualityFindings(
+test("qualityFindings runs every rule and gives the shape of the movement", async () => {
+  const { findings, shape } = await qualityFindings(
     {
       choreography: hop([{ frames: [{}, { scale: 1.2 }, {}] }]),
       drawings: { regular: dots },

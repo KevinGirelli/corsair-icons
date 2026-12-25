@@ -28,7 +28,7 @@ import {
   type StyleMotion,
   type Values,
 } from "./choreography.ts";
-import { inkOf } from "./ink.ts";
+import { inkOf, settled } from "./ink.ts";
 import { directionsOf, isDot } from "./split.ts";
 import { parseSvg } from "./svg.ts";
 
@@ -121,7 +121,7 @@ const when = (time: Moment["time"]) =>
  * unless a track says `touch`. Each line is drawn half the gap wider each side:
  * where two of them meet, the room is less than the gap.
  */
-export function collisionFindings(moving: Moving): Finding[] {
+export async function collisionFindings(moving: Moving): Promise<Finding[]> {
   const lines = movingDrawing(moving).trim().split("\n");
   const close = lines.pop();
   const open = (lines.shift() ?? "")
@@ -154,6 +154,7 @@ export function collisionFindings(moving: Moving): Finding[] {
   const findings: Finding[] = [];
   const found = new Set<string>();
   for (const moment of choreographyMoments(moving)) {
+    await settled();
     const { whole, each } = placedAt(moving, moment);
     const drawn = drawnAt(moving, moment.values);
     const unseen = new Set(
@@ -413,10 +414,10 @@ export function styleFindings(
  * A7 to A12 for one animation by hand that passed A1 to A5, with the shape
  * of its movement for the warning about two icons that move alike.
  */
-export function qualityFindings(
+export async function qualityFindings(
   { choreography, drawings, base }: Movement,
   variants: readonly string[]
-): { findings: Finding[]; shape?: string } {
+): Promise<{ findings: Finding[]; shape?: string }> {
   const { moving } = resolveChoreography(choreography, drawings.regular, base);
   if (!moving) return { findings: [] };
   const styles = styleMotion(moving, drawings);
@@ -424,7 +425,7 @@ export function qualityFindings(
   return {
     findings: [
       ...weightFindings(moving, engine),
-      ...collisionFindings(moving),
+      ...(await collisionFindings(moving)),
       ...perceptibleFindings(moving),
       ...genericFindings(moving),
       ...strokeFindings(moving),

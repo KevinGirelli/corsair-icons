@@ -12,18 +12,17 @@ import { parseArgs } from "node:util";
 import { Ajv } from "ajv";
 
 import { APPROVED_PATH, approvalProblems, readApprovals } from "./lib/approval.ts";
-import { checkIcons, type Exception, type Problem } from "./lib/check.ts";
+import { checkAllIcons, type Exception, type Problem } from "./lib/check.ts";
 import {
-  choreographyProblems,
   MOTION_FOLDER,
   movementOf,
   readChoreographies,
   type Choreography,
 } from "./lib/choreography.ts";
 import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
-import { qualityFindings } from "./lib/quality.ts";
+import { motionFindings } from "./lib/motion-findings.ts";
 import { toneProblems } from "./lib/duotone.ts";
-import { manifestFile, readSources, type IconSources, type Manifest } from "./lib/manifest.ts";
+import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
 import { DRAWN_STYLES } from "./lib/svg.ts";
 import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
 import { weightProblems } from "./lib/weights.ts";
@@ -133,60 +132,6 @@ function approvalSchemaProblems(root: string): Problem[] {
   }));
 }
 
-type Findings = { rule: string; message: string }[];
-
-/**
- * A1 to A5 for every icon, then A7 to A12 for each movement that passed them,
- * measured before the other rules. Each movement is drawn dozens of times, and
- * Node 22 frees what resvg draws only when the event loop turns: in one
- * synchronous pass, an animation by hand holds about 27 MB until the end, and
- * a few dozen of them outgrow a CI runner.
- */
-async function motionFindings(
-  manifest: Manifest,
-  sources: IconSources,
-  choreographies: Map<string, Choreography>,
-  invalid: Set<string>
-): Promise<{ findings: Map<string, Findings>; alike: string[][] }> {
-  const findings = new Map<string, Findings>();
-  const readable = new Map([...choreographies].filter(([name]) => !invalid.has(name)));
-  const shapes = new Map<string, { name: string; family: string }[]>();
-  for (const record of manifest.icons) {
-    const regular = sources.get(record.name)?.regular;
-    if (regular === undefined) continue;
-    const choreography = choreographies.get(record.name);
-    // Its rules cannot read it: nothing was measured.
-    if (invalid.has(record.name)) continue;
-    const movement = movementOf(record, readable, sources);
-    const found: Findings = choreographyProblems(
-      record,
-      regular,
-      choreography,
-      movement?.base,
-      movement?.drawings
-    );
-    if (movement && found.length === 0) {
-      const { choreography } = movement;
-      const quality = qualityFindings(movement, record.variants);
-      found.push(...quality.findings);
-      if (quality.shape !== undefined) {
-        const family = choreography.family ?? choreography.base ?? record.name;
-        shapes.set(quality.shape, [
-          ...(shapes.get(quality.shape) ?? []),
-          { name: record.name, family },
-        ]);
-      }
-    }
-    findings.set(record.name, found);
-    await new Promise((settle) => setImmediate(settle));
-  }
-  // Icons of one family may move alike; others that do look generic (A10).
-  const alike = [...shapes.values()]
-    .filter((icons) => new Set(icons.map(({ family }) => family)).size > 1)
-    .map((icons) => icons.map(({ name }) => name));
-  return { findings, alike };
-}
-
 async function main() {
   const started = performance.now();
   const { values } = parseArgs({ options: { base: { type: "string" } } });
@@ -214,10 +159,10 @@ async function main() {
   const validManifest = problems.length === 0 || !problems.some(({ rule }) => rule === "S1");
   problems = problems.concat(invalidFiles);
   if (validManifest) {
-    const motion = await motionFindings(manifest, sources, choreographies, invalid);
+    const motion = await motionFindings(root, manifest.icons, sources, choreographies, invalid);
     alike = motion.alike;
     problems = problems.concat(
-      checkIcons({
+      await checkAllIcons({
         manifest,
         manifestText,
         sources,

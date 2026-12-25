@@ -3,6 +3,7 @@
  * are the ones written there and in `icons/exceptions.json`.
  */
 import { CATEGORIES } from "./categories.ts";
+import { settled } from "./ink.ts";
 import {
   byName,
   derivedFields,
@@ -229,7 +230,8 @@ export interface CheckInput {
   motion?: (record: IconRecord, regular: string) => { rule: string; message: string }[] | undefined;
 }
 
-export function checkIcons(input: CheckInput): Problem[] {
+/** The rules, one icon at a time: it stops before each, so the caller can free what was drawn. */
+function* iconSteps(input: CheckInput): Generator<undefined, Problem[]> {
   const { manifest, sources, exceptions } = input;
   const problems: Problem[] = [];
   const used = new Set<Exception>();
@@ -254,6 +256,7 @@ export function checkIcons(input: CheckInput): Problem[] {
 
   const drawings = new Map<string, string>();
   for (const [name, files] of sources) {
+    yield;
     for (const style of DRAWN_STYLES) {
       const source = files[style];
       if (source !== undefined) checkDrawing(style, source, reporter(svgFile(style, name), name));
@@ -383,4 +386,22 @@ export function checkIcons(input: CheckInput): Problem[] {
   }
 
   return problems;
+}
+
+export function checkIcons(input: CheckInput): Problem[] {
+  const steps = iconSteps(input);
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return step.value;
+}
+
+/** The same rules, with little memory: every icon is drawn in all its weights (see `settled`). */
+export async function checkAllIcons(input: CheckInput): Promise<Problem[]> {
+  const steps = iconSteps(input);
+  let step = steps.next();
+  while (!step.done) {
+    await settled();
+    step = steps.next();
+  }
+  return step.value;
 }
