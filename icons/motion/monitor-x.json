@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A cat on the window: the X throws itself at the screen with all four paws, slides down slowly, and climbs back in one jump.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.6, "scale": 0.82, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.22, "y": -0.6, "scale": 1.14 },
+        { "offset": 0.3, "y": -0.6, "scale": 1.08, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "y": 1.1, "scale": [1, 1.06], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.74, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3, 4],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

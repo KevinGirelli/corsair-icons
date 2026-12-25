@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A stopped watch: a flick on the glass only makes the hands tremble, and after the second they race a full turn and lock.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": -6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2 },
+        { "offset": 0.28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "rotate": -7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -360, "easing": "linear" },
+        { "offset": 0.07, "rotate": -360, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -346 },
+        { "offset": 0.24, "rotate": -366 },
+        { "offset": 0.34, "rotate": -360, "easing": "cubic-bezier(0.5, 0, 0.2, 1)" },
+        { "offset": 0.78, "rotate": 14 },
+        {}
+      ]
+    }
+  ]
+}

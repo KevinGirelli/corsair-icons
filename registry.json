@@ -39881,6 +39881,29 @@
       ]
     },
     {
+      "name": "animated-computer",
+      "type": "registry:component",
+      "title": "Computer, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "computer",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/computer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/computer"
+      ]
+    },
+    {
       "name": "animated-concierge-bell",
       "type": "registry:component",
       "title": "Concierge bell, animated",
@@ -44642,6 +44665,75 @@
       ]
     },
     {
+      "name": "animated-laptop",
+      "type": "registry:component",
+      "title": "Laptop, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "laptop",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/laptop.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/laptop"
+      ]
+    },
+    {
+      "name": "animated-laptop-minimal",
+      "type": "registry:component",
+      "title": "Laptop minimal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "laptop-minimal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/laptop-minimal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/laptop-minimal"
+      ]
+    },
+    {
+      "name": "animated-laptop-minimal-check",
+      "type": "registry:component",
+      "title": "Laptop minimal check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "laptop-minimal-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/laptop-minimal-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/laptop-minimal-check"
+      ]
+    },
+    {
       "name": "animated-lasso",
       "type": "registry:component",
       "title": "Lasso, animated",
@@ -47517,6 +47609,144 @@
       ]
     },
     {
+      "name": "animated-monitor-check",
+      "type": "registry:component",
+      "title": "Monitor check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-check"
+      ]
+    },
+    {
+      "name": "animated-monitor-cloud",
+      "type": "registry:component",
+      "title": "Monitor cloud, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-cloud",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-cloud.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-cloud"
+      ]
+    },
+    {
+      "name": "animated-monitor-cog",
+      "type": "registry:component",
+      "title": "Monitor cog, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-cog",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-cog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-cog"
+      ]
+    },
+    {
+      "name": "animated-monitor-dot",
+      "type": "registry:component",
+      "title": "Monitor dot, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-dot",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-dot.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-dot"
+      ]
+    },
+    {
+      "name": "animated-monitor-down",
+      "type": "registry:component",
+      "title": "Monitor down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-down"
+      ]
+    },
+    {
+      "name": "animated-monitor-off",
+      "type": "registry:component",
+      "title": "Monitor off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-off"
+      ]
+    },
+    {
       "name": "animated-monitor-pause",
       "type": "registry:component",
       "title": "Monitor pause, animated",
@@ -47540,6 +47770,29 @@
       ]
     },
     {
+      "name": "animated-monitor-pc",
+      "type": "registry:component",
+      "title": "Monitor pc, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-pc",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-pc.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-pc"
+      ]
+    },
+    {
       "name": "animated-monitor-play",
       "type": "registry:component",
       "title": "Monitor play, animated",
@@ -47560,6 +47813,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/monitor-play"
+      ]
+    },
+    {
+      "name": "animated-monitor-smartphone",
+      "type": "registry:component",
+      "title": "Monitor smartphone, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-smartphone",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-smartphone.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-smartphone"
+      ]
+    },
+    {
+      "name": "animated-monitor-speaker",
+      "type": "registry:component",
+      "title": "Monitor speaker, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-speaker",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-speaker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-speaker"
+      ]
+    },
+    {
+      "name": "animated-monitor-stop",
+      "type": "registry:component",
+      "title": "Monitor stop, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-stop",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-stop.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-stop"
+      ]
+    },
+    {
+      "name": "animated-monitor-up",
+      "type": "registry:component",
+      "title": "Monitor up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-up"
+      ]
+    },
+    {
+      "name": "animated-monitor-x",
+      "type": "registry:component",
+      "title": "Monitor x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "monitor-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/monitor-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/monitor-x"
       ]
     },
     {
@@ -49656,6 +50024,29 @@
       ]
     },
     {
+      "name": "animated-popcorn",
+      "type": "registry:component",
+      "title": "Popcorn, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "popcorn",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/popcorn.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/popcorn"
+      ]
+    },
+    {
       "name": "animated-power",
       "type": "registry:component",
       "title": "Power, animated",
@@ -49699,6 +50090,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/power-off"
+      ]
+    },
+    {
+      "name": "animated-projector",
+      "type": "registry:component",
+      "title": "Projector, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "projector",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/projector.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/projector"
       ]
     },
     {
@@ -51243,6 +51657,52 @@
       ]
     },
     {
+      "name": "animated-screen-share",
+      "type": "registry:component",
+      "title": "Screen share, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "screen-share",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/screen-share.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/screen-share"
+      ]
+    },
+    {
+      "name": "animated-screen-share-off",
+      "type": "registry:component",
+      "title": "Screen share off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "screen-share-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/screen-share-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/screen-share-off"
+      ]
+    },
+    {
       "name": "animated-scroll",
       "type": "registry:component",
       "title": "Scroll, animated",
@@ -52137,6 +52597,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/smartphone"
+      ]
+    },
+    {
+      "name": "animated-smartphone-charging",
+      "type": "registry:component",
+      "title": "Smartphone charging, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "smartphone-charging",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/smartphone-charging.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/smartphone-charging"
+      ]
+    },
+    {
+      "name": "animated-smartphone-nfc",
+      "type": "registry:component",
+      "title": "Smartphone nfc, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "smartphone-nfc",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/smartphone-nfc.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/smartphone-nfc"
       ]
     },
     {
@@ -53888,6 +54394,29 @@
       ]
     },
     {
+      "name": "animated-summary",
+      "type": "registry:component",
+      "title": "Summary, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "summary",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/summary"
+      ]
+    },
+    {
       "name": "animated-sun",
       "type": "registry:component",
       "title": "Sun, animated",
@@ -54184,6 +54713,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/tablet"
+      ]
+    },
+    {
+      "name": "animated-tablet-smartphone",
+      "type": "registry:component",
+      "title": "Tablet smartphone, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tablet-smartphone",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tablet-smartphone.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tablet-smartphone"
       ]
     },
     {
@@ -55199,6 +55751,52 @@
       ]
     },
     {
+      "name": "animated-vibrate",
+      "type": "registry:component",
+      "title": "Vibrate, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "vibrate",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/vibrate.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/vibrate"
+      ]
+    },
+    {
+      "name": "animated-vibrate-off",
+      "type": "registry:component",
+      "title": "Vibrate off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "vibrate-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/vibrate-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/vibrate-off"
+      ]
+    },
+    {
       "name": "animated-video",
       "type": "registry:component",
       "title": "Video, animated",
@@ -55518,6 +56116,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/wand-sparkles"
+      ]
+    },
+    {
+      "name": "animated-watch",
+      "type": "registry:component",
+      "title": "Watch, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "watch",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/watch.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/watch"
       ]
     },
     {

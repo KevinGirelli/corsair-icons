@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An auction: going once, going twice, and on the third the check comes down like a gavel, and the table jumps.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "15 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 14, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.17, "rotate": -5 },
+        { "offset": 0.29, "rotate": 14, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.36, "rotate": -5 },
+        { "offset": 0.54, "rotate": 18, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "y": 0.4, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.16, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.21, "y": 0.5 },
+        { "offset": 0.35, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "y": 0.5 },
+        { "offset": 0.62, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "y": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.17, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "y": 0.7 },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.41, "y": 0.7 },
+        { "offset": 0.63, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.71, "y": 1.8 },
+        {}
+      ]
+    }
+  ]
+}

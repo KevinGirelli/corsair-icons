@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A phone at the movies: it rings in the middle of the film, the screen turns to it, and it shrinks with shame.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "19 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": 7 },
+        { "offset": 0.16, "rotate": -6 },
+        { "offset": 0.24, "rotate": 7 },
+        { "offset": 0.34, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.54, "scale": [1.06, 0.86] },
+        { "offset": 0.7, "scale": [1.06, 0.86] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 19",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "rotate": 7 },
+        { "offset": 0.68, "rotate": 7 },
+        {}
+      ]
+    }
+  ]
+}

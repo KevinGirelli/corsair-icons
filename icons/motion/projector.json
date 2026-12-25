@@ -1,0 +1,69 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An old film: the light flickers frame by frame, one ray at a time, and the projector shakes until the film runs smoothly.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "5 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 0.3 },
+        { "offset": 0.2 },
+        { "offset": 0.36, "scale": 0.3 },
+        { "offset": 0.48 },
+        { "offset": 0.62, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06 },
+        { "offset": 0.16, "scale": 0.3 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "scale": 0.3 },
+        { "offset": 0.54 },
+        { "offset": 0.66, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "13 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12 },
+        { "offset": 0.22, "scale": 0.3 },
+        { "offset": 0.34 },
+        { "offset": 0.48, "scale": 0.3 },
+        { "offset": 0.6 },
+        { "offset": 0.7, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "y": -1 },
+        { "offset": 0.16 },
+        { "offset": 0.24, "y": -1 },
+        { "offset": 0.32 },
+        { "offset": 0.4, "y": -1 },
+        { "offset": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

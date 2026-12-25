@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A scare at the movies: the bucket jumps, the popcorn flies up, hangs in the air for a moment, and all of it falls back in.",
+  "family": "food",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": [1.04, 0.86], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.25, "y": -2.3, "rotate": -5 },
+        { "offset": 0.42, "y": -2.1, "rotate": 6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.58, "y": 0.35, "scale": [1.04, 0.94] },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2, 3],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": [1.04, 0.92], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.25, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.36 },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "scale": [1.05, 0.929] },
+        {}
+      ]
+    }
+  ]
+}

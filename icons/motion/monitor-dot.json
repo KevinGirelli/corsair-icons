@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A fly: it lands on the corner, the screen swats at it, it escapes and lands again, gets another swat, and goes back to the same spot.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 2, "y": -2.6 },
+        { "offset": 0.36, "x": 0.4, "y": -3 },
+        { "offset": 0.5, "x": 0.3, "y": -0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "x": 2.4, "y": -2.4 },
+        { "offset": 0.76, "x": 0.8, "y": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2],
+      "origin": "16 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.24, "rotate": 2 },
+        { "offset": 0.48, "rotate": -6, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}
