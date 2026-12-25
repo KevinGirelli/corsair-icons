@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A ninja star: it backs off, comes in spinning and sticks into the corner, and the frame and the spark jump at the blow.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "16 8",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 1.273, "y": -1.273, "rotate": -55, "scale": 0.68 },
+        {
+          "offset": 0.3,
+          "x": 1.414,
+          "y": -1.414,
+          "rotate": -25,
+          "scale": 0.7,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.48, "x": -0.636, "y": 0.636, "rotate": 8 },
+        { "offset": 0.6, "x": -0.354, "y": 0.354, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.44, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "x": -0.919, "y": 0.919 },
+        { "offset": 0.68, "x": 0.212, "y": -0.212 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 3],
+      "origin": "9 15",
+      "spring": "lively",
+      "frames": [
+        { "rotate": 90, "easing": "linear" },
+        { "offset": 0.44, "rotate": 90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.57, "x": -1.131, "y": 1.131, "rotate": 40 },
+        { "offset": 0.7, "x": -0.566, "y": 0.566, "rotate": 8 },
+        {}
+      ]
+    }
+  ]
+}

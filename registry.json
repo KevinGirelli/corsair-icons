@@ -47540,6 +47540,52 @@
       ]
     },
     {
+      "name": "animated-pen-line",
+      "type": "registry:component",
+      "title": "Pen line, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pen-line",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pen-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pen-line"
+      ]
+    },
+    {
+      "name": "animated-pen-off",
+      "type": "registry:component",
+      "title": "Pen off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pen-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pen-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pen-off"
+      ]
+    },
+    {
       "name": "animated-pen-tool",
       "type": "registry:component",
       "title": "Pen tool, animated",
@@ -47583,6 +47629,98 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/pencil"
+      ]
+    },
+    {
+      "name": "animated-pencil-line",
+      "type": "registry:component",
+      "title": "Pencil line, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pencil-line",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pencil-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pencil-line"
+      ]
+    },
+    {
+      "name": "animated-pencil-off",
+      "type": "registry:component",
+      "title": "Pencil off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pencil-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pencil-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pencil-off"
+      ]
+    },
+    {
+      "name": "animated-pencil-ruler",
+      "type": "registry:component",
+      "title": "Pencil ruler, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pencil-ruler",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pencil-ruler.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pencil-ruler"
+      ]
+    },
+    {
+      "name": "animated-pencil-sparkles",
+      "type": "registry:component",
+      "title": "Pencil sparkles, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pencil-sparkles",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pencil-sparkles.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pencil-sparkles"
       ]
     },
     {
@@ -47908,6 +48046,29 @@
       ]
     },
     {
+      "name": "animated-pin-off",
+      "type": "registry:component",
+      "title": "Pin off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pin-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pin-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pin-off"
+      ]
+    },
+    {
       "name": "animated-pipette",
       "type": "registry:component",
       "title": "Pipette, animated",
@@ -48020,6 +48181,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/pointer"
+      ]
+    },
+    {
+      "name": "animated-pointer-off",
+      "type": "registry:component",
+      "title": "Pointer off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pointer-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pointer-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pointer-off"
       ]
     },
     {
@@ -48828,6 +49012,121 @@
       ]
     },
     {
+      "name": "animated-save-all",
+      "type": "registry:component",
+      "title": "Save all, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "save-all",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/save-all.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/save-all"
+      ]
+    },
+    {
+      "name": "animated-save-check",
+      "type": "registry:component",
+      "title": "Save check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "save-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/save-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/save-check"
+      ]
+    },
+    {
+      "name": "animated-save-off",
+      "type": "registry:component",
+      "title": "Save off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "save-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/save-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/save-off"
+      ]
+    },
+    {
+      "name": "animated-save-pen",
+      "type": "registry:component",
+      "title": "Save pen, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "save-pen",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/save-pen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/save-pen"
+      ]
+    },
+    {
+      "name": "animated-save-plus",
+      "type": "registry:component",
+      "title": "Save plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "save-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/save-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/save-plus"
+      ]
+    },
+    {
       "name": "animated-scale",
       "type": "registry:component",
       "title": "Scale, animated",
@@ -48940,6 +49239,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/scissors"
+      ]
+    },
+    {
+      "name": "animated-scissors-line-dashed",
+      "type": "registry:component",
+      "title": "Scissors line dashed, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scissors-line-dashed",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scissors-line-dashed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scissors-line-dashed"
       ]
     },
     {
@@ -49955,6 +50277,29 @@
       ]
     },
     {
+      "name": "animated-square-bottom-dashed-scissors",
+      "type": "registry:component",
+      "title": "Square bottom dashed scissors, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-bottom-dashed-scissors",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-bottom-dashed-scissors.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-bottom-dashed-scissors"
+      ]
+    },
+    {
       "name": "animated-square-check",
       "type": "registry:component",
       "title": "Square check, animated",
@@ -50208,6 +50553,29 @@
       ]
     },
     {
+      "name": "animated-square-pen",
+      "type": "registry:component",
+      "title": "Square pen, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-pen",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-pen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-pen"
+      ]
+    },
+    {
       "name": "animated-square-pi",
       "type": "registry:component",
       "title": "Square pi, animated",
@@ -50346,6 +50714,29 @@
       ]
     },
     {
+      "name": "animated-square-scissors",
+      "type": "registry:component",
+      "title": "Square scissors, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-scissors",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-scissors.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-scissors"
+      ]
+    },
+    {
       "name": "animated-square-sigma",
       "type": "registry:component",
       "title": "Square sigma, animated",
@@ -50366,6 +50757,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-sigma"
+      ]
+    },
+    {
+      "name": "animated-square-sparkles",
+      "type": "registry:component",
+      "title": "Square sparkles, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-sparkles",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-sparkles.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-sparkles"
       ]
     },
     {
@@ -51588,6 +52002,29 @@
       ]
     },
     {
+      "name": "animated-touchpad-off",
+      "type": "registry:component",
+      "title": "Touchpad off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "touchpad-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/touchpad-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/touchpad-off"
+      ]
+    },
+    {
       "name": "animated-traffic-cone",
       "type": "registry:component",
       "title": "Traffic cone, animated",
@@ -51631,6 +52068,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/trash"
+      ]
+    },
+    {
+      "name": "animated-trash-off",
+      "type": "registry:component",
+      "title": "Trash off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "trash-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/trash-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/trash-off"
       ]
     },
     {

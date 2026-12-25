@@ -1,0 +1,65 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An electric shock: the finger touches, the whole hand shakes, pulls back, and waves the pain away.",
+  "family": "actions",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -1.8 },
+        { "offset": 0.4, "y": -1.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "y": 1.7 },
+        { "offset": 0.65, "y": 1.4, "rotate": -7 },
+        { "offset": 0.77, "y": 0.8, "rotate": 6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "linear" },
+        { "offset": 0.2, "x": 0.778, "y": -0.778 },
+        { "offset": 0.26, "x": 0.071, "y": -0.071 },
+        { "offset": 0.32, "x": 0.778, "y": -0.778 },
+        { "offset": 0.38, "x": 0.071, "y": -0.071 },
+        { "offset": 0.46, "x": 0.636, "y": -0.636 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "linear" },
+        { "offset": 0.2, "x": -0.778, "y": 0.778 },
+        { "offset": 0.26, "x": -0.071, "y": 0.071 },
+        { "offset": 0.32, "x": -0.778, "y": 0.778 },
+        { "offset": 0.38, "x": -0.071, "y": 0.071 },
+        { "offset": 0.46, "x": -0.636, "y": 0.636 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "linear" },
+        { "offset": 0.2, "x": 0.8, "y": 0.8 },
+        { "offset": 0.26, "x": -0.8, "y": -0.8 },
+        { "offset": 0.32, "x": 0.8, "y": 0.8 },
+        { "offset": 0.38, "x": -0.8, "y": -0.8 },
+        {}
+      ]
+    }
+  ]
+}

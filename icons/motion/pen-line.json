@@ -1,0 +1,43 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A pen that skips: it only leaves a wisp, gets shaken twice, and the whole line comes out at once.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "2 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -0.707, "y": 0.707 },
+        { "offset": 0.3, "x": 1.414, "y": -1.414, "rotate": -5 },
+        { "offset": 0.4, "x": -0.424, "y": 0.424 },
+        { "offset": 0.5, "x": 1.414, "y": -1.414, "rotate": -5 },
+        { "offset": 0.64, "x": -0.99, "y": 0.99 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "13 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.12, 1], "opacity": 0.4 },
+        { "offset": 0.22, "scale": [0.45, 1], "opacity": 0.4 },
+        {
+          "offset": 0.56,
+          "scale": [0.45, 1],
+          "opacity": 0.4,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.72, "scale": [1.1, 1] },
+        {}
+      ]
+    }
+  ]
+}
