@@ -1,0 +1,61 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A sieve: the lines shake against each other, and one drop goes through and falls.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M12 22.5h.01\"/>"],
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 1.4 },
+        { "offset": 0.32, "x": -1.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.5, "x": 1.2, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "x": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.6 },
+        { "offset": 0.32, "x": 1.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.5, "x": -1.3, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "x": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 1.6 },
+        { "offset": 0.32, "x": -1.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.5, "x": 1.3, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "x": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "12 22.5",
+      "frames": [
+        { "opacity": 0, "scale": 0.8, "easing": "steps(1, end)" },
+        { "offset": 0.4, "opacity": 0, "scale": 0.8, "easing": "steps(1, end)" },
+        { "offset": 0.42, "scale": 0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.78, "y": 2.1, "easing": "steps(1, end)" },
+        { "offset": 0.8, "y": 2.1, "opacity": 0, "easing": "steps(1, end)" },
+        { "y": 2.1, "opacity": 0 }
+      ]
+    }
+  ]
+}

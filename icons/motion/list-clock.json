@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Tick-tock: the hand moves in three beats, and on each beat a line takes a step.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "16 15.2",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -360, "easing": "linear" },
+        { "offset": 0.06, "rotate": -360, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.2, "rotate": -240 },
+        { "offset": 0.32, "rotate": -240, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.46, "rotate": -120 },
+        { "offset": 0.58, "rotate": -120 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "x": 1.7 },
+        { "offset": 0.36, "x": 1.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.38, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "x": -1.4 },
+        { "offset": 0.62, "x": -1.2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.76 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.62, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "x": -1.4 },
+        {}
+      ]
+    }
+  ]
+}

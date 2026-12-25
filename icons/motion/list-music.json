@@ -1,0 +1,63 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An equalizer: the lines grow and shrink to the beat, each in its own time, and the note dances.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "3 5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.16, "scale": [0.5, 1] },
+        { "offset": 0.32, "scale": [0.95, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.48, "scale": [0.6, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "scale": [1.05, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "3 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.12, "scale": [1.1, 1] },
+        { "offset": 0.28, "scale": [0.4, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.46, "scale": [1, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "scale": [0.65, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "3 19",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.2, "scale": [0.35, 1] },
+        { "offset": 0.38, "scale": [1.1, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.54, "scale": [0.5, 1], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.72, "scale": [1.05, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4],
+      "origin": "18 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.16, "y": -1.8, "rotate": 6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.32, "y": 0.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.48, "y": -1.8, "rotate": -6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.66, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
