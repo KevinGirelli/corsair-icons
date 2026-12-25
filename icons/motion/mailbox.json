@@ -1,0 +1,34 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The letter drops to the bottom of the box, and the little flag goes up and waves: it is here.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.3, "y": 1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "15 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "rotate": -22 },
+        { "offset": 0.54, "rotate": -6 },
+        { "offset": 0.68, "rotate": -22 },
+        {}
+      ]
+    }
+  ]
+}

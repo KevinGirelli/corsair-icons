@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The caption is typed again, letter by letter, and the screen gives at each key.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "center",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.12, "scale": 0.5, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "y": 0.8, "scale": 1.06, "opacity": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "center",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.44, "scale": 0.5, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "y": 0.8, "scale": 1.06, "opacity": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.16, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "y": 1.1 },
+        { "offset": 0.42 },
+        { "offset": 0.48, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "y": 1.1 },
+        {}
+      ]
+    }
+  ]
+}

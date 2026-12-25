@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The minus shrinks and the bell droops with it: one alert less.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "18 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.2, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "scale": [0.3, 1] },
+        { "offset": 0.62, "scale": [0.3, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 1.04], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.4, "scale": 0.86 },
+        { "offset": 0.52, "scale": 0.86 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.44, "y": -0.7, "scale": 0.8 },
+        { "offset": 0.6, "y": -0.7, "scale": 0.8 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The arrow leaves by the corner and is gone, and another one is already coming out of the phone.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "16 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": -1.4, "y": 1.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.34, "x": 1.9, "y": -1.9, "opacity": 0, "easing": "steps(1, end)" },
+        {
+          "offset": 0.4,
+          "x": -2,
+          "y": 2,
+          "scale": 0.4,
+          "opacity": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "x": 0.8, "y": -0.8, "opacity": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "x": 0.4, "y": -0.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "x": -1, "y": 1 },
+        { "offset": 0.46, "x": 0.2, "y": -0.2 },
+        {}
+      ]
+    }
+  ]
+}

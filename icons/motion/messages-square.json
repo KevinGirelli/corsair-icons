@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The talk starts again: the first balloon grows from its tail, and the answer right after.",
+  "family": "communication",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "2 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "scale": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "scale": 1.06 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "22 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.46, "scale": 0.3, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "scale": 1.06, "opacity": 1 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The bell swings, the slash comes down and hushes it; the clapper is the last to stop.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -11 },
+        { "offset": 0.28, "rotate": 8 },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "x": -0.75, "y": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -11 },
+        { "offset": 0.28, "rotate": 8 },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "x": 0.75, "y": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 3",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "rotate": -15 },
+        { "offset": 0.34, "rotate": 13 },
+        { "offset": 0.5, "rotate": -7 },
+        { "offset": 0.66, "rotate": 5 },
+        { "offset": 0.82, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "2 2",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.3, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.32, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.44 },
+        {}
+      ]
+    }
+  ]
+}

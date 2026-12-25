@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The signal runs along the rods, right to left, and drops down the mast.",
+  "family": "communication",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3, 2, 1, 0],
+      "origin": "center",
+      "spring": "lively",
+      "at": [0, 0.64],
+      "stagger": 0.12,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "rotate": -14 },
+        { "offset": 0.62, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.56, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "scale": [1, 0.55] },
+        {}
+      ]
+    }
+  ]
+}
