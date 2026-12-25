@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The X shakes its head to say no, and the book shuts its cover.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.4 },
+        { "offset": 0.26, "x": 1.4 },
+        { "offset": 0.4, "x": -1.1 },
+        { "offset": 0.54, "x": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "4 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "scale": [0.88, 1.01] },
+        { "offset": 0.74, "scale": [1.03, 1] },
+        {}
+      ]
+    }
+  ]
+}

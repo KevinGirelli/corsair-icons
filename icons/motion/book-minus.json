@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The minus is pressed like a button, and the book deflates with it.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": 2.4 },
+        { "offset": 0.38, "y": 2.2, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.56, "y": -0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": [1.04, 0.88] },
+        { "offset": 0.4, "scale": [1.04, 0.89], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "scale": [0.99, 1.04] },
+        {}
+      ]
+    }
+  ]
+}

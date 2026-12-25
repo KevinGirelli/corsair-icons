@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The pen signs twice over the sheet, and the clip hops at the last one.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 1.4, "y": -1.1, "rotate": 5 },
+        { "offset": 0.28, "x": 0.1, "y": 0.1 },
+        { "offset": 0.42, "x": 1.6, "y": -0.9, "rotate": 5 },
+        { "offset": 0.56, "x": -0.2, "y": 0.3, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.44, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "y": -1.1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.72, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
