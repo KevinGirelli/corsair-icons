@@ -233,9 +233,14 @@ test("icons:check asks for a new approval when the drawing changes, and measures
   expect(broken).not.toMatch(/A6|E1/);
   writeFileSync(path.join(root, "icons/motion/ring.json"), JSON.stringify(pulse));
 
-  // The line that stays still moves: `partsHash` does not see it, the approval does.
+  // Nor does a drawing that cannot be read ask for a build or an approval: neither would work.
   const file = path.join(root, "icons/regular/bar.svg");
-  writeFileSync(file, readFileSync(file, "utf8").replace("M3 20h18", "M4 20h16"));
+  const bar = readFileSync(file, "utf8");
+  writeFileSync(file, bar.replace("M3 20h18", "M3 20hx"));
+  expect(run(root, "check-icons.ts").text.match(/^ +[A-Z]\d+ /gm)).toEqual(["  G5 "]);
+
+  // The line that stays still moves: `partsHash` does not see it, the approval does.
+  writeFileSync(file, bar.replace("M3 20h18", "M4 20h16"));
   const redrawn = run(root, "check-icons.ts").text;
   expect(redrawn).toMatch(/icons\/motion\/bar\.json\n +A6 .*the drawing changed since/);
   expect(redrawn).not.toMatch(/A2 /);

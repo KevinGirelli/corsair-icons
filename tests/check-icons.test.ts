@@ -2,6 +2,7 @@
 import { expect, test } from "vitest";
 
 import { checkAllIcons, checkIcons, type CheckInput } from "../scripts/lib/check.ts";
+import { formatManifest } from "../scripts/lib/manifest.ts";
 import { checkInput, CIRCLE, svg } from "./icon-files.ts";
 
 const ring = { regular: svg(CIRCLE) };
@@ -49,6 +50,9 @@ test("a drawing that cannot be read is only G5: nothing measures it, and its exc
     sharp: measure("sharp"),
     tone: measure("tone"),
   };
+  // Nor are the fields the build writes compared: it needs the drawing first.
+  for (const icon of input.manifest.icons) icon.variants = ["regular"];
+  input.manifestText = formatManifest(input.manifest);
   expect(checkIcons(input).map(({ file, rule }) => [file, rule])).toEqual([
     ["icons/regular/ring.svg", "G5"],
   ]);

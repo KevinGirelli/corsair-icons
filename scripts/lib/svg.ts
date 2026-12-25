@@ -201,3 +201,7 @@ export function unreadable(source: string): string | undefined {
     return error instanceof Error ? error.message : String(error);
   }
 }
+
+/** Whether the rules can measure every drawing of an icon. */
+export const allReadable = (files: Readonly<Partial<Record<string, string>>> = {}): boolean =>
+  Object.values(files).every((source) => source === undefined || unreadable(source) === undefined);

@@ -5,7 +5,7 @@ import { choreographyProblems, movementOf, type Choreography } from "./choreogra
 import { settled } from "./ink.ts";
 import type { IconRecord, IconSources } from "./manifest.ts";
 import { qualityFindings } from "./quality.ts";
-import { unreadable } from "./svg.ts";
+import { allReadable } from "./svg.ts";
 
 export type Findings = { rule: string; message: string }[];
 
@@ -43,8 +43,7 @@ export async function measure(
   choreographies: Map<string, Choreography>
 ): Promise<Measured[]> {
   const readable = new Map([...choreographies].filter(([name]) => !invalid.has(name)));
-  const drawn = (name: string) =>
-    Object.values(sources.get(name) ?? {}).every((source) => unreadable(source) === undefined);
+  const drawn = (name: string) => allReadable(sources.get(name));
   const measured: Measured[] = [];
   for (const record of records) {
     const { name } = record;

@@ -23,7 +23,7 @@ import { mostUsedProblems, readMostUsed } from "./lib/coverage.ts";
 import { motionFindings } from "./lib/motion-findings.ts";
 import { toneProblems } from "./lib/duotone.ts";
 import { manifestFile, readSources, type Manifest } from "./lib/manifest.ts";
-import { DRAWN_STYLES } from "./lib/svg.ts";
+import { allReadable, DRAWN_STYLES } from "./lib/svg.ts";
 import { sharpProblems, withSquareEnds } from "./lib/sharp.ts";
 import { weightProblems } from "./lib/weights.ts";
 
@@ -192,7 +192,10 @@ async function main() {
       const movements = new Map(
         [...choreographies.keys(), ...broken.keys()].map((name) => {
           const base = choreographies.get(name)?.base;
-          const unread = invalid.has(name) || (base && invalid.has(base));
+          // Its own problem comes first: S1 for a file, G5 for a drawing.
+          const unread = [name, ...(base ? [base] : [])].some(
+            (icon) => invalid.has(icon) || !allReadable(sources.get(icon))
+          );
           const record = records.get(name);
           return [
             name,

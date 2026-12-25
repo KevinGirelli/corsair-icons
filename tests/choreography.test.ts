@@ -738,6 +738,21 @@ test("A4: steps(1, end) switches the opacity in place, or moves what is hidden",
       {},
     ])
   ).toEqual([]);
+  // So are two frames closer than one image of the screen: 8 ms at 120 Hz.
+  const after = (ms: number, more: Partial<Track> = {}) =>
+    jump([{}, { x: 2, offset: 0.5 }, { x: -2, offset: 0.5 + ms / lift.duration! }, {}], more);
+  expect(after(8)).toEqual([]);
+  expect(after(7.9)).toEqual([
+    {
+      rule: "A4",
+      message: expect.stringMatching(/^track 0 jumps in sight from frame 1 to 2: .*8 ms/),
+    },
+  ]);
+  // A track over half of the run plays in half of the time.
+  expect(after(15, { at: [0.5, 1] })).toHaveLength(1);
+  expect(after(16, { at: [0.5, 1] })).toEqual([]);
+  // The opacity alone may switch as fast as it likes.
+  expect(jump([{}, { offset: 0.5 }, { opacity: 0, offset: 0.501 }, {}])).toEqual([]);
   // `active` goes to the pose with the easing of the last leg.
   const hides = [{}, { opacity: 0, easing }, {}];
   expect(jump(hides, { pose: { x: 2 } })).toEqual([
@@ -908,6 +923,9 @@ test("a split line plays in sharp when its pieces draw the icon again with squar
     "sharp",
   ]);
   expect(cut(ring, halves, ring)).toEqual([]);
+  // The split line is not the first one sharp draws: that one is left out, not its neighbour.
+  const dot = '<path d="M20 20h1" />';
+  expect(cut(ring + dot, halves, dot + ring)).toEqual([]);
 });
 
 test("extras are looked up after the elements each style draws", () => {
@@ -963,6 +981,19 @@ test("A1: a part that turns on its middle ends at rest in every drawing that pla
     },
   ]);
   expect(a1({ filled: lower }, { filled: "static" })).toEqual([]);
+  // In another order the message still names the part of the movement.
+  const turned = svg('<path d="M16 12h4" /><path d="M6 5v8" />', "sharp");
+  expect(a1({ sharp: turned })).toEqual([
+    { rule: "A1", message: expect.stringMatching(/^part 0 ends away .* in sharp, /) },
+  ]);
+  // One more element: no track of its own turns it the rest of the way.
+  const more = svg('<path d="M6 4v8" /><path d="M16 12h4" /><path d="M12 20h2" />', "filled");
+  expect(a1({ filled: more }, { filled: [0, 1] })).toEqual([
+    { rule: "A1", message: expect.stringMatching(/^element 2 of filled ends away /) },
+  ]);
+  // Without an order by hand it stays still, so nothing plays there.
+  expect(a1({ filled: more })).toEqual([]);
+  expect(a1({ filled: more }, { filled: "static" })).toEqual([]);
 });
 
 test("A5: an order by hand names each element of a drawing the icon has, once", () => {
