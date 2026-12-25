@@ -1,0 +1,48 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The arrow throws the sheet up, and it glides down from side to side, like paper in the air.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": 0.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "y": -2 },
+        { "offset": 0.46, "x": 1, "y": -1.5, "rotate": 4 },
+        { "offset": 0.62, "x": -0.8, "y": -0.8, "rotate": -3 },
+        { "offset": 0.78, "x": 0.3, "y": -0.2, "rotate": 1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": 0.3, "scale": [1, 0.783], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "y": -1.6, "scale": [1, 0.967] },
+        { "offset": 0.5, "y": 0.2, "scale": [1, 0.983] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": 1.6, "scale": [1.08, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "y": -1.4, "scale": [0.9, 1] },
+        { "offset": 0.5, "y": 0.3, "scale": [1, 1] },
+        {}
+      ]
+    }
+  ]
+}

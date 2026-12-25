@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The magnifier looks for focus: too close, then too far, and the sheet does the opposite until they agree.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "11.5 14.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 0.76 },
+        { "offset": 0.38, "x": -0.3, "y": -0.2, "scale": 1.12 },
+        { "offset": 0.56, "scale": 0.9 },
+        { "offset": 0.72, "scale": 1.04 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "scale": 1.08 },
+        { "offset": 0.38, "scale": 0.94 },
+        { "offset": 0.56, "scale": 1.03 },
+        { "offset": 0.72, "scale": 0.99 },
+        {}
+      ]
+    }
+  ]
+}

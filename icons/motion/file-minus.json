@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The minus comes down like a press, squashes the sheet, holds, and the sheet returns to its size.",
+  "family": "files",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": -1.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.36, "y": 2.8 },
+        { "offset": 0.5, "y": 2.8 },
+        { "offset": 0.7, "y": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "scale": [1.05, 0.88] },
+        { "offset": 0.5, "scale": [1.05, 0.88] },
+        { "offset": 0.7, "scale": [0.99, 1.02] },
+        {}
+      ]
+    }
+  ]
+}
