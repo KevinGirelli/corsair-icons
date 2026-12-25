@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Pinball: the magnifier is the ball, it hits one corner, bounces to the next, shoots across to a third, and drops in the middle.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4, 5],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -2.5, "y": -2.5, "easing": "linear" },
+        { "offset": 0.3, "x": 2.3, "y": -2.4, "easing": "linear" },
+        { "offset": 0.48, "x": -2.4, "y": 2.2, "easing": "linear" },
+        { "offset": 0.62, "x": 0.8, "y": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -1.3, "y": -1.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "x": 1.3, "y": -1.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.46, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "x": -1.3, "y": 1.3 },
+        {}
+      ]
+    }
+  ]
+}

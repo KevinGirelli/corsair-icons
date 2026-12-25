@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The class photo: the lines will not stand still, the photographer tightens the frame, and they straighten up at once.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "11 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": 2.4 },
+        { "offset": 0.22, "x": 0.2, "rotate": 4 },
+        { "offset": 0.34, "x": 2.2 },
+        { "offset": 0.48, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -2 },
+        { "offset": 0.24, "x": 1.8, "rotate": -4 },
+        { "offset": 0.36, "x": -1.6 },
+        { "offset": 0.5, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "10 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 3 },
+        { "offset": 0.2, "x": 0.4, "rotate": -5 },
+        { "offset": 0.32, "x": 3 },
+        { "offset": 0.48, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2, 3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.34, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "scale": 0.94 },
+        { "offset": 0.5, "scale": 0.95, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "scale": 0.89 },
+        { "offset": 0.7, "scale": 0.9 },
+        {}
+      ]
+    }
+  ]
+}
