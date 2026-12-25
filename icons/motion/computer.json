@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A pot on the stove: the case boils, and the screen jumps and rattles on top of it, like a lid.",
+  "family": "devices",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4, 2],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -1.2, "rotate": 5 },
+        { "offset": 0.22 },
+        { "offset": 0.34, "y": -1.4, "rotate": -6 },
+        { "offset": 0.44 },
+        { "offset": 0.58, "y": -1.8, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 1 },
+        { "offset": 0.2, "x": -1 },
+        { "offset": 0.3, "x": 1 },
+        { "offset": 0.4, "x": -1 },
+        { "offset": 0.52, "x": 1, "scale": [1.03, 0.92] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A weather forecast: the cloud drifts to one side, the wind turns and blows it to the other, and the screen leans to follow.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.3, "x": -2.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "x": 2.3, "scale": [1.05, 0.95] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.36, "rotate": -6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "rotate": 6 },
+        {}
+      ]
+    }
+  ]
+}

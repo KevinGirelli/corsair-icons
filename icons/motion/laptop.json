@@ -1,0 +1,24 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A restless leg: it sits on a lap, the leg keeps bouncing, and it almost slides off.",
+  "family": "devices",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": -1.4, "rotate": 2 },
+        { "offset": 0.2, "y": 0.4 },
+        { "offset": 0.3, "y": -1.4, "rotate": -2 },
+        { "offset": 0.4, "y": 0.4 },
+        { "offset": 0.6, "x": 1.4, "y": -1.2, "rotate": 7 },
+        {}
+      ]
+    }
+  ]
+}

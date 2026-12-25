@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A baby kangaroo: the mother hops twice, and the little one bounces inside the pouch, always a bit late.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": [1.04, 0.94], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -2, "rotate": 4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.38, "scale": [1.04, 0.94], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "y": -2, "rotate": -4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.68, "scale": [1.04, 0.95] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "y": 1 },
+        { "offset": 0.4, "y": -0.9 },
+        { "offset": 0.56, "y": 1 },
+        { "offset": 0.7, "y": -0.9 },
+        {}
+      ]
+    }
+  ]
+}
