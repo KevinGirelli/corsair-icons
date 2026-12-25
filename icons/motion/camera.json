@@ -6,7 +6,7 @@
   "family": "media",
   "duration": 650,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "extras": ["<path d=\"M18.2 3.3V1.9\"/>", "<path d=\"m21.6 4.1 1.1-1.1\"/>"],
+  "extras": ["<path d=\"M18.2 3.1V1.7\"/>", "<path d=\"m22 3.7 1.1-1.1\"/>"],
   "tracks": [
     {
       "parts": [0],

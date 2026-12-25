@@ -70,11 +70,6 @@
     "reason": "One element per tooth of the gear."
   },
   {
-    "icon": "camera",
-    "rule": "A8",
-    "reason": "In sharp, two square ends come closer than 0.5 for a moment. The design review (Mary Read) asked for more room: the adjustment is on its way."
-  },
-  {
     "icon": "candy-cane",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
@@ -228,11 +223,6 @@
     "icon": "image-off",
     "rule": "W2",
     "reason": "In light, the gap around the slash widens and cuts a line or opens a space. The icon still reads the same."
-  },
-  {
-    "icon": "import",
-    "rule": "A8",
-    "reason": "In sharp, two square ends come closer than 0.5 for a moment. The design review (Mary Read) asked for more room: the adjustment is on its way."
   },
   {
     "icon": "keyboard-off",
@@ -478,11 +468,6 @@
     "icon": "vault",
     "rule": "G9",
     "reason": "Each of the four dots has a round dot in its center, so it stays solid in bold."
-  },
-  {
-    "icon": "video-off",
-    "rule": "A8",
-    "reason": "In sharp, two square ends come closer than 0.5 for a moment. The design review (Mary Read) asked for more room: the adjustment is on its way."
   },
   {
     "icon": "virus",

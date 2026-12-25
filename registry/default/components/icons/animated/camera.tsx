@@ -50,11 +50,11 @@ export const Camera = /* @__PURE__ */ createAnimatedIcon(CameraStatic, {
   add: [
     [
       "path",
-      { d: "M18.2 3.3V1.9", opacity: "0" },
+      { d: "M18.2 3.1V1.7", opacity: "0" },
     ],
     [
       "path",
-      { d: "m21.6 4.1 1.1-1.1", opacity: "0" },
+      { d: "m22 3.7 1.1-1.1", opacity: "0" },
     ],
   ],
 });
