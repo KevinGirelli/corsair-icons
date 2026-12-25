@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A loose hose: water fills the bend, reaches the tip, and it whips from side to side, spraying to the left.",
+  "family": "arrows",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "11 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -3, "scale": 0.92 },
+        { "offset": 0.32, "rotate": 9, "scale": 1.03 },
+        { "offset": 0.47, "rotate": -11 },
+        { "offset": 0.62, "rotate": 6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "4 9",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2 },
+        { "offset": 0.37, "rotate": -16 },
+        { "offset": 0.52, "rotate": 18 },
+        { "offset": 0.67, "rotate": -10 },
+        {}
+      ]
+    }
+  ]
+}

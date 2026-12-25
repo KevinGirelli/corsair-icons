@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A hula hoop: the one swings its hips to one side, the hoop goes to the other, and it swings again, three times.",
+  "family": "arrows",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.1, "rotate": -14 },
+        { "offset": 0.28, "x": 0.8, "rotate": 14 },
+        { "offset": 0.44, "x": -1.1, "rotate": -16 },
+        { "offset": 0.6, "x": 0.8, "rotate": 12 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2, 3],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 1.2, "rotate": -5 },
+        { "offset": 0.34, "x": -1, "rotate": 5 },
+        { "offset": 0.5, "x": 1.2, "rotate": -6 },
+        { "offset": 0.66, "x": -0.8, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}
