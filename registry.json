@@ -38087,6 +38087,98 @@
       ]
     },
     {
+      "name": "animated-columns-2",
+      "type": "registry:component",
+      "title": "Columns 2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "columns-2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/columns-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/columns-2"
+      ]
+    },
+    {
+      "name": "animated-columns-3",
+      "type": "registry:component",
+      "title": "Columns 3, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "columns-3",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/columns-3.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/columns-3"
+      ]
+    },
+    {
+      "name": "animated-columns-3-cog",
+      "type": "registry:component",
+      "title": "Columns 3 cog, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "columns-3-cog",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/columns-3-cog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/columns-3-cog"
+      ]
+    },
+    {
+      "name": "animated-columns-4",
+      "type": "registry:component",
+      "title": "Columns 4, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "columns-4",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/columns-4.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/columns-4"
+      ]
+    },
+    {
       "name": "animated-combine",
       "type": "registry:component",
       "title": "Combine, animated",
@@ -41330,6 +41422,190 @@
       ]
     },
     {
+      "name": "animated-grid-2x2",
+      "type": "registry:component",
+      "title": "Grid 2x2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grid-2x2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grid-2x2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grid-2x2"
+      ]
+    },
+    {
+      "name": "animated-grid-2x2-check",
+      "type": "registry:component",
+      "title": "Grid 2x2 check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grid-2x2-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grid-2x2-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grid-2x2-check"
+      ]
+    },
+    {
+      "name": "animated-grid-2x2-plus",
+      "type": "registry:component",
+      "title": "Grid 2x2 plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grid-2x2-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grid-2x2-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grid-2x2-plus"
+      ]
+    },
+    {
+      "name": "animated-grid-2x2-x",
+      "type": "registry:component",
+      "title": "Grid 2x2 x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grid-2x2-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grid-2x2-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grid-2x2-x"
+      ]
+    },
+    {
+      "name": "animated-grid-3x2",
+      "type": "registry:component",
+      "title": "Grid 3x2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grid-3x2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grid-3x2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grid-3x2"
+      ]
+    },
+    {
+      "name": "animated-grid-3x3",
+      "type": "registry:component",
+      "title": "Grid 3x3, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grid-3x3",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grid-3x3.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grid-3x3"
+      ]
+    },
+    {
+      "name": "animated-grip",
+      "type": "registry:component",
+      "title": "Grip, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grip",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grip.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grip"
+      ]
+    },
+    {
+      "name": "animated-grip-horizontal",
+      "type": "registry:component",
+      "title": "Grip horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "grip-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/grip-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/grip-horizontal"
+      ]
+    },
+    {
       "name": "animated-grip-vertical",
       "type": "registry:component",
       "title": "Grip vertical, animated",
@@ -42066,6 +42342,29 @@
       ]
     },
     {
+      "name": "animated-kanban",
+      "type": "registry:component",
+      "title": "Kanban, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "kanban",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/kanban.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/kanban"
+      ]
+    },
+    {
       "name": "animated-key-round",
       "type": "registry:component",
       "title": "Key round, animated",
@@ -42178,6 +42477,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/layout-dashboard"
+      ]
+    },
+    {
+      "name": "animated-layout-freeform",
+      "type": "registry:component",
+      "title": "Layout freeform, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "layout-freeform",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/layout-freeform.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/layout-freeform"
+      ]
+    },
+    {
+      "name": "animated-layout-grid",
+      "type": "registry:component",
+      "title": "Layout grid, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "layout-grid",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/layout-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/layout-grid"
+      ]
+    },
+    {
+      "name": "animated-layout-grid-circles",
+      "type": "registry:component",
+      "title": "Layout grid circles, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "layout-grid-circles",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/layout-grid-circles.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/layout-grid-circles"
+      ]
+    },
+    {
+      "name": "animated-layout-list",
+      "type": "registry:component",
+      "title": "Layout list, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "layout-list",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/layout-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/layout-list"
+      ]
+    },
+    {
+      "name": "animated-layout-template",
+      "type": "registry:component",
+      "title": "Layout template, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "layout-template",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/layout-template.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/layout-template"
       ]
     },
     {
@@ -46045,6 +46459,75 @@
       ]
     },
     {
+      "name": "animated-rows-2",
+      "type": "registry:component",
+      "title": "Rows 2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rows-2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rows-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rows-2"
+      ]
+    },
+    {
+      "name": "animated-rows-3",
+      "type": "registry:component",
+      "title": "Rows 3, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rows-3",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rows-3.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rows-3"
+      ]
+    },
+    {
+      "name": "animated-rows-4",
+      "type": "registry:component",
+      "title": "Rows 4, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rows-4",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rows-4.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rows-4"
+      ]
+    },
+    {
       "name": "animated-rss",
       "type": "registry:component",
       "title": "Rss, animated",
@@ -46548,6 +47031,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/share-2"
+      ]
+    },
+    {
+      "name": "animated-sheet",
+      "type": "registry:component",
+      "title": "Sheet, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sheet",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sheet"
       ]
     },
     {
@@ -47767,6 +48273,190 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/switch-camera"
+      ]
+    },
+    {
+      "name": "animated-table",
+      "type": "registry:component",
+      "title": "Table, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table"
+      ]
+    },
+    {
+      "name": "animated-table-2",
+      "type": "registry:component",
+      "title": "Table 2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-2"
+      ]
+    },
+    {
+      "name": "animated-table-cells-merge",
+      "type": "registry:component",
+      "title": "Table cells merge, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-cells-merge",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-cells-merge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-cells-merge"
+      ]
+    },
+    {
+      "name": "animated-table-cells-split",
+      "type": "registry:component",
+      "title": "Table cells split, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-cells-split",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-cells-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-cells-split"
+      ]
+    },
+    {
+      "name": "animated-table-columns-split",
+      "type": "registry:component",
+      "title": "Table columns split, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-columns-split",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-columns-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-columns-split"
+      ]
+    },
+    {
+      "name": "animated-table-of-contents",
+      "type": "registry:component",
+      "title": "Table of contents, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-of-contents",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-of-contents.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-of-contents"
+      ]
+    },
+    {
+      "name": "animated-table-properties",
+      "type": "registry:component",
+      "title": "Table properties, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-properties",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-properties.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-properties"
+      ]
+    },
+    {
+      "name": "animated-table-rows-split",
+      "type": "registry:component",
+      "title": "Table rows split, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "table-rows-split",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/table-rows-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/table-rows-split"
       ]
     },
     {

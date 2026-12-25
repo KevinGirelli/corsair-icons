@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A crank: the cog turns one tooth and the columns open; it turns another and they close.",
+  "family": "layout",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 3, 4, 5, 6, 7, 8, 9],
+      "origin": "18 18",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.22, "rotate": -45 },
+        { "offset": 0.44, "rotate": -45, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [10],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "x": -2.6 },
+        { "offset": 0.5, "x": -2.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.72, "x": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.3, "x": 2.6 },
+        { "offset": 0.5, "x": 2.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.72, "x": -0.4 },
+        {}
+      ]
+    }
+  ]
+}

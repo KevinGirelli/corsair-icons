@@ -1,0 +1,33 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A ring dance: the four turn together, two moving in and two moving out, swap, and each stops at a corner.",
+  "family": "layout",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 3],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.3, "rotate": -52, "scale": 0.86, "easing": "linear" },
+        { "offset": 0.56, "rotate": -8, "scale": 1.05 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.3, "rotate": -52, "scale": 1.05, "easing": "linear" },
+        { "offset": 0.56, "rotate": -8, "scale": 0.86 },
+        {}
+      ]
+    }
+  ]
+}
