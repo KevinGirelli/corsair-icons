@@ -1,0 +1,35 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The key forces one way, then the other, it catches, and the folder unlocks with a hop.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2, 3],
+      "origin": "19 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -13 },
+        { "offset": 0.32, "rotate": 8 },
+        { "offset": 0.46, "rotate": -8 },
+        { "offset": 0.62, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "y": -1.5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.7, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The first column pushes the second, which pushes the third, until they hit the wall of the folder.",
+  "family": "files",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 1.4 },
+        { "offset": 0.36, "x": 1.4 },
+        { "offset": 0.6, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.03, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 1.7 },
+        { "offset": 0.42, "x": 1.7 },
+        { "offset": 0.64, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.05, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": 2.2 },
+        { "offset": 0.48, "x": 2.2 },
+        { "offset": 0.68, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "x": 1.4 },
+        { "offset": 0.66, "x": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

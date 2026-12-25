@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The top node swells and passes the message down the branch, the lower one receives it, and the folder steps aside.",
+  "family": "files",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "13 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.78 },
+        { "offset": 0.28, "scale": 1.1 },
+        { "offset": 0.46, "scale": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "18 19",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "scale": 0.85 },
+        { "offset": 0.52, "scale": 1.2 },
+        { "offset": 0.7, "scale": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "x": -1.1 },
+        { "offset": 0.76, "x": 0.2 },
+        {}
+      ]
+    }
+  ]
+}
