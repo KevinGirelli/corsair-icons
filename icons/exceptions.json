@@ -120,6 +120,11 @@
     "reason": "It is a dot: the size is the meaning."
   },
   {
+    "icon": "drama",
+    "rule": "W3",
+    "reason": "At 16 px, two lines less than half a pixel apart touch in bold. The icon still reads at that size."
+  },
+  {
     "icon": "dumbbell",
     "rule": "G2",
     "reason": "Imported drawing: a curve goes 0.07 past the safe area, inside the hard limit."
