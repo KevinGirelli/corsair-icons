@@ -1,0 +1,24 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The sign tips to the left, waits, tips to the right, and cannot make up its mind.",
+  "family": "navigation",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 9.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -1.5, "rotate": -10 },
+        { "offset": 0.34, "x": -1.5, "rotate": -10 },
+        { "offset": 0.56, "x": 1.5, "rotate": 10 },
+        { "offset": 0.66, "x": 1.5, "rotate": 10 },
+        {}
+      ]
+    }
+  ]
+}

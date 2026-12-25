@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A new tab slides out from behind the last one, stays a moment and folds back.",
+  "family": "layout",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "extras": ["<path d=\"M14 4v4\"/>"],
+  "tracks": [
+    {
+      "parts": [3, 1],
+      "spring": "lively",
+      "at": [0, 0.6],
+      "stagger": 0.05,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "x": -1.06, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.62, "x": 0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": ["e0"],
+      "origin": "14 6",
+      "touch": true,
+      "frames": [
+        { "opacity": 0 },
+        { "offset": 0.12, "x": -4, "opacity": 0, "easing": "linear" },
+        { "offset": 0.16, "x": -3.6, "opacity": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "x": 0.7, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.82, "x": -3.6, "opacity": 1, "easing": "linear" },
+        { "offset": 0.86, "x": -4, "opacity": 0 },
+        { "opacity": 0 }
+      ]
+    }
+  ]
+}

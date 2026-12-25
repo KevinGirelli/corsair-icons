@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The slash comes down and splits the arrow: each half turns away and comes back.",
+  "family": "navigation",
+  "duration": 650,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "2 2",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.1, "scale": 0.15, "opacity": 0, "easing": "linear" },
+        { "offset": 0.12, "scale": 0.2, "opacity": 1, "easing": "linear" },
+        { "offset": 0.28 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "18 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.22, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "x": 1.1, "y": -0.9, "rotate": 11 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "7 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "x": -1, "y": 0.9, "rotate": -10 },
+        {}
+      ]
+    }
+  ]
+}

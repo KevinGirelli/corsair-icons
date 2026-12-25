@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The gear turns tooth by tooth, and the house jolts each time it locks.",
+  "family": "navigation",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "origin": "18 18",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -97, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.32, "rotate": -39 },
+        { "offset": 0.44, "rotate": -45, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "3 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34, "scale": [0.98, 1.08] },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "scale": [0.98, 1.08] },
+        {}
+      ]
+    }
+  ]
+}
