@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Loose trousers: the arrow shoots up, the A jumps after it, the crossbar slides down its legs, and it hitches it back up.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.26, "y": -2 },
+        { "offset": 0.6, "y": -1.6, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.78, "y": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": 0.9 },
+        { "offset": 0.36, "y": -1.8 },
+        { "offset": 0.62, "y": -1.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "6.5 13",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": 0.9 },
+        { "offset": 0.36, "y": -1.8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.48, "y": 0.6, "scale": [1.308, 1] },
+        { "offset": 0.62, "y": 0.6, "scale": [1.308, 1], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.8, "y": -0.4, "scale": [0.897, 1] },
+        {}
+      ]
+    }
+  ]
+}

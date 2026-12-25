@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A snail: the H stamps its foot, the six pulls its neck into the shell, peeks out, and only then comes back.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "8 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -1.8, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.22, "y": 0.7 },
+        { "offset": 0.34 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "17 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": 0.3 },
+        { "offset": 0.42, "scale": 0.3, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.54, "scale": 0.62, "rotate": -10 },
+        { "offset": 0.64, "scale": 0.55, "rotate": 8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.8, "scale": 1.06 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "19 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": 0.86 },
+        { "offset": 0.6, "scale": 0.92, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.78, "scale": 1.06 },
+        {}
+      ]
+    }
+  ]
+}

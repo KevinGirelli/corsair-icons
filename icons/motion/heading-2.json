@@ -1,0 +1,61 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A swan: the two takes a run-up, glides on the water, dips its beak, and the wave rocks the H.",
+  "family": "text",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "19 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.16,
+          "x": 1.4,
+          "y": -0.6,
+          "rotate": 6,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.36,
+          "x": -1.2,
+          "y": 0.2,
+          "rotate": -4,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.52, "x": -1, "rotate": -12, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.74, "x": 0.8, "y": -0.4, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2],
+      "origin": "8 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.2, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.38,
+          "x": -0.9,
+          "y": 0.7,
+          "rotate": -3,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.56,
+          "x": -1.2,
+          "y": -1.1,
+          "rotate": 3,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.76, "y": 0.4, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}
