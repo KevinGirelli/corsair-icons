@@ -1,0 +1,56 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The first talk of a lifetime: the knees shake, shake again, the legs almost slide apart, it takes a deep breath and stands up straight.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "split": [{ "part": 2, "segments": ["M7 21L12 16", "M12 16L17 21"] }],
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.07, "y": 0.8 },
+        { "offset": 0.15 },
+        { "offset": 0.23, "y": 0.8 },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": 1.8 },
+        { "offset": 0.66, "y": 1.7 },
+        {}
+      ]
+    },
+    {
+      "parts": ["2.0"],
+      "origin": "12 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.07, "y": 0.8, "rotate": 8.561 },
+        { "offset": 0.15 },
+        { "offset": 0.23, "y": 0.8, "rotate": 8.561 },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": 1.8, "rotate": 18.093 },
+        { "offset": 0.66, "y": 1.7, "rotate": 17.18 },
+        {}
+      ]
+    },
+    {
+      "parts": ["2.1"],
+      "origin": "12 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.07, "y": 0.8, "rotate": -8.561 },
+        { "offset": 0.15 },
+        { "offset": 0.23, "y": 0.8, "rotate": -8.561 },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": 1.8, "rotate": -18.093 },
+        { "offset": 0.66, "y": 1.7, "rotate": -17.18 },
+        {}
+      ]
+    }
+  ]
+}

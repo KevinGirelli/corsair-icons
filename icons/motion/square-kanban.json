@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Wind chimes on the porch: a breeze goes by, the three swing one after the other, the short one faster, and they settle.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "8 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.14, "rotate": -9 },
+        { "offset": 0.36, "rotate": 8 },
+        { "offset": 0.56, "rotate": -6 },
+        { "offset": 0.72, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.18, "rotate": -11 },
+        { "offset": 0.38, "rotate": 9 },
+        { "offset": 0.56, "rotate": -7 },
+        { "offset": 0.71, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "16 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "rotate": -9 },
+        { "offset": 0.44, "rotate": 7 },
+        { "offset": 0.64, "rotate": -5 },
+        {}
+      ]
+    }
+  ]
+}

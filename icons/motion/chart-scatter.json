@@ -1,0 +1,76 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Mosquitoes in the bedroom: they buzz around, a clap in the middle, all of them scatter, stop in the air, and come back one by one.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": 0.5, "y": -0.9 },
+        { "offset": 0.16, "x": -0.5, "y": 0.5 },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "x": -0.7, "y": -2.3 },
+        { "offset": 0.5, "x": -0.7, "y": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": 0.9, "y": -0.7 },
+        { "offset": 0.16, "x": -0.7, "y": 0.6 },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "x": 2.3, "y": -1.6 },
+        { "offset": 0.56, "x": 2, "y": -1.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 5],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": 0.8, "y": -0.6 },
+        { "offset": 0.16, "x": -0.6, "y": 0.8 },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "x": -2, "y": 1.4 },
+        { "offset": 0.63, "x": -1.8, "y": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [6, 7],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": 0.8, "y": -0.8 },
+        { "offset": 0.16, "x": -0.5, "y": 0.5 },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "x": -0.7, "y": 0.7 },
+        { "offset": 0.69, "x": -0.6, "y": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [8, 9],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": -0.8, "y": 0.8 },
+        { "offset": 0.16, "x": 0.6, "y": -0.6 },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "x": 2.4, "y": 1.5 },
+        { "offset": 0.75, "x": 2.1, "y": 1.3 },
+        {}
+      ]
+    }
+  ]
+}
