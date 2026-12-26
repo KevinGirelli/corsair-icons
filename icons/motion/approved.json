@@ -871,6 +871,116 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "calendar-1": {
+      "hash": "sha256:ab82db1ac874cf7c87eb4feec990580915b59c4a2ffd882f8676ab9154ae69e6",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-arrow-down": {
+      "hash": "sha256:b0119be10fbb9bb24daba5a550447962c35006675eab1285ddb49ca88d1cc64f",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-arrow-up": {
+      "hash": "sha256:554ef3511efc6a0f68dc4cdbfc1ee49febd9a4001dedb72aa98bb599847387ff",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-check": {
+      "hash": "sha256:4798e99a2d91e7a14c095bfdf428118e0366e96a1d20072a4b11bad1b944320d",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-check-2": {
+      "hash": "sha256:4617f6670101c5abc5542495e7cee7fe9900c57eb8c4498f320abb35236b63d3",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-chevrons-right": {
+      "hash": "sha256:ec7e7fc9c7c91acb89d6fb285fd3236bc3746dd1997a21430f202a8182079432",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-clock": {
+      "hash": "sha256:ca46c58573a129310561aac0165f74c34276a2c5b36885832ae6d16a2ca64003",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-cog": {
+      "hash": "sha256:3311e8187387399085d016a5a7969d14565b0b7d8ce05a950d8c01fe02e3d8e6",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-days": {
+      "hash": "sha256:15690ed7486b7cd8d768843d758f61abd548d666e26601e02a2f0fecd65b591e",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-fold": {
+      "hash": "sha256:f1df3bf99716e9759591eed9d39ce2d93493f8c45451a5e177b77e0c87130b11",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-heart": {
+      "hash": "sha256:23d17dd5492ffd4cebc5723820441bcdf68a5cfecc4a7063257ac87a560b7ec8",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-minus": {
+      "hash": "sha256:140fea077cb84d6cfe372ef0c084f496338875569fb8e58b5454b0b6dd5b1962",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-minus-2": {
+      "hash": "sha256:79896cd58f7b8a107a5954061dee73f9ebd111d1d766eafb4b286aa67de47747",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-off": {
+      "hash": "sha256:af797bf00901e2286a108d53788697f6d87c0db06149bfb6d1ad43368229894e",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-plus": {
+      "hash": "sha256:9799f33623f0efbb4fbd30e1ad04150c64bfa87af80e6870b0fcb450239df609",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-plus-2": {
+      "hash": "sha256:57db11ba9a029d8269bde400d8661dabfa8317dc5e17ca442347b8f4a1f4a316",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-range": {
+      "hash": "sha256:b48af1f8d5ec4edb944bed47f1067c8cdd63abdf5a3b4849e5cb279123231a3e",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-search": {
+      "hash": "sha256:2c2b6899f123341392908c10448818b0585aba4ef908d909a635813f2a68d312",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-sync": {
+      "hash": "sha256:65aba108439e15f7649d632ab6bcbe6ec552053d4ff1b99fe54489782123de70",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-x": {
+      "hash": "sha256:5d213db2e75e7f3e55ed764e9e8a9fd6bb2ef859a1bfbed21b7a67d9a3f0516e",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendar-x-2": {
+      "hash": "sha256:85672e7e2074e364c2ddb7550258f8988349449def4dc75ad9d1548622bd3087",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
+    "calendars": {
+      "hash": "sha256:3c584889157f36cfaf59705fca32a04bc348c91b023e1868f84d85a9d3ef3871",
+      "by": ["Mary Read"],
+      "ref": "#71"
+    },
     "camera": {
       "hash": "sha256:9db441b5aec988aa1ce7866edb4c9a134239a73c73a12d31d4e8da715e30f31c",
       "by": ["Mary Read"],
