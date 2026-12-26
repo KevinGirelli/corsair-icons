@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Five more minutes: it rings, someone presses the plus, it topples on its side, sleeps, and springs back to its feet.",
+  "family": "time",
+  "duration": 1200,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 13",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.06, "rotate": 6 },
+        { "offset": 0.12, "rotate": -6 },
+        { "offset": 0.18, "rotate": 6 },
+        { "offset": 0.27 },
+        { "offset": 0.44, "rotate": -40 },
+        { "offset": 0.7, "rotate": -37 },
+        {}
+      ]
+    },
+    {
+      "parts": [5, 6],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": 0.76 },
+        { "offset": 0.4, "scale": 1.06 },
+        { "offset": 0.7, "scale": 0.95, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.8, "scale": 1.12 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.05, "y": -1.2 },
+        { "offset": 0.1 },
+        { "offset": 0.15, "y": -1.2 },
+        { "offset": 0.24, "y": 0.4 },
+        { "offset": 0.44, "y": 0.9 },
+        { "offset": 0.7, "y": 0.9 },
+        {}
+      ]
+    }
+  ]
+}

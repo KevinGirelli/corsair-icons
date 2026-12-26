@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Three in the afternoon, coffee time: the arm lifts the cup, the head tilts back for a sip, then a bigger one, and it perks up.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "split": [{ "part": 1, "segments": ["M12 6v6", "M12 12h4"] }],
+  "tracks": [
+    {
+      "parts": ["1.1"],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -32 },
+        { "offset": 0.26, "rotate": -32 },
+        { "offset": 0.36, "rotate": -10 },
+        { "offset": 0.48, "rotate": -46 },
+        { "offset": 0.62, "rotate": -46, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.74, "rotate": 6 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.0"],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": -9 },
+        { "offset": 0.26, "rotate": -9 },
+        { "offset": 0.36 },
+        { "offset": 0.5, "rotate": -24 },
+        { "offset": 0.62, "rotate": -24 },
+        { "offset": 0.74, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.62, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "scale": 1.08 },
+        { "offset": 0.8, "scale": 0.99 },
+        {}
+      ]
+    }
+  ]
+}

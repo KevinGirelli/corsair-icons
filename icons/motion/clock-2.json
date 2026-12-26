@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two in the afternoon: it tips the chair onto its back legs, tips further, teeters on the edge, and lands with a thud.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "8 21.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -9 },
+        { "offset": 0.28, "rotate": -8 },
+        { "offset": 0.42, "rotate": -15 },
+        { "offset": 0.52, "rotate": -12 },
+        { "offset": 0.62, "rotate": -15, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.76, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.34, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44, "rotate": 48 },
+        { "offset": 0.52, "rotate": -22 },
+        { "offset": 0.6, "rotate": 40 },
+        { "offset": 0.72, "rotate": -14 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "It rings so hard that it walks across the nightstand, reaches the edge, flings out its arms, and barely hangs on.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": -0.9, "rotate": -6 },
+        { "offset": 0.18, "x": -0.4, "rotate": 5 },
+        { "offset": 0.28, "x": 0.1, "rotate": -5 },
+        { "offset": 0.38, "x": 0.5, "rotate": 5 },
+        { "offset": 0.5, "x": 0.6, "rotate": 8 },
+        { "offset": 0.68, "x": 0.6, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "spring": "lively",
+      "stagger": 0.04,
+      "at": [0, 0.96],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.07, "y": -1.2 },
+        { "offset": 0.14 },
+        { "offset": 0.22, "y": -1.2 },
+        { "offset": 0.3 },
+        { "offset": 0.38, "y": -1.2 },
+        { "offset": 0.5, "y": 0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "rotate": -40 },
+        { "offset": 0.56, "rotate": 20 },
+        { "offset": 0.64, "rotate": -30 },
+        { "offset": 0.72, "rotate": 10 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Eight in the morning, standing on the bus: it lurches and brakes, and the hands swing from the strap.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 1.3 },
+        { "offset": 0.28, "x": -1.3 },
+        { "offset": 0.44, "x": 1 },
+        { "offset": 0.6, "x": -0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.06, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": 19 },
+        { "offset": 0.34, "rotate": -19 },
+        { "offset": 0.5, "rotate": 14 },
+        { "offset": 0.66, "rotate": -8 },
+        {}
+      ]
+    }
+  ]
+}

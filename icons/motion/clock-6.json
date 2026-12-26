@@ -1,0 +1,57 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Six in the morning, tai chi in the square: the arms gather the energy on one side, carry it slowly to the other, and rest.",
+  "family": "time",
+  "duration": 1200,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "split": [{ "part": 1, "segments": ["M12 6v6", "M12 12v4"] }],
+  "tracks": [
+    {
+      "parts": ["1.0"],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "rotate": -48 },
+        { "offset": 0.32, "rotate": -50, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "rotate": 48 },
+        { "offset": 0.72, "rotate": 50 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.1"],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "rotate": 48 },
+        { "offset": 0.32, "rotate": 50, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "rotate": -48 },
+        { "offset": 0.72, "rotate": -50 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "x": -1.1, "scale": [1.03, 0.95] },
+        {
+          "offset": 0.32,
+          "x": -1.1,
+          "scale": [1.03, 0.95],
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.47, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "x": 1.1, "scale": [1.03, 0.95] },
+        { "offset": 0.72, "x": 1.1, "scale": [1.03, 0.95] },
+        {}
+      ]
+    }
+  ]
+}

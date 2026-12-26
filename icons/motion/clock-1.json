@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "One in the afternoon, after a big lunch: the belly swells, swells a little more, and the hands slide down in the chair.",
+  "family": "time",
+  "duration": 1200,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.16, "scale": [1.05, 1.02] },
+        { "offset": 0.3, "scale": [1.02, 1] },
+        { "offset": 0.48, "scale": [1.11, 1.03] },
+        { "offset": 0.72, "scale": [1.1, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.16, "y": -0.4 },
+        { "offset": 0.3, "y": 0.3 },
+        { "offset": 0.48, "y": 0.9, "rotate": 12 },
+        { "offset": 0.62, "y": 1.4, "rotate": 34 },
+        { "offset": 0.74, "y": 1.4, "rotate": 34 },
+        {}
+      ]
+    }
+  ]
+}
