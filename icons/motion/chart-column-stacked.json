@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two glasses on the table: one pours for the other, pours too much, gets a sip back, and the water sways until it settles.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.2, "y": 2.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.38, "y": 4.4 },
+        { "offset": 0.46, "y": 4.4, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.64, "y": 2 },
+        { "offset": 0.72, "y": 2.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.08, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.26, "y": -0.9, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.42, "y": -1.5 },
+        { "offset": 0.48, "y": -1.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.64, "y": 0.5 },
+        { "offset": 0.72, "y": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Vroom, vroom at the red light: the hand twists the throttle, eases off, twists again, and on green it twists all the way.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 20 },
+        { "offset": 0.2, "rotate": 4 },
+        { "offset": 0.3, "rotate": 24 },
+        { "offset": 0.42, "rotate": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "rotate": 45 },
+        { "offset": 0.72, "rotate": 43 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "scale": 1.18 },
+        { "offset": 0.6, "scale": 1.02 },
+        { "offset": 0.68, "scale": 1.18 },
+        { "offset": 0.76, "scale": 1.04 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "10.87 13.13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "scale": 1.1 },
+        { "offset": 0.6, "scale": 1.01 },
+        { "offset": 0.68, "scale": 1.1 },
+        { "offset": 0.76, "scale": 1.02 },
+        {}
+      ]
+    }
+  ]
+}
