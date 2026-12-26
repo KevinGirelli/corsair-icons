@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Friday the 13th: all quiet, the X shrinks into a corner, leaps out at once, and the rings of the page stand on end like hair.",
+  "family": "time",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [4, 5],
+      "origin": "12 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "y": 1, "scale": 0.75 },
+        { "offset": 0.36, "y": 1, "scale": 0.75, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "y": -0.4, "scale": 1.2 },
+        { "offset": 0.56, "y": -0.4, "scale": 1.2, "rotate": 8 },
+        { "offset": 0.64, "y": -0.4, "scale": 1.2, "rotate": -8 },
+        { "offset": 0.72, "scale": 1.12, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.47, "scale": [0.95, 1.08] },
+        { "offset": 0.74, "scale": [0.96, 1.07] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.38, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": -2.2 },
+        { "offset": 0.58, "y": -1.6 },
+        { "offset": 0.66, "y": -2.2 },
+        { "offset": 0.74, "y": -1.6 },
+        {}
+      ]
+    }
+  ]
+}

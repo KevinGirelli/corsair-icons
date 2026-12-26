@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The last minute of a Friday: the hand nearly makes it, slips back, nearly makes it, slips, and when it turns at last the page leaps.",
+  "family": "time",
+  "duration": 1200,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "16 16.2",
+      "spring": "lively",
+      "frames": [
+        { "rotate": -360, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -318 },
+        { "offset": 0.2, "rotate": -350 },
+        { "offset": 0.32, "rotate": -306 },
+        { "offset": 0.42, "rotate": -340 },
+        { "offset": 0.5, "rotate": -340, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.76, "rotate": 6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2, 3, 4],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "y": -1.5 },
+        { "offset": 0.84, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

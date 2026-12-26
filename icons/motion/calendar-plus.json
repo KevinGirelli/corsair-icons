@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An unannounced visit: the plus rings the bell, rings again, the house ducks and plays nobody home, and one ring peeks over the top.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0, 2],
+      "origin": "19 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "scale": 0.8 },
+        { "offset": 0.17, "scale": 1.05 },
+        { "offset": 0.28, "scale": 0.8 },
+        { "offset": 0.38, "scale": 1.03 },
+        { "offset": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4, 5],
+      "origin": "3 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "scale": [1, 0.92] },
+        { "offset": 0.74, "scale": [1, 0.92] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36, "y": 1.5 },
+        { "offset": 0.46, "y": 1.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "y": -0.4 },
+        { "offset": 0.68, "y": -0.4 },
+        { "offset": 0.76, "y": 1.3 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A forgotten anniversary: the heart beats calmly, remembers it is today, stops for a moment, and races, and the page recoils.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "18 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 1.09 },
+        { "offset": 0.2 },
+        { "offset": 0.36, "scale": 0.82 },
+        { "offset": 0.46, "scale": 0.82, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "scale": 1.14 },
+        { "offset": 0.66, "scale": 0.94 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2, 3, 4],
+      "origin": "3 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "x": -0.5, "rotate": -6 },
+        { "offset": 0.66, "rotate": -4 },
+        { "offset": 0.76, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}
