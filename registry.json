@@ -34315,6 +34315,29 @@
       ]
     },
     {
+      "name": "animated-alarm-smoke",
+      "type": "registry:component",
+      "title": "Alarm smoke, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "alarm-smoke",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/alarm-smoke.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/alarm-smoke"
+      ]
+    },
+    {
       "name": "animated-align-center-horizontal",
       "type": "registry:component",
       "title": "Align center horizontal, animated",
@@ -37006,6 +37029,29 @@
       ]
     },
     {
+      "name": "animated-bomb",
+      "type": "registry:component",
+      "title": "Bomb, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bomb",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bomb.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bomb"
+      ]
+    },
+    {
       "name": "animated-book",
       "type": "registry:component",
       "title": "Book, animated",
@@ -37834,6 +37880,29 @@
       ]
     },
     {
+      "name": "animated-brick-wall-fire",
+      "type": "registry:component",
+      "title": "Brick wall fire, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "brick-wall-fire",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/brick-wall-fire.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/brick-wall-fire"
+      ]
+    },
+    {
       "name": "animated-briefcase",
       "type": "registry:component",
       "title": "Briefcase, animated",
@@ -38337,6 +38406,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cast"
+      ]
+    },
+    {
+      "name": "animated-cctv",
+      "type": "registry:component",
+      "title": "Cctv, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cctv",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cctv.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cctv"
+      ]
+    },
+    {
+      "name": "animated-cctv-off",
+      "type": "registry:component",
+      "title": "Cctv off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cctv-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cctv-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cctv-off"
       ]
     },
     {
@@ -41146,6 +41261,29 @@
       ]
     },
     {
+      "name": "animated-fence",
+      "type": "registry:component",
+      "title": "Fence, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "fence",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/fence.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/fence"
+      ]
+    },
+    {
       "name": "animated-file",
       "type": "registry:component",
       "title": "File, animated",
@@ -42457,6 +42595,52 @@
       ]
     },
     {
+      "name": "animated-fingerprint-pattern",
+      "type": "registry:component",
+      "title": "Fingerprint pattern, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "fingerprint-pattern",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/fingerprint-pattern.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/fingerprint-pattern"
+      ]
+    },
+    {
+      "name": "animated-fire-extinguisher",
+      "type": "registry:component",
+      "title": "Fire extinguisher, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "fire-extinguisher",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/fire-extinguisher.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/fire-extinguisher"
+      ]
+    },
+    {
       "name": "animated-flag",
       "type": "registry:component",
       "title": "Flag, animated",
@@ -43699,6 +43883,29 @@
       ]
     },
     {
+      "name": "animated-gavel",
+      "type": "registry:component",
+      "title": "Gavel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "gavel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/gavel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/gavel"
+      ]
+    },
+    {
       "name": "animated-git-pull-request",
       "type": "registry:component",
       "title": "Git pull request, animated",
@@ -44110,6 +44317,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/hard-drive-upload"
+      ]
+    },
+    {
+      "name": "animated-hat-glasses",
+      "type": "registry:component",
+      "title": "Hat glasses, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hat-glasses",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hat-glasses.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hat-glasses"
       ]
     },
     {
@@ -45056,6 +45286,29 @@
       ]
     },
     {
+      "name": "animated-key",
+      "type": "registry:component",
+      "title": "Key, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "key",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/key.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/key"
+      ]
+    },
+    {
       "name": "animated-key-round",
       "type": "registry:component",
       "title": "Key round, animated",
@@ -45076,6 +45329,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/key-round"
+      ]
+    },
+    {
+      "name": "animated-key-square",
+      "type": "registry:component",
+      "title": "Key square, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "key-square",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/key-square.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/key-square"
       ]
     },
     {
@@ -46548,6 +46824,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/lock"
+      ]
+    },
+    {
+      "name": "animated-lock-keyhole",
+      "type": "registry:component",
+      "title": "Lock keyhole, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lock-keyhole",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lock-keyhole.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lock-keyhole"
+      ]
+    },
+    {
+      "name": "animated-lock-keyhole-open",
+      "type": "registry:component",
+      "title": "Lock keyhole open, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lock-keyhole-open",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lock-keyhole-open.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lock-keyhole-open"
+      ]
+    },
+    {
+      "name": "animated-lock-open",
+      "type": "registry:component",
+      "title": "Lock open, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lock-open",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lock-open.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lock-open"
       ]
     },
     {
@@ -53175,6 +53520,75 @@
       ]
     },
     {
+      "name": "animated-shield",
+      "type": "registry:component",
+      "title": "Shield, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield"
+      ]
+    },
+    {
+      "name": "animated-shield-alert",
+      "type": "registry:component",
+      "title": "Shield alert, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-alert",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-alert.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-alert"
+      ]
+    },
+    {
+      "name": "animated-shield-ban",
+      "type": "registry:component",
+      "title": "Shield ban, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-ban",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-ban.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-ban"
+      ]
+    },
+    {
       "name": "animated-shield-check",
       "type": "registry:component",
       "title": "Shield check, animated",
@@ -53195,6 +53609,282 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/shield-check"
+      ]
+    },
+    {
+      "name": "animated-shield-cog",
+      "type": "registry:component",
+      "title": "Shield cog, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-cog",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-cog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-cog"
+      ]
+    },
+    {
+      "name": "animated-shield-cog-corner",
+      "type": "registry:component",
+      "title": "Shield cog corner, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-cog-corner",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-cog-corner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-cog-corner"
+      ]
+    },
+    {
+      "name": "animated-shield-ellipsis",
+      "type": "registry:component",
+      "title": "Shield ellipsis, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-ellipsis",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-ellipsis.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-ellipsis"
+      ]
+    },
+    {
+      "name": "animated-shield-half",
+      "type": "registry:component",
+      "title": "Shield half, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-half",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-half.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-half"
+      ]
+    },
+    {
+      "name": "animated-shield-keyhole",
+      "type": "registry:component",
+      "title": "Shield keyhole, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-keyhole",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-keyhole.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-keyhole"
+      ]
+    },
+    {
+      "name": "animated-shield-lock",
+      "type": "registry:component",
+      "title": "Shield lock, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-lock",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-lock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-lock"
+      ]
+    },
+    {
+      "name": "animated-shield-minus",
+      "type": "registry:component",
+      "title": "Shield minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-minus"
+      ]
+    },
+    {
+      "name": "animated-shield-off",
+      "type": "registry:component",
+      "title": "Shield off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-off"
+      ]
+    },
+    {
+      "name": "animated-shield-plus",
+      "type": "registry:component",
+      "title": "Shield plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-plus"
+      ]
+    },
+    {
+      "name": "animated-shield-question-mark",
+      "type": "registry:component",
+      "title": "Shield question mark, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-question-mark",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-question-mark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-question-mark"
+      ]
+    },
+    {
+      "name": "animated-shield-user",
+      "type": "registry:component",
+      "title": "Shield user, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-user",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-user.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-user"
+      ]
+    },
+    {
+      "name": "animated-shield-x",
+      "type": "registry:component",
+      "title": "Shield x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shield-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shield-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shield-x"
       ]
     },
     {
@@ -56875,6 +57565,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/users"
+      ]
+    },
+    {
+      "name": "animated-vault",
+      "type": "registry:component",
+      "title": "Vault, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "vault",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/vault.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/vault"
       ]
     },
     {

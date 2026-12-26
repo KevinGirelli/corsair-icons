@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An earthquake: the ground shakes, shakes harder, the crack opens and the halves move apart, and the earth snaps shut.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.07, "x": 0.7 },
+        { "offset": 0.14, "x": -0.8 },
+        { "offset": 0.21, "x": 0.9 },
+        { "offset": 0.28, "x": -1 },
+        { "offset": 0.35 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44, "x": -1.2, "y": 1.2 },
+        { "offset": 0.62, "x": -1.2, "y": 1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.72, "x": 0.5, "y": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.44, "x": 1.2, "y": -1.2 },
+        { "offset": 0.62, "x": 1.2, "y": -1.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.72, "x": -0.5, "y": -0.5 },
+        {}
+      ]
+    }
+  ]
+}

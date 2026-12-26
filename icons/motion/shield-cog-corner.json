@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Sharpening the shield: it leans on the grindstone and rattles, backs off to check the edge, leans in again, and comes out sharp.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "origin": "17.695 17.695",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 28 },
+        { "offset": 0.2, "rotate": -28 },
+        { "offset": 0.3, "rotate": 10 },
+        { "offset": 0.44, "rotate": 10 },
+        { "offset": 0.55, "rotate": -28 },
+        { "offset": 0.66, "rotate": 28 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "8 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "x": 0.6, "y": 0.4 },
+        { "offset": 0.18, "x": 0.3, "y": 0.8 },
+        { "offset": 0.3, "x": -1.6, "y": -1.4, "rotate": -7 },
+        { "offset": 0.44, "x": -1.6, "y": -1.4, "rotate": -7 },
+        { "offset": 0.54, "x": 0.6, "y": 0.4 },
+        { "offset": 0.65, "x": 0.3, "y": 0.8 },
+        {}
+      ]
+    }
+  ]
+}

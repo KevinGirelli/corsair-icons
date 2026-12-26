@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Trying on armor at the mirror: it turns to one side, turns to the other, sucks in its belly, and lets its chest out at once.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.84, 1] },
+        { "offset": 0.24, "scale": [0.84, 1] },
+        { "offset": 0.38, "scale": [0.84, 1] },
+        { "offset": 0.48, "scale": [0.84, 1] },
+        { "offset": 0.6, "scale": 1.07 },
+        { "offset": 0.7, "scale": 1.07 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.8, "scale": [1, 0.87] },
+        { "offset": 0.24, "x": -1.8, "scale": [1, 0.87] },
+        { "offset": 0.38, "x": 1.8, "scale": [1, 0.87] },
+        { "offset": 0.48, "x": 1.8, "scale": [1, 0.87] },
+        { "offset": 0.6, "scale": 1.07 },
+        { "offset": 0.7, "scale": 1.07 },
+        {}
+      ]
+    }
+  ]
+}

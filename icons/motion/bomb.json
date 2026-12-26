@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A cartoon bomb: the fuse hisses, it swells, it trembles, everybody ducks, and it is a dud: it sags with a little puff.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "20.5 3.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.1, "scale": 1.5 },
+        { "offset": 0.22, "scale": 0.7 },
+        { "offset": 0.36, "x": 0.57, "y": -1.11, "scale": 1.5 },
+        { "offset": 0.45, "x": 0.07, "y": -1.11, "scale": 0.8 },
+        { "offset": 0.54, "x": 1.07, "y": -1.11, "scale": 1.5 },
+        { "offset": 0.7, "x": 0.38, "y": 1.67, "scale": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "11 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.22 },
+        { "offset": 0.36, "scale": 1.06 },
+        { "offset": 0.45, "x": -0.5, "scale": 1.06 },
+        { "offset": 0.54, "x": 0.5, "scale": 1.06 },
+        { "offset": 0.7, "scale": [1.04, 0.91] },
+        {}
+      ]
+    }
+  ]
+}
