@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Knockout: it takes the punch, the X spins dizzily, the shield staggers one way and the other, and gets up before the count of ten.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 1.6, "rotate": 8 },
+        { "offset": 0.24, "x": -1.2, "rotate": -8 },
+        { "offset": 0.38, "x": 1, "rotate": 7 },
+        { "offset": 0.52, "y": 1, "rotate": -6 },
+        { "offset": 0.64, "y": -1.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 30 },
+        { "offset": 0.28, "rotate": -30 },
+        { "offset": 0.42, "rotate": 24 },
+        { "offset": 0.54, "rotate": -18 },
+        { "offset": 0.64 },
+        {}
+      ]
+    }
+  ]
+}

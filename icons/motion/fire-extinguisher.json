@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "First time with an extinguisher: a squeeze and nothing, another and nothing, a firm grip, and the blast throws it back.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "15 3",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 22 },
+        { "offset": 0.19 },
+        { "offset": 0.29, "rotate": 22 },
+        { "offset": 0.38 },
+        { "offset": 0.48, "rotate": 28 },
+        { "offset": 0.74, "rotate": 28 },
+        {}
+      ]
+    },
+    {
+      "origin": "13 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.46, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "x": 1.4, "rotate": 7 },
+        { "offset": 0.61, "x": 0.8, "rotate": 4 },
+        { "offset": 0.68, "x": 1.6, "rotate": 8 },
+        { "offset": 0.74, "x": 1, "rotate": 5 },
+        {}
+      ]
+    }
+  ]
+}

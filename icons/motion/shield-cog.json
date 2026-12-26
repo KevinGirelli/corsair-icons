@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A washing machine: the gear churns one way, then the other, faster and faster, and on the spin cycle the shield walks away.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 7, 8, 9],
+      "origin": "12.077 11.695",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 30 },
+        { "offset": 0.26, "rotate": -30 },
+        { "offset": 0.38, "rotate": 30 },
+        { "offset": 0.48, "rotate": -30 },
+        { "offset": 0.57, "rotate": 30 },
+        { "offset": 0.66, "rotate": -30 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.45, "x": 0.8, "rotate": 6 },
+        { "offset": 0.54, "x": -0.2, "rotate": -5 },
+        { "offset": 0.63, "x": 1.6, "rotate": 6 },
+        { "offset": 0.72, "x": 0.8, "rotate": -5 },
+        {}
+      ]
+    }
+  ]
+}

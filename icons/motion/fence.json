@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A kid with a stick: runs past rapping board after board, turns around, and runs back rapping them all again.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": -1.8 },
+        { "offset": 0.2 },
+        { "offset": 0.54, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "y": -1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.09, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.19, "y": -1.8 },
+        { "offset": 0.29 },
+        { "offset": 0.44, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "y": -1.6 },
+        { "offset": 0.64 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "y": -1.8 },
+        { "offset": 0.36, "y": -0.2 },
+        { "offset": 0.44, "y": -1.8 },
+        { "offset": 0.54 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Too lazy to lock up: the shackle comes down to close, stops just short, thinks better of it, and flops back.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "7 11",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.28, "rotate": 10 },
+        { "offset": 0.44, "rotate": 10 },
+        { "offset": 0.58, "rotate": -17 },
+        { "offset": 0.7, "rotate": -9 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.46, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "scale": [1.05, 0.92] },
+        { "offset": 0.7, "scale": [1.05, 0.92] },
+        {}
+      ]
+    }
+  ]
+}

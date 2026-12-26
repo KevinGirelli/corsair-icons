@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Shouldering a door: the fire takes a step back, throws itself at the wall once, then harder, and the wall only shudders.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "17 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0.8, "scale": [1, 0.9] },
+        { "offset": 0.24, "x": -0.8 },
+        { "offset": 0.38, "x": 0.9, "scale": [1.02, 0.85] },
+        { "offset": 0.52, "x": -0.9 },
+        { "offset": 0.7, "scale": [1.05, 0.86] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2, 3, 4, 5, 6],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.22, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.29, "x": -0.8 },
+        { "offset": 0.4 },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.57, "x": -1.2 },
+        { "offset": 0.66, "x": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

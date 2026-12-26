@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Home before dawn: the key goes in very slowly, makes a noise, freezes, and finishes in one go so nobody hears.",
+  "family": "security",
+  "duration": 750,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "8 16",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.24, "x": -1, "y": 1 },
+        { "offset": 0.31, "x": -1, "y": 1, "rotate": 7 },
+        { "offset": 0.52, "x": -1, "y": 1, "rotate": 7 },
+        { "offset": 0.62, "x": -2.2, "y": 2.2 },
+        { "offset": 0.72, "x": -2.1, "y": 2.1, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}
