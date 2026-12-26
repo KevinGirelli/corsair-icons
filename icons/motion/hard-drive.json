@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A bathroom scale: somebody steps on, it sinks, the numbers run back and forth, and stop at a weight nobody likes.",
+  "family": "devices",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.05, 0.9] },
+        { "offset": 0.24, "scale": [1.01, 0.97] },
+        { "offset": 0.36, "scale": [1.04, 0.92] },
+        { "offset": 0.66, "scale": [1.04, 0.92] },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22, "x": 1.8 },
+        { "offset": 0.34, "x": -0.8 },
+        { "offset": 0.45, "x": 1.8 },
+        { "offset": 0.56, "x": -0.6 },
+        { "offset": 0.7, "x": 0.8 },
+        {}
+      ]
+    }
+  ]
+}

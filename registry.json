@@ -36891,6 +36891,98 @@
       ]
     },
     {
+      "name": "animated-bluetooth",
+      "type": "registry:component",
+      "title": "Bluetooth, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bluetooth",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bluetooth.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bluetooth"
+      ]
+    },
+    {
+      "name": "animated-bluetooth-connected",
+      "type": "registry:component",
+      "title": "Bluetooth connected, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bluetooth-connected",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bluetooth-connected.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bluetooth-connected"
+      ]
+    },
+    {
+      "name": "animated-bluetooth-off",
+      "type": "registry:component",
+      "title": "Bluetooth off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bluetooth-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bluetooth-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bluetooth-off"
+      ]
+    },
+    {
+      "name": "animated-bluetooth-searching",
+      "type": "registry:component",
+      "title": "Bluetooth searching, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bluetooth-searching",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bluetooth-searching.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bluetooth-searching"
+      ]
+    },
+    {
       "name": "animated-bold",
       "type": "registry:component",
       "title": "Bold, animated",
@@ -38110,6 +38202,29 @@
       ]
     },
     {
+      "name": "animated-card-sim",
+      "type": "registry:component",
+      "title": "Card sim, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "card-sim",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/card-sim.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/card-sim"
+      ]
+    },
+    {
       "name": "animated-case-lower",
       "type": "registry:component",
       "title": "Case lower, animated",
@@ -39306,6 +39421,29 @@
       ]
     },
     {
+      "name": "animated-circuit-board",
+      "type": "registry:component",
+      "title": "Circuit board, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circuit-board",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circuit-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circuit-board"
+      ]
+    },
+    {
       "name": "animated-clapperboard",
       "type": "registry:component",
       "title": "Clapperboard, animated",
@@ -40341,6 +40479,29 @@
       ]
     },
     {
+      "name": "animated-cpu",
+      "type": "registry:component",
+      "title": "Cpu, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cpu",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cpu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cpu"
+      ]
+    },
+    {
       "name": "animated-credit-card",
       "type": "registry:component",
       "title": "Credit card, animated",
@@ -40752,6 +40913,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/eraser"
+      ]
+    },
+    {
+      "name": "animated-ethernet-port",
+      "type": "registry:component",
+      "title": "Ethernet port, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ethernet-port",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ethernet-port.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ethernet-port"
       ]
     },
     {
@@ -43561,6 +43745,29 @@
       ]
     },
     {
+      "name": "animated-gpu",
+      "type": "registry:component",
+      "title": "Gpu, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "gpu",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/gpu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/gpu"
+      ]
+    },
+    {
       "name": "animated-graduation-cap",
       "type": "registry:component",
       "title": "Graduation cap, animated",
@@ -43834,6 +44041,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/guitar"
+      ]
+    },
+    {
+      "name": "animated-hard-drive",
+      "type": "registry:component",
+      "title": "Hard drive, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hard-drive",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hard-drive.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hard-drive"
+      ]
+    },
+    {
+      "name": "animated-hard-drive-download",
+      "type": "registry:component",
+      "title": "Hard drive download, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hard-drive-download",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hard-drive-download.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hard-drive-download"
+      ]
+    },
+    {
+      "name": "animated-hard-drive-upload",
+      "type": "registry:component",
+      "title": "Hard drive upload, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hard-drive-upload",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hard-drive-upload.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hard-drive-upload"
+      ]
+    },
+    {
+      "name": "animated-hd",
+      "type": "registry:component",
+      "title": "Hd, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hd",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hd.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hd"
+      ]
+    },
+    {
+      "name": "animated-hdmi-port",
+      "type": "registry:component",
+      "title": "Hdmi port, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hdmi-port",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hdmi-port.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hdmi-port"
       ]
     },
     {
@@ -46735,6 +47057,29 @@
       ]
     },
     {
+      "name": "animated-memory-stick",
+      "type": "registry:component",
+      "title": "Memory stick, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "memory-stick",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/memory-stick.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/memory-stick"
+      ]
+    },
+    {
       "name": "animated-menu",
       "type": "registry:component",
       "title": "Menu, animated",
@@ -47652,6 +47997,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/mic-vocal"
+      ]
+    },
+    {
+      "name": "animated-microchip",
+      "type": "registry:component",
+      "title": "Microchip, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "microchip",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/microchip.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/microchip"
       ]
     },
     {
@@ -48851,6 +49219,29 @@
       ]
     },
     {
+      "name": "animated-nfc",
+      "type": "registry:component",
+      "title": "Nfc, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "nfc",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/nfc.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/nfc"
+      ]
+    },
+    {
       "name": "animated-notebook",
       "type": "registry:component",
       "title": "Notebook, animated",
@@ -49722,6 +50113,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/pause"
+      ]
+    },
+    {
+      "name": "animated-pc-case",
+      "type": "registry:component",
+      "title": "Pc case, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pc-case",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pc-case.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pc-case"
       ]
     },
     {
@@ -51562,6 +51976,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/rotate-cw-square"
+      ]
+    },
+    {
+      "name": "animated-router",
+      "type": "registry:component",
+      "title": "Router, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "router",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/router.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/router"
       ]
     },
     {
@@ -56349,6 +56786,52 @@
       ]
     },
     {
+      "name": "animated-usb",
+      "type": "registry:component",
+      "title": "Usb, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "usb",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/usb.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/usb"
+      ]
+    },
+    {
+      "name": "animated-usb-c-port",
+      "type": "registry:component",
+      "title": "Usb c port, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "usb-c-port",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/usb-c-port.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/usb-c-port"
+      ]
+    },
+    {
       "name": "animated-user",
       "type": "registry:component",
       "title": "User, animated",
@@ -56898,6 +57381,190 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/whole-word"
+      ]
+    },
+    {
+      "name": "animated-wifi",
+      "type": "registry:component",
+      "title": "Wifi, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi"
+      ]
+    },
+    {
+      "name": "animated-wifi-cog",
+      "type": "registry:component",
+      "title": "Wifi cog, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-cog",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-cog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-cog"
+      ]
+    },
+    {
+      "name": "animated-wifi-high",
+      "type": "registry:component",
+      "title": "Wifi high, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-high",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-high.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-high"
+      ]
+    },
+    {
+      "name": "animated-wifi-low",
+      "type": "registry:component",
+      "title": "Wifi low, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-low",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-low.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-low"
+      ]
+    },
+    {
+      "name": "animated-wifi-off",
+      "type": "registry:component",
+      "title": "Wifi off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-off"
+      ]
+    },
+    {
+      "name": "animated-wifi-pen",
+      "type": "registry:component",
+      "title": "Wifi pen, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-pen",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-pen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-pen"
+      ]
+    },
+    {
+      "name": "animated-wifi-sync",
+      "type": "registry:component",
+      "title": "Wifi sync, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-sync",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-sync.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-sync"
+      ]
+    },
+    {
+      "name": "animated-wifi-zero",
+      "type": "registry:component",
+      "title": "Wifi zero, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wifi-zero",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wifi-zero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wifi-zero"
       ]
     },
     {

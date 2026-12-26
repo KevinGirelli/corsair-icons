@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A sold-out show: the singer lets it out, the wave goes from the front row to the last, and at the chorus they all jump together.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "scale": [1.3, 0.8], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -1.5 },
+        { "offset": 0.32 },
+        { "offset": 0.54, "scale": [1.3, 0.8], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.67, "y": -1.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -1.6 },
+        { "offset": 0.35 },
+        { "offset": 0.57, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.69, "y": -1.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.23, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "y": -1.6 },
+        { "offset": 0.44 },
+        { "offset": 0.57, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.69, "y": -1.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.32, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "y": -1.6 },
+        { "offset": 0.53 },
+        { "offset": 0.57, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.69, "y": -1.9 },
+        {}
+      ]
+    }
+  ]
+}
