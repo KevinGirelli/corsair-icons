@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The fountain in the square: the water drops, the jets shoot up one after the other, and the line lifts its hem to stay dry.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [4, 5, 0, 1, 2],
+      "origin": "12 21",
+      "spring": "lively",
+      "stagger": 0.06,
+      "at": [0, 0.76],
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 0.35] },
+        { "offset": 0.34, "scale": [1, 0.35], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "scale": [1, 1.14] },
+        { "offset": 0.66, "scale": [1, 1.1] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "13 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "y": -1.2, "rotate": -4 },
+        { "offset": 0.74, "y": -1.2, "rotate": -4 },
+        {}
+      ]
+    }
+  ]
+}

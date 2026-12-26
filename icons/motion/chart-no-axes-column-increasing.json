@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A parade in the street: the short one jumps to see, jumps again, the middle one jumps once, and the tall one just stretches its neck.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "5 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.06, "scale": [1, 0.8] },
+        { "offset": 0.18, "y": -2.5 },
+        { "offset": 0.3, "scale": [1, 0.8] },
+        { "offset": 0.42, "y": -2.5 },
+        { "offset": 0.54, "scale": [1, 0.8] },
+        { "offset": 0.66 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.32, "scale": [1, 0.86] },
+        { "offset": 0.46, "y": -2 },
+        { "offset": 0.6, "scale": [1, 0.88] },
+        { "offset": 0.7 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "19 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.44, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "scale": [1, 1.1] },
+        { "offset": 0.74, "scale": [1, 1.1] },
+        {}
+      ]
+    }
+  ]
+}

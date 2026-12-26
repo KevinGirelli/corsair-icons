@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A roller coaster: it climbs slowly, holds at the top, drops with everyone screaming, and the tip shoots for the sky.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "split": [
+    {
+      "part": 1,
+      "segments": [
+        "M7 16c.5-2 1.5-7 4-7 1 0 1.5.75 2 1.5",
+        "M13 10.5c.5.75 1 1.5 2 1.5 2.5 0 4.5-5 5-7"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "parts": ["1.0"],
+      "origin": "7 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.28, "scale": [1, 1.22], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.42, "scale": [1, 1.22], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.54, "scale": [1, 0.8], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "scale": [1, 0.97] },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.1"],
+      "origin": "13 10.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        {
+          "offset": 0.28,
+          "y": -1.21,
+          "scale": [1, 0.92],
+          "rotate": 7.3,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        {
+          "offset": 0.42,
+          "y": -1.21,
+          "scale": [1, 0.92],
+          "rotate": 7.3,
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        {
+          "offset": 0.54,
+          "y": 1.1,
+          "scale": [1, 1.12],
+          "rotate": -9,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.68, "y": 0.165, "scale": [1, 1.24], "rotate": -6.2 },
+        {}
+      ]
+    }
+  ]
+}
