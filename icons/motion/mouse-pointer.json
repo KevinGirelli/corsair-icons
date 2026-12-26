@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A mule kick: it digs its nose into the ground, lifts its hind end, and kicks twice with the handle.",
+  "family": "devices",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "3 3",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 4 },
+        { "offset": 0.28, "rotate": -6 },
+        { "offset": 0.42, "rotate": 4 },
+        { "offset": 0.58, "rotate": -8 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12.586 12.586",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "x": 0.25, "y": 0.25, "scale": 1.15, "rotate": -10 },
+        { "offset": 0.42, "scale": 0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "x": 0.25, "y": 0.25, "scale": 1.15, "rotate": -14 },
+        {}
+      ]
+    }
+  ]
+}

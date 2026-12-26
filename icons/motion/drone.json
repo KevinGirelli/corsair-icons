@@ -1,0 +1,85 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A hummingbird: it flaps and hovers, darts to one flower, hovers, darts to the other, and goes back to the nest.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "17 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": 11 },
+        { "offset": 0.18, "rotate": -11 },
+        { "offset": 0.28, "rotate": 11 },
+        { "offset": 0.4, "rotate": -11 },
+        { "offset": 0.52, "rotate": 11 },
+        { "offset": 0.66, "rotate": -11 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "17 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": 11 },
+        { "offset": 0.18, "rotate": -11 },
+        { "offset": 0.28, "rotate": 11 },
+        { "offset": 0.4, "rotate": -11 },
+        { "offset": 0.52, "rotate": 11 },
+        { "offset": 0.66, "rotate": -11 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "7 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": -11 },
+        { "offset": 0.18, "rotate": 11 },
+        { "offset": 0.28, "rotate": -11 },
+        { "offset": 0.4, "rotate": 11 },
+        { "offset": 0.52, "rotate": -11 },
+        { "offset": 0.66, "rotate": 11 },
+        {}
+      ]
+    },
+    {
+      "parts": [7],
+      "origin": "7 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": -11 },
+        { "offset": 0.18, "rotate": 11 },
+        { "offset": 0.28, "rotate": -11 },
+        { "offset": 0.4, "rotate": 11 },
+        { "offset": 0.52, "rotate": -11 },
+        { "offset": 0.66, "rotate": 11 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -1.8 },
+        { "offset": 0.24, "y": -1 },
+        { "offset": 0.34, "x": 2, "y": -1.2, "rotate": 8 },
+        { "offset": 0.48, "x": 2, "y": -1.8, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "x": -2, "y": -1.2, "rotate": -8 },
+        { "offset": 0.74, "x": -2, "y": -1.8 },
+        {}
+      ]
+    }
+  ]
+}

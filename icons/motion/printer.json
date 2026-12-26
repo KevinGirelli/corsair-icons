@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A pasta roller: the dough goes in at the top, the roller turns and presses, and it comes out stretched below.",
+  "family": "devices",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 1.12] },
+        { "offset": 0.32, "scale": [1, 0.8] },
+        { "offset": 0.6, "scale": [1, 0.8] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.18, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "rotate": -6 },
+        { "offset": 0.38, "rotate": 6 },
+        { "offset": 0.48, "rotate": -6 },
+        { "offset": 0.58, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.3, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.62, "scale": [1, 1.2] },
+        {}
+      ]
+    }
+  ]
+}

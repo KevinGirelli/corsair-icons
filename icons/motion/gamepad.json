@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A secret move: the pad rolls down, diagonal and forward, both buttons hit, and the controller throws the fireball.",
+  "family": "devices",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "8 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.1, "y": 0.9 },
+        { "offset": 0.2, "x": 0.8, "y": 0.7 },
+        { "offset": 0.3, "x": 1.2 },
+        { "offset": 0.5, "x": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "center",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38, "y": 0.8, "scale": 0.8 },
+        { "offset": 0.54, "y": -0.7, "scale": 1.15 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.16, "x": -0.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.4, "x": -1.6, "rotate": -3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "x": 1.7, "rotate": 5 },
+        {}
+      ]
+    }
+  ]
+}

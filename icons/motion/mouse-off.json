@@ -1,0 +1,58 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A mousetrap: the spring is set, the mouse pokes the cheese once, twice, the trap snaps, and the top half jumps with fright.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.4, "y": -1.4 },
+        { "offset": 0.46, "x": -1.4, "y": -1.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.54, "x": 1.2, "y": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "x": 0.9, "y": 0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.16 },
+        { "offset": 0.22, "y": 1 },
+        { "offset": 0.29 },
+        { "offset": 0.36, "y": 1 },
+        { "offset": 0.48, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "x": 1.4, "y": -1.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "16 8",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.48, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "x": 1.2, "y": -1.6, "rotate": 6 },
+        {}
+      ]
+    }
+  ]
+}
