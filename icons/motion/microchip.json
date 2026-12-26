@@ -1,0 +1,65 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A massage: the hands drum on both sides, from top to bottom, the spine goes along, and it melts.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [8, 6, 7],
+      "spring": "lively",
+      "at": [0, 0.5],
+      "stagger": 0.1,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -1 },
+        { "offset": 0.34 },
+        { "offset": 0.52, "x": -1 },
+        { "offset": 0.68 },
+        {}
+      ]
+    },
+    {
+      "parts": [5, 3, 4],
+      "spring": "lively",
+      "at": [0.05, 0.55],
+      "stagger": 0.1,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": 1 },
+        { "offset": 0.34 },
+        { "offset": 0.52, "x": 1 },
+        { "offset": 0.68 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 0, 1],
+      "origin": "center",
+      "spring": "lively",
+      "at": [0, 0.52],
+      "stagger": 0.1,
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": 0.8, "scale": [0.9, 1] },
+        { "offset": 0.36, "x": -0.8, "scale": [0.9, 1] },
+        { "offset": 0.54, "x": 0.8, "scale": [0.9, 1] },
+        { "offset": 0.72, "x": -0.8, "scale": [0.9, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.5, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.7, "scale": [1.06, 0.92] },
+        { "offset": 0.78, "scale": [1.06, 0.92] },
+        {}
+      ]
+    }
+  ]
+}

@@ -591,6 +591,26 @@
       "by": ["Mary Read"],
       "ref": "#56"
     },
+    "bluetooth": {
+      "hash": "sha256:a27dfc412d9881b96fb04ea6de9206a83662e655fac5a3842375ad705f205afa",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "bluetooth-connected": {
+      "hash": "sha256:f70aa037a52548ad3a761e45dddf741fe1a6cd7daae1a68b041fa3624fbfa353",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "bluetooth-off": {
+      "hash": "sha256:7482472b8e8309412b6578f8182087cc04adcadaa690c299c621725dea5da1a5",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "bluetooth-searching": {
+      "hash": "sha256:f3bf5d0d91af4204461423d0a44cd2d192e58710ae48a02d9261b715b46e6118",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "bold": {
       "hash": "sha256:648b1736f35223034c86cc121db7998711661f9e83edefda06929a3d202b52e8",
       "by": ["Mary Read"],
@@ -856,6 +876,11 @@
       "by": ["Mary Read"],
       "ref": "#43"
     },
+    "card-sim": {
+      "hash": "sha256:6480ccad360a1e3580fe6e651441a302416d84f9d3beab34654abf6d1867075d",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "case-lower": {
       "hash": "sha256:c482516ce24664df186a33baba7e1e63f645e689630c062b3e3f7a17a233b4ef",
       "by": ["Mary Read"],
@@ -1116,6 +1141,11 @@
       "by": ["Mary Read"],
       "ref": "#36"
     },
+    "circuit-board": {
+      "hash": "sha256:b912b6804de809087b121411829762c6cee469ee404c32948ca2a2945c2ce53b",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "clapperboard": {
       "hash": "sha256:dfc6b504e3537e1ab16e74d8c160b62be9375aedc5288cbb6acbef9613a4d67e",
       "by": ["Mary Read"],
@@ -1341,6 +1371,11 @@
       "by": ["Mary Read"],
       "ref": "#33"
     },
+    "cpu": {
+      "hash": "sha256:f55eabf47c3ae726381616d03be37b3bde005bb27f0e5974c855a23d429e99d3",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "credit-card": {
       "hash": "sha256:80798489de813d493c526629675dd8c05254b52a3d98ba6b02fceffe1a1a83b5",
       "by": ["Mary Read"],
@@ -1430,6 +1465,11 @@
       "hash": "sha256:128f30cd05c71f68509276de342f78491fdba8a1289116bd98fed45c997b2790",
       "by": ["Mary Read"],
       "ref": "#34"
+    },
+    "ethernet-port": {
+      "hash": "sha256:d6371022227444e4f3ae00cb396ffe61a4496fbb6e59d7a5ab7c06ea716afa16",
+      "by": ["Mary Read"],
+      "ref": "#69"
     },
     "expand": {
       "hash": "sha256:3a459cb9e95bb97a50ed2cae88b77c5b57e1e336c4fada61c3f3eb2b7dfa71ed",
@@ -2041,6 +2081,11 @@
       "by": ["Mary Read"],
       "ref": "#37"
     },
+    "gpu": {
+      "hash": "sha256:6437b23f9a0a15ece91a684a170c8f57f1239f930656126d3a30bc6844b7c03a",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "graduation-cap": {
       "hash": "sha256:bde6ff4156b10094e8a42802838c56fa4b3970476d8730d9b2bbb58fbedfc8ac",
       "by": ["Mary Read"],
@@ -2100,6 +2145,31 @@
       "hash": "sha256:a1d3ee46a8341b183c5584d270a082ca38ee6f3bce65a174d8a40569ba69f151",
       "by": ["Mary Read"],
       "ref": "#43"
+    },
+    "hard-drive": {
+      "hash": "sha256:df380c9b6800768552bbdf1290a6e80f438098319489ae2a4be99bb1c3a6a702",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "hard-drive-download": {
+      "hash": "sha256:74d4cb1504d5bf2d502e72f7824c171ec1747e43bdbc21fa523e572df8334625",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "hard-drive-upload": {
+      "hash": "sha256:cab164ade3aa17d499beee873e53225cfbed73b1039590cac9146ab07d12ae95",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "hd": {
+      "hash": "sha256:cc7c345cd1d651a56a0c8ae147803b1850b019c57bf7077dfcf510ebdc394cd8",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "hdmi-port": {
+      "hash": "sha256:d2f411b88eef5de969829e9399377588ff083927b9ae9222de790eac21f2273a",
+      "by": ["Mary Read"],
+      "ref": "#69"
     },
     "heading": {
       "hash": "sha256:d20605f93b2710a8eb63002cc4a061c32a3bbc9b95bd8a2010b00cfe85e27801",
@@ -2731,6 +2801,11 @@
       "by": ["Mary Read"],
       "ref": "#38"
     },
+    "memory-stick": {
+      "hash": "sha256:b5171853a9209f8ddf0edd4d31e9ec83079043862f61d0a5c0097f17eb2dd3a6",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "menu": {
       "hash": "sha256:01b6181da9611382b86d6d0dd3ace7edede43bdf94eb5a9a86d74e38ce2c9c1f",
       "by": ["Mary Read"],
@@ -2930,6 +3005,11 @@
       "hash": "sha256:ba56c96920f5cf00722e1c4e5ad05ac7213d31bc373f7228b3697a64c6ad5116",
       "by": ["Mary Read"],
       "ref": "#40"
+    },
+    "microchip": {
+      "hash": "sha256:bca3680b0661b06c001e935164f555a2d2f5b14957bea0014d51c7835f2cda0a",
+      "by": ["Mary Read"],
+      "ref": "#69"
     },
     "midi-port": {
       "hash": "sha256:5e49baf93f35473a9f8271df251b07814be27c4c9a0dc7a588c7a190b01110da",
@@ -3191,6 +3271,11 @@
       "by": ["Mary Read"],
       "ref": "#44"
     },
+    "nfc": {
+      "hash": "sha256:500d76afeb8177fd7b9b27380d5d44e619f69da99633a387a955438f0fdd7a57",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "notebook": {
       "hash": "sha256:1d1f6af1935ec0d4c072c096dca02289064e51dc37720414dba5e05a27f28984",
       "by": ["Mary Read"],
@@ -3380,6 +3465,11 @@
       "hash": "sha256:ed95289aaeda07ce6176068af74934fbf0b70b35c6bd054e244db17d3ddc8ed5",
       "by": ["Mary Read"],
       "ref": "#31"
+    },
+    "pc-case": {
+      "hash": "sha256:862db0b3caaf605e78a8dfe662b3b217959cab9b324bc78a11293d23dc109af7",
+      "by": ["Mary Read"],
+      "ref": "#69"
     },
     "pen": {
       "hash": "sha256:debedc9b2d22b35d46c6b60525afe4a5c13b51206451fe3bbd2bf91ceddb5a5e",
@@ -3780,6 +3870,11 @@
       "hash": "sha256:3e2008d6349fb7da0a734adbab51343ebd1dd3cf8ecaeb54db9e82c9b35e3341",
       "by": ["Mary Read"],
       "ref": "#65"
+    },
+    "router": {
+      "hash": "sha256:1cd00571767baef32e2c3441dd9f9b6ebb05b64ac9465d0ee33dd8cc0b33d66d",
+      "by": ["Mary Read"],
+      "ref": "#69"
     },
     "rows-2": {
       "hash": "sha256:72eb23550f73a8c39e7d641ed836b18e2b967dd03b5e909120185d99be7ae4cb",
@@ -4821,6 +4916,16 @@
       "by": ["Mary Read"],
       "ref": "#29"
     },
+    "usb": {
+      "hash": "sha256:368465f429412f104dc287b751df5e79cb711179f54e90cc77ab50c9f819d88b",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "usb-c-port": {
+      "hash": "sha256:2ccb6add4c2b4c665cfcf1996570a92d6a2dccf64eee530334e384fbd39b94dc",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
     "user": {
       "hash": "sha256:ab9b53724a369647a1d095e657eec8aa61b618be340711c8b448f26c3c5e73b1",
       "by": ["Mary Read"],
@@ -4940,6 +5045,46 @@
       "hash": "sha256:51ff64410b6532b1e24ea2c12c576f71c4724e9185f9d690a745dbc97b47104c",
       "by": ["Mary Read"],
       "ref": "#58"
+    },
+    "wifi": {
+      "hash": "sha256:dc91b754d728ad96417c113d7537427d13b841ab4ed1f5e9b5fac280176b5356",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-cog": {
+      "hash": "sha256:4ff365625fdc814bdce0433505d3e2372f21410864dfcb72db6e59b6b0180557",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-high": {
+      "hash": "sha256:bc6d82bc1ee9a06b9365fa88ab9c79f584b5797ea4b1dc30230bad303dcdfed6",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-low": {
+      "hash": "sha256:2d3aec04c1c67cc7c93d612aaae58fddb67c697cde2e65f4291698cbbdc271dc",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-off": {
+      "hash": "sha256:bd81a032967c75557d1162e480607238d871c998a32fba053ddbb66d3c75421a",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-pen": {
+      "hash": "sha256:614d9c7804501c8cb90ec22402d1543b4d5cad92f2b6b049e80b37a053963366",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-sync": {
+      "hash": "sha256:22264fc8f35af5173186e07af556f0a0b10887d98443fb7875c7dbf9bdc313b7",
+      "by": ["Mary Read"],
+      "ref": "#69"
+    },
+    "wifi-zero": {
+      "hash": "sha256:d10f653684d80661ae51eb070a8f8c23b6cf5584ac82600c582f95e720dd8505",
+      "by": ["Mary Read"],
+      "ref": "#69"
     },
     "x": {
       "hash": "sha256:51217881c3246bcb7efb07bc109de2c37d0fac0c44c1a839ebc4d2411e554bc0",

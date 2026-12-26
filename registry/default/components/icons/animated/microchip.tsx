@@ -1,0 +1,152 @@
+"use client";
+// Generated from icons/motion/microchip.json, an animation by hand. Edit that file instead.
+import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
+import { Microchip as MicrochipStatic } from "@/registry/default/components/icons/microchip";
+
+export const Microchip = /* @__PURE__ */ createAnimatedIcon(MicrochipStatic, {
+  duration: 850,
+  easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+  cycle: 2550,
+  rests: true,
+  tracks: [
+    {
+      parts: [8],
+      run: [
+        [0],
+        [0.09, -1],
+        [0.17],
+        [0.26, -1],
+        [0.34],
+        [0.5],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [6],
+      run: [
+        [0],
+        [0.1],
+        [0.19, -1],
+        [0.27],
+        [0.36, -1],
+        [0.44],
+        [0.6],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [7],
+      run: [
+        [0],
+        [0.2],
+        [0.29, -1],
+        [0.37],
+        [0.46, -1],
+        [0.54],
+        [0.7],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [5],
+      run: [
+        [0],
+        [0.05],
+        [0.14, 1],
+        [0.22],
+        [0.31, 1],
+        [0.39],
+        [0.55],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [3],
+      run: [
+        [0],
+        [0.15],
+        [0.24, 1],
+        [0.32],
+        [0.41, 1],
+        [0.49],
+        [0.65],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [4],
+      run: [
+        [0],
+        [0.25],
+        [0.34, 1],
+        [0.42],
+        [0.51, 1],
+        [0.59],
+        [0.75],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [2],
+      origin: "center",
+      run: [
+        [0],
+        [0.104, 0.8, 0, 0, 0.9, 1],
+        [0.1872, -0.8, 0, 0, 0.9, 1],
+        [0.2808, 0.8, 0, 0, 0.9, 1],
+        [0.3744, -0.8, 0, 0, 0.9, 1],
+        [0.52],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [0],
+      origin: "center",
+      run: [
+        [0],
+        [0.1],
+        [0.204, 0.8, 0, 0, 0.9, 1],
+        [0.2872, -0.8, 0, 0, 0.9, 1],
+        [0.3808, 0.8, 0, 0, 0.9, 1],
+        [0.4744, -0.8, 0, 0, 0.9, 1],
+        [0.62],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      parts: [1],
+      origin: "center",
+      run: [
+        [0],
+        [0.2],
+        [0.304, 0.8, 0, 0, 0.9, 1],
+        [0.3872, -0.8, 0, 0, 0.9, 1],
+        [0.4808, 0.8, 0, 0, 0.9, 1],
+        [0.5744, -0.8, 0, 0, 0.9, 1],
+        [0.72],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", 0.5],
+    },
+    {
+      origin: [12, 22],
+      run: [
+        [0],
+        [0.5],
+        [0.7, 0, 0, 0, 1.06, 0.92],
+        [0.78, 0, 0, 0, 1.06, 0.92],
+        [1],
+      ],
+      easing: ["linear", "cubic-bezier(0.45, 0, 0.55, 1)", "", 0.5],
+    },
+  ],
+});
+export { Microchip as MicrochipIcon };

@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A sound check: the engineer turns the knob too far, the rows are blown back, the knob goes back one notch, and gets one last touch.",
+  "family": "devices",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 7, 8, 11],
+      "origin": "18 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.14, "rotate": 45 },
+        { "offset": 0.38, "rotate": 45 },
+        { "offset": 0.5 },
+        { "offset": 0.62, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "rotate": 14 },
+        {}
+      ]
+    },
+    {
+      "parts": [10, 9, 6],
+      "spring": "lively",
+      "at": [0, 0.9],
+      "stagger": 0.05,
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -0.7, "y": -1.7 },
+        { "offset": 0.28, "x": -0.2, "y": -1.1 },
+        { "offset": 0.36, "x": -0.7, "y": -1.7 },
+        { "offset": 0.52, "y": 0.6 },
+        {}
+      ]
+    }
+  ]
+}
