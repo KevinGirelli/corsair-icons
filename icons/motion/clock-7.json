@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Seven in the morning, running late: it hops on one foot to pull on a sock, three crooked hops, and the sock goes on.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": -1.4, "rotate": -7 },
+        { "offset": 0.2, "rotate": -5 },
+        { "offset": 0.32, "y": -1.4, "rotate": 7 },
+        { "offset": 0.42, "rotate": 5 },
+        { "offset": 0.54, "y": -1.4, "rotate": -7 },
+        { "offset": 0.66, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 36 },
+        { "offset": 0.2, "rotate": 24 },
+        { "offset": 0.32, "rotate": 44 },
+        { "offset": 0.42, "rotate": 30 },
+        { "offset": 0.54, "rotate": 52 },
+        { "offset": 0.68, "rotate": 52 },
+        {}
+      ]
+    }
+  ]
+}

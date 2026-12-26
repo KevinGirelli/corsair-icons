@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A false start: the hand leaves before the gun, the referee whistles, and the arrow brings it back to the line.",
+  "family": "time",
+  "duration": 1100,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -14 },
+        { "offset": 0.2, "rotate": 74 },
+        { "offset": 0.32, "rotate": 96 },
+        { "offset": 0.46, "rotate": 96, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "rotate": -16 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.24, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.31, "y": -1.4 },
+        { "offset": 0.37, "y": -0.4 },
+        { "offset": 0.43, "y": -1.4 },
+        { "offset": 0.52 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 7 },
+        { "offset": 0.46, "rotate": 7, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.66, "rotate": -20 },
+        {}
+      ]
+    }
+  ]
+}

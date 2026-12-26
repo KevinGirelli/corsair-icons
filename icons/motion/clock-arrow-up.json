@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A cake in the oven: the arrow rises slowly, the clock can't wait and opens the door to peek, and the cake sinks.",
+  "family": "time",
+  "duration": 1200,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "18 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.01, 1.05] },
+        { "offset": 0.24, "scale": [1.02, 1.1] },
+        { "offset": 0.36, "scale": [1.01, 1.11] },
+        { "offset": 0.52, "scale": [1.01, 1.11], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "scale": [1.1, 0.82] },
+        { "offset": 0.76, "scale": [1.08, 0.86] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "y": -0.4, "rotate": -7 },
+        { "offset": 0.56, "y": -0.4, "rotate": -7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": 0.6, "rotate": 1 },
+        { "offset": 0.76, "y": 0.5 },
+        {}
+      ]
+    }
+  ]
+}
