@@ -1,0 +1,74 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The magician's rings: pull and they are linked, pull harder and they are still linked, a turn, a breath, and they come apart.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "6 17",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.946, "y": 0.55 },
+        { "offset": 0.23, "x": 0.258, "y": -0.15 },
+        { "offset": 0.35, "x": -0.776, "y": 1.135, "rotate": -4 },
+        {
+          "offset": 0.47,
+          "x": -0.323,
+          "y": -1.206,
+          "rotate": 10,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "x": 0.147, "y": 2.303, "rotate": -14 },
+        { "offset": 0.77, "x": -0.506, "y": -0.454, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -1.1 },
+        { "offset": 0.23, "y": 0.3 },
+        { "offset": 0.35, "x": -0.579, "y": -1.28, "rotate": -4 },
+        {
+          "offset": 0.47,
+          "x": 1.163,
+          "y": 0.402,
+          "rotate": 10,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "x": -2.032, "y": -1.15, "rotate": -14 },
+        { "offset": 0.77, "x": 0.628, "y": -0.173, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 17",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0.946, "y": 0.55 },
+        { "offset": 0.23, "x": -0.258, "y": -0.15 },
+        { "offset": 0.35, "x": 1.425, "y": 0.142, "rotate": -4 },
+        {
+          "offset": 0.47,
+          "x": -1.014,
+          "y": 0.789,
+          "rotate": 10,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "x": 2.127, "y": -1.182, "rotate": -14 },
+        { "offset": 0.77, "x": -0.209, "y": 0.622, "rotate": 5 },
+        {}
+      ]
+    }
+  ]
+}

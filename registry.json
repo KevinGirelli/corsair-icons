@@ -42043,6 +42043,29 @@
       ]
     },
     {
+      "name": "animated-component",
+      "type": "registry:component",
+      "title": "Component, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "component",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/component.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/component"
+      ]
+    },
+    {
       "name": "animated-computer",
       "type": "registry:component",
       "title": "Computer, animated",
@@ -42914,6 +42937,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/diamond-plus"
+      ]
+    },
+    {
+      "name": "animated-diff",
+      "type": "registry:component",
+      "title": "Diff, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "diff",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/diff.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/diff"
       ]
     },
     {
@@ -46298,6 +46344,259 @@
       ]
     },
     {
+      "name": "animated-git-branch",
+      "type": "registry:component",
+      "title": "Git branch, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-branch",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-branch.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-branch"
+      ]
+    },
+    {
+      "name": "animated-git-branch-minus",
+      "type": "registry:component",
+      "title": "Git branch minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-branch-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-branch-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-branch-minus"
+      ]
+    },
+    {
+      "name": "animated-git-branch-plus",
+      "type": "registry:component",
+      "title": "Git branch plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-branch-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-branch-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-branch-plus"
+      ]
+    },
+    {
+      "name": "animated-git-commit-horizontal",
+      "type": "registry:component",
+      "title": "Git commit horizontal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-commit-horizontal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-commit-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-commit-horizontal"
+      ]
+    },
+    {
+      "name": "animated-git-commit-vertical",
+      "type": "registry:component",
+      "title": "Git commit vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-commit-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-commit-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-commit-vertical"
+      ]
+    },
+    {
+      "name": "animated-git-compare",
+      "type": "registry:component",
+      "title": "Git compare, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-compare",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-compare.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-compare"
+      ]
+    },
+    {
+      "name": "animated-git-compare-arrows",
+      "type": "registry:component",
+      "title": "Git compare arrows, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-compare-arrows",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-compare-arrows.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-compare-arrows"
+      ]
+    },
+    {
+      "name": "animated-git-fork",
+      "type": "registry:component",
+      "title": "Git fork, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-fork",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-fork.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-fork"
+      ]
+    },
+    {
+      "name": "animated-git-graph",
+      "type": "registry:component",
+      "title": "Git graph, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-graph",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-graph.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-graph"
+      ]
+    },
+    {
+      "name": "animated-git-merge",
+      "type": "registry:component",
+      "title": "Git merge, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-merge",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-merge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-merge"
+      ]
+    },
+    {
+      "name": "animated-git-merge-conflict",
+      "type": "registry:component",
+      "title": "Git merge conflict, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-merge-conflict",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-merge-conflict.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-merge-conflict"
+      ]
+    },
+    {
       "name": "animated-git-pull-request",
       "type": "registry:component",
       "title": "Git pull request, animated",
@@ -46318,6 +46617,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/git-pull-request"
+      ]
+    },
+    {
+      "name": "animated-git-pull-request-arrow",
+      "type": "registry:component",
+      "title": "Git pull request arrow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-pull-request-arrow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-pull-request-arrow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-pull-request-arrow"
+      ]
+    },
+    {
+      "name": "animated-git-pull-request-closed",
+      "type": "registry:component",
+      "title": "Git pull request closed, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-pull-request-closed",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-pull-request-closed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-pull-request-closed"
+      ]
+    },
+    {
+      "name": "animated-git-pull-request-create",
+      "type": "registry:component",
+      "title": "Git pull request create, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-pull-request-create",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-pull-request-create.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-pull-request-create"
+      ]
+    },
+    {
+      "name": "animated-git-pull-request-create-arrow",
+      "type": "registry:component",
+      "title": "Git pull request create arrow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-pull-request-create-arrow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-pull-request-create-arrow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-pull-request-create-arrow"
+      ]
+    },
+    {
+      "name": "animated-git-pull-request-draft",
+      "type": "registry:component",
+      "title": "Git pull request draft, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "git-pull-request-draft",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/git-pull-request-draft.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/git-pull-request-draft"
       ]
     },
     {
@@ -52275,6 +52689,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/navigation-off"
+      ]
+    },
+    {
+      "name": "animated-network",
+      "type": "registry:component",
+      "title": "Network, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "network",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/network.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/network"
       ]
     },
     {
@@ -62030,6 +62467,52 @@
       ]
     },
     {
+      "name": "animated-webhook",
+      "type": "registry:component",
+      "title": "Webhook, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "webhook",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/webhook.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/webhook"
+      ]
+    },
+    {
+      "name": "animated-webhook-off",
+      "type": "registry:component",
+      "title": "Webhook off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "webhook-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/webhook-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/webhook-off"
+      ]
+    },
+    {
       "name": "animated-whole-word",
       "type": "registry:component",
       "title": "Whole word, animated",
@@ -62234,6 +62717,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/wifi-zero"
+      ]
+    },
+    {
+      "name": "animated-workflow",
+      "type": "registry:component",
+      "title": "Workflow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "workflow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/workflow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/workflow"
       ]
     },
     {

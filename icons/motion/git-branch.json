@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A squirrel at the end of the branch: one step and it bends, another step and it bends more, the squirrel runs back, and the branch whips.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "10.5 10.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.512, "y": 0.332, "rotate": 4 },
+        { "offset": 0.25, "x": 0.259, "y": 0.162, "rotate": 2 },
+        { "offset": 0.4, "x": 1, "y": 0.699, "rotate": 8 },
+        {
+          "offset": 0.52,
+          "x": 0.759,
+          "y": 0.511,
+          "rotate": 6,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.66, "x": -0.948, "y": -0.493, "rotate": -7 },
+        { "offset": 0.79, "x": 0.386, "y": 0.246, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "15 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.845, "y": 0.659, "rotate": -10 },
+        { "offset": 0.25, "x": 0.413, "y": 0.321, "rotate": 12 },
+        { "offset": 0.4, "x": 1.687, "y": 1.384, "rotate": -10 },
+        {
+          "offset": 0.52,
+          "x": 1.205,
+          "y": 1.006,
+          "rotate": 18,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.66, "x": -1.357, "y": -1.029, "rotate": 15 },
+        { "offset": 0.79, "x": 0.616, "y": 0.487, "rotate": -7 },
+        {}
+      ]
+    }
+  ]
+}

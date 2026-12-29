@@ -1,0 +1,74 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Pruning a rose bush: the shears come close and nip, the branch shrinks, they nip deeper, and it springs up relieved.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "10.5 10.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.198, "y": -0.115, "rotate": -1.5 },
+        { "offset": 0.24, "x": -0.011, "y": 0.437, "rotate": 1, "scale": [0.97, 0.92] },
+        { "offset": 0.36, "x": -0.198, "y": -0.115, "rotate": -1.5 },
+        {
+          "offset": 0.48,
+          "x": 0.015,
+          "y": 0.693,
+          "rotate": 2,
+          "scale": [0.95, 0.88],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.63, "x": -0.613, "y": -0.73, "rotate": -5, "scale": [1.02, 1.08] },
+        { "offset": 0.77, "x": 0.259, "y": 0.162, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "15 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.317, "y": -0.231, "rotate": 4.5 },
+        { "offset": 0.24, "x": -0.074, "y": 0.874, "rotate": -7 },
+        { "offset": 0.36, "x": -0.317, "y": -0.231, "rotate": 2.5 },
+        {
+          "offset": 0.48,
+          "x": -0.074,
+          "y": 1.385,
+          "rotate": -10,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.63, "x": -0.896, "y": -1.478, "rotate": 11 },
+        { "offset": 0.77, "x": 0.413, "y": 0.321, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "18 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -1.4, "scale": [1.08, 1] },
+        { "offset": 0.22, "y": -1.9, "scale": [0.8, 1] },
+        { "offset": 0.35, "y": -0.5, "scale": [1.08, 1] },
+        {
+          "offset": 0.47,
+          "y": -2.4,
+          "scale": [0.8, 1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "y": 0.9, "rotate": -8 },
+        { "offset": 0.76, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}
