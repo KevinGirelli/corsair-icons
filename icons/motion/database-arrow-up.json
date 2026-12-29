@@ -1,0 +1,81 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Pouring a draft beer: the glass tilts, the level rises, rises some more, the glass straightens, and the foam grows over the rim.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 4],
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -6 },
+        { "offset": 0.28, "rotate": -6 },
+        { "offset": 0.42, "rotate": -5 },
+        { "offset": 0.55, "rotate": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.69 },
+        { "offset": 0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "3 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.839, "y": 2.487 },
+        { "offset": 0.28, "x": -0.996, "y": 0.996 },
+        { "offset": 0.42, "x": -0.951, "y": -0.473 },
+        {
+          "offset": 0.55,
+          "x": 0.214,
+          "y": -2.355,
+          "rotate": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.69, "y": -2.4, "rotate": -3 },
+        { "offset": 0.8, "y": -1.6, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "12 5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -1.777, "y": 0.093, "rotate": -6 },
+        { "offset": 0.28, "x": -1.777, "y": 0.093, "rotate": -6 },
+        { "offset": 0.42, "x": -1.482, "y": 0.065, "rotate": -5 },
+        {
+          "offset": 0.55,
+          "x": 0.297,
+          "y": 0.003,
+          "rotate": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.69, "y": -0.7, "scale": [1, 1.15] },
+        { "offset": 0.8, "y": -0.6, "rotate": 3, "scale": [1, 1.1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2],
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0.5, "y": 0.5 },
+        { "offset": 0.26, "x": 0.4, "y": -0.7 },
+        { "offset": 0.42, "x": -0.2, "y": -1 },
+        { "offset": 0.54, "x": 0.5, "y": 0.6 },
+        { "offset": 0.7, "y": -0.4 },
+        {}
+      ]
+    }
+  ]
+}

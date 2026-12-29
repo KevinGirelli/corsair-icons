@@ -1,0 +1,67 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A coffee grinder: the crank turns smoothly, jams on a bean, strains, strains again, the bean cracks, and the grinder jolts open.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 10, 11],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -90, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -52 },
+        { "offset": 0.25, "rotate": -61 },
+        { "offset": 0.35, "rotate": -50 },
+        { "offset": 0.46, "rotate": -62, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "rotate": 10 },
+        {}
+      ]
+    },
+    {
+      "parts": [6, 9],
+      "origin": "12 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.25, "x": 0.7, "rotate": 2 },
+        { "offset": 0.35, "x": -0.7, "rotate": -2 },
+        {
+          "offset": 0.46,
+          "x": 0.7,
+          "y": 0.2,
+          "rotate": 2,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.6, "y": -1.8, "rotate": -3 },
+        { "offset": 0.74, "y": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [7, 8],
+      "origin": "12 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.14, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.25, "x": -0.7, "rotate": 2 },
+        { "offset": 0.35, "x": 0.7, "rotate": -2 },
+        {
+          "offset": 0.46,
+          "x": -0.7,
+          "y": -0.2,
+          "rotate": 2,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.6, "y": 1.8, "rotate": -3 },
+        { "offset": 0.74, "y": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

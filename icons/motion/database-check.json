@@ -1,0 +1,81 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The olive jar nobody can open: twist the lid, twist harder, slap the bottom, it pops, and the check celebrates.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 3],
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -2 },
+        { "offset": 0.25, "rotate": 1 },
+        { "offset": 0.38, "rotate": -4 },
+        { "offset": 0.51, "scale": [1, 0.92], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "scale": [1, 1.08] },
+        { "offset": 0.78 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "12 5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.593, "y": 0.01, "rotate": 2.5 },
+        { "offset": 0.25, "x": 0.297, "y": 0.003, "rotate": -1 },
+        { "offset": 0.38, "x": -1.186, "y": 0.041, "rotate": 0.5 },
+        {
+          "offset": 0.51,
+          "y": 1.36,
+          "scale": [1, 0.92],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "y": -1.36, "scale": [1, 1.08] },
+        { "offset": 0.78, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.349, "y": 0.006, "rotate": -4 },
+        { "offset": 0.25, "x": 0.175, "y": 0.002, "rotate": 1 },
+        { "offset": 0.38, "x": -0.698, "y": 0.024, "rotate": -6 },
+        {
+          "offset": 0.51,
+          "y": 0.8,
+          "scale": [1, 0.92],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "y": -0.8, "scale": [1, 1.08] },
+        { "offset": 0.78, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "18 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 10 },
+        { "offset": 0.25, "rotate": -4 },
+        { "offset": 0.38, "rotate": 12 },
+        { "offset": 0.51, "y": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "x": 0.8, "y": -0.8, "rotate": 14 },
+        { "offset": 0.79, "y": 0.4, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}
