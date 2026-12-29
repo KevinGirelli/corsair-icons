@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Cheating on a test: the neighbor writes, the head slides over for a look, the pencil turns away, and both act natural.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "13 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": 6 },
+        { "offset": 0.15, "rotate": -3 },
+        { "offset": 0.22, "rotate": 6 },
+        { "offset": 0.36, "x": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46, "x": 1.2, "rotate": 10 },
+        { "offset": 0.64, "x": 1.2, "rotate": 10 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "10 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.34, "rotate": 8, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.44, "rotate": 9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.56, "y": 0.4, "rotate": -7, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.68, "y": 0.4, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "10 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.34, "rotate": 6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.44, "rotate": 6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.56,
+          "scale": [1, 0.95],
+          "rotate": -3,
+          "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+        },
+        { "offset": 0.68, "scale": [1, 0.95], "rotate": -3 },
+        {}
+      ]
+    }
+  ]
+}

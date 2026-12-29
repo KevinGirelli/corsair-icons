@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A snowball fight: the person ducks, the shield goes up and takes the hit, and the head comes out to see if it is over.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "18 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 1, "y": -1.7 },
+        { "offset": 0.27, "x": 1, "y": -1.7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "x": 0.6, "y": -1.1, "rotate": -7 },
+        { "offset": 0.46, "x": 0.7, "y": -1.6 },
+        { "offset": 0.64, "x": 0.5, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "9 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1, "y": 1, "scale": [1.03, 0.94] },
+        { "offset": 0.44, "x": -1, "y": 1, "scale": [1.03, 0.94] },
+        { "offset": 0.6, "x": 1.2, "y": -1.5 },
+        { "offset": 0.68, "x": 1.2, "y": -1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "6 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 0.82] },
+        { "offset": 0.44, "scale": [1, 0.82] },
+        { "offset": 0.6, "scale": [1, 1.1] },
+        {}
+      ]
+    }
+  ]
+}
