@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Hot soup on a ship: the wave lifts the bow, the plate slides away, it lifts the stern, the plate slides back, and the cook never looks up.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -4, "y": -0.3 },
+        { "offset": 0.27, "rotate": 4 },
+        { "offset": 0.43, "rotate": -6.5, "y": -0.5 },
+        { "offset": 0.59, "rotate": 5 },
+        { "offset": 0.77, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2, 3],
+      "origin": "12 19",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -2, "x": -0.7 },
+        { "offset": 0.3, "rotate": 2, "x": 0.8 },
+        { "offset": 0.46, "rotate": -3, "x": -1.1 },
+        { "offset": 0.62, "rotate": 2, "x": 0.9 },
+        { "offset": 0.79, "rotate": -1, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.7 },
+        { "offset": 0.28, "x": -0.7 },
+        { "offset": 0.44, "x": 1 },
+        { "offset": 0.61, "x": -0.8 },
+        { "offset": 0.8, "x": 0.2 },
+        {}
+      ]
+    }
+  ]
+}

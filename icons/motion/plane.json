@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Turbulence right at coffee time: it drops one step, climbs, drops two, a cup takes flight, and the pilot says this is normal.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "y": 0.9, "rotate": 3 },
+        { "offset": 0.19, "y": -0.4, "rotate": -1 },
+        { "offset": 0.32, "y": 1.5, "rotate": 7 },
+        { "offset": 0.45, "y": -0.7, "x": -0.4, "rotate": -6 },
+        { "offset": 0.63, "x": 0.9, "y": -1, "rotate": 2 },
+        { "offset": 0.82, "x": -0.3, "y": 0.3, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

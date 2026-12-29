@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A neighbour giving directions: turn there, no, turn after that, a pause to think, a point with the whole body, and it was right behind you.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 3 },
+        { "offset": 0.22, "rotate": -2 },
+        { "offset": 0.34, "rotate": -4 },
+        { "offset": 0.48, "rotate": -3, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "rotate": 6, "y": -0.4 },
+        { "offset": 0.82, "rotate": -1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "15 5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 8, "scale": 1.1 },
+        { "offset": 0.22, "scale": 0.92 },
+        { "offset": 0.34, "rotate": -8, "scale": 1.1 },
+        { "offset": 0.5, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "rotate": 8, "scale": 1.1 },
+        { "offset": 0.83, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "9 19",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.93 },
+        { "offset": 0.25, "rotate": -8, "scale": 1.1 },
+        { "offset": 0.37, "scale": 0.93 },
+        { "offset": 0.52, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.69, "rotate": 8, "scale": 1.1 },
+        { "offset": 0.85, "scale": 0.97 },
+        {}
+      ]
+    }
+  ]
+}

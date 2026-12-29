@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A car blocking the garage: a honk, a wait, a longer honk, a wait, out come the slippers, and a shove with the shoulder.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "scale": 1.05 },
+        { "offset": 0.17, "scale": 0.99 },
+        { "offset": 0.28, "scale": 1.07 },
+        { "offset": 0.41, "scale": 1, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.61, "x": 1.7, "rotate": -3 },
+        { "offset": 0.8, "x": -0.3, "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": 0.95 },
+        { "offset": 0.18, "scale": 1.04 },
+        { "offset": 0.3, "scale": 0.92 },
+        { "offset": 0.44, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.61, "x": -0.3, "scale": 0.96 },
+        { "offset": 0.8 },
+        {}
+      ]
+    }
+  ]
+}
