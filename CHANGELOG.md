@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-29)
 
-The first icons, to be released as 0.1.0, for the web. The React Native ones are in the repository and are not published yet:
+The first icons, for the web. The React Native ones are in the repository and are not published yet:
 
 - 1,865 icons in 24 categories, with search tags and aliases.
 - The notices of the drawings, in full, in the `icon.tsx` that every icon installs.

@@ -17,7 +17,7 @@
 
 1,865 icons on a 24 × 24 grid. You add the ones you need with the shadcn CLI, and each one lands in your project as a small React component that you own.
 
-> **Status: preparing 0.1.0.** The icons, the components and the registry are in this repository. The registry is not published yet, so the commands below start to work with the 0.1.0 release.
+> **Status: 0.1.0, the first release, for the web.** React Native is [coming soon](#react-native).
 
 ## Add an icon
 
