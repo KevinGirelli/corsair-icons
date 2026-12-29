@@ -56119,6 +56119,144 @@
       ]
     },
     {
+      "name": "animated-line-dot-bottom-vertical",
+      "type": "registry:component",
+      "title": "Line dot bottom vertical, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "line-dot-bottom-vertical",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/line-dot-bottom-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/line-dot-bottom-vertical"
+      ]
+    },
+    {
+      "name": "animated-line-dot-left-horizontal",
+      "type": "registry:component",
+      "title": "Line dot left horizontal, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "line-dot-left-horizontal",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/line-dot-left-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/line-dot-left-horizontal"
+      ]
+    },
+    {
+      "name": "animated-line-dot-right-horizontal",
+      "type": "registry:component",
+      "title": "Line dot right horizontal, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "line-dot-right-horizontal",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/line-dot-right-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/line-dot-right-horizontal"
+      ]
+    },
+    {
+      "name": "animated-line-dot-top-vertical",
+      "type": "registry:component",
+      "title": "Line dot top vertical, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "line-dot-top-vertical",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/line-dot-top-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/line-dot-top-vertical"
+      ]
+    },
+    {
+      "name": "animated-line-squiggle",
+      "type": "registry:component",
+      "title": "Line squiggle, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "line-squiggle",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/line-squiggle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/line-squiggle"
+      ]
+    },
+    {
+      "name": "animated-line-style",
+      "type": "registry:component",
+      "title": "Line style, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "line-style",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/line-style.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/line-style"
+      ]
+    },
+    {
       "name": "animated-link",
       "type": "registry:component",
       "title": "Link, animated",
@@ -64169,6 +64307,29 @@
       ]
     },
     {
+      "name": "animated-rectangle-circle",
+      "type": "registry:component",
+      "title": "Rectangle circle, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rectangle-circle",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rectangle-circle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rectangle-circle"
+      ]
+    },
+    {
       "name": "animated-rectangle-ellipsis",
       "type": "registry:component",
       "title": "Rectangle ellipsis, animated",
@@ -64189,6 +64350,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/rectangle-ellipsis"
+      ]
+    },
+    {
+      "name": "animated-rectangle-goggles",
+      "type": "registry:component",
+      "title": "Rectangle goggles, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rectangle-goggles",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rectangle-goggles.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rectangle-goggles"
+      ]
+    },
+    {
+      "name": "animated-rectangle-horizontal",
+      "type": "registry:component",
+      "title": "Rectangle horizontal, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rectangle-horizontal",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rectangle-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rectangle-horizontal"
+      ]
+    },
+    {
+      "name": "animated-rectangle-vertical",
+      "type": "registry:component",
+      "title": "Rectangle vertical, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rectangle-vertical",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rectangle-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rectangle-vertical"
       ]
     },
     {
@@ -68378,6 +68608,29 @@
       ]
     },
     {
+      "name": "animated-square",
+      "type": "registry:component",
+      "title": "Square, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square"
+      ]
+    },
+    {
       "name": "animated-square-activity",
       "type": "registry:component",
       "title": "Square activity, animated",
@@ -68792,6 +69045,52 @@
       ]
     },
     {
+      "name": "animated-square-centerline-dashed-horizontal",
+      "type": "registry:component",
+      "title": "Square centerline dashed horizontal, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-centerline-dashed-horizontal",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-centerline-dashed-horizontal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-centerline-dashed-horizontal"
+      ]
+    },
+    {
+      "name": "animated-square-centerline-dashed-vertical",
+      "type": "registry:component",
+      "title": "Square centerline dashed vertical, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-centerline-dashed-vertical",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-centerline-dashed-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-centerline-dashed-vertical"
+      ]
+    },
+    {
       "name": "animated-square-chart-gantt",
       "type": "registry:component",
       "title": "Square chart gantt, animated",
@@ -68976,6 +69275,52 @@
       ]
     },
     {
+      "name": "animated-square-dashed",
+      "type": "registry:component",
+      "title": "Square dashed, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dashed",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dashed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dashed"
+      ]
+    },
+    {
+      "name": "animated-square-dashed-bottom",
+      "type": "registry:component",
+      "title": "Square dashed bottom, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dashed-bottom",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dashed-bottom.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dashed-bottom"
+      ]
+    },
+    {
       "name": "animated-square-dashed-bottom-code",
       "type": "registry:component",
       "title": "Square dashed bottom code, animated",
@@ -69091,6 +69436,29 @@
       ]
     },
     {
+      "name": "animated-square-dashed-top-solid",
+      "type": "registry:component",
+      "title": "Square dashed top solid, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dashed-top-solid",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dashed-top-solid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dashed-top-solid"
+      ]
+    },
+    {
       "name": "animated-square-dashed-x",
       "type": "registry:component",
       "title": "Square dashed x, animated",
@@ -69137,6 +69505,29 @@
       ]
     },
     {
+      "name": "animated-square-dimensions",
+      "type": "registry:component",
+      "title": "Square dimensions, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dimensions",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dimensions.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dimensions"
+      ]
+    },
+    {
       "name": "animated-square-divide",
       "type": "registry:component",
       "title": "Square divide, animated",
@@ -69160,6 +69551,29 @@
       ]
     },
     {
+      "name": "animated-square-dot",
+      "type": "registry:component",
+      "title": "Square dot, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dot",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dot.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dot"
+      ]
+    },
+    {
       "name": "animated-square-equal",
       "type": "registry:component",
       "title": "Square equal, animated",
@@ -69180,6 +69594,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-equal"
+      ]
+    },
+    {
+      "name": "animated-square-exclamation-point",
+      "type": "registry:component",
+      "title": "Square exclamation point, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-exclamation-point",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-exclamation-point.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-exclamation-point"
       ]
     },
     {
@@ -69252,6 +69689,29 @@
       ]
     },
     {
+      "name": "animated-square-m",
+      "type": "registry:component",
+      "title": "Square m, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-m",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-m.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-m"
+      ]
+    },
+    {
       "name": "animated-square-menu",
       "type": "registry:component",
       "title": "Square menu, animated",
@@ -69318,6 +69778,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-mouse-pointer"
+      ]
+    },
+    {
+      "name": "animated-square-off",
+      "type": "registry:component",
+      "title": "Square off, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-off",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-off"
       ]
     },
     {
@@ -69574,6 +70057,29 @@
       ]
     },
     {
+      "name": "animated-square-round-corner",
+      "type": "registry:component",
+      "title": "Square round corner, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-round-corner",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-round-corner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-round-corner"
+      ]
+    },
+    {
       "name": "animated-square-scissors",
       "type": "registry:component",
       "title": "Square scissors, animated",
@@ -69617,6 +70123,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-sigma"
+      ]
+    },
+    {
+      "name": "animated-square-slash",
+      "type": "registry:component",
+      "title": "Square slash, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-slash",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-slash.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-slash"
       ]
     },
     {
@@ -69686,6 +70215,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-split-vertical"
+      ]
+    },
+    {
+      "name": "animated-square-square",
+      "type": "registry:component",
+      "title": "Square square, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-square",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-square.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-square"
+      ]
+    },
+    {
+      "name": "animated-square-stack",
+      "type": "registry:component",
+      "title": "Square stack, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-stack",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-stack.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-stack"
       ]
     },
     {
@@ -69939,6 +70514,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/squares-unite"
+      ]
+    },
+    {
+      "name": "animated-squircle",
+      "type": "registry:component",
+      "title": "Squircle, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "squircle",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/squircle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/squircle"
+      ]
+    },
+    {
+      "name": "animated-squircle-dashed",
+      "type": "registry:component",
+      "title": "Squircle dashed, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "squircle-dashed",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/squircle-dashed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/squircle-dashed"
       ]
     },
     {

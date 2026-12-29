@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "An orange on top of a broom handle: it tips this way, run, it tips that way, run, it stops, everyone claps, and the noise makes it fall.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 9",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.92 },
+        { "offset": 0.28, "scale": 1.08 },
+        { "offset": 0.42, "scale": 0.88 },
+        { "offset": 0.56, "scale": 1.1 },
+        { "offset": 0.75, "scale": 1.2 },
+        { "offset": 0.9, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -3 },
+        { "offset": 0.28, "rotate": 4 },
+        { "offset": 0.42, "rotate": -4 },
+        { "offset": 0.56, "rotate": 6 },
+        { "offset": 0.75, "rotate": 8 },
+        { "offset": 0.9, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}
