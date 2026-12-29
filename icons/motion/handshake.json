@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Arm wrestling: the hands tremble in a tie, one starts to win, holds, and the other turns the match around in one go.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": 3 },
+        { "offset": 0.18, "rotate": -3 },
+        { "offset": 0.32, "rotate": 7 },
+        { "offset": 0.44, "rotate": 5.5 },
+        { "offset": 0.6, "x": -0.4, "rotate": -9.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "rotate": -8.5 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Hitchhiking: the thumb calls, calls again, the car drives straight past, it follows with its whole body, and droops.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "7 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -6 },
+        { "offset": 0.23, "rotate": 4 },
+        { "offset": 0.34, "rotate": -6 },
+        { "offset": 0.5, "x": 0.4, "y": -1.2, "rotate": 8 },
+        { "offset": 0.7, "y": 0.6, "scale": [1.03, 0.9], "rotate": 3 },
+        {}
+      ]
+    }
+  ]
+}

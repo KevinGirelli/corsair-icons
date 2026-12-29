@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A student who knows the answer: the hand shoots up, waves in a hurry, stretches a little more, waves again, and gives up.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -0.8, "scale": [1, 1.04] },
+        { "offset": 0.23, "y": -0.8, "scale": [1, 1.04], "rotate": 8 },
+        { "offset": 0.34, "y": -0.8, "scale": [1, 1.04], "rotate": -8 },
+        { "offset": 0.46, "y": -1, "scale": [0.98, 1.07], "rotate": 8 },
+        { "offset": 0.57, "y": -1, "scale": [0.98, 1.07], "rotate": -8 },
+        { "offset": 0.71, "y": 0.8, "scale": [1.02, 0.94] },
+        {}
+      ]
+    }
+  ]
+}
