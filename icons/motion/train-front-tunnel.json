@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A shy train in the tunnel: a peek and back, another peek and back, a whistle for courage, and out into the light in one go.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2, 3, 4, 5, 6],
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 1.02 },
+        { "offset": 0.23, "scale": 0.94 },
+        { "offset": 0.35, "scale": 1.025 },
+        { "offset": 0.48, "scale": 0.9, "y": -0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "scale": 1.09 },
+        { "offset": 0.82, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36 },
+        { "offset": 0.48, "scale": 0.98, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "scale": 1.05, "y": -1 },
+        { "offset": 0.8, "scale": [0.99, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "y": -1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.58, "rotate": 3 },
+        { "offset": 0.67, "rotate": -3 },
+        { "offset": 0.77, "rotate": 1.5 },
+        {}
+      ]
+    }
+  ]
+}

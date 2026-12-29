@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "First ride without training wheels: a wobble one way, a wobble the other, almost down, balance found, and look, no hands.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -3 },
+        { "offset": 0.24, "rotate": 4 },
+        { "offset": 0.36, "rotate": -6 },
+        { "offset": 0.48, "rotate": 3, "x": 0.4 },
+        { "offset": 0.66, "x": 1.6, "rotate": -2 },
+        { "offset": 0.82, "x": -0.4, "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "12 17.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 6, "y": -0.7 },
+        { "offset": 0.23, "rotate": -6, "y": -0.8 },
+        { "offset": 0.35, "rotate": 8, "y": -0.95 },
+        { "offset": 0.47, "rotate": -4, "y": -0.5 },
+        { "offset": 0.64, "rotate": -8, "y": -0.9 },
+        { "offset": 0.81, "rotate": 2, "y": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

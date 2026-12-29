@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An electric truck on tiptoe before dawn: one silent step, another silent step, the cable snaps, and the whole street wakes up.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0.8, "y": -0.5 },
+        { "offset": 0.23, "x": 0.9 },
+        { "offset": 0.35, "x": 1.7, "y": -0.5 },
+        { "offset": 0.47, "x": 1.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "x": 0.6, "y": -1.7, "rotate": -3 },
+        { "offset": 0.78, "x": -0.3, "y": 0.2, "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "3 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 3 },
+        { "offset": 0.35, "rotate": -3 },
+        { "offset": 0.48, "rotate": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.55, "rotate": -8, "scale": 1.1 },
+        { "offset": 0.66, "rotate": 8, "scale": 1.08 },
+        { "offset": 0.78, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [5, 6],
+      "origin": "12 19",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.3 },
+        { "offset": 0.48, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "y": 1 },
+        { "offset": 0.76, "y": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

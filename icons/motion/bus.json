@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A kind bus driver: about to leave, waits for the lady with the bags, about to leave again, waits for the one running up, and only then goes.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "11 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": 1.5, "rotate": -1.5 },
+        { "offset": 0.25, "x": 0.6, "rotate": 2 },
+        { "offset": 0.39, "x": 2.2, "rotate": -2 },
+        { "offset": 0.54, "x": 0.8, "rotate": 3 },
+        { "offset": 0.7, "x": 1.2, "rotate": -1 },
+        { "offset": 0.85, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "8 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -8 },
+        { "offset": 0.28, "rotate": 7 },
+        { "offset": 0.42, "rotate": -8 },
+        { "offset": 0.57, "rotate": 8 },
+        { "offset": 0.72, "rotate": -4 },
+        { "offset": 0.86, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "15 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "rotate": -7 },
+        { "offset": 0.31, "rotate": 8 },
+        { "offset": 0.45, "rotate": -8 },
+        { "offset": 0.59, "rotate": 8 },
+        { "offset": 0.75, "rotate": -5 },
+        { "offset": 0.88, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}

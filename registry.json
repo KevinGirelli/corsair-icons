@@ -34982,6 +34982,29 @@
       ]
     },
     {
+      "name": "animated-ambulance",
+      "type": "registry:component",
+      "title": "Ambulance, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ambulance",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ambulance.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ambulance"
+      ]
+    },
+    {
       "name": "animated-ampersand",
       "type": "registry:component",
       "title": "Ampersand, animated",
@@ -37052,6 +37075,29 @@
       ]
     },
     {
+      "name": "animated-bike",
+      "type": "registry:component",
+      "title": "Bike, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bike",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bike.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bike"
+      ]
+    },
+    {
       "name": "animated-binary",
       "type": "registry:component",
       "title": "Binary, animated",
@@ -38524,6 +38570,52 @@
       ]
     },
     {
+      "name": "animated-bus",
+      "type": "registry:component",
+      "title": "Bus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bus"
+      ]
+    },
+    {
+      "name": "animated-bus-front",
+      "type": "registry:component",
+      "title": "Bus front, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bus-front",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bus-front.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bus-front"
+      ]
+    },
+    {
       "name": "animated-cable",
       "type": "registry:component",
       "title": "Cable, animated",
@@ -38544,6 +38636,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cable"
+      ]
+    },
+    {
+      "name": "animated-cable-car",
+      "type": "registry:component",
+      "title": "Cable car, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cable-car",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cable-car.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cable-car"
       ]
     },
     {
@@ -39188,6 +39303,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/captions-off"
+      ]
+    },
+    {
+      "name": "animated-car",
+      "type": "registry:component",
+      "title": "Car, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "car",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/car.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/car"
+      ]
+    },
+    {
+      "name": "animated-car-battery",
+      "type": "registry:component",
+      "title": "Car battery, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "car-battery",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/car-battery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/car-battery"
+      ]
+    },
+    {
+      "name": "animated-car-front",
+      "type": "registry:component",
+      "title": "Car front, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "car-front",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/car-front.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/car-front"
+      ]
+    },
+    {
+      "name": "animated-car-taxi-front",
+      "type": "registry:component",
+      "title": "Car taxi front, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "car-taxi-front",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/car-taxi-front.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/car-taxi-front"
+      ]
+    },
+    {
+      "name": "animated-caravan",
+      "type": "registry:component",
+      "title": "Caravan, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "caravan",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/caravan.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/caravan"
       ]
     },
     {
@@ -43630,6 +43860,29 @@
       ]
     },
     {
+      "name": "animated-ev-charger",
+      "type": "registry:component",
+      "title": "Ev charger, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ev-charger",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ev-charger.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ev-charger"
+      ]
+    },
+    {
       "name": "animated-expand",
       "type": "registry:component",
       "title": "Expand, animated",
@@ -46206,6 +46459,29 @@
       ]
     },
     {
+      "name": "animated-forklift",
+      "type": "registry:component",
+      "title": "Forklift, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "forklift",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/forklift.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/forklift"
+      ]
+    },
+    {
       "name": "animated-form",
       "type": "registry:component",
       "title": "Form, animated",
@@ -46272,6 +46548,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/frame"
+      ]
+    },
+    {
+      "name": "animated-fuel",
+      "type": "registry:component",
+      "title": "Fuel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "fuel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/fuel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/fuel"
       ]
     },
     {
@@ -52255,6 +52554,29 @@
       ]
     },
     {
+      "name": "animated-motorbike",
+      "type": "registry:component",
+      "title": "Motorbike, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "motorbike",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/motorbike.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/motorbike"
+      ]
+    },
+    {
       "name": "animated-mouse",
       "type": "registry:component",
       "title": "Mouse, animated",
@@ -56740,6 +57062,29 @@
       ]
     },
     {
+      "name": "animated-scooter",
+      "type": "registry:component",
+      "title": "Scooter, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "scooter",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/scooter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/scooter"
+      ]
+    },
+    {
       "name": "animated-screen-share",
       "type": "registry:component",
       "title": "Screen share, animated",
@@ -61133,6 +61478,29 @@
       ]
     },
     {
+      "name": "animated-tractor",
+      "type": "registry:component",
+      "title": "Tractor, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tractor",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tractor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tractor"
+      ]
+    },
+    {
       "name": "animated-traffic-cone",
       "type": "registry:component",
       "title": "Traffic cone, animated",
@@ -61153,6 +61521,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/traffic-cone"
+      ]
+    },
+    {
+      "name": "animated-trailer",
+      "type": "registry:component",
+      "title": "Trailer, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "trailer",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/trailer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/trailer"
+      ]
+    },
+    {
+      "name": "animated-train-front",
+      "type": "registry:component",
+      "title": "Train front, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "train-front",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/train-front.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/train-front"
+      ]
+    },
+    {
+      "name": "animated-train-front-tunnel",
+      "type": "registry:component",
+      "title": "Train front tunnel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "train-front-tunnel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/train-front-tunnel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/train-front-tunnel"
+      ]
+    },
+    {
+      "name": "animated-train-track",
+      "type": "registry:component",
+      "title": "Train track, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "train-track",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/train-track.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/train-track"
+      ]
+    },
+    {
+      "name": "animated-tram-front",
+      "type": "registry:component",
+      "title": "Tram front, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tram-front",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tram-front.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tram-front"
       ]
     },
     {
@@ -61337,6 +61820,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/triangle-right"
+      ]
+    },
+    {
+      "name": "animated-truck",
+      "type": "registry:component",
+      "title": "Truck, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "truck",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/truck.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/truck"
+      ]
+    },
+    {
+      "name": "animated-truck-electric",
+      "type": "registry:component",
+      "title": "Truck electric, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "truck-electric",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/truck-electric.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/truck-electric"
       ]
     },
     {
@@ -62372,6 +62901,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/users-round"
+      ]
+    },
+    {
+      "name": "animated-van",
+      "type": "registry:component",
+      "title": "Van, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "van",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/van.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/van"
       ]
     },
     {

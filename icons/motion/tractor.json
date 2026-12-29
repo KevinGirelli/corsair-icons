@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A tractor stuck in the mud: it roars and spins, backs up, roars and spins harder, the chimney puffs, and it breaks out with half the field.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "7 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "x": 0.8, "rotate": -2 },
+        { "offset": 0.19, "x": -1, "rotate": 1 },
+        { "offset": 0.31, "x": 1, "rotate": -4 },
+        { "offset": 0.45, "x": -1.6, "rotate": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "x": 2.2, "rotate": -6 },
+        { "offset": 0.8, "x": -0.5, "rotate": 1.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "17 11.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": [1, 1.08], "rotate": -4 },
+        { "offset": 0.19, "scale": [1, 0.95] },
+        { "offset": 0.31, "scale": [1, 1.1], "rotate": -6 },
+        { "offset": 0.47, "scale": [1, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "scale": [1.05, 1.1], "rotate": 8 },
+        { "offset": 0.78, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [5, 8],
+      "origin": "7 15",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": 0.96 },
+        { "offset": 0.19, "scale": 1 },
+        { "offset": 0.31, "scale": 0.95 },
+        { "offset": 0.45, "scale": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "x": 0.4, "y": -0.3, "scale": 0.92 },
+        { "offset": 0.8, "scale": 0.99 },
+        {}
+      ]
+    }
+  ]
+}
