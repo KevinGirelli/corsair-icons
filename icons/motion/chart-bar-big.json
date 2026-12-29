@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Odds or evens: one, two, both hands pull back together, on three they shoot out at once, and the bigger one wins.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "7 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": [0.84, 1] },
+        { "offset": 0.2 },
+        { "offset": 0.3, "scale": [0.82, 1] },
+        { "offset": 0.42, "scale": [0.82, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "scale": [1.22, 1] },
+        { "offset": 0.7, "scale": [1.2, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "7 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": [0.84, 1] },
+        { "offset": 0.2 },
+        { "offset": 0.3, "scale": [0.82, 1] },
+        { "offset": 0.42, "scale": [0.82, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "scale": [1.18, 1] },
+        { "offset": 0.68, "scale": [0.86, 1] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A catapult: the tip is pulled down one notch, another, another, locks, lets go at once, and the rest takes the kick.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "split": [{ "part": 1, "segments": ["M19 9L14 14", "M14 14L10 10", "M10 10L7 13"] }],
+  "tracks": [
+    {
+      "parts": ["1.0"],
+      "origin": "14 14",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 14 },
+        { "offset": 0.18, "rotate": 12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "rotate": 28 },
+        { "offset": 0.36, "rotate": 26, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.47, "rotate": 42 },
+        { "offset": 0.62, "rotate": 43 },
+        {}
+      ]
+    },
+    {
+      "parts": ["1.2"],
+      "origin": "10 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.47, "rotate": 14 },
+        { "offset": 0.62, "rotate": 16, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "rotate": -18 },
+        {}
+      ]
+    }
+  ]
+}

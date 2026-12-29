@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A pizza maker: swings the dough to one side, tosses it spinning in the air, and catches it on the fingertips.",
+  "family": "charts",
+  "duration": 900,
+  "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": 0.8, "rotate": -28 },
+        { "offset": 0.26, "y": 0.8, "rotate": -28, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "y": -1.4, "scale": [0.88, 0.88], "rotate": 200 },
+        { "offset": 0.72, "y": 0.8, "scale": [1.02, 0.96], "rotate": 345 },
+        { "rotate": 360 }
+      ]
+    }
+  ]
+}

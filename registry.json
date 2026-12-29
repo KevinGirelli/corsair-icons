@@ -39076,6 +39076,167 @@
       ]
     },
     {
+      "name": "animated-chart-area",
+      "type": "registry:component",
+      "title": "Chart area, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-area",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-area.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-area"
+      ]
+    },
+    {
+      "name": "animated-chart-bar",
+      "type": "registry:component",
+      "title": "Chart bar, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-bar",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-bar"
+      ]
+    },
+    {
+      "name": "animated-chart-bar-big",
+      "type": "registry:component",
+      "title": "Chart bar big, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-bar-big",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-bar-big.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-bar-big"
+      ]
+    },
+    {
+      "name": "animated-chart-bar-decreasing",
+      "type": "registry:component",
+      "title": "Chart bar decreasing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-bar-decreasing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-bar-decreasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-bar-decreasing"
+      ]
+    },
+    {
+      "name": "animated-chart-bar-increasing",
+      "type": "registry:component",
+      "title": "Chart bar increasing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-bar-increasing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-bar-increasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-bar-increasing"
+      ]
+    },
+    {
+      "name": "animated-chart-bar-stacked",
+      "type": "registry:component",
+      "title": "Chart bar stacked, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-bar-stacked",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-bar-stacked.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-bar-stacked"
+      ]
+    },
+    {
+      "name": "animated-chart-candlestick",
+      "type": "registry:component",
+      "title": "Chart candlestick, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-candlestick",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-candlestick.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-candlestick"
+      ]
+    },
+    {
       "name": "animated-chart-column",
       "type": "registry:component",
       "title": "Chart column, animated",
@@ -39096,6 +39257,351 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/chart-column"
+      ]
+    },
+    {
+      "name": "animated-chart-column-big",
+      "type": "registry:component",
+      "title": "Chart column big, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-column-big",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-column-big.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-column-big"
+      ]
+    },
+    {
+      "name": "animated-chart-column-decreasing",
+      "type": "registry:component",
+      "title": "Chart column decreasing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-column-decreasing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-column-decreasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-column-decreasing"
+      ]
+    },
+    {
+      "name": "animated-chart-column-increasing",
+      "type": "registry:component",
+      "title": "Chart column increasing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-column-increasing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-column-increasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-column-increasing"
+      ]
+    },
+    {
+      "name": "animated-chart-column-stacked",
+      "type": "registry:component",
+      "title": "Chart column stacked, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-column-stacked",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-column-stacked.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-column-stacked"
+      ]
+    },
+    {
+      "name": "animated-chart-gantt",
+      "type": "registry:component",
+      "title": "Chart gantt, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-gantt",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-gantt.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-gantt"
+      ]
+    },
+    {
+      "name": "animated-chart-line",
+      "type": "registry:component",
+      "title": "Chart line, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-line",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-line"
+      ]
+    },
+    {
+      "name": "animated-chart-network",
+      "type": "registry:component",
+      "title": "Chart network, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-network",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-network.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-network"
+      ]
+    },
+    {
+      "name": "animated-chart-no-axes-column",
+      "type": "registry:component",
+      "title": "Chart no axes column, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-no-axes-column",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-no-axes-column.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-no-axes-column"
+      ]
+    },
+    {
+      "name": "animated-chart-no-axes-column-decreasing",
+      "type": "registry:component",
+      "title": "Chart no axes column decreasing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-no-axes-column-decreasing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-no-axes-column-decreasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-no-axes-column-decreasing"
+      ]
+    },
+    {
+      "name": "animated-chart-no-axes-column-increasing",
+      "type": "registry:component",
+      "title": "Chart no axes column increasing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-no-axes-column-increasing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-no-axes-column-increasing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-no-axes-column-increasing"
+      ]
+    },
+    {
+      "name": "animated-chart-no-axes-combined",
+      "type": "registry:component",
+      "title": "Chart no axes combined, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-no-axes-combined",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-no-axes-combined.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-no-axes-combined"
+      ]
+    },
+    {
+      "name": "animated-chart-no-axes-gantt",
+      "type": "registry:component",
+      "title": "Chart no axes gantt, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-no-axes-gantt",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-no-axes-gantt.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-no-axes-gantt"
+      ]
+    },
+    {
+      "name": "animated-chart-pie",
+      "type": "registry:component",
+      "title": "Chart pie, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-pie",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-pie.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-pie"
+      ]
+    },
+    {
+      "name": "animated-chart-scatter",
+      "type": "registry:component",
+      "title": "Chart scatter, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-scatter",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-scatter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-scatter"
+      ]
+    },
+    {
+      "name": "animated-chart-spline",
+      "type": "registry:component",
+      "title": "Chart spline, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "chart-spline",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/chart-spline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/chart-spline"
       ]
     },
     {
@@ -39970,6 +40476,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/circle-fading-plus"
+      ]
+    },
+    {
+      "name": "animated-circle-gauge",
+      "type": "registry:component",
+      "title": "Circle gauge, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-gauge",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-gauge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-gauge"
       ]
     },
     {
@@ -41718,6 +42247,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/crop"
+      ]
+    },
+    {
+      "name": "animated-decimals-arrow-left",
+      "type": "registry:component",
+      "title": "Decimals arrow left, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "decimals-arrow-left",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/decimals-arrow-left.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/decimals-arrow-left"
+      ]
+    },
+    {
+      "name": "animated-decimals-arrow-right",
+      "type": "registry:component",
+      "title": "Decimals arrow right, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "decimals-arrow-right",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/decimals-arrow-right.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/decimals-arrow-right"
       ]
     },
     {
@@ -52416,6 +52991,29 @@
       ]
     },
     {
+      "name": "animated-presentation",
+      "type": "registry:component",
+      "title": "Presentation, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "presentation",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/presentation.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/presentation"
+      ]
+    },
+    {
       "name": "animated-printer",
       "type": "registry:component",
       "title": "Printer, animated",
@@ -52597,6 +53195,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/quote"
+      ]
+    },
+    {
+      "name": "animated-radar",
+      "type": "registry:component",
+      "title": "Radar, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "radar",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/radar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/radar"
       ]
     },
     {
@@ -55659,6 +56280,29 @@
       ]
     },
     {
+      "name": "animated-square-activity",
+      "type": "registry:component",
+      "title": "Square activity, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-activity",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-activity.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-activity"
+      ]
+    },
+    {
       "name": "animated-square-arrow-down",
       "type": "registry:component",
       "title": "Square arrow down, animated",
@@ -56050,6 +56694,29 @@
       ]
     },
     {
+      "name": "animated-square-chart-gantt",
+      "type": "registry:component",
+      "title": "Square chart gantt, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-chart-gantt",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-chart-gantt.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-chart-gantt"
+      ]
+    },
+    {
       "name": "animated-square-check",
       "type": "registry:component",
       "title": "Square check, animated",
@@ -56188,6 +56855,29 @@
       ]
     },
     {
+      "name": "animated-square-dashed-kanban",
+      "type": "registry:component",
+      "title": "Square dashed kanban, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-dashed-kanban",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-dashed-kanban.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-dashed-kanban"
+      ]
+    },
+    {
       "name": "animated-square-dashed-mouse-pointer",
       "type": "registry:component",
       "title": "Square dashed mouse pointer, animated",
@@ -56323,6 +57013,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-function"
+      ]
+    },
+    {
+      "name": "animated-square-kanban",
+      "type": "registry:component",
+      "title": "Square kanban, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-kanban",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-kanban.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-kanban"
       ]
     },
     {
