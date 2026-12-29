@@ -1,0 +1,31 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The start of the tortoise race: up goes the flag, hold it, hold it, down it swings, and nobody has moved.",
+  "family": "maps",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "6 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": -1, "rotate": -3 },
+        { "offset": 0.24, "y": -1.2, "rotate": -5 },
+        { "offset": 0.34, "y": -1.1, "rotate": -4 },
+        {
+          "offset": 0.48,
+          "y": -1.6,
+          "rotate": -7,
+          "scale": [0.98, 1.04],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "y": 0.8, "rotate": 8, "scale": [1.03, 0.95] },
+        { "offset": 0.81, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

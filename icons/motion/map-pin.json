@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A pin trying to park: comes down crooked, goes back up, crooked the other way, up again, deep breath, and lands right on the spot.",
+  "family": "maps",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -7, "y": 0.3 },
+        { "offset": 0.22, "y": -1.2 },
+        { "offset": 0.33, "rotate": 7, "y": 0.3 },
+        { "offset": 0.47, "y": -2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {
+          "offset": 0.62,
+          "y": 0.7,
+          "scale": [1.05, 0.93],
+          "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+        },
+        { "offset": 0.8, "y": -0.4, "scale": [0.98, 1.03] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": -0.7 },
+        { "offset": 0.22 },
+        { "offset": 0.33, "x": 0.7 },
+        { "offset": 0.47, "scale": 0.86, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "scale": [1.12, 1.04], "y": 0.5 },
+        { "offset": 0.81, "scale": 0.97 },
+        {}
+      ]
+    }
+  ]
+}

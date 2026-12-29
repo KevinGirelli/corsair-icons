@@ -1,0 +1,100 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A sight aiming at a fly: it shakes, holds its breath, shakes less, shuts one eye, and the fly has already gone.",
+  "family": "maps",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "x": -1, "y": 0.6 },
+        { "offset": 0.17, "x": 0.9, "y": -0.5 },
+        { "offset": 0.26, "x": -0.5, "y": -0.4 },
+        { "offset": 0.34, "x": 0.4, "y": 0.3 },
+        { "offset": 0.47, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34 },
+        { "offset": 0.47, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": 1.06 },
+        { "offset": 0.82, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "5 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34 },
+        { "offset": 0.47, "x": 0.7, "scale": [0.9, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "x": -0.42, "scale": [1.08, 1] },
+        { "offset": 0.82, "x": 0.14 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "19 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34 },
+        {
+          "offset": 0.47,
+          "x": -0.7,
+          "scale": [0.9, 1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.64, "x": 0.42, "scale": [1.08, 1] },
+        { "offset": 0.82, "x": -0.14 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34 },
+        { "offset": 0.47, "y": 0.7, "scale": [1, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "y": -0.42, "scale": [1, 1.08] },
+        { "offset": 0.82, "y": 0.14 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 19",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.34 },
+        {
+          "offset": 0.47,
+          "y": -0.7,
+          "scale": [1, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.64, "y": 0.42, "scale": [1, 1.08] },
+        { "offset": 0.82, "y": -0.14 },
+        {}
+      ]
+    }
+  ]
+}

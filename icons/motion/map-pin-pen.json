@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Signing a friend's plaster cast: a name here, a heart there, it tickles, hold still, and it all gets smudged.",
+  "family": "maps",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "13 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": 4 },
+        { "offset": 0.17, "rotate": -3 },
+        { "offset": 0.26, "rotate": 5 },
+        { "offset": 0.35, "rotate": -4 },
+        { "offset": 0.46, "rotate": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "rotate": 6, "y": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "10 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "x": -0.7 },
+        { "offset": 0.35, "x": 0.2 },
+        { "offset": 0.47, "scale": 0.88, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.61, "x": -0.35, "scale": 1.09 },
+        { "offset": 0.8, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "10 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -0.8 },
+        { "offset": 0.26, "rotate": -1.2 },
+        { "offset": 0.47, "rotate": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.61, "x": -1.05, "rotate": -1 },
+        { "offset": 0.8, "rotate": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
