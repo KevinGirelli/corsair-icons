@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A mime in a glass box: feel one side, feel the other, both hands on the walls, push with everything, and the wall gives way.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "7 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.65, "scale": [1, 1.08] },
+        { "offset": 0.24, "x": 0.4 },
+        { "offset": 0.36, "x": 0.3 },
+        {
+          "offset": 0.49,
+          "x": -0.6,
+          "scale": [0.94, 1.1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": -1.6, "scale": [1, 1.05] },
+        { "offset": 0.8, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "17 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.4 },
+        { "offset": 0.24, "x": 0.65, "scale": [1, 1.08] },
+        { "offset": 0.36, "x": -0.3 },
+        {
+          "offset": 0.49,
+          "x": 0.6,
+          "scale": [0.94, 1.1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 1.6, "scale": [1, 1.05] },
+        { "offset": 0.8, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.36, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.49, "scale": [0.98, 1.02], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "scale": [1.14, 0.94] },
+        { "offset": 0.8, "scale": [0.98, 1.01] },
+        {}
+      ]
+    }
+  ]
+}

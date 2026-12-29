@@ -1,0 +1,125 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A flea circus: the tamer calls and the flea looks away, calls again more kindly, it crouches, and makes the biggest leap of the night.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 2, 7, 8],
+      "origin": "12 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -1 },
+        { "offset": 0.24, "rotate": -6 },
+        { "offset": 0.37, "rotate": -4 },
+        { "offset": 0.5, "y": 0.6, "rotate": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "y": -1.7, "rotate": 6 },
+        { "offset": 0.82, "y": 0.2, "rotate": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "17.45 8.97",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.123, "y": -0.095, "rotate": 1 },
+        { "offset": 0.24, "x": -1.045, "y": -0.524, "rotate": 2 },
+        { "offset": 0.37, "x": -0.706, "y": -0.359, "rotate": -8 },
+        {
+          "offset": 0.5,
+          "x": 0.414,
+          "y": 0.701,
+          "rotate": -13,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 1.392, "y": -1.042, "rotate": 24 },
+        { "offset": 0.82, "x": -0.084, "y": 0.105, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "6.55 8.97",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.262, "y": 0.098, "rotate": -3 },
+        { "offset": 0.24, "x": -1.261, "y": 0.645, "rotate": -14 },
+        { "offset": 0.37, "x": -0.833, "y": 0.412 },
+        {
+          "offset": 0.5,
+          "x": -0.029,
+          "y": 0.503,
+          "rotate": 15,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 0.914, "y": -2.237, "rotate": -12 },
+        { "offset": 0.82, "x": -0.301, "y": 0.299, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "6 13",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.191, "y": 0.107, "rotate": 1 },
+        { "offset": 0.24, "x": -0.837, "y": 0.68, "rotate": 2 },
+        { "offset": 0.37, "x": -0.55, "y": 0.441, "rotate": -8 },
+        {
+          "offset": 0.5,
+          "x": -0.099,
+          "y": 0.492,
+          "rotate": -13,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 0.496, "y": -2.317, "rotate": 24 },
+        { "offset": 0.82, "x": -0.23, "y": 0.308, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "6.81 17",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.122, "y": 0.092, "rotate": -3 },
+        { "offset": 0.24, "x": -0.423, "y": 0.573, "rotate": -14 },
+        { "offset": 0.37, "x": -0.273, "y": 0.375 },
+        {
+          "offset": 0.5,
+          "x": -0.169,
+          "y": 0.506,
+          "rotate": 15,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 0.073, "y": -2.254, "rotate": -12 },
+        { "offset": 0.82, "x": -0.161, "y": 0.293, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "17 18",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.25, "scale": 1.09 },
+        { "offset": 0.24, "x": 0.2 },
+        { "offset": 0.37, "x": -0.1, "scale": 1.1, "rotate": -8 },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "y": 0.4, "rotate": 10 },
+        { "offset": 0.82, "rotate": -4 },
+        {}
+      ]
+    }
+  ]
+}

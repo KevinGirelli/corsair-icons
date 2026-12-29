@@ -1,0 +1,101 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A truck going by: the shelf shakes, the glasses clink, it shakes harder, everybody holds on, and the truck drives off.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "5.5 5.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.7, "rotate": -7 },
+        { "offset": 0.21, "y": 0.5, "rotate": 6 },
+        { "offset": 0.32, "y": -1, "rotate": -8 },
+        { "offset": 0.43, "y": 0.6, "rotate": 8 },
+        { "offset": 0.55, "y": -0.9, "rotate": -5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "y": 0.5, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "18.5 5.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.7, "rotate": 6 },
+        { "offset": 0.21, "y": 0.5, "rotate": -7 },
+        { "offset": 0.32, "y": -1, "rotate": 8 },
+        { "offset": 0.43, "y": 0.6, "rotate": -8 },
+        { "offset": 0.55, "y": -0.9, "rotate": 6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "y": 0.5, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "5.5 18.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.7, "rotate": 6 },
+        { "offset": 0.21, "y": 0.5, "rotate": -6 },
+        { "offset": 0.32, "y": -1, "rotate": 8 },
+        { "offset": 0.43, "y": 0.6, "rotate": -8 },
+        { "offset": 0.55, "y": -0.9, "rotate": 5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "y": 0.5, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "18.5 18.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.7, "rotate": -4 },
+        { "offset": 0.21, "y": 0.5, "rotate": 4 },
+        { "offset": 0.32, "y": -1, "rotate": -5 },
+        { "offset": 0.43, "y": 0.6, "rotate": 5 },
+        { "offset": 0.55, "y": -0.9, "rotate": -3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "y": 0.5, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 7, 10],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -1.2 },
+        { "offset": 0.21, "y": 0.7 },
+        { "offset": 0.32, "y": -1.5 },
+        { "offset": 0.43, "y": 0.8 },
+        { "offset": 0.55, "y": -1.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "y": 0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [5, 6, 8, 9, 11],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.5 },
+        { "offset": 0.21, "y": 0.2 },
+        { "offset": 0.32, "y": -1.1 },
+        { "offset": 0.43, "y": 0.3 },
+        { "offset": 0.55, "y": -0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "y": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A couple lost at a roundabout: this way, no, that way, stop the car, and each one goes their own way.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "16 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 1.5, "rotate": 7 },
+        { "offset": 0.26, "x": -1.5, "rotate": -7 },
+        { "offset": 0.38, "x": 1, "rotate": 5 },
+        {
+          "offset": 0.5,
+          "x": -1.1,
+          "scale": [0.95, 1.06],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 1.9, "scale": [1.06, 0.92] },
+        { "offset": 0.8, "x": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "8 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 1.5, "rotate": 7 },
+        { "offset": 0.26, "x": -1.5, "rotate": -7 },
+        { "offset": 0.38, "x": 1, "rotate": 5 },
+        {
+          "offset": 0.5,
+          "x": 1.1,
+          "scale": [0.95, 1.06],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": -1.9, "scale": [1.06, 0.92] },
+        { "offset": 0.8, "x": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

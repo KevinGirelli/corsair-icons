@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A squirrel storing nuts in its cheeks: one on this side, one on the other, one more, one more, and it spits them all out in fright.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "8 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.5, "scale": [1.12, 0.97] },
+        { "offset": 0.24, "x": -0.8, "scale": [1.04, 1] },
+        { "offset": 0.37, "x": -2.1, "scale": [1.15, 0.94] },
+        {
+          "offset": 0.5,
+          "x": -1.9,
+          "scale": [1.12, 0.95],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 2, "scale": [0.88, 1.04] },
+        { "offset": 0.8, "x": -0.4, "scale": [1.03, 0.99] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "16 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0, "scale": [1, 1] },
+        { "offset": 0.24, "x": 1.5, "scale": [1.12, 0.97] },
+        { "offset": 0.37, "x": 0.9, "scale": [1.05, 1] },
+        {
+          "offset": 0.5,
+          "x": 2.1,
+          "scale": [1.15, 0.94],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": -2, "scale": [0.88, 1.04] },
+        { "offset": 0.8, "x": 0.4, "scale": [1.03, 0.99] },
+        {}
+      ]
+    }
+  ]
+}
