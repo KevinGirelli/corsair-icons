@@ -1711,6 +1711,11 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "component": {
+      "hash": "sha256:8ce7c27deb009459d92c70baba67cab4ef46cd01519a32d8782781b2e54334ba",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
     "computer": {
       "hash": "sha256:db2c02f7fcbba03fabfdfbc0c09462a369635a8eb7d2ed0dda0ea1a8012589de",
       "by": ["Mary Read"],
@@ -1900,6 +1905,11 @@
       "hash": "sha256:71a92fc0bcfd5e02780a96ca3c611452c38ffc4c6fe74a4826bc76f6bbfdd0c5",
       "by": ["Mary Read"],
       "ref": "#60"
+    },
+    "diff": {
+      "hash": "sha256:2c374a3a71dff9f65f75be9e8d77a0a018ef7fb2907bbf3a8553b07ad3c90c5b",
+      "by": ["Mary Read"],
+      "ref": "#78"
     },
     "disc": {
       "hash": "sha256:64956cd7a22c711a815f09a4b3253f04166b07db579e5c90cc5c64aa91552d0e",
@@ -2636,10 +2646,90 @@
       "by": ["Mary Read"],
       "ref": "#70"
     },
+    "git-branch": {
+      "hash": "sha256:9431ccdcd69cd578ad9e565e4fe764e3639684df4e23de673a541a92507569db",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-branch-minus": {
+      "hash": "sha256:7432c0340ae16a91dd1b8263c05dc3bbc894fd7cb774837c915f0c907ed1f585",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-branch-plus": {
+      "hash": "sha256:a27f163b88403ec70feed5f63c67830e16cfeeec54e38eff4bd2aba9e512ea20",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-commit-horizontal": {
+      "hash": "sha256:2098986871d5189fd55d72d2752405ab86b4032245f952b715edeb996c38344f",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-commit-vertical": {
+      "hash": "sha256:0a7fbc0bf59b44e9751a990a6d4250f6031b3ecba89ff532874d67f2b79ab1c2",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-compare": {
+      "hash": "sha256:66cbb3f64becaf14156f269b76372931b7b1f5365ebc99633e44a8b2cbf495fb",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-compare-arrows": {
+      "hash": "sha256:2cd3cf625b9d4ae4867c41fdaaad91d899c76aab445a8ea39af2ae67d65380f4",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-fork": {
+      "hash": "sha256:9d40998795c61707c25af32e243f8b9bf80ca65f46c23cccb06801becb3797b2",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-graph": {
+      "hash": "sha256:7d185e36d1b02935368c1e5a94986bb6ae5a00583c4c58b6e03ed0fbc6d8e290",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-merge": {
+      "hash": "sha256:5f0f7259ce70315d706f2cc45d90c1288c97e7d7732593072af3acaaf92c90b2",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-merge-conflict": {
+      "hash": "sha256:2cbd9c885711c481a0aa4278d95667b1019dc76f43c78ca6fcce0c7d6f5cc652",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
     "git-pull-request": {
       "hash": "sha256:41b2fa860336426ce4a5958098305e75131fa00d6ff59e9a0d7ae4c50d8eac08",
       "by": ["Mary Read"],
       "ref": "#32"
+    },
+    "git-pull-request-arrow": {
+      "hash": "sha256:0462b70a649ca489ec3f4a1d8a414754d9a5fd28fff84d91d0355b463f6786e1",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-pull-request-closed": {
+      "hash": "sha256:07cf00a2f7555164e86fe09b93c83033366353e67e200c3e2270abdf45ee9658",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-pull-request-create": {
+      "hash": "sha256:5867600ec6414c9573e0f5e2b1678cfdb2f1409d4774efe9ca15de7bd92f3261",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-pull-request-create-arrow": {
+      "hash": "sha256:10f54d4ac0353b282ba93ab5792a322a43c577571b17c193e076e35ed5daa253",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "git-pull-request-draft": {
+      "hash": "sha256:443d6e250c0e718cfdebd991a646a0ae7ecf07601aacc1f230891e31b5209478",
+      "by": ["Mary Read"],
+      "ref": "#78"
     },
     "glasses": {
       "hash": "sha256:920db034dfda0f8a0f2e091be99b3f5bb9d66859e28da6ec58a302ccc51233b6",
@@ -3935,6 +4025,11 @@
       "hash": "sha256:eb052391482804cbd5470da37b361cce2351d8f3cf4f147bf9d0f5aaadebcc70",
       "by": ["Mary Read"],
       "ref": "#37"
+    },
+    "network": {
+      "hash": "sha256:dec7c87c81e13758366b6ff7f9b5a04e9d5a30b3f6b41050afc1faca3cfd309c",
+      "by": ["Mary Read"],
+      "ref": "#78"
     },
     "newspaper": {
       "hash": "sha256:8cb59539ffb21043515a80152218295cf8a5ca09a007b7618ff2d3db4bfffabe",
@@ -6056,6 +6151,16 @@
       "by": ["Mary Read"],
       "ref": "#40"
     },
+    "webhook": {
+      "hash": "sha256:3bfa2abd82654ab51142accee41fbb16575dd3e30619575a39a5783ae5bc78f1",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
+    "webhook-off": {
+      "hash": "sha256:f167646badae2427edc832a602ed5200da0b2da49eb05d15d8d2a0c23b79e7bb",
+      "by": ["Mary Read"],
+      "ref": "#78"
+    },
     "whole-word": {
       "hash": "sha256:51ff64410b6532b1e24ea2c12c576f71c4724e9185f9d690a745dbc97b47104c",
       "by": ["Mary Read"],
@@ -6100,6 +6205,11 @@
       "hash": "sha256:d10f653684d80661ae51eb070a8f8c23b6cf5584ac82600c582f95e720dd8505",
       "by": ["Mary Read"],
       "ref": "#69"
+    },
+    "workflow": {
+      "hash": "sha256:c5c4f27a2c6a8611f8b833ea3ece5423d389252ab0c7526d89b741c7310e5b8d",
+      "by": ["Mary Read"],
+      "ref": "#78"
     },
     "x": {
       "hash": "sha256:51217881c3246bcb7efb07bc109de2c37d0fac0c44c1a839ebc4d2411e554bc0",

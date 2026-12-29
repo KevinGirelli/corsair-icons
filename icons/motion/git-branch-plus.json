@@ -1,0 +1,56 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A ripe mango: shake the tree and nothing, shake it harder and nothing, and just as you give up, it falls by itself.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 3],
+      "origin": "10.5 10.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": 0.512, "y": 0.332, "rotate": 4 },
+        { "offset": 0.21, "x": -0.534, "y": -0.296, "rotate": -4 },
+        { "offset": 0.33, "x": 0.759, "y": 0.511, "rotate": 6 },
+        { "offset": 0.44, "x": -0.671, "y": -0.364, "rotate": -5 },
+        { "offset": 0.57, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "x": -0.331, "y": -0.189, "rotate": -2.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "15 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": 0.815, "y": 0.657, "rotate": -2 },
+        { "offset": 0.21, "x": -0.859, "y": -0.599, "rotate": 2 },
+        { "offset": 0.33, "x": 1.205, "y": 1.006, "rotate": -2 },
+        { "offset": 0.44, "x": -1.08, "y": -0.739, "rotate": 3 },
+        { "offset": 0.57, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "x": -0.532, "y": -0.381, "rotate": 5.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [4, 5],
+      "origin": "18 14",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -9 },
+        { "offset": 0.21, "rotate": 9 },
+        { "offset": 0.33, "rotate": -14 },
+        { "offset": 0.44, "rotate": 12 },
+        { "offset": 0.58, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.71, "y": 2.4, "rotate": 12 },
+        {}
+      ]
+    }
+  ]
+}

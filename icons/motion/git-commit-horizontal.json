@@ -1,0 +1,75 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A wrapped candy: pull both ends and it will not open, twist and pull harder, and the candy jumps out.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.06, 0.95] },
+        { "offset": 0.23, "y": 0.3, "scale": [0.96, 1.02] },
+        { "offset": 0.36, "scale": [1.1, 0.92] },
+        {
+          "offset": 0.48,
+          "y": 0.7,
+          "scale": [0.94, 1.03],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "y": -2.4, "scale": [1.02, 1.05] },
+        { "offset": 0.76, "y": 0.6, "scale": [1.03, 0.97] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.18, "y": 0, "scale": [1.1, 1] },
+        { "offset": 0.23, "x": 0.12, "y": 0.3, "rotate": -6, "scale": [0.94, 1] },
+        { "offset": 0.36, "x": -0.3, "y": 0, "rotate": 8, "scale": [1.12, 1] },
+        {
+          "offset": 0.48,
+          "x": 0.18,
+          "y": 0.7,
+          "rotate": 6,
+          "scale": [0.9, 1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "x": -0.06, "y": -2.4, "rotate": -18, "scale": [1, 1] },
+        { "offset": 0.76, "x": -0.09, "y": 0.6, "rotate": 6, "scale": [1, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "15 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0.18, "y": 0, "scale": [1.1, 1] },
+        { "offset": 0.23, "x": -0.12, "y": 0.3, "rotate": 6, "scale": [0.94, 1] },
+        { "offset": 0.36, "x": 0.3, "y": 0, "rotate": -8, "scale": [1.12, 1] },
+        {
+          "offset": 0.48,
+          "x": -0.18,
+          "y": 0.7,
+          "rotate": -6,
+          "scale": [0.9, 1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.62, "x": 0.06, "y": -2.4, "rotate": 18, "scale": [1, 1] },
+        { "offset": 0.76, "x": 0.09, "y": 0.6, "rotate": -6, "scale": [1, 1] },
+        {}
+      ]
+    }
+  ]
+}

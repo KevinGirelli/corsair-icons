@@ -1,0 +1,69 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A leak in the living room: a drop in the bucket, another drop, silence, it seems to have stopped, and then comes the fat one.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "18 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.12, "y": 1.2, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.15, "y": -0.8, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.26, "easing": "linear" },
+        { "offset": 0.52, "y": -0.4, "scale": 1.1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.64, "y": 1.2, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.67, "y": -0.8, "opacity": 0 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.2, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.32, "y": 1.2, "opacity": 0, "easing": "steps(1, end)" },
+        { "offset": 0.35, "y": -1.6, "opacity": 0, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "18 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.11, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "scale": [1.04, 0.93] },
+        { "offset": 0.33, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "scale": [1.04, 0.94] },
+        { "offset": 0.62, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "scale": [1.05, 0.88] },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 4],
+      "origin": "6 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.11, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "rotate": 4 },
+        { "offset": 0.33, "rotate": 1 },
+        { "offset": 0.42, "rotate": 5 },
+        { "offset": 0.62, "rotate": 2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "y": -1, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}
