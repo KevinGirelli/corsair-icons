@@ -1,0 +1,23 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "May I have this dance? The hand draws back, reaches out, bows, and offers itself again.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "5 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.2, "y": 0.4, "rotate": 7 },
+        { "offset": 0.32, "x": 1.4, "y": -0.6, "rotate": -9 },
+        { "offset": 0.5, "x": 1.4, "y": 1, "rotate": 8 },
+        { "offset": 0.68, "x": 1.2, "y": -0.4, "rotate": -7 },
+        {}
+      ]
+    }
+  ]
+}

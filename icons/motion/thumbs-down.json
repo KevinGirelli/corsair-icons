@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The emperor at the arena: the thumb leaves its place, stops halfway, trembles with suspense, and decides: down.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "y": -0.8, "rotate": 18 },
+        { "offset": 0.3, "y": -0.8, "rotate": 14 },
+        { "offset": 0.4, "y": -0.8, "rotate": 18 },
+        { "offset": 0.5, "y": -1, "rotate": 15, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.62, "y": 1.7 },
+        { "offset": 0.72, "y": 1.2 },
+        {}
+      ]
+    }
+  ]
+}

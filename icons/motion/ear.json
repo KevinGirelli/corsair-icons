@@ -1,0 +1,44 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Listening behind the door: it tiptoes up, sticks to the wood, listens a little, listens some more, and jumps away when the door opens.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -1.8, "rotate": -7 },
+        { "offset": 0.3, "x": -2, "scale": [0.96, 1.02] },
+        {
+          "offset": 0.52,
+          "x": -2,
+          "scale": [0.96, 1.02],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.66, "x": 1.8, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 9.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "x": -2.1, "rotate": -7 },
+        { "offset": 0.28, "x": -2, "scale": 0.94 },
+        { "offset": 0.34, "x": -2, "scale": 1.09 },
+        { "offset": 0.4, "x": -2, "scale": 0.94 },
+        { "offset": 0.52, "x": -2, "scale": 1.09, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "x": 2.1, "rotate": 7 },
+        {}
+      ]
+    }
+  ]
+}
