@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+import { readFileSync } from "node:fs";
+
 import { render, screen } from "@testing-library/react";
 import axe from "axe-core";
 import { createRef, type ComponentType, type ReactElement } from "react";
@@ -30,6 +32,11 @@ const drawn = (element: ReactElement) => {
   if (!svg) throw new Error("no svg");
   return { svg, unmount };
 };
+
+test.each(["default", "native"])("the base file in %s carries the notices", (style) => {
+  const read = (file: string) => readFileSync(file, "utf8");
+  expect(read(`registry/${style}/components/icons/icon.tsx`)).toContain(read("LICENSES").trim());
+});
 
 test("every icon of the manifest renders", () => {
   const modules = import.meta.glob<Record<string, ComponentType<IconProps>>>(

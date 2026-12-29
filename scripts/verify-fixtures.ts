@@ -109,6 +109,10 @@ async function verify(fixture: string, url: string) {
   await run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], workdir);
   const weather = icons.filter(({ categories }) => categories.some((name) => name === CATEGORY));
   await add(ICON, ["icon", ICON]);
+  const notices = readFileSync(path.join(ROOT, "LICENSES"), "utf8").trim();
+  if (!readFileSync(path.join(installed, "icon.tsx"), "utf8").includes(notices)) {
+    throw new Error("icon.tsx was installed without the notices in LICENSES");
+  }
   await add(`category-${CATEGORY}`, ["icon", ICON, ...weather.map(({ name }) => name)]);
   await add("all", ["icon", ...icons.map(({ name }) => name)]);
   if (!native) {
