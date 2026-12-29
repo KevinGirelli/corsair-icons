@@ -1,0 +1,45 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The new neighbour moving in: one box arrives, another box, then the piano, the floor complains, and the mother-in-law is still to come.",
+  "family": "maps",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "y": 0.4, "scale": [1.01, 0.98] },
+        { "offset": 0.17 },
+        { "offset": 0.27, "y": 0.6, "scale": [1.02, 0.97] },
+        { "offset": 0.35 },
+        {
+          "offset": 0.49,
+          "y": 1.3,
+          "scale": [1.06, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.66, "y": -1, "scale": [0.98, 1.05] },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "scale": 1.08 },
+        { "offset": 0.17, "scale": 0.98 },
+        { "offset": 0.27, "scale": 1.12 },
+        { "offset": 0.35, "scale": 0.97, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.49, "scale": [1.15, 0.95] },
+        { "offset": 0.67, "scale": [0.94, 1.08] },
+        {}
+      ]
+    }
+  ]
+}
