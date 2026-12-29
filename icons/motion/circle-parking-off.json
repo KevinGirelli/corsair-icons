@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Double-parked for just five minutes: a look one way, a look the other, a dash into the bakery, and the tow truck is already hooked on.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -5, "x": -0.4 },
+        { "offset": 0.25, "rotate": 5, "x": 0.4 },
+        { "offset": 0.38, "rotate": -1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "y": -1.4, "rotate": -7 },
+        { "offset": 0.66, "y": -0.9, "rotate": -4 },
+        { "offset": 0.82, "y": 0.3, "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 5],
+      "origin": "11 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.95 },
+        { "offset": 0.27, "scale": 1.02 },
+        { "offset": 0.4, "scale": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.55, "scale": 0.92 },
+        { "offset": 0.71, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.53, "scale": 1.08 },
+        { "offset": 0.68, "scale": 0.97 },
+        {}
+      ]
+    }
+  ]
+}

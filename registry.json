@@ -36592,6 +36592,29 @@
       ]
     },
     {
+      "name": "animated-baggage-claim",
+      "type": "registry:component",
+      "title": "Baggage claim, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "baggage-claim",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/baggage-claim.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/baggage-claim"
+      ]
+    },
+    {
       "name": "animated-ban",
       "type": "registry:component",
       "title": "Ban, animated",
@@ -41051,6 +41074,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/circle-minus"
+      ]
+    },
+    {
+      "name": "animated-circle-parking",
+      "type": "registry:component",
+      "title": "Circle parking, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-parking",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-parking.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-parking"
+      ]
+    },
+    {
+      "name": "animated-circle-parking-off",
+      "type": "registry:component",
+      "title": "Circle parking off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-parking-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-parking-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-parking-off"
       ]
     },
     {
@@ -48276,6 +48345,29 @@
       ]
     },
     {
+      "name": "animated-helicopter",
+      "type": "registry:component",
+      "title": "Helicopter, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "helicopter",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/helicopter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/helicopter"
+      ]
+    },
+    {
       "name": "animated-highlighter",
       "type": "registry:component",
       "title": "Highlighter, animated",
@@ -48963,6 +49055,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/kanban"
+      ]
+    },
+    {
+      "name": "animated-kayak",
+      "type": "registry:component",
+      "title": "Kayak, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "kayak",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/kayak.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/kayak"
       ]
     },
     {
@@ -50642,6 +50757,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/logs"
+      ]
+    },
+    {
+      "name": "animated-luggage",
+      "type": "registry:component",
+      "title": "Luggage, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "luggage",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/luggage.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/luggage"
       ]
     },
     {
@@ -54302,6 +54440,29 @@
       ]
     },
     {
+      "name": "animated-parking-meter",
+      "type": "registry:component",
+      "title": "Parking meter, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "parking-meter",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/parking-meter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/parking-meter"
+      ]
+    },
+    {
       "name": "animated-party-popper",
       "type": "registry:component",
       "title": "Party popper, animated",
@@ -54966,6 +55127,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/pipette"
+      ]
+    },
+    {
+      "name": "animated-plane",
+      "type": "registry:component",
+      "title": "Plane, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "plane",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/plane.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/plane"
+      ]
+    },
+    {
+      "name": "animated-plane-landing",
+      "type": "registry:component",
+      "title": "Plane landing, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "plane-landing",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/plane-landing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/plane-landing"
+      ]
+    },
+    {
+      "name": "animated-plane-takeoff",
+      "type": "registry:component",
+      "title": "Plane takeoff, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "plane-takeoff",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/plane-takeoff.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/plane-takeoff"
       ]
     },
     {
@@ -56096,6 +56326,29 @@
       ]
     },
     {
+      "name": "animated-road",
+      "type": "registry:component",
+      "title": "Road, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "road",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/road.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/road"
+      ]
+    },
+    {
       "name": "animated-robot-arm",
       "type": "registry:component",
       "title": "Robot arm, animated",
@@ -56139,6 +56392,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/robot-vacuum"
+      ]
+    },
+    {
+      "name": "animated-rocket",
+      "type": "registry:component",
+      "title": "Rocket, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rocket",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rocket.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rocket"
       ]
     },
     {
@@ -56346,6 +56622,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/rotate-cw-square"
+      ]
+    },
+    {
+      "name": "animated-route",
+      "type": "registry:component",
+      "title": "Route, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "route",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/route.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/route"
+      ]
+    },
+    {
+      "name": "animated-route-off",
+      "type": "registry:component",
+      "title": "Route off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "route-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/route-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/route-off"
       ]
     },
     {
@@ -58074,6 +58396,52 @@
       ]
     },
     {
+      "name": "animated-ship-cargo",
+      "type": "registry:component",
+      "title": "Ship cargo, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ship-cargo",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ship-cargo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ship-cargo"
+      ]
+    },
+    {
+      "name": "animated-ship-wheel",
+      "type": "registry:component",
+      "title": "Ship wheel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ship-wheel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ship-wheel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ship-wheel"
+      ]
+    },
+    {
       "name": "animated-shirt",
       "type": "registry:component",
       "title": "Shirt, animated",
@@ -59658,6 +60026,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/square-mouse-pointer"
+      ]
+    },
+    {
+      "name": "animated-square-parking",
+      "type": "registry:component",
+      "title": "Square parking, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-parking",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-parking.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-parking"
+      ]
+    },
+    {
+      "name": "animated-square-parking-off",
+      "type": "registry:component",
+      "title": "Square parking off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-parking-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-parking-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-parking-off"
       ]
     },
     {
@@ -61294,6 +61708,29 @@
       ]
     },
     {
+      "name": "animated-tickets-plane",
+      "type": "registry:component",
+      "title": "Tickets plane, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tickets-plane",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tickets-plane.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tickets-plane"
+      ]
+    },
+    {
       "name": "animated-timeline",
       "type": "registry:component",
       "title": "Timeline, animated",
@@ -61475,6 +61912,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/touchpad-off"
+      ]
+    },
+    {
+      "name": "animated-tower-control",
+      "type": "registry:component",
+      "title": "Tower control, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tower-control",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tower-control.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tower-control"
       ]
     },
     {

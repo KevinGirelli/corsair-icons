@@ -1,0 +1,25 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A first-time captain: a tiny turn, far too much turn, far too much the other way, someone shouts land, and the wheel gets let go.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": -8 },
+        { "offset": 0.19, "rotate": 4 },
+        { "offset": 0.34, "rotate": -40 },
+        { "offset": 0.44, "rotate": -36, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.65, "rotate": 38 },
+        { "offset": 0.82, "rotate": -7 },
+        {}
+      ]
+    }
+  ]
+}
