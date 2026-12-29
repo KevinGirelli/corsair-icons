@@ -16,6 +16,11 @@
       "by": ["Mary Read"],
       "ref": "#58"
     },
+    "accessibility": {
+      "hash": "sha256:d0c61c36a75ae68f6dca878857a6b72922f48935c7620a732e8df61797719975",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "activity": {
       "hash": "sha256:82dd1468876783f6b4f835c560091be0c0777d0e8387f835f94247e4615d6602",
       "by": ["Mary Read"],
@@ -470,6 +475,11 @@
       "hash": "sha256:719cd8d85ec748f339713d08fe4cea94f779f38ec596b1cb9dcf439afeb91375",
       "by": ["Mary Read"],
       "ref": "#75"
+    },
+    "backpack": {
+      "hash": "sha256:fd77ed1c3a46ace5efe0068c202ee4b9172af8007aeaf7719cdbe42ef4e3a9fd",
+      "by": ["Mary Read"],
+      "ref": "#76"
     },
     "badge": {
       "hash": "sha256:edec24551e340f8b7ef7139e86ae722292ac85b68519fc68ebee407a94594a8f",
@@ -1771,6 +1781,11 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "crown": {
+      "hash": "sha256:9a02196b3046afb55821019748266069b35cbee03807ba14677254a12c368c54",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "decimals-arrow-left": {
       "hash": "sha256:9831a87bb83dc87e10f34853f44e45cabb77aa74d1dc52d685db1594990c2514",
       "by": ["Mary Read"],
@@ -2431,6 +2446,11 @@
       "by": ["Mary Read"],
       "ref": "#44"
     },
+    "footprints": {
+      "hash": "sha256:c036ef9c445f13eeaef7562ace7334bcc33317d1e5faccda451a949bd235f069",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "form": {
       "hash": "sha256:3a5947aabaafbbfe7fd2fcbe4f825b4a307e0d8050840ec4685631259a441d74",
       "by": ["Mary Read"],
@@ -2530,6 +2550,11 @@
       "hash": "sha256:41b2fa860336426ce4a5958098305e75131fa00d6ff59e9a0d7ae4c50d8eac08",
       "by": ["Mary Read"],
       "ref": "#32"
+    },
+    "glasses": {
+      "hash": "sha256:920db034dfda0f8a0f2e091be99b3f5bb9d66859e28da6ec58a302ccc51233b6",
+      "by": ["Mary Read"],
+      "ref": "#76"
     },
     "globe": {
       "hash": "sha256:2e0b93e7975a0a5eee8e366da75829c945126261648e46b5841fc438b83c4b7b",
@@ -3316,6 +3341,16 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "mars": {
+      "hash": "sha256:a15fe60db061b04e92211380e959aadac83d3ee69ab91c9f7764cf4caf18e4f5",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
+    "mars-stroke": {
+      "hash": "sha256:d36417d62444e6d507c89e69ca4e583d446d36d5c5adafea368877a377d08996",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "maximize": {
       "hash": "sha256:3241ba9de6d5f17a1a1e4e69ff5280a051459509d235e27a5e236aed388ed00f",
       "by": ["Mary Read"],
@@ -3821,6 +3856,11 @@
       "by": ["Mary Read"],
       "ref": "#69"
     },
+    "non-binary": {
+      "hash": "sha256:c879d0549a73d76caf41a09d408b771303472264fdae604f6d144e77d855b204",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "notebook": {
       "hash": "sha256:1d1f6af1935ec0d4c072c096dca02289064e51dc37720414dba5e05a27f28984",
       "by": ["Mary Read"],
@@ -4006,6 +4046,11 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "party-popper": {
+      "hash": "sha256:12e863b0aa7801d99e2c1e27b35f7c6b436f4b264b2c0d5e95bcf8073f69405b",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "pause": {
       "hash": "sha256:ed95289aaeda07ce6176068af74934fbf0b70b35c6bd054e244db17d3ddc8ed5",
       "by": ["Mary Read"],
@@ -4060,6 +4105,11 @@
       "hash": "sha256:61d5de1158c949362dfd6333aadbfbc375864b8f8b461f9bbf510faa80f766cc",
       "by": ["Mary Read"],
       "ref": "#61"
+    },
+    "person-standing": {
+      "hash": "sha256:ee187a5ea7ed0ef7c2060b449e830e88d3ba301f5e65e1087d0cfdff83e75fe6",
+      "by": ["Mary Read"],
+      "ref": "#76"
     },
     "phone": {
       "hash": "sha256:3cca1fe3748578ed64fe9d52bfb05a0605150e6b8471781ee6d194f2092462a5",
@@ -4170,6 +4220,11 @@
       "hash": "sha256:72384b4d07e2696e707d2da2c0911ea6594460468267080fb83b3128afb752c7",
       "by": ["Mary Read"],
       "ref": "#29"
+    },
+    "podium": {
+      "hash": "sha256:65c832db5384eda5e18ed83341a3a9e1f6dcf68a26aa58358d2849c54de529a3",
+      "by": ["Mary Read"],
+      "ref": "#76"
     },
     "pointer": {
       "hash": "sha256:c378f67a56e0e67666bd6df4ef6a93bf1278805b8889b47c414174d73e5123a1",
@@ -4771,6 +4826,11 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "shirt": {
+      "hash": "sha256:209d9af7931ff0362e5fce4d4e99ff50a5137a5e164ed9b54f599fe80e45c3cd",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "shrink": {
       "hash": "sha256:54923e1045b9f4f8b56ff47e8b45babeb444102ef3c5bd7f7357a1dbbfc5b2e2",
       "by": ["Mary Read"],
@@ -4905,6 +4965,11 @@
       "hash": "sha256:7f937c4ad4a15cc724deea372f0140883cdc6cf8681aed38a883e10fee5253a8",
       "by": ["Mary Read"],
       "ref": "#35"
+    },
+    "sport-shoe": {
+      "hash": "sha256:699e39faef71ac0f56938cce51c10305b3faeb93f46d848432a2bc9d31b7b5f3",
+      "by": ["Mary Read"],
+      "ref": "#76"
     },
     "spotlight": {
       "hash": "sha256:1b2487d15d4a40fd32fd764a94db765acea653f04efd49a6a5a1289de9b882b4",
@@ -5486,6 +5551,11 @@
       "by": ["Mary Read"],
       "ref": "#36"
     },
+    "transgender": {
+      "hash": "sha256:fe04d93ee742c677056ebe62033d30c6c05b3f75f35a13ee38d99a0fbdc63eaa",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
     "trash": {
       "hash": "sha256:e7dedc062080d983764f580a70e3aa70966f328880578844aa07fba617470a36",
       "by": ["Mary Read"],
@@ -5750,6 +5820,21 @@
       "hash": "sha256:71568b35296d5559106361ce88b15f61b7f7f7ad40854453028bd752c7b1e8e1",
       "by": ["Mary Read"],
       "ref": "#70"
+    },
+    "venetian-mask": {
+      "hash": "sha256:228ce62e3f2ebf0f2cbc982f793db659139b0b090419fd2b9f3bb150584d1d26",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
+    "venus": {
+      "hash": "sha256:53f869207cbf68d21a5636afd127911a188768746838f750af04cd15d6facea2",
+      "by": ["Mary Read"],
+      "ref": "#76"
+    },
+    "venus-and-mars": {
+      "hash": "sha256:2ad02fac93a1b268571ef63c7214bcc710edbd654c48200ed662cb45d0bebb8b",
+      "by": ["Mary Read"],
+      "ref": "#76"
     },
     "vibrate": {
       "hash": "sha256:c053966c46f4de8cfc610db8e163908ff3bdd77a0ba4dcfea95e0870c2d8d099",

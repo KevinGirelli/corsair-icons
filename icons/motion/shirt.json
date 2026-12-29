@@ -1,0 +1,24 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Washed in hot water: it twists one way, twists the other, stretches long, stretches wide, and shrinks two sizes.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 8 },
+        { "offset": 0.25, "rotate": -8 },
+        { "offset": 0.4, "scale": [0.94, 1.07] },
+        { "offset": 0.54, "scale": [1.07, 0.94] },
+        { "offset": 0.7, "scale": 0.9 },
+        {}
+      ]
+    }
+  ]
+}

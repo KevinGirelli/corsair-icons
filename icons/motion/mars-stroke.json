@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Blowing up a party balloon: the pump goes down and it grows, down again and it grows more, then it slips away and deflates, wiggling.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": 0.71, "y": -0.71 },
+        { "offset": 0.22, "x": -0.3, "y": 0.3 },
+        { "offset": 0.33, "x": 0.71, "y": -0.71 },
+        { "offset": 0.46, "x": -0.3, "y": 0.3 },
+        { "offset": 0.6, "x": 0.6, "y": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "13.25 10.75",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.22, "scale": 1.06 },
+        { "offset": 0.33, "scale": 1.05 },
+        { "offset": 0.46, "scale": 1.12 },
+        { "offset": 0.57, "scale": 1.04, "rotate": -10 },
+        { "offset": 0.66, "scale": 0.96, "rotate": 9 },
+        { "offset": 0.76, "scale": 0.92, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}
