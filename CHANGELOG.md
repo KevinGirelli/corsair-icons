@@ -5,6 +5,7 @@
 The first icons, to be released as 0.1.0, for the web. The React Native ones are in the repository and are not published yet:
 
 - 1,865 icons in 24 categories, with search tags and aliases.
+- The notices of the drawings, in full, in the `icon.tsx` that every icon installs.
 - React components for React 18 and 19, and for React Native in the repository only, with the `thin`, `light`, `regular` and `bold` styles.
 - A registry for the shadcn CLI, with one item per icon, one per category, and one with everything.
 - `pnpm icons:check`, which checks every drawing and name against the rules in CONTRIBUTING.md.

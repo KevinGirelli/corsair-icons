@@ -145,4 +145,4 @@ Corsair UI keeps components, hooks and utilities. The icons have their own pace 
 
 ## License
 
-[MIT](./LICENSE). The notices that go with the drawings are in [LICENSES](./LICENSES).
+[MIT](./LICENSE). The notices that go with the drawings are in [LICENSES](./LICENSES), and in `icon.tsx`, the file every icon installs.
