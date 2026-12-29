@@ -1,0 +1,66 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Three squares from winning: roll a one, another one, the others catch up, roll a three, and grandma says it does not count, it fell off the table.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "16 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": 1.2 },
+        { "offset": 0.24 },
+        { "offset": 0.6, "scale": 0.85 },
+        { "offset": 0.74, "scale": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2 },
+        { "offset": 0.32, "scale": 1.2 },
+        { "offset": 0.45 },
+        { "offset": 0.66, "scale": 0.85 },
+        { "offset": 0.8, "scale": 1.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "8 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4 },
+        { "offset": 0.52, "scale": 1.2 },
+        { "offset": 0.62 },
+        { "offset": 0.72, "scale": 0.85 },
+        { "offset": 0.86, "scale": 1.2 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.4 },
+        { "offset": 0.32, "y": -0.6 },
+        { "offset": 0.52, "y": -0.8 },
+        { "offset": 0.64, "y": 0.4 },
+        { "offset": 0.78, "y": -1.5, "rotate": 4 },
+        { "offset": 0.9, "y": 0.3 },
+        {}
+      ]
+    }
+  ]
+}
