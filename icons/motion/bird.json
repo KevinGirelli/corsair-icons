@@ -1,0 +1,63 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A little bird in a puddle: dip the beak, shake a wing, dip again, shake some more, look out for the cat, and hop off dripping.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 18",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 5 },
+        { "offset": 0.21, "rotate": -2 },
+        { "offset": 0.34, "rotate": 6.5 },
+        { "offset": 0.46, "rotate": -2.5 },
+        { "offset": 0.62, "rotate": 1 },
+        { "offset": 0.79, "y": -1, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "7 18",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.21, "rotate": -6 },
+        { "offset": 0.28, "rotate": 0.3 },
+        { "offset": 0.46, "rotate": -7 },
+        { "offset": 0.53, "rotate": 0.3 },
+        { "offset": 0.62 },
+        { "offset": 0.79, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "20 7.5",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": [1.1, 0.88] },
+        { "offset": 0.21 },
+        { "offset": 0.34, "scale": [1.1, 0.85] },
+        { "offset": 0.46 },
+        { "offset": 0.79, "scale": [1.05, 1.12] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "16 7",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "opacity": 0.4 },
+        { "offset": 0.21 },
+        { "offset": 0.46, "opacity": 0.45 },
+        { "offset": 0.62 },
+        {}
+      ]
+    }
+  ]
+}

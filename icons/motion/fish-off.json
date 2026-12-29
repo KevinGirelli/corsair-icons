@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Home from fishing with nothing: the neighbour asks, he coughs, his mother-in-law asks, he coughs more, and slips into the fish shop round the back.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.97 },
+        { "offset": 0.24, "scale": 1.01 },
+        { "offset": 0.37, "scale": 0.95 },
+        { "offset": 0.5, "scale": 1.01 },
+        { "offset": 0.64, "scale": 0.9 },
+        { "offset": 0.82, "scale": 1.02 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -3 },
+        { "offset": 0.24, "rotate": 2 },
+        { "offset": 0.37, "rotate": -5 },
+        { "offset": 0.5, "rotate": 3 },
+        { "offset": 0.64, "x": -0.5, "rotate": 1 },
+        { "offset": 0.82, "x": 0.8, "rotate": 7 },
+        {}
+      ]
+    }
+  ]
+}
