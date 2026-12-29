@@ -1,3 +1,13 @@
+import {
+  forwardRef,
+  type ForwardRefExoticComponent,
+  type ReactNode,
+  type RefAttributes,
+} from "react";
+import { Platform, useColorScheme, type ColorValue } from "react-native";
+import Svg, { G, type SvgProps } from "react-native-svg";
+
+// Below the imports: the shadcn CLI drops a comment that is above them.
 /*
 The drawings of these icons carry the notices below. Keep them with the icons.
 
@@ -45,14 +55,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-import {
-  forwardRef,
-  type ForwardRefExoticComponent,
-  type ReactNode,
-  type RefAttributes,
-} from "react";
-import { Platform, useColorScheme, type ColorValue } from "react-native";
-import Svg, { G, type SvgProps } from "react-native-svg";
 
 // Metro replaces `process.env.NODE_ENV`; a project without Node's types would
 // not know `process`.

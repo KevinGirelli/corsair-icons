@@ -265,7 +265,7 @@ pnpm icons:build
 
 The folder stays outside the repository, and `tags.json` is an object of icon name to list of words. The importer rounds coordinates, fills small dots, turns identical drawings into aliases and suggests a category for each new icon. It refuses any file that is not a flat 24 × 24 drawing, and lists what it refused. Running it again changes nothing, and it keeps categories and tags edited by hand.
 
-Review every suggested category, and add the license text that the drawings need to `LICENSES` and to the comment on top of both `icon.tsx` files in the same PR.
+Review every suggested category, and add the license text that the drawings need to `LICENSES` and to the comment below the imports of both `icon.tsx` files in the same PR.
 
 ## Pull requests
 
