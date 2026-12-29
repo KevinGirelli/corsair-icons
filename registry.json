@@ -38317,6 +38317,29 @@
       ]
     },
     {
+      "name": "animated-brick-wall",
+      "type": "registry:component",
+      "title": "Brick wall, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "brick-wall",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/brick-wall.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/brick-wall"
+      ]
+    },
+    {
       "name": "animated-brick-wall-fire",
       "type": "registry:component",
       "title": "Brick wall fire, animated",
@@ -38337,6 +38360,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/brick-wall-fire"
+      ]
+    },
+    {
+      "name": "animated-brick-wall-shield",
+      "type": "registry:component",
+      "title": "Brick wall shield, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "brick-wall-shield",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/brick-wall-shield.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/brick-wall-shield"
+      ]
+    },
+    {
+      "name": "animated-bridge",
+      "type": "registry:component",
+      "title": "Bridge, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bridge",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bridge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bridge"
       ]
     },
     {
@@ -38590,6 +38659,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/bug-play"
+      ]
+    },
+    {
+      "name": "animated-building",
+      "type": "registry:component",
+      "title": "Building, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "building",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/building.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/building"
+      ]
+    },
+    {
+      "name": "animated-building-complex",
+      "type": "registry:component",
+      "title": "Building complex, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "building-complex",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/building-complex.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/building-complex"
+      ]
+    },
+    {
+      "name": "animated-building-complex-plus",
+      "type": "registry:component",
+      "title": "Building complex plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "building-complex-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/building-complex-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/building-complex-plus"
       ]
     },
     {
@@ -39582,6 +39720,29 @@
       ]
     },
     {
+      "name": "animated-castle",
+      "type": "registry:component",
+      "title": "Castle, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "castle",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/castle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/castle"
+      ]
+    },
+    {
       "name": "animated-cctv",
       "type": "registry:component",
       "title": "Cctv, animated",
@@ -40568,6 +40729,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/chevrons-up-down"
+      ]
+    },
+    {
+      "name": "animated-church",
+      "type": "registry:component",
+      "title": "Church, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "church",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/church.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/church"
       ]
     },
     {
@@ -43193,6 +43377,29 @@
       ]
     },
     {
+      "name": "animated-dam",
+      "type": "registry:component",
+      "title": "Dam, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "dam",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/dam.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/dam"
+      ]
+    },
+    {
       "name": "animated-database",
       "type": "registry:component",
       "title": "Database, animated",
@@ -44251,6 +44458,29 @@
       ]
     },
     {
+      "name": "animated-factory",
+      "type": "registry:component",
+      "title": "Factory, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "factory",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/factory.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/factory"
+      ]
+    },
+    {
       "name": "animated-fast-forward",
       "type": "registry:component",
       "title": "Fast forward, animated",
@@ -44317,6 +44547,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/fence"
+      ]
+    },
+    {
+      "name": "animated-ferris-wheel",
+      "type": "registry:component",
+      "title": "Ferris wheel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ferris-wheel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ferris-wheel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ferris-wheel"
       ]
     },
     {
@@ -48391,6 +48644,52 @@
       ]
     },
     {
+      "name": "animated-hospital",
+      "type": "registry:component",
+      "title": "Hospital, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hospital",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hospital.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hospital"
+      ]
+    },
+    {
+      "name": "animated-hotel",
+      "type": "registry:component",
+      "title": "Hotel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hotel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hotel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hotel"
+      ]
+    },
+    {
       "name": "animated-hourglass",
       "type": "registry:component",
       "title": "Hourglass, animated",
@@ -49219,6 +49518,29 @@
       ]
     },
     {
+      "name": "animated-landmark",
+      "type": "registry:component",
+      "title": "Landmark, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "landmark",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/landmark.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/landmark"
+      ]
+    },
+    {
       "name": "animated-languages",
       "type": "registry:component",
       "title": "Languages, animated",
@@ -49906,6 +50228,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/ligature"
+      ]
+    },
+    {
+      "name": "animated-lighthouse",
+      "type": "registry:component",
+      "title": "Lighthouse, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lighthouse",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lighthouse.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lighthouse"
       ]
     },
     {
@@ -52689,6 +53034,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/monitor-x"
+      ]
+    },
+    {
+      "name": "animated-mosque",
+      "type": "registry:component",
+      "title": "Mosque, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mosque",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mosque.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mosque"
       ]
     },
     {
@@ -56418,6 +56786,29 @@
       ]
     },
     {
+      "name": "animated-roller-coaster",
+      "type": "registry:component",
+      "title": "Roller coaster, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "roller-coaster",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/roller-coaster.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/roller-coaster"
+      ]
+    },
+    {
       "name": "animated-rotate-3d",
       "type": "registry:component",
       "title": "Rotate 3d, animated",
@@ -57335,6 +57726,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/scan-text"
+      ]
+    },
+    {
+      "name": "animated-school",
+      "type": "registry:component",
+      "title": "School, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "school",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/school.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/school"
       ]
     },
     {
@@ -58922,6 +59336,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/smartphone-nfc"
+      ]
+    },
+    {
+      "name": "animated-solar-panel",
+      "type": "registry:component",
+      "title": "Solar panel, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "solar-panel",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/solar-panel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/solar-panel"
       ]
     },
     {
@@ -60880,6 +61317,29 @@
       ]
     },
     {
+      "name": "animated-store",
+      "type": "registry:component",
+      "title": "Store, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "store",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/store.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/store"
+      ]
+    },
+    {
       "name": "animated-stretch-horizontal",
       "type": "registry:component",
       "title": "Stretch horizontal, animated",
@@ -61314,6 +61774,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/tablet-smartphone"
+      ]
+    },
+    {
+      "name": "animated-tent",
+      "type": "registry:component",
+      "title": "Tent, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tent",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tent.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tent"
+      ]
+    },
+    {
+      "name": "animated-tent-tree",
+      "type": "registry:component",
+      "title": "Tent tree, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tent-tree",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tent-tree.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tent-tree"
       ]
     },
     {
@@ -62628,6 +63134,29 @@
       ]
     },
     {
+      "name": "animated-university",
+      "type": "registry:component",
+      "title": "University, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "university",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/university.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/university"
+      ]
+    },
+    {
       "name": "animated-unlink",
       "type": "registry:component",
       "title": "Unlink, animated",
@@ -63364,6 +63893,29 @@
       ]
     },
     {
+      "name": "animated-utility-pole",
+      "type": "registry:component",
+      "title": "Utility pole, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "utility-pole",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/utility-pole.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/utility-pole"
+      ]
+    },
+    {
       "name": "animated-van",
       "type": "registry:component",
       "title": "Van, animated",
@@ -63867,6 +64419,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/wand-sparkles"
+      ]
+    },
+    {
+      "name": "animated-warehouse",
+      "type": "registry:component",
+      "title": "Warehouse, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "warehouse",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/warehouse.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/warehouse"
       ]
     },
     {
