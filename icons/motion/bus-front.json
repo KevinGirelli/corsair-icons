@@ -1,0 +1,76 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The first bus before dawn: one headlight opens, the other complains, both shut again, it stretches all the way to its mirrors, and goes to work.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "scale": [1, 0.97] },
+        { "offset": 0.28, "scale": [1.01, 0.95] },
+        { "offset": 0.4, "scale": [1.02, 0.92] },
+        { "offset": 0.6, "scale": [0.96, 1.07] },
+        { "offset": 0.78, "scale": [1.02, 0.97] },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "8 15",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": -0.8, "scale": 1.1 },
+        { "offset": 0.22, "y": 0.2, "scale": 0.9 },
+        { "offset": 0.4, "y": 0.5, "scale": 0.9 },
+        { "offset": 0.6, "y": -0.8, "scale": 1.1 },
+        { "offset": 0.79, "y": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "16 15",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "y": -0.8, "scale": 1.1 },
+        { "offset": 0.4, "y": 0.5, "scale": 0.9 },
+        { "offset": 0.62, "y": -0.8, "scale": 1.1 },
+        { "offset": 0.81, "y": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "4 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "rotate": -6 },
+        { "offset": 0.6, "rotate": 8, "y": -0.5 },
+        { "offset": 0.78, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "20 6",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "rotate": 6 },
+        { "offset": 0.6, "rotate": -8, "y": -0.5 },
+        { "offset": 0.78, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}

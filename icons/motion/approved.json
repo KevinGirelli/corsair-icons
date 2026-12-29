@@ -176,6 +176,11 @@
       "by": ["Mary Read"],
       "ref": "#53"
     },
+    "ambulance": {
+      "hash": "sha256:9017048dcd90c6c456cafd58639f31ddab279f00d0a4e896db06f71942712b92",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "ampersand": {
       "hash": "sha256:90b27c1eadb891b4d473743df8466815471d09b440ebe13dc2c0140ca739bcf5",
       "by": ["Mary Read"],
@@ -626,6 +631,11 @@
       "by": ["Mary Read"],
       "ref": "#53"
     },
+    "bike": {
+      "hash": "sha256:71786782642405222f6f565b11f91cb31e2b47597bc31a147cf22d54edc5977a",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "binary": {
       "hash": "sha256:e47e36ae495f90bc7779dee4c1bcf20e33d2695924c39264d9e4bf2cf9e9157d",
       "by": ["Mary Read"],
@@ -946,10 +956,25 @@
       "by": ["Mary Read"],
       "ref": "#82"
     },
+    "bus": {
+      "hash": "sha256:de98ad40e23c6af3fc7ae0827f9bb1cecaa9467ce430b00613d6403eebdaa7a6",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "bus-front": {
+      "hash": "sha256:3aa04a735d0d129e083d40c16f13bea53ac731038bda56859102ce2a9781afe1",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "cable": {
       "hash": "sha256:711d06f68324994559681997687ef7db2c6e6b715f3638064609333bb67b2a0a",
       "by": ["Mary Read"],
       "ref": "#68"
+    },
+    "cable-car": {
+      "hash": "sha256:fbdfe91aead00509c0e875bd900be2f277a109af30f40743ef9536d01a6a1c18",
+      "by": ["Mary Read"],
+      "ref": "#83"
     },
     "calculator": {
       "hash": "sha256:56aaea1421d545bf15fe54e72ef9ef74204f9dbfd91f39b30805c01e7b770521",
@@ -1090,6 +1115,31 @@
       "hash": "sha256:f8a9e98950a003d365de82a69cdfb930e40adc6ba54d7535e5ec2b4626ab4ecb",
       "by": ["Mary Read"],
       "ref": "#43"
+    },
+    "car": {
+      "hash": "sha256:56cbbe0623b17048286a2a20fd2685ddece106fdaf37783a9fe8b3439c963a05",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "car-battery": {
+      "hash": "sha256:6e8243c5f6c4d0c7a4dadb21fe8948565340a3769227f741183cd2b4f6268eb2",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "car-front": {
+      "hash": "sha256:9da01080a4603e808aabd8ef1d0412d77a3158f6385ac5c78558b44938662c65",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "car-taxi-front": {
+      "hash": "sha256:1e2752956594640160264043dfd1e437a70dea806d545862348e1baa3063e414",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "caravan": {
+      "hash": "sha256:a948caba4bad76d7c4bb059e77300081a7a5b5a8320fa33f7107509871f993d9",
+      "by": ["Mary Read"],
+      "ref": "#83"
     },
     "card-sim": {
       "hash": "sha256:6480ccad360a1e3580fe6e651441a302416d84f9d3beab34654abf6d1867075d",
@@ -2056,6 +2106,11 @@
       "by": ["Mary Read"],
       "ref": "#69"
     },
+    "ev-charger": {
+      "hash": "sha256:43bf7892f36c1c5b4b36d6b49cc9fe273d0c62f43ce742b0076dfb30caa8fe97",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "expand": {
       "hash": "sha256:3a459cb9e95bb97a50ed2cae88b77c5b57e1e336c4fada61c3f3eb2b7dfa71ed",
       "by": ["Mary Read"],
@@ -2616,6 +2671,11 @@
       "by": ["Mary Read"],
       "ref": "#76"
     },
+    "forklift": {
+      "hash": "sha256:353755106fd59e18ecc05ec302ef8b3ae76d6cc8ed3eda9e82c2b156f6383031",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "form": {
       "hash": "sha256:3a5947aabaafbbfe7fd2fcbe4f825b4a307e0d8050840ec4685631259a441d74",
       "by": ["Mary Read"],
@@ -2630,6 +2690,11 @@
       "hash": "sha256:48cc15f72c6cb5924b0ba9620b8d54a6ddb26edbf170ef2fb77c07d932eb5179",
       "by": ["Mary Read"],
       "ref": "#56"
+    },
+    "fuel": {
+      "hash": "sha256:3885fa5624f9b1f0b628f09d501a6f806cdd2bbfc9a4aa249b296d0f152456bd",
+      "by": ["Mary Read"],
+      "ref": "#83"
     },
     "fullscreen": {
       "hash": "sha256:b3b2640110f134c8ad1caafde9c2af049920d6bc86cb7bc6f8c920cbd3a7d843",
@@ -3931,6 +3996,11 @@
       "by": ["Mary Read"],
       "ref": "#67"
     },
+    "motorbike": {
+      "hash": "sha256:d36d1fd5e6fde8533ec29db8c771917c61096d044a006f7fe79a1becea3ce908",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "mouse": {
       "hash": "sha256:0d335423a6d7b574551fdd9ece4917d19787d1f82494e70bfe724512440707be",
       "by": ["Mary Read"],
@@ -4906,6 +4976,11 @@
       "by": ["Mary Read"],
       "ref": "#61"
     },
+    "scooter": {
+      "hash": "sha256:b592699be21454351fd7b1384854905faaa71ce3ed1815a4f9f88cf358e92041",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "screen-share": {
       "hash": "sha256:1cce6456eb78c09cf41f9763bbff817e90707fd71436e4636b812c735ec9fc51",
       "by": ["Mary Read"],
@@ -5861,10 +5936,40 @@
       "by": ["Mary Read"],
       "ref": "#61"
     },
+    "tractor": {
+      "hash": "sha256:f2b6e0b46794a3f85a7180b214a5427e0c3fe50bc7327dc72bb444b3fd502460",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
     "traffic-cone": {
       "hash": "sha256:656a0919c00afa7d9bcccd22934c53ff9807d1edd56d5ab67996fa448786fad1",
       "by": ["Mary Read"],
       "ref": "#36"
+    },
+    "trailer": {
+      "hash": "sha256:770f79761d110cc069203b819ac606f941b1a637f60f10f537ccfc698d99b749",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "train-front": {
+      "hash": "sha256:6e9e254c346cfad7c3b4e64ba07798515f883e7a855fee21b35924e15af76391",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "train-front-tunnel": {
+      "hash": "sha256:b08651c9a7d207fe4efb09948e0320d7a114c39c77e8393ee666c429308bf027",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "train-track": {
+      "hash": "sha256:4b8b32189e42d8f8d86ef081fc435078e83fa8d5afb916b17c1d10640db63a35",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "tram-front": {
+      "hash": "sha256:a49b7b0934eefe0f2ed89a787c9c7c9ae969f5169aa9eb3563f7694c3b828491",
+      "by": ["Mary Read"],
+      "ref": "#83"
     },
     "transgender": {
       "hash": "sha256:fe04d93ee742c677056ebe62033d30c6c05b3f75f35a13ee38d99a0fbdc63eaa",
@@ -5905,6 +6010,16 @@
       "hash": "sha256:9cc564866ee60ab83d7d048c65083c46e00bdf7b7748f07b218f30716e421477",
       "by": ["Mary Read"],
       "ref": "#66"
+    },
+    "truck": {
+      "hash": "sha256:8a765330f7bfece29917944f38d1e2ed45156c331589afb05a4c75385001c974",
+      "by": ["Mary Read"],
+      "ref": "#83"
+    },
+    "truck-electric": {
+      "hash": "sha256:1c3cf9441475c104ce687adbeae6662c1f39da3cd05ecfb997cac6a956b5f676",
+      "by": ["Mary Read"],
+      "ref": "#83"
     },
     "turntable": {
       "hash": "sha256:3e98af27b10cad34550e72d8851d3a973c736d0bbde031be275c84eaca7211f8",
@@ -6130,6 +6245,11 @@
       "hash": "sha256:e99bcdb476dca29d8e9951c7da27d594efc6b7f951ece9eaa5479a9656e4a44c",
       "by": ["Mary Read"],
       "ref": "#74"
+    },
+    "van": {
+      "hash": "sha256:aea616c1a0b2f2262c40c568257d641296c17c4fbf78f352455ba43b96da1b58",
+      "by": ["Mary Read"],
+      "ref": "#83"
     },
     "variable": {
       "hash": "sha256:f8110f7b760685b8089846093d7da3f11a4b648f98840aa23b0cd353b839c53d",

@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A scooter on old cobblestones: one stone, another stone, the handlebar dances, a proper hole, and the fright straightens everything out.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "11 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "y": -0.9, "rotate": -1 },
+        { "offset": 0.16, "y": 0.1, "rotate": 1 },
+        { "offset": 0.24, "y": -1.1, "rotate": 1 },
+        { "offset": 0.33, "y": 0.1, "rotate": -2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.52, "y": 1, "rotate": 5 },
+        { "offset": 0.7, "y": -1.4, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2],
+      "origin": "18.5 11",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -5 },
+        { "offset": 0.19, "rotate": 5 },
+        { "offset": 0.28, "rotate": -7 },
+        { "offset": 0.38, "rotate": 6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "rotate": -8 },
+        { "offset": 0.72, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "4.5 17.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -0.8 },
+        { "offset": 0.2, "y": 0.2 },
+        { "offset": 0.29, "y": -1 },
+        { "offset": 0.4 },
+        { "offset": 0.62, "y": -1.2 },
+        { "offset": 0.8, "y": 0.2 },
+        {}
+      ]
+    }
+  ]
+}

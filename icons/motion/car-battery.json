@@ -1,0 +1,83 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A couple of opposites: minus complains, plus talks back, both get louder, a minute of silence, and then a shock.",
+  "family": "transport",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 19",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "scale": [1.01, 0.97], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "y": -1.7, "scale": [0.98, 1.05] },
+        { "offset": 0.72, "y": 0.3, "scale": [1.03, 0.95] },
+        { "offset": 0.85, "y": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "6 7",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": -5, "y": -0.1, "scale": [1, 1.1] },
+        { "offset": 0.2 },
+        { "offset": 0.3, "rotate": 5, "y": -0.1, "scale": [1, 1.1] },
+        { "offset": 0.42, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.6, "rotate": -5, "y": -0.15, "scale": [1, 1.1] },
+        { "offset": 0.78, "rotate": 3, "y": -0.1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 7",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 5, "y": -0.1, "scale": [1, 1.1] },
+        { "offset": 0.22 },
+        { "offset": 0.32, "rotate": -5, "y": -0.1, "scale": [1, 1.1] },
+        { "offset": 0.44, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "rotate": 5, "y": -0.15, "scale": [1, 1.1] },
+        { "offset": 0.8, "rotate": -3, "y": -0.1 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "8 13",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 1.08 },
+        { "offset": 0.21, "scale": 0.9 },
+        { "offset": 0.31, "scale": 1.08, "y": -0.2 },
+        { "offset": 0.46, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.61, "scale": 1.08, "rotate": 8 },
+        { "offset": 0.8, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "16 13",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 1.08, "rotate": 8 },
+        { "offset": 0.24, "scale": 0.9 },
+        { "offset": 0.34, "scale": 1.08, "rotate": -8 },
+        { "offset": 0.46, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "scale": 1.08, "rotate": 8 },
+        { "offset": 0.82, "scale": 0.97, "rotate": -3 },
+        {}
+      ]
+    }
+  ]
+}
