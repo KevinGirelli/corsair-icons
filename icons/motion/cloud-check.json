@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Has the rain stopped: a hand reaches out from under the awning, catches a drop and pulls back, reaches out again, waits, turns the palm, and off you go.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "11.5 20.5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": 1.7, "rotate": 6 },
+        { "offset": 0.24, "y": -0.8, "rotate": -6 },
+        { "offset": 0.4, "y": 2, "rotate": 6 },
+        { "offset": 0.51, "y": 2.1, "rotate": -8 },
+        { "offset": 0.61, "y": 2.1, "rotate": 8 },
+        { "offset": 0.75, "y": -0.8, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 9",
+      "spring": "firm",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "y": 1, "scale": [1.03, 0.94] },
+        { "offset": 0.3, "y": -0.6 },
+        { "offset": 0.6, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "offset": 0.76, "y": -1.4 },
+        {}
+      ]
+    }
+  ]
+}

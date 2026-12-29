@@ -1,0 +1,56 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Turning out a pudding: tap the bottom once, tap it again, it slides out of the mould, wobbles all over, and does not break.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 22",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": [1, 0.93] },
+        { "offset": 0.2, "scale": [1, 1.03] },
+        { "offset": 0.31, "scale": [1, 0.9] },
+        { "offset": 0.45, "rotate": 6 },
+        { "offset": 0.59, "rotate": -6 },
+        { "offset": 0.73, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 5",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": 1.19, "scale": [1, 0.93] },
+        { "offset": 0.2, "y": -0.51, "scale": [1, 1.03] },
+        { "offset": 0.31, "y": 1.7, "scale": [1, 0.9] },
+        { "offset": 0.45, "x": 1.777, "y": 0.093, "rotate": 9.5 },
+        { "offset": 0.59, "x": -1.777, "y": 0.093, "rotate": -9.5 },
+        { "offset": 0.73, "x": 0.89, "y": 0.023, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": 0.7, "scale": [1, 0.93] },
+        { "offset": 0.2, "y": -0.3, "scale": [1, 1.03] },
+        { "offset": 0.31, "y": 1, "scale": [1, 0.9] },
+        { "offset": 0.45, "x": 1.045, "y": 0.055, "rotate": 8 },
+        { "offset": 0.59, "x": -1.045, "y": 0.055, "rotate": -8 },
+        { "offset": 0.73, "x": 0.523, "y": 0.014, "rotate": 4 },
+        {}
+      ]
+    }
+  ]
+}

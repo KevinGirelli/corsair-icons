@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Cotton candy: the machine picks up speed, the sugar sticks all around, the cloud grows to one side, to the other, and gets huge.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 7, 8],
+      "origin": "12 17",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -180, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -190, "easing": "cubic-bezier(0.5, 0, 0.7, 0.6)" },
+        { "offset": 0.42, "rotate": -90, "easing": "cubic-bezier(0.3, 0.5, 0.4, 1)" },
+        { "offset": 0.72, "rotate": 7 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "12 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": 0.93 },
+        { "offset": 0.32, "scale": 0.98, "rotate": -4 },
+        { "offset": 0.46, "scale": 1.03, "rotate": 4 },
+        { "offset": 0.6, "scale": 1.06, "rotate": -3 },
+        { "offset": 0.74, "scale": 1.09 },
+        {}
+      ]
+    }
+  ]
+}
