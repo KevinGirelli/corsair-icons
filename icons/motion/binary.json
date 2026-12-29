@@ -1,0 +1,91 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A June festival square dance: the gents step in, the ladies step in, watch out for the snake, everyone jumps back, and it was a lie.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "8 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.9, "rotate": -6 },
+        { "offset": 0.26, "x": -0.5, "rotate": 4 },
+        { "offset": 0.39, "x": 0.2, "scale": [1, 0.94] },
+        {
+          "offset": 0.5,
+          "x": 0.2,
+          "scale": [1.03, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": -1.8, "y": -1.3, "rotate": -12 },
+        { "offset": 0.8, "x": -0.1, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 5],
+      "origin": "16 10",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13 },
+        { "offset": 0.26, "x": -0.9, "rotate": 6 },
+        { "offset": 0.39, "x": -0.2, "scale": [1, 0.94] },
+        {
+          "offset": 0.5,
+          "x": -0.2,
+          "scale": [1.03, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 1.8, "y": -1.3, "rotate": 12 },
+        { "offset": 0.8, "x": 0.1, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 4],
+      "origin": "8 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.9, "rotate": -6 },
+        { "offset": 0.26, "x": -0.5, "rotate": 4 },
+        { "offset": 0.39, "x": 0.2, "scale": [1, 0.94] },
+        {
+          "offset": 0.5,
+          "x": 0.2,
+          "scale": [1.03, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": -1.8, "y": 0.5, "rotate": -12 },
+        { "offset": 0.8, "x": -0.1, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "16 20",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13 },
+        { "offset": 0.26, "x": -0.9, "rotate": 6 },
+        { "offset": 0.39, "x": -0.2, "scale": [1, 0.94] },
+        {
+          "offset": 0.5,
+          "x": -0.2,
+          "scale": [1.03, 0.9],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.65, "x": 1.8, "y": 0.5, "rotate": 12 },
+        { "offset": 0.8, "x": 0.1, "rotate": -4 },
+        {}
+      ]
+    }
+  ]
+}

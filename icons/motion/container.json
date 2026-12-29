@@ -1,0 +1,56 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A harbor crane: up goes the load, the wind swings it, swings it back, it seems to settle, and the crane lets go too soon.",
+  "family": "development",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": -1.4 },
+        { "offset": 0.26, "x": -0.872, "y": -1.538, "rotate": 5 },
+        { "offset": 0.39, "x": 0.872, "y": -1.538, "rotate": -5 },
+        { "offset": 0.52, "y": -1.5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.65, "y": 1.6, "scale": [1.03, 0.93] },
+        { "offset": 0.8, "y": -0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "14 15.75",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": -1.4 },
+        { "offset": 0.26, "x": -0.578, "y": -1.672, "rotate": 5 },
+        { "offset": 0.39, "x": 0.623, "y": -1.328, "rotate": -5 },
+        { "offset": 0.52, "y": -1.5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.65, "x": 0.678, "y": 1.014, "scale": [1.03, 0.93] },
+        { "offset": 0.8, "x": -0.4, "y": -0.268 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "18 13.45",
+      "spring": "firm",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": -1.4 },
+        { "offset": 0.26, "x": -0.518, "y": -1.256, "rotate": 5 },
+        { "offset": 0.39, "x": 0.521, "y": -1.747, "rotate": -5 },
+        { "offset": 0.52, "y": -1.5, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.65, "x": 0.674, "y": 1.24, "scale": [1.03, 0.93] },
+        { "offset": 0.8, "x": -0.32, "y": -0.314 },
+        {}
+      ]
+    }
+  ]
+}
