@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The upstairs neighbour is skipping rope: the lamp swings, swings more, stops, maybe he is tired, and then the tap dancing starts.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 4 },
+        { "offset": 0.23, "rotate": -6 },
+        { "offset": 0.35, "rotate": 3 },
+        { "offset": 0.47, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "rotate": 8 },
+        { "offset": 0.8, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.23, "scale": 1.06 },
+        { "offset": 0.47, "scale": 0.88, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "scale": 1.14 },
+        { "offset": 0.82, "scale": 0.97 },
+        {}
+      ]
+    }
+  ]
+}

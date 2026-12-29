@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A parcel with no sender: the bell rings, the box moves, it rings again, the box moves more, stops, and meows.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 4],
+      "origin": "18 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 5 },
+        { "offset": 0.23, "rotate": -4 },
+        { "offset": 0.36, "rotate": -6 },
+        { "offset": 0.45, "rotate": 4 },
+        { "offset": 0.54, "scale": [1.04, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "scale": [0.98, 1.04], "rotate": -6.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "9 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "y": 1.1 },
+        { "offset": 0.18 },
+        { "offset": 0.28, "y": 1.4 },
+        { "offset": 0.38 },
+        { "offset": 0.54, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "y": -0.7 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.54, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.69, "y": -0.5, "x": -1, "rotate": -1 },
+        { "offset": 0.85, "x": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

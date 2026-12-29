@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A door in the draught: it swings to, opens, swings further, opens, nobody gets up to wedge it, and it slams as hard as it can.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2, 3],
+      "origin": "10.5 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.94, 1] },
+        { "offset": 0.23, "scale": [1.01, 1] },
+        { "offset": 0.35, "scale": [0.91, 1] },
+        { "offset": 0.48, "scale": [1.03, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.61, "scale": [0.88, 1], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.79, "scale": [0.97, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "22 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.08, 1] },
+        { "offset": 0.23 },
+        { "offset": 0.35, "scale": [1.12, 1] },
+        { "offset": 0.48, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.61, "scale": [1.14, 1], "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.79, "scale": [1.04, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "5 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "rotate": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.62, "x": -1, "rotate": -1.5 },
+        { "offset": 0.8, "x": 0.3, "rotate": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

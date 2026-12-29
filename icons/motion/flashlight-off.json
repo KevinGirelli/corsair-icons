@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A weak battery: a tap and nothing, a harder tap and nothing, bite the battery, put it back, and it lights up right in your own eye.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "x": 1, "rotate": 2.5 },
+        { "offset": 0.18 },
+        { "offset": 0.28, "x": -1.2, "rotate": -3.5 },
+        { "offset": 0.38 },
+        { "offset": 0.5, "y": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": -1, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 4],
+      "origin": "17 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "scale": 0.98 },
+        { "offset": 0.5, "scale": 0.92, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "scale": 1.02, "rotate": -2 },
+        { "offset": 0.84 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.5, "scale": 0.92, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "scale": 1.04 },
+        { "offset": 0.84, "scale": 0.99 },
+        {}
+      ]
+    }
+  ]
+}
