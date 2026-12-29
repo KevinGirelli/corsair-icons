@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A caricature in the square: the pencil scribbles, the person holds the pose, cannot take it, leans over to see, and hurries back into place.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "13 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": -6 },
+        { "offset": 0.17, "rotate": 7 },
+        { "offset": 0.25, "rotate": -6 },
+        { "offset": 0.33, "rotate": 7 },
+        { "offset": 0.42 },
+        { "offset": 0.6, "x": 0.6, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -1.4, "y": -1.2 },
+        { "offset": 0.36, "x": -1.4, "y": -1.2 },
+        { "offset": 0.5, "x": 1.8, "y": 0.3 },
+        { "offset": 0.6, "x": 1.8, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "x": -1, "y": -0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "3 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 1.1] },
+        { "offset": 0.36, "scale": [1, 1.1] },
+        { "offset": 0.5, "scale": [1, 0.92] },
+        { "offset": 0.6, "scale": [1, 0.92], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "scale": [1, 1.08] },
+        {}
+      ]
+    }
+  ]
+}

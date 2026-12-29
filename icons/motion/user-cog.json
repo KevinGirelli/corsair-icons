@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A loose screw: the head wobbles, the gear tightens it, it wobbles less, one more turn, and it holds.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [10],
+      "origin": "9 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": 7 },
+        { "offset": 0.18, "rotate": -10 },
+        { "offset": 0.28, "rotate": 7 },
+        { "offset": 0.4, "rotate": -6 },
+        { "offset": 0.5, "rotate": 4 },
+        { "offset": 0.64, "y": 0.8, "scale": [1.03, 0.94] },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "origin": "18 15",
+      "spring": "firm",
+      "frames": [
+        { "rotate": -90, "easing": "linear" },
+        { "offset": 0.24, "rotate": -90, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.36, "rotate": -42 },
+        { "offset": 0.46, "rotate": -45, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { "offset": 0.6, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "6 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "linear" },
+        { "offset": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": [1, 0.86] },
+        {}
+      ]
+    }
+  ]
+}
