@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Flirting at a masked ball: it turns to one side and winks, turns to the other side and winks the other eye, and hides, blushing.",
+  "family": "people",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.8, "rotate": 7 },
+        { "offset": 0.24, "x": 0.8, "rotate": 7 },
+        { "offset": 0.4, "x": -0.8, "rotate": -7 },
+        { "offset": 0.51, "x": -0.8, "rotate": -7 },
+        { "offset": 0.68, "y": 1.8, "scale": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "7.7 11.7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.869, "y": -0.522, "rotate": 7 },
+        { "offset": 0.24, "x": 0.869, "y": -0.522, "rotate": 7 },
+        { "offset": 0.4, "x": -0.805, "y": 0.526, "rotate": -7 },
+        { "offset": 0.51, "x": -0.805, "y": 0.526, "rotate": -37, "scale": [1, 0.85] },
+        { "offset": 0.68, "x": 0.215, "y": 2.195, "rotate": -14, "scale": 0.95 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "16.3 11.7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 0.805, "y": 0.526, "rotate": 7 },
+        { "offset": 0.24, "x": 0.805, "y": 0.526, "rotate": 37, "scale": [1, 0.85] },
+        { "offset": 0.4, "x": -0.869, "y": -0.522, "rotate": -7 },
+        { "offset": 0.51, "x": -0.869, "y": -0.522, "rotate": -7 },
+        { "offset": 0.68, "x": -0.215, "y": 2.195, "rotate": 14, "scale": 0.95 },
+        {}
+      ]
+    }
+  ]
+}
