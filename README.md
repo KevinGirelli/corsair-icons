@@ -8,7 +8,7 @@
 <h1 align="center">Corsair Icons</h1>
 
 <p align="center">
-  <strong>The icon set for <a href="https://github.com/KevinGirelli/corsair-ui">Corsair UI</a>, for the web and for React Native.</strong>
+  <strong>The icon set for <a href="https://github.com/KevinGirelli/corsair-ui">Corsair UI</a>, for the web, and soon for React Native.</strong>
 </p>
 
 <p align="center">
@@ -133,27 +133,7 @@ Only `transform` and `opacity` move, with the Web Animations API, so nothing re-
 
 ## React Native
 
-The same icons and the same props, drawn with `react-native-svg`. In an Expo app with a `components.json`:
-
-```json
-{
-  "registries": {
-    "@corsair-icons-native": "https://kevingirelli.github.io/corsair-icons/r/native/{name}.json"
-  }
-}
-```
-
-```bash
-npx expo install react-native-svg
-npx shadcn add @corsair-icons-native/bell
-```
-
-```tsx
-<Bell size={20} color="tomato" variant="bold" />
-<Bell accessibilityLabel="New notifications" />
-```
-
-There is no text colour to inherit here: without `color`, the icon is black, or white when the system is in dark mode. `toneOpacity` sets the opacity of the layer behind in `duotone`, 0.2 by default. Every release is installed and bundled in apps on Expo SDK 54 and 57.
+Coming soon. The same icons, with the same props and drawn with `react-native-svg`, are in `registry/native`, but there is nothing to install yet: they still have to be tried on a device with a screen reader. The first release is for the web.
 
 ## Why a separate repository
 

@@ -3,8 +3,10 @@ name: Publish registry
 # Builds the registry JSON and serves it from GitHub Pages, where
 # `shadcn add @corsair-icons/<icon>` reads it:
 # https://kevingirelli.github.io/corsair-icons/r/{name}.json
-# and for React Native, `shadcn add @corsair-icons-native/<icon>`:
-# https://kevingirelli.github.io/corsair-icons/r/native/{name}.json
+#
+# The React Native registry is checked here but not published: that waits until
+# the icons were tried on a device with a screen reader. To publish it too, run
+# `pnpm registry:native:build` after the web build; it goes into r/native.
 #
 # Only by hand: publishing is a decision, not a side effect of a merge.
 on:
@@ -35,9 +37,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Checks
         run: pnpm check && pnpm registry:validate && pnpm registry:native:validate
-      # The web build first: the React Native one goes into its r/native folder.
       - name: Build
-        run: pnpm registry:build && pnpm registry:native:build
+        run: pnpm registry:build
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: dist/registry
