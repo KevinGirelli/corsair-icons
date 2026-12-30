@@ -4,5 +4,11 @@
   "trailingComma": "es5",
   "printWidth": 100,
   "tabWidth": 2,
-  "useTabs": false
+  "useTabs": false,
+  "overrides": [
+    {
+      "files": "icons/motion/package.json",
+      "options": { "parser": "json" }
+    }
+  ]
 }

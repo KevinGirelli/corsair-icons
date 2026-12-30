@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The gig is postponed: rain, keep the ticket, a new date, the singer lost his voice, a new date again, and by now the band are all dentists.",
+  "family": "commerce",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 1.1, "rotate": -8 },
+        { "offset": 0.28, "scale": 0.8 },
+        { "offset": 0.43, "scale": 1.12, "rotate": 9 },
+        { "offset": 0.57, "scale": 0.75 },
+        { "offset": 0.75, "scale": 1.1, "rotate": -6 },
+        { "offset": 0.89, "scale": 0.97 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 4 },
+        { "offset": 0.28, "rotate": -2 },
+        { "offset": 0.43, "rotate": -5 },
+        { "offset": 0.57, "rotate": 2 },
+        { "offset": 0.75, "rotate": 6.5 },
+        { "offset": 0.89, "rotate": -1.5 },
+        {}
+      ]
+    }
+  ]
+}

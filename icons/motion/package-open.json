@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An expensive present for the cat: sniff the toy, sniff the box, look at the toy, look at the box, jump in, and the toy is yours now.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1.02, 0.96] },
+        { "offset": 0.27, "scale": [0.99, 1.03] },
+        { "offset": 0.41, "scale": [1.02, 0.96] },
+        { "offset": 0.55, "scale": [0.98, 1.05] },
+        { "offset": 0.71, "scale": [1.05, 0.86] },
+        { "offset": 0.86, "scale": [0.99, 1.03] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -3 },
+        { "offset": 0.27, "rotate": 3 },
+        { "offset": 0.41, "rotate": -4 },
+        { "offset": 0.55, "rotate": 5, "y": -1.1 },
+        { "offset": 0.71, "y": 0.3 },
+        { "offset": 0.86, "y": -0.5, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}
