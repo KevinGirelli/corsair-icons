@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The same costume at the party: one lifts an arm, the other lifts an arm, one twirls, the other twirls, they stare, and they are a double act until dawn.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 9",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1.5 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "x": 1.7, "rotate": 4 },
+        { "offset": 0.56 },
+        { "offset": 0.74, "y": 1, "scale": [0.8, 1] },
+        { "offset": 0.89, "scale": [1.03, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 15",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14 },
+        { "offset": 0.28, "x": -1.5 },
+        { "offset": 0.42 },
+        { "offset": 0.56, "x": 1.7, "rotate": 4 },
+        { "offset": 0.74, "y": -1, "scale": [0.8, 1] },
+        { "offset": 0.89, "scale": [1.03, 1] },
+        {}
+      ]
+    }
+  ]
+}

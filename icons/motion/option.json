@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Choosing from the menu: chicken, no, fish, no, back to chicken, order the pasta, and stare with envy at the plate on the next table.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "21 3",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -12 },
+        { "offset": 0.28, "rotate": 4 },
+        { "offset": 0.42, "rotate": -20 },
+        { "offset": 0.56, "rotate": 6 },
+        { "offset": 0.75, "x": -1.2 },
+        { "offset": 0.9, "x": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 3 },
+        { "offset": 0.28, "rotate": -4 },
+        { "offset": 0.42, "rotate": 5 },
+        { "offset": 0.56, "rotate": -5 },
+        { "offset": 0.75, "rotate": -7, "x": -0.6 },
+        { "offset": 0.9, "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42 },
+        { "offset": 0.56, "y": -1.1 },
+        { "offset": 0.75, "scale": [1.04, 0.93] },
+        { "offset": 0.9 },
+        {}
+      ]
+    }
+  ]
+}
