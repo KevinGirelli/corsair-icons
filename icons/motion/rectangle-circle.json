@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A family pizza in a medium box: push, it will not go, turn it, it will not go, fold the crust, it is in, and all the cheese is on the lid.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "14 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [0.86, 1] },
+        { "offset": 0.28, "scale": [1.06, 1] },
+        { "offset": 0.42, "scale": [0.83, 0.98] },
+        { "offset": 0.56, "scale": [1.06, 1] },
+        { "offset": 0.74, "scale": [0.79, 0.94] },
+        { "offset": 0.9, "scale": [1.03, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 0.8, "rotate": -3 },
+        { "offset": 0.28, "x": -0.8, "rotate": 2 },
+        { "offset": 0.42, "x": 1, "rotate": -5 },
+        { "offset": 0.56, "x": -1, "rotate": 3 },
+        { "offset": 0.74, "y": -0.8, "rotate": 7 },
+        { "offset": 0.9, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Sewing up a cushion: one stitch, two stitches, prick your finger, suck your finger, one more stitch, and you have sewn it to your trousers.",
+  "family": "symbols",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 4, 1, 5],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 1.05 },
+        { "offset": 0.28, "scale": 0.94 },
+        { "offset": 0.42, "scale": 1.05 },
+        { "offset": 0.56, "scale": 0.92 },
+        { "offset": 0.76, "rotate": 5, "scale": 1.04 },
+        { "offset": 0.91 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3, 6, 7],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 0.95 },
+        { "offset": 0.28, "scale": 1.03 },
+        { "offset": 0.42, "scale": 0.92 },
+        { "offset": 0.56, "scale": 1.04 },
+        { "offset": 0.76, "rotate": 5, "scale": 1.03 },
+        { "offset": 0.91 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "rotate": -3 },
+        { "offset": 0.42, "rotate": 3 },
+        { "offset": 0.56, "rotate": -5 },
+        { "offset": 0.76, "rotate": 8, "y": -0.6 },
+        { "offset": 0.91, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

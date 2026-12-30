@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The house has a roof and nothing else: it rains, run underneath, the wind blows in, run to the other side, sneeze, and the builder is back on Monday.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [5],
+      "origin": "12 3",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -0.7 },
+        { "offset": 0.28, "y": 0.2 },
+        { "offset": 0.42, "y": -1 },
+        { "offset": 0.56, "y": 0.2 },
+        { "offset": 0.75, "y": -1.5 },
+        { "offset": 0.9, "y": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 8],
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -0.8 },
+        { "offset": 0.28, "y": 0.2 },
+        { "offset": 0.42, "y": -1.1 },
+        { "offset": 0.56, "y": 0.2 },
+        { "offset": 0.75, "y": -0.6 },
+        { "offset": 0.9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -2 },
+        { "offset": 0.28, "rotate": 3 },
+        { "offset": 0.42, "rotate": -4 },
+        { "offset": 0.56, "rotate": 5 },
+        { "offset": 0.75, "rotate": -7 },
+        { "offset": 0.9, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}
