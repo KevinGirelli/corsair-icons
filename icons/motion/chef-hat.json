@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "First dinner party: taste it, needs salt, taste it, needs salt, taste it, needs even more, and what was in the jar was sugar.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.02, 0.95] },
+        { "offset": 0.23, "scale": [0.98, 1.03] },
+        { "offset": 0.35, "scale": [1.03, 0.92] },
+        { "offset": 0.47, "scale": [0.98, 1.04] },
+        { "offset": 0.59, "scale": [1.04, 0.88], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [0.96, 1.08] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -3 },
+        { "offset": 0.23, "rotate": 2 },
+        { "offset": 0.35, "rotate": 3.5 },
+        { "offset": 0.47, "rotate": -2 },
+        { "offset": 0.59, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

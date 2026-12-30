@@ -1,0 +1,67 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Recycling day: flatten the carton, it pops back, flatten it again, it pops back, jump on it with both feet, and the lorry came yesterday.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 5],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.97 },
+        { "offset": 0.24 },
+        { "offset": 0.36, "scale": 0.95 },
+        { "offset": 0.48, "scale": 0.99 },
+        { "offset": 0.6, "scale": 0.91, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": 1.01 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "16 6",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": 1.5 },
+        { "offset": 0.36, "rotate": -2 },
+        { "offset": 0.48, "rotate": 2 },
+        { "offset": 0.6, "rotate": -6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.36 },
+        { "offset": 0.48, "scale": 0.97 },
+        { "offset": 0.6, "scale": 0.88, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "scale": 1.04 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -1.5 },
+        { "offset": 0.24, "rotate": 2 },
+        { "offset": 0.36, "rotate": -3 },
+        { "offset": 0.48, "rotate": 2.5 },
+        { "offset": 0.6, "rotate": -1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": 6.5 },
+        {}
+      ]
+    }
+  ]
+}

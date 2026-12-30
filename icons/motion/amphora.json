@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A two-thousand-year-old vase in the museum: someone sneezes, it wobbles, another sneeze, it wobbles more, the guard reaches out, and it stops by itself.",
+  "family": "food",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 4 },
+        { "offset": 0.21, "rotate": -3 },
+        { "offset": 0.32, "rotate": 6.5 },
+        { "offset": 0.43, "rotate": -5.5 },
+        { "offset": 0.56, "rotate": 5 },
+        { "offset": 0.73, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9.4 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.21, "scale": [0.92, 1] },
+        { "offset": 0.32, "scale": [1.1, 1] },
+        { "offset": 0.43, "scale": [0.88, 1] },
+        { "offset": 0.54 },
+        { "offset": 0.67, "scale": [1.08, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "14.6 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": [0.92, 1] },
+        { "offset": 0.32, "scale": [0.88, 1] },
+        { "offset": 0.43, "scale": [1.1, 1] },
+        { "offset": 0.54 },
+        { "offset": 0.67, "scale": [1.08, 1] },
+        {}
+      ]
+    }
+  ]
+}
