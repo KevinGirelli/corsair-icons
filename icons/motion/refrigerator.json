@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The fridge after Christmas dinner: push the door, it comes back, push it with your knee, it comes back, push with your back, and a pot falls over inside.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "19 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 1.5 },
+        { "offset": 0.21, "rotate": -0.6 },
+        { "offset": 0.33, "rotate": 2.5 },
+        { "offset": 0.43, "rotate": -1 },
+        {
+          "offset": 0.52,
+          "rotate": 3.5,
+          "scale": [0.98, 1],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.66, "rotate": -3, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.43 },
+        { "offset": 0.53, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": -1 },
+        { "offset": 0.78, "y": 1 },
+        { "offset": 0.9, "y": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "15 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": [1, 0.88] },
+        { "offset": 0.21, "scale": [1, 1.05] },
+        { "offset": 0.33, "scale": [1, 0.82] },
+        { "offset": 0.43, "scale": [1, 1.06] },
+        { "offset": 0.53, "scale": [1, 0.8], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "scale": [1, 1.13] },
+        {}
+      ]
+    }
+  ]
+}

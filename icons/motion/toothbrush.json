@@ -1,0 +1,46 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Brushing with your eyes shut: scrub, scrub, nod off standing up, slip over to the cheek, wake up, and comb your hair with it.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "6 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "x": 0.9, "y": -0.9 },
+        { "offset": 0.18, "x": -0.8, "y": 0.8 },
+        { "offset": 0.27, "x": 0.9, "y": -0.9 },
+        { "offset": 0.37, "x": -0.6, "y": 0.6, "rotate": 2 },
+        {
+          "offset": 0.51,
+          "x": -0.4,
+          "y": 0.6,
+          "rotate": 6,
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.66, "rotate": -6, "x": 0.6, "y": -0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "14.6 11.4",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": -3 },
+        { "offset": 0.18, "rotate": 3 },
+        { "offset": 0.27, "rotate": -4 },
+        { "offset": 0.37, "rotate": 3 },
+        { "offset": 0.51, "rotate": 6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "rotate": -7 },
+        {}
+      ]
+    }
+  ]
+}
