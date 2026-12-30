@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Two trees gossiping: one leans in and tells, the other gasps, tells more, gasps more, somebody walks by, and both pretend it was the wind.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "7 16",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 4.5 },
+        { "offset": 0.26, "rotate": 3 },
+        { "offset": 0.42, "rotate": 6 },
+        { "offset": 0.55, "rotate": 5 },
+        { "offset": 0.71, "rotate": -6 },
+        { "offset": 0.86, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "13 19",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 1 },
+        { "offset": 0.26, "rotate": 5, "scale": [1, 1.02] },
+        { "offset": 0.42, "rotate": 3 },
+        { "offset": 0.55, "rotate": 7, "scale": [1, 1.03] },
+        { "offset": 0.71, "rotate": -1 },
+        { "offset": 0.86, "rotate": -4 },
+        {}
+      ]
+    }
+  ]
+}

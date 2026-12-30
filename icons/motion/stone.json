@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The pet rock: sit, good girl, stay, good girl, play dead, top of the class, and it rolls over when nobody is looking.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 21",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -2 },
+        { "offset": 0.24 },
+        { "offset": 0.4, "rotate": 2 },
+        { "offset": 0.52 },
+        { "offset": 0.68 },
+        { "offset": 0.83, "rotate": 10 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.02, 0.95] },
+        { "offset": 0.24 },
+        { "offset": 0.4, "scale": [1.01, 0.97] },
+        { "offset": 0.52 },
+        { "offset": 0.68, "scale": [1.04, 0.91] },
+        { "offset": 0.83, "x": 0.6, "y": -0.3 },
+        {}
+      ]
+    }
+  ]
+}

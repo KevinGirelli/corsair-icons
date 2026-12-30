@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The parasol's shade: it moves, you tilt, it moves again, you tilt more, the sun goes all the way round, and only one foot got burnt.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "18.2 21",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "rotate": -3 },
+        { "offset": 0.33, "rotate": -3 },
+        { "offset": 0.48, "rotate": -7 },
+        { "offset": 0.62, "rotate": -6 },
+        { "offset": 0.79, "rotate": 3 },
+        { "offset": 0.91, "rotate": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12.5 11.13",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "x": -0.51, "y": 0.31, "rotate": -5 },
+        { "offset": 0.33, "x": -0.51, "y": 0.31, "rotate": -2 },
+        { "offset": 0.48, "x": -1.16, "y": 0.77, "rotate": -11 },
+        { "offset": 0.62, "x": -1, "y": 0.65, "rotate": -6 },
+        { "offset": 0.79, "x": 0.52, "y": -0.28, "rotate": 6 },
+        { "offset": 0.91, "x": -0.17, "y": 0.1, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

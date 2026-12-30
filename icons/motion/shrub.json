@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The perfect hiding bush: a sneeze, silence, a giggle, silence, two sneezes, and all three cousins are found at once.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 20",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "rotate": -5 },
+        { "offset": 0.21 },
+        { "offset": 0.37, "rotate": 6 },
+        { "offset": 0.52 },
+        { "offset": 0.64, "rotate": -6, "scale": 1.02 },
+        { "offset": 0.79, "rotate": 5 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.09, "y": -0.3 },
+        { "offset": 0.21 },
+        { "offset": 0.37, "y": -0.5 },
+        { "offset": 0.52 },
+        { "offset": 0.64, "y": -1.1 },
+        { "offset": 0.79, "y": 0.1 },
+        {}
+      ]
+    }
+  ]
+}
