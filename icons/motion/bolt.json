@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The wheel of the shopping trolley: tighten, take it for a spin, tighten more, another spin, deep breath, and the thread strips.",
+  "family": "actions",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 22 },
+        { "offset": 0.22, "rotate": 15 },
+        { "offset": 0.35, "rotate": 42 },
+        { "offset": 0.46, "rotate": 35, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "rotate": 66 },
+        { "offset": 0.84, "rotate": -8 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.4 },
+        { "offset": 0.22 },
+        { "offset": 0.35, "y": 0.6 },
+        { "offset": 0.46, "y": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": -1 },
+        { "offset": 0.82 },
+        {}
+      ]
+    }
+  ]
+}

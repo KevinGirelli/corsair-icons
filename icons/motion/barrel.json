@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "In the hold of the pirate ship: a wave comes and it rolls, another wave and it rolls back, the parrot lands on top, and the lid lets out a hiccup.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "10 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.8 },
+        { "offset": 0.26, "x": 0.8 },
+        { "offset": 0.39, "x": -1 },
+        { "offset": 0.53, "x": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "x": -0.6 },
+        { "offset": 0.84, "x": 0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "14 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.8 },
+        { "offset": 0.26, "x": 0.8 },
+        { "offset": 0.39, "x": -1 },
+        { "offset": 0.53, "x": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "x": -0.6 },
+        { "offset": 0.84, "x": 0.2 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -3, "x": -0.5 },
+        { "offset": 0.26, "rotate": 3, "x": 0.5 },
+        { "offset": 0.39, "rotate": -4, "x": -0.7 },
+        { "offset": 0.53, "scale": [1.03, 0.95], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "y": -1, "scale": [0.98, 1.04], "rotate": 2 },
+        { "offset": 0.84, "rotate": -0.8 },
+        {}
+      ]
+    }
+  ]
+}
