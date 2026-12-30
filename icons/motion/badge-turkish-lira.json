@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Tea in a tiny glass: stir the sugar, stir the other way, clink, burn your fingertips, blow on it, and the second one is already here.",
+  "family": "commerce",
+  "duration": 775,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 5 },
+        { "offset": 0.24, "rotate": -2, "scale": 0.93 },
+        { "offset": 0.36, "rotate": -6 },
+        { "offset": 0.48, "rotate": 3, "scale": 0.93 },
+        { "offset": 0.64, "rotate": 7, "scale": 0.9 },
+        { "offset": 0.82, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -5 },
+        { "offset": 0.24, "rotate": 3 },
+        { "offset": 0.36, "rotate": 8 },
+        { "offset": 0.48, "rotate": -3 },
+        { "offset": 0.64, "rotate": -12 },
+        { "offset": 0.82, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 1.1, "y": 0.4 },
+        { "offset": 0.24, "x": -0.2, "y": 1.1 },
+        { "offset": 0.36, "x": -1.1, "y": -0.2 },
+        { "offset": 0.48, "x": 0.3, "y": -1.1 },
+        { "offset": 0.64, "x": 1.2, "y": 0.3 },
+        { "offset": 0.82, "x": -0.4, "y": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

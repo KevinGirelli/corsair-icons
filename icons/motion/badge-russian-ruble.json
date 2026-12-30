@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Nesting dolls: open one, there is another, open it, there is another, the last is the size of a pea, and nobody remembers whose lid is whose.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 21.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 0.95 },
+        { "offset": 0.27, "scale": 0.91 },
+        { "offset": 0.41, "scale": 0.87 },
+        { "offset": 0.55, "scale": 0.83 },
+        { "offset": 0.76, "scale": 1.03 },
+        { "offset": 0.9, "scale": 0.99 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -5 },
+        { "offset": 0.27, "rotate": 5 },
+        { "offset": 0.41, "rotate": -5 },
+        { "offset": 0.55, "rotate": 5 },
+        { "offset": 0.76, "y": -1 },
+        { "offset": 0.9, "y": 0.2 },
+        {}
+      ]
+    }
+  ]
+}
