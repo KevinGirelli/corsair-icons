@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A video game coin: spin, shine, spin again, the plumber jumps under it, misses, jumps again, and it drops into the pocket of a passer-by.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [0.8, 0.95] },
+        { "offset": 0.27, "scale": [1.03, 1] },
+        { "offset": 0.41, "scale": [0.78, 0.93] },
+        { "offset": 0.54, "scale": [1.03, 1] },
+        { "offset": 0.72, "scale": [0.95, 1.04] },
+        { "offset": 0.88, "scale": [1.03, 0.97] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.41 },
+        { "offset": 0.54, "y": 0.6 },
+        { "offset": 0.72, "y": -2 },
+        { "offset": 0.88, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
