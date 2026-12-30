@@ -6,7 +6,24 @@
   "family": "status",
   "duration": 700,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "tracks": [
+        {
+          "origin": "12 12",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.12, "rotate": -20 },
+            { "offset": 0.28, "rotate": 18 },
+            { "offset": 0.44, "rotate": -13 },
+            { "offset": 0.6, "rotate": 9 },
+            { "offset": 0.78, "rotate": -4 },
+            {}
+          ]
+        }
+      ]
+    }
+  },
   "tracks": [
     {
       "parts": [1],

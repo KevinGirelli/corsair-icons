@@ -231,7 +231,7 @@ const near = (point: Point) => point.map((value) => Math.round(value * 100) / 10
 
 /**
  * The pieces of a shape, from their path data, in any order: each a path with
- * the shape's paint. Throws when they do not draw the shape again: one goes off
+ * the shape's paint and corners. Throws when they do not draw the shape again: one goes off
  * its line, some of the line is missing, or two draw the same stretch.
  */
 export function piecesOf(shape: Shape, segments: readonly string[]): Shape[] {
@@ -241,7 +241,9 @@ export function piecesOf(shape: Shape, segments: readonly string[]): Shape[] {
   }
   const line = stepsOf(shape);
   const paint = Object.fromEntries(
-    Object.entries(shape.attributes).filter(([name]) => name === "fill" || name === "fill-rule")
+    Object.entries(shape.attributes).filter(([name]) =>
+      ["fill", "fill-rule", "stroke-miterlimit"].includes(name)
+    )
   );
   const pieces = segments.map((d): Shape => ({ tag: "path", attributes: { d, ...paint } }));
   const drawn = pieces.map(stepsOf);

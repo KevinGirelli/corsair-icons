@@ -947,6 +947,46 @@ test("extras are looked up after the elements each style draws", () => {
   }
 });
 
+test("a style with a movement of its own takes it, on its drawing, with its extras going along", () => {
+  const filled = svg('<path d="M4 4h6v16H4zM14 4h6v16h-6z" />', "filled");
+  const own = {
+    extras: ['<path d="M12 6v4" fill="none" />'],
+    split: [{ part: 0, segments: ["M4 4h6v16H4z", "M14 4h6v16h-6z"] }],
+    tracks: [
+      { frames: [{}, { rotate: 8 }, {}] },
+      { parts: ["0.1"], frames: [{}, { y: -1 }, {}] },
+      { parts: ["e0"], frames: [{ opacity: 1 }, { opacity: 1 }, { opacity: 0 }] },
+    ],
+  };
+  const file = (variants: Choreography["variants"]): Choreography => ({ ...lift, variants });
+  const moving = motionOf(file({ filled: own }));
+  const styles = styleMotion(moving, { filled });
+  expect(styles.still).toEqual([]);
+  const engine = engineChoreography(moving, styles);
+  // An engine from before own movements reads only `still`, and does not play the wrong parts.
+  expect(engine.still).toEqual(["filled"]);
+  expect(engine.styles?.filled?.add).toHaveLength(3);
+  expect(engine.styles?.filled).not.toHaveProperty("apart");
+  const record = custom({ variants: ["regular", "filled"] });
+  const problems = (rule: Choreography["variants"], drawings = { filled }) =>
+    choreographyProblems(record, regular, file(rule), undefined, drawings).filter(({ message }) =>
+      message.includes("filled")
+    );
+  expect(problems({ filled: own })).toEqual([]);
+  // A solid cut in areas that do not paint it again.
+  const short = { ...own, split: [{ part: 0, segments: ["M4 4h6v16H4z", "M14 4h6v9h-6z"] }] };
+  expect(problems({ filled: short })[0]).toEqual({
+    rule: "A5",
+    message: expect.stringMatching(/^in filled, .*do not paint the element again/),
+  });
+  expect(
+    problems({ filled: { tracks: [{ parts: [3], frames: [{}, { y: 1 }, {}] }] } })
+  ).not.toEqual([]);
+  expect(
+    problems({ filled: { tracks: [{ frames: [{}, { y: 1 }] }] } }).map(({ rule }) => rule)
+  ).toEqual(["A1"]);
+});
+
 test("A1: a part that turns on its middle ends at rest in every drawing that plays", () => {
   const two = svg('<path d="M6 4v8" /><path d="M16 12h4" />');
   // 144 of the part on its own middle and 216 of the whole icon on that same point: one turn.

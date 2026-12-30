@@ -513,23 +513,33 @@ test("A11: a small solid dot has no line to thicken, and stretches up to 5/3", (
   expect(squash([2, 1], both, [0, 1])).toHaveLength(2);
 });
 
-test("A12: in the second format, a style that stays still says so", () => {
+test("A12: every style moves, whatever the file says", async () => {
   const filled = svg('<path d="M2 2h20v20H2z" />', "filled");
   const file = hop([{ parts: [0], frames: [{}, { y: -2 }, {}] }]);
-  const played = moving(file);
-  const styles = styleMotion(played, { filled });
+  const styles = styleMotion(moving(file), { filled });
+  const still = { rule: "A12", message: expect.stringMatching(/^filled stays still: /) };
   expect(styles.still).toEqual(["filled"]);
-  expect(styleFindings(file, styles, ["regular", "filled"])).toEqual([
-    { rule: "A12", message: expect.stringMatching(/^filled stays still: .*"filled": "static"/) },
-  ]);
+  expect(styleFindings(styles, ["regular", "filled"])).toEqual([still]);
   // A style the icon does not have does not count.
-  expect(styleFindings(file, styles, ["regular"])).toEqual([]);
+  expect(styleFindings(styles, ["regular"])).toEqual([]);
   const said = { ...file, variants: { filled: "static" as const } };
-  expect(styleFindings(said, styleMotion(moving(said), { filled }), ["filled"])).toEqual([]);
-  // The first format keeps its silent fallback.
-  const { version, intent, ...first } = file;
-  expect([version, intent]).toEqual([2, "the dots hop"]);
-  expect(styleFindings({ ...first, easing: "ease-out" }, styles, ["filled"])).toEqual([]);
+  expect(styleFindings(styleMotion(moving(said), { filled }), ["filled"])).toEqual([still]);
+  // A movement of its own moves it, and follows the same rules on its drawing.
+  const own = (y: number) => ({
+    ...file,
+    variants: { filled: { tracks: [{ frames: [{}, { y }, {}] }] } },
+  });
+  const quality = async (y: number) =>
+    (
+      await qualityFindings({ choreography: own(y), drawings: { regular: dots, filled } }, [
+        "regular",
+        "filled",
+      ])
+    ).findings;
+  expect(await quality(-2)).toEqual([]);
+  expect(await quality(-0.5)).toEqual([
+    { rule: "A9", message: expect.stringMatching(/^in filled, track 0 barely moves/) },
+  ]);
 });
 
 test("qualityFindings runs every rule and gives the shape of the movement", async () => {

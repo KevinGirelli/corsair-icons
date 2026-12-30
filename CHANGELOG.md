@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-30)
+
+Every icon now moves in every style it has:
+
+- 21 drawings stayed still in one style, such as `eye`, `house` and `settings` in `filled`, and `activity` in `sharp`. Each has a movement made for that drawing, with the idea of the regular one.
+- The check refuses an icon that stays still in one of its styles.
+- The drawings at rest, the names and the props do not change. The 21 icons need the new `animated/icon.tsx`, which the shadcn CLI offers to update when you add them again; with the older one they still work, and stay still in that style as before.
+
 ## 0.2.0 (2026-12-30)
 
 Every icon has an animation of its own, on the web:

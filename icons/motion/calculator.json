@@ -6,7 +6,80 @@
   "family": "devices",
   "duration": 850,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "extras": [
+        "<circle cx=\"8\" cy=\"10\" r=\"2\" fill=\"none\"/>",
+        "<circle cx=\"12\" cy=\"14\" r=\"2\" fill=\"none\"/>",
+        "<circle cx=\"16\" cy=\"10\" r=\"2\" fill=\"none\"/>",
+        "<path d=\"M2 11.4h18v1.2h-18z\"/>",
+        "<path d=\"M14 14a2 2 0 0 1 4 0V18a2 2 0 0 1-4 0z\" fill=\"none\"/>"
+      ],
+      "tracks": [
+        {
+          "parts": ["e3"],
+          "origin": "2 12",
+          "frames": [
+            { "x": 4.4, "y": -6, "scale": [0.589, 1], "opacity": 0, "easing": "linear" },
+            { "offset": 0.08, "x": 4.4, "y": -6, "scale": [0.589, 1] },
+            {
+              "offset": 0.18,
+              "x": 4.4,
+              "y": -6,
+              "scale": [0.589, 1],
+              "easing": "cubic-bezier(0.8, 0, 0.2, 1)"
+            },
+            {
+              "offset": 0.24,
+              "x": 4.4,
+              "y": -6,
+              "scale": [0.424, 1],
+              "easing": "cubic-bezier(0.8, 0, 0.2, 1)"
+            },
+            {
+              "offset": 0.4,
+              "x": 4.4,
+              "y": -6,
+              "scale": [0.294, 1],
+              "easing": "cubic-bezier(0.8, 0, 0.2, 1)"
+            },
+            {
+              "offset": 0.57,
+              "x": 4.4,
+              "y": -6,
+              "scale": [0.147, 1],
+              "easing": "cubic-bezier(0.8, 0, 0.2, 1)"
+            },
+            { "offset": 0.76, "x": 4.4, "y": -6, "scale": [0, 1], "easing": "steps(1, end)" },
+            { "x": 4.4, "y": -6, "scale": [0, 1], "opacity": 0 }
+          ]
+        },
+        {
+          "parts": ["e0", "e1", "e2"],
+          "origin": "center",
+          "at": [0.06, 0.52],
+          "stagger": 0.16,
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.34, "scale": 0.4, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.8, "easing": "steps(1, end)" },
+            { "opacity": 0 }
+          ]
+        },
+        {
+          "parts": ["e4"],
+          "origin": "16 16",
+          "at": [0.54, 1],
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.34, "scale": [0.8, 0.68], "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.8, "easing": "steps(1, end)" },
+            { "opacity": 0 }
+          ]
+        }
+      ]
+    }
+  },
   "tracks": [
     {
       "parts": [1],

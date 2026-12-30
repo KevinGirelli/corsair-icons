@@ -88,6 +88,12 @@ export interface IconMotion {
   apart?: number;
   /** For a style whose drawing has its elements in another order: the index there of each part. */
   map?: Readonly<Partial<Record<string, readonly number[]>>>;
+  /**
+   * For a style with a movement of its own, made for its drawing: played in place
+   * of `tracks`, with parts by index in that drawing. `still` lists it too, so an
+   * engine from before this field keeps it still.
+   */
+  styles?: Readonly<Partial<Record<string, Pick<IconMotion, "tracks" | "add" | "apart">>>>;
 }
 
 export interface AnimatedIconProps<Variant extends string> extends Omit<
@@ -253,9 +259,16 @@ function place(
   }));
 }
 
-/** Nothing moves in a style the build marked as still. */
-function planFor(motion: IconMotion, variant: string): Plan | null {
-  if (motion.still?.includes(variant)) return null;
+/** The movement a style plays: its own, the one of the icon, or none when the build marked it as still. */
+function motionIn(motion: IconMotion, variant: string): IconMotion | null {
+  const own = motion.styles?.[variant];
+  if (own) return { ...motion, map: {}, add: [], apart: 0, ...own };
+  return motion.still?.includes(variant) ? null : motion;
+}
+
+function planFor(drawn: IconMotion, variant: string): Plan | null {
+  const motion = motionIn(drawn, variant);
+  if (!motion) return null;
   return {
     ...motion,
     targets: (svg) => {
@@ -661,7 +674,7 @@ export function createAnimatedIcon<Variant extends string>(
     }
 
     const moving: CSSProperties = { overflow: "visible", ...style };
-    const { add = [], apart = 0 } = motion.still?.includes(variant) ? {} : motion;
+    const { add = [], apart = 0 } = motionIn(motion, variant) ?? {};
     // Right after the drawing, so the parts of a track count on from it.
     const added = add.map(([Tag, shape], index) => <Tag key={index} {...shape} />);
     const inside = added.splice(0, apart && added.length - apart);

@@ -6,7 +6,75 @@
   "family": "actions",
   "duration": 850,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "split": [
+        {
+          "part": 0,
+          "segments": [
+            "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0zM10.5 7h3a5 5 0 0 1 0 10h-3a5 5 0 0 1 0-10z",
+            "M5.6 12a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0-12.8 0zM7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0z",
+            "M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0z"
+          ]
+        }
+      ],
+      "extras": ["<path d=\"M2.6 12.4q9.4 6.2 18.8 0\" fill=\"none\"/>"],
+      "tracks": [
+        {
+          "parts": ["0.2"],
+          "origin": "12 13",
+          "frames": [
+            { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.22, "x": -2.7, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.5, "x": 2.5 },
+            { "offset": 0.6, "x": 1.6, "scale": [1, 0.35], "easing": "steps(1, end)" },
+            { "offset": 0.61, "x": 1.6, "scale": [1, 0.35], "opacity": 0 },
+            { "offset": 0.72, "scale": [1, 0.35], "opacity": 0, "easing": "steps(1, end)" },
+            { "offset": 0.73, "scale": [1, 0.35], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            {}
+          ]
+        },
+        {
+          "parts": ["0.1"],
+          "origin": "12 13",
+          "frames": [
+            { "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.22, "x": -1.5, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.5, "x": 1.4 },
+            { "offset": 0.6, "x": 0.9, "scale": [1, 0.35], "easing": "steps(1, end)" },
+            { "offset": 0.61, "x": 0.9, "scale": [1, 0.35], "opacity": 0 },
+            { "offset": 0.72, "scale": [1, 0.35], "opacity": 0, "easing": "steps(1, end)" },
+            { "offset": 0.73, "scale": [1, 0.35], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            {}
+          ]
+        },
+        {
+          "parts": ["0.0"],
+          "origin": "12 13",
+          "frames": [
+            {},
+            { "offset": 0.5 },
+            { "offset": 0.6, "scale": [1, 0.35], "easing": "steps(1, end)" },
+            { "offset": 0.61, "scale": [1, 0.35], "opacity": 0 },
+            { "offset": 0.72, "scale": [1, 0.35], "opacity": 0, "easing": "steps(1, end)" },
+            { "offset": 0.73, "scale": [1, 0.35], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            {}
+          ]
+        },
+        {
+          "parts": ["e0"],
+          "frames": [
+            { "opacity": 0 },
+            { "offset": 0.6, "opacity": 0, "easing": "steps(1, end)" },
+            { "offset": 0.61, "opacity": 1 },
+            { "offset": 0.72, "opacity": 1, "easing": "steps(1, end)" },
+            { "offset": 0.73, "opacity": 0 },
+            { "opacity": 0 }
+          ]
+        }
+      ]
+    }
+  },
   "extras": ["<path d=\"M2.6 12.4q9.4 6.2 18.8 0\"/>"],
   "tracks": [
     {

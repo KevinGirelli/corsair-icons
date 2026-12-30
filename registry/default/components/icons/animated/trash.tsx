@@ -66,5 +66,41 @@ export const Trash = /* @__PURE__ */ createAnimatedIcon(TrashStatic, {
     },
   ],
   still: ["filled"],
+  ...{
+    styles: {
+      filled: {
+        tracks: [
+          {
+            parts: [1, 2],
+            origin: [3, 6],
+            run: [
+              [0],
+              [0.1, 0, 0.5, 1.5],
+              [0.32, 0, -0.3, -14],
+              [0.42, 0, -0.3, -12.5],
+              [0.56, 0, 0.7],
+              [0.68, 0, -0.3, -4.5],
+              [0.8, 0, 0.2],
+              [1],
+            ],
+            easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", "", "cubic-bezier(0.55, 0, 0.9, 0.5)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.55, 0, 0.9, 0.5)", ""],
+          },
+          {
+            parts: [0],
+            origin: [12, 22],
+            run: [
+              [0],
+              [0.1],
+              [0.316, 0, 0, 0, 0.98, 1.02],
+              [0.541],
+              [0.613, 0, 0, 0, 1.08, 0.93],
+              [1],
+            ],
+            easing: ["", "", "", "", 0.5],
+          },
+        ],
+      },
+    },
+  },
 });
 export { Trash as TrashIcon };

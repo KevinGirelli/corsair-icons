@@ -77,5 +77,101 @@ export const Calculator = /* @__PURE__ */ createAnimatedIcon(CalculatorStatic, {
     },
   ],
   still: ["filled"],
+  ...{
+    styles: {
+      filled: {
+        tracks: [
+          {
+            parts: [4],
+            origin: [2, 12],
+            run: [
+              [0, 4.4, -6, 0, 0.589, 1, 0],
+              [0.08, 4.4, -6, 0, 0.589, 1],
+              [0.18, 4.4, -6, 0, 0.589, 1],
+              [0.24, 4.4, -6, 0, 0.424, 1],
+              [0.4, 4.4, -6, 0, 0.294, 1],
+              [0.57, 4.4, -6, 0, 0.147, 1],
+              [0.76, 4.4, -6, 0, 0, 1],
+              [1, 4.4, -6, 0, 0, 1, 0],
+            ],
+            easing: ["linear", "", "cubic-bezier(0.8, 0, 0.2, 1)", "cubic-bezier(0.8, 0, 0.2, 1)", "cubic-bezier(0.8, 0, 0.2, 1)", "cubic-bezier(0.8, 0, 0.2, 1)", "steps(1, end)"],
+          },
+          {
+            parts: [1],
+            origin: "center",
+            run: [
+              [0],
+              [0.06],
+              [0.2164, 0, 0, 0, 0.4],
+              [0.428],
+              [0.52, 0, 0, 0, 1, 1, 0],
+              [1, 0, 0, 0, 1, 1, 0],
+            ],
+            easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", "steps(1, end)"],
+          },
+          {
+            parts: [2],
+            origin: "center",
+            run: [
+              [0],
+              [0.22],
+              [0.3764, 0, 0, 0, 0.4],
+              [0.588],
+              [0.68, 0, 0, 0, 1, 1, 0],
+              [1, 0, 0, 0, 1, 1, 0],
+            ],
+            easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", "steps(1, end)"],
+          },
+          {
+            parts: [3],
+            origin: "center",
+            run: [
+              [0],
+              [0.38],
+              [0.5364, 0, 0, 0, 0.4],
+              [0.748],
+              [0.84, 0, 0, 0, 1, 1, 0],
+              [1, 0, 0, 0, 1, 1, 0],
+            ],
+            easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", "steps(1, end)"],
+          },
+          {
+            parts: [5],
+            origin: [16, 16],
+            run: [
+              [0],
+              [0.54],
+              [0.6964, 0, 0, 0, 0.8, 0.68],
+              [0.908],
+              [1, 0, 0, 0, 1, 1, 0],
+            ],
+            easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.3, 0, 0.2, 1)", "steps(1, end)"],
+          },
+        ],
+        add: [
+          [
+            "circle",
+            { cx: "8", cy: "10", r: "2", fill: "none", opacity: "0" },
+          ],
+          [
+            "circle",
+            { cx: "12", cy: "14", r: "2", fill: "none", opacity: "0" },
+          ],
+          [
+            "circle",
+            { cx: "16", cy: "10", r: "2", fill: "none", opacity: "0" },
+          ],
+          [
+            "path",
+            { d: "M2 11.4h18v1.2h-18z", opacity: "0" },
+          ],
+          [
+            "path",
+            { d: "M14 14a2 2 0 0 1 4 0V18a2 2 0 0 1-4 0z", fill: "none", opacity: "0" },
+          ],
+        ],
+      },
+    },
+  },
 });
 export { Calculator as CalculatorIcon };

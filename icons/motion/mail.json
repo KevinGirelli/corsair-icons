@@ -6,7 +6,74 @@
   "family": "communication",
   "duration": 850,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "split": [
+        {
+          "part": 0,
+          "segments": [
+            "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM4.075 4H19.925V5.95L22.075 9.324L13.075 15.057A2 2 0 0 1 10.925 15.057L1.925 9.324L4.075 5.95z",
+            "M4.075 4H19.925V5.95L12 10.999L4.075 5.95z"
+          ]
+        }
+      ],
+      "extras": ["<path d=\"M4.5 4L11 .1a1.9 1.9 0 0 1 2 0L19.5 4z\"/>"],
+      "tracks": [
+        {
+          "parts": ["0.1"],
+          "origin": "12 4",
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+            { "offset": 0.17, "y": -0.55, "scale": [1, 0] },
+            {
+              "offset": 0.61,
+              "y": 0.8,
+              "scale": [1, 0],
+              "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+            },
+            { "offset": 0.74, "y": 1.44, "scale": [1.04, 0.95] },
+            {}
+          ]
+        },
+        {
+          "parts": ["e0"],
+          "origin": "12 4",
+          "frames": [
+            { "y": -0.55, "scale": [1, 0], "opacity": 0, "easing": "steps(1, end)" },
+            {
+              "offset": 0.17,
+              "y": -0.55,
+              "scale": [1, 0],
+              "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+            },
+            { "offset": 0.34, "y": -0.6 },
+            {
+              "offset": 0.52,
+              "y": -0.1,
+              "scale": [1, 0.94],
+              "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+            },
+            { "offset": 0.61, "y": 0.8, "scale": [1, 0], "easing": "steps(1, end)" },
+            { "y": 0.8, "scale": [1, 0], "opacity": 0 }
+          ]
+        },
+        {
+          "parts": ["0.0"],
+          "origin": "12 20",
+          "touch": true,
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.3, "scale": [0.97, 1.04], "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+            { "offset": 0.56, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.74, "scale": [1.04, 0.91] },
+            {}
+          ]
+        }
+      ]
+    }
+  },
   "split": [
     {
       "part": 0,

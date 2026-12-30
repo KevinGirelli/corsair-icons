@@ -14,13 +14,13 @@ import {
   choreographyMoments,
   drawnAt,
   engineChoreography,
+  isSolid,
   movingDrawing,
   movingIn,
   partAt,
   placedAt,
   resolveChoreography,
   styleMotion,
-  type Choreography,
   type Drawn,
   type EngineChoreography,
   type Matrix,
@@ -187,7 +187,7 @@ async function collisions(moving: Moving): Promise<Collision[]> {
     elements.map((index) => [index, elementInk(open, lines[index] ?? "", undefined)])
   );
   // The extras stay where they are when the whole icon moves, so they can meet the drawing.
-  const isExtra = (index: number) => index >= lines.length - moving.extras;
+  const stays = (index: number) => index >= lines.length - moving.apart;
   const pairs: [number, number][] = [];
   for (const a of elements) {
     for (const b of elements) {
@@ -228,7 +228,7 @@ async function collisions(moving: Moving): Promise<Collision[]> {
     };
     const ink = new Map<string, Uint8Array>();
     const inkAt = (index: number, withWhole: boolean) => {
-      const transform = [withWhole && !isExtra(index) ? whole : undefined, each.get(index)]
+      const transform = [withWhole && !stays(index) ? whole : undefined, each.get(index)]
         .filter((text) => text !== undefined)
         .join(" ");
       const key = `${index} ${transform}`;
@@ -247,7 +247,7 @@ async function collisions(moving: Moving): Promise<Collision[]> {
       // What does not show cannot touch anything.
       if (unseen.has(a) || unseen.has(b)) continue;
       // Two drawn parts keep their distance as the whole icon moves; it only grows and shrinks.
-      const withWhole = isExtra(a) !== isExtra(b);
+      const withWhole = stays(a) !== stays(b);
       // Far apart: there is nothing to draw. Without a box, only the drawing can tell.
       const [boxA, boxB] = [boxAt(a, withWhole), boxAt(b, withWhole)];
       if (boxA && boxB && apart(boxA, boxB)) continue;
@@ -439,7 +439,10 @@ function oval([a, b, c, d]: Matrix): number {
  */
 export function strokeFindings(moving: Moving): Finding[] {
   const shapes = [...parseSvg(moving.regular).shapes, ...moving.add];
+  const painted = isSolid(moving.regular);
   const directions = shapes.map((shape) => {
+    // In a solid drawing an area has no line to thicken. A dot filled by itself has its own limit.
+    if (!shape.attributes.fill && painted(shape)) return [];
     try {
       return directionsOf(shape);
     } catch {
@@ -483,23 +486,15 @@ export function strokeFindings(moving: Moving): Finding[] {
 }
 
 /**
- * A12: in the second format, a style the icon has plays its movement or says
- * `"static"`; it does not stay still because the build found no parts.
+ * A12: every style the icon has moves. One does not stay still because the
+ * build found no parts, or because the file says `"static"`.
  */
-export function styleFindings(
-  choreography: Choreography,
-  styles: StyleMotion,
-  variants: readonly string[]
-): Finding[] {
-  if (choreography.version !== 2) return [];
+export function styleFindings(styles: StyleMotion, variants: readonly string[]): Finding[] {
   return styles.still
     .filter((style) => variants.includes(style))
-    .filter(
-      (style) => choreography.variants?.[style as keyof Choreography["variants"]] !== "static"
-    )
     .map((style) => ({
       rule: "A12",
-      message: `${style} stays still: its drawing does not have the moved parts, or cannot show a split line; draw them, give their order in "variants", or say "${style}": "static"`,
+      message: `${style} stays still: its drawing does not have the moved parts, or cannot show a split line; give their order, or a movement of its own, in "variants"`,
     }));
 }
 
@@ -515,19 +510,27 @@ export async function qualityFindings(
   if (!moving) return { findings: [] };
   const styles = styleMotion(moving, drawings);
   const engine = engineChoreography(moving, styles);
+  const { own = {}, ...shared } = styles;
   const sharp =
-    variants.includes("sharp") && !styles.still.includes("sharp")
+    variants.includes("sharp") && !styles.still.includes("sharp") && !own.sharp
       ? { drawing: drawings.sharp ?? withSquareEnds(moving.regular), order: styles.map.sharp }
       : undefined;
+  const measured = async (movement: Moving, weighed: EngineChoreography, square?: SharpDrawing) => [
+    ...weightFindings(movement, weighed),
+    ...(await collisionFindings(movement, square)),
+    ...perceptibleFindings(movement),
+    ...genericFindings(movement),
+    ...strokeFindings(movement),
+  ];
+  const findings = await measured(moving, engineChoreography(moving, shared), sharp);
+  // The movement of its own of a style follows the same rules, on its drawing.
+  for (const [style, movement] of Object.entries(own)) {
+    for (const { rule, message } of await measured(movement, engineChoreography(movement))) {
+      findings.push({ rule, message: `in ${style}, ${message}` });
+    }
+  }
   return {
-    findings: [
-      ...weightFindings(moving, engine),
-      ...(await collisionFindings(moving, sharp)),
-      ...perceptibleFindings(moving),
-      ...genericFindings(moving),
-      ...strokeFindings(moving),
-      ...styleFindings(choreography, styles, variants),
-    ],
+    findings: [...findings, ...styleFindings(styles, variants)],
     shape: motionShape(engine),
   };
 }
