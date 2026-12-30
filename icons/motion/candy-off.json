@@ -1,0 +1,68 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Mum hiding the sweets: on top of the cupboard, found, behind the rice, found, inside her handbag, and she eats every one of them.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "16.5 7.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 9 },
+        { "offset": 0.24, "rotate": -4 },
+        { "offset": 0.48, "rotate": 5 },
+        { "offset": 0.6, "rotate": 12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "7.5 16.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": -3 },
+        { "offset": 0.36, "rotate": 10 },
+        { "offset": 0.48, "rotate": -5 },
+        { "offset": 0.6, "rotate": 12, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.97 },
+        { "offset": 0.24, "scale": 1.01 },
+        { "offset": 0.36, "scale": 0.95 },
+        { "offset": 0.48, "scale": 1.01 },
+        { "offset": 0.6, "scale": 0.89, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -2 },
+        { "offset": 0.24, "rotate": 1.5 },
+        { "offset": 0.36, "rotate": 3 },
+        { "offset": 0.48, "rotate": -1.5 },
+        { "offset": 0.6, "rotate": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

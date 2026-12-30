@@ -1,0 +1,59 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Three scoops in one bowl: the top one slips, back it goes, slips the other way, back again, a lick to keep it still, and they charge by weight.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 6.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 5, "x": 0.3 },
+        { "offset": 0.23, "rotate": -2 },
+        { "offset": 0.35, "rotate": -7, "x": -0.4 },
+        { "offset": 0.46, "rotate": 2 },
+        {
+          "offset": 0.58,
+          "y": 0.3,
+          "scale": [1, 0.92],
+          "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+        },
+        { "offset": 0.75, "y": -0.8, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "15.5 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 0.96] },
+        { "offset": 0.23, "scale": [1, 1.02] },
+        { "offset": 0.46, "scale": [1, 0.95] },
+        { "offset": 0.58, "scale": [1, 0.92], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 1.05] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 3 },
+        { "offset": 0.23, "rotate": -1 },
+        { "offset": 0.35, "rotate": -4 },
+        { "offset": 0.46, "rotate": 1 },
+        { "offset": 0.58, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": 3, "y": -1 },
+        {}
+      ]
+    }
+  ]
+}

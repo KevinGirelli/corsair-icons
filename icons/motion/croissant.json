@@ -1,0 +1,71 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Ordering a croissant in Paris: practise the pout, freeze, practise again, freeze, say it all in one go, and the waiter answers in English.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "variants": { "sharp": [0, 1, 2, 3, 4] },
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "16.4 8.4",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -4 },
+        { "offset": 0.23, "rotate": 2 },
+        { "offset": 0.35, "rotate": -5.5 },
+        { "offset": 0.46, "rotate": 2 },
+        { "offset": 0.59, "rotate": -8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "8.4 16.4",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 4 },
+        { "offset": 0.23, "rotate": -2 },
+        { "offset": 0.35, "rotate": 5.5 },
+        { "offset": 0.46, "rotate": -2 },
+        { "offset": 0.59, "rotate": 8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "9 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.97 },
+        { "offset": 0.23, "scale": 1.01 },
+        { "offset": 0.35, "scale": 0.95 },
+        { "offset": 0.46, "scale": 1.01 },
+        { "offset": 0.59, "scale": 0.91, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": 1.02 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -2 },
+        { "offset": 0.23, "rotate": 1 },
+        { "offset": 0.35, "rotate": -3.5 },
+        { "offset": 0.46, "rotate": 1 },
+        { "offset": 0.59, "scale": 0.96, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": 6.5 },
+        {}
+      ]
+    }
+  ]
+}

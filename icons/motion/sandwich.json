@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A toastie on the grill: press, it sizzles, press harder, it sizzles more, the smell reaches the living room, and the first bite burns your mouth.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 0.94] },
+        { "offset": 0.24, "scale": [1, 1.02] },
+        { "offset": 0.36, "scale": [1, 0.91] },
+        { "offset": 0.48, "scale": [1, 1.03] },
+        { "offset": 0.6, "scale": [1, 0.87], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 1.1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2, 3],
+      "origin": "13 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "scale": [1, 1.04] },
+        { "offset": 0.36, "scale": [1, 0.96] },
+        { "offset": 0.48, "scale": [1, 1.06] },
+        { "offset": 0.6, "scale": [1, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 1.09] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.4 },
+        { "offset": 0.24, "rotate": 0.8 },
+        { "offset": 0.36, "y": 0.6 },
+        { "offset": 0.48, "rotate": -1.2 },
+        { "offset": 0.6, "scale": [1.03, 0.97], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "y": -1, "rotate": -2.5 },
+        {}
+      ]
+    }
+  ]
+}
