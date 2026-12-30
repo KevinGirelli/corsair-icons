@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Adding up what you ate today: a bun, a juice, half a pizza, a sweet that does not count, another that does not count, and the salad is worth minus ten.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "6 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.05, 0.94] },
+        { "offset": 0.24, "scale": [0.98, 1.03] },
+        { "offset": 0.36, "scale": [1.07, 0.91] },
+        { "offset": 0.48, "scale": [1, 1.04] },
+        { "offset": 0.66, "scale": [0.91, 1.08], "rotate": -3 },
+        { "offset": 0.84, "scale": [1.03, 0.98], "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24 },
+        { "offset": 0.36, "rotate": -3 },
+        { "offset": 0.48, "rotate": 2 },
+        { "offset": 0.66, "rotate": 7 },
+        { "offset": 0.84, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

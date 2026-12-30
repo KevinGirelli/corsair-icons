@@ -4401,6 +4401,11 @@
       "by": ["Mary Read"],
       "ref": "#68"
     },
+    "lambda": {
+      "hash": "sha256:073b7143d1b78ae36df1847f46a74f51de226505b144b6898091d593b8666367",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
     "lamp": {
       "hash": "sha256:db58b3308bf88acf810bd9c135d4cc7cd19694ca5f2a5a50325c4c2b30dae345",
       "by": ["Mary Read"],
@@ -5671,6 +5676,11 @@
       "by": ["Mary Read"],
       "ref": "#36"
     },
+    "omega": {
+      "hash": "sha256:281cd683280f7fcbbcfbc393bc3ae1e6f1a6396e100df0509e942bde73ed9001",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
     "orbit": {
       "hash": "sha256:2040fb378c942cfafc9c590dc0883b6ec60fbcc78a3ec60f5b92cecf47bbd932",
       "by": ["Mary Read"],
@@ -5956,6 +5966,11 @@
       "by": ["Mary Read"],
       "ref": "#76"
     },
+    "phi": {
+      "hash": "sha256:be00720cda367bff158f00958434ab447830cf882dd0c4f87944b1636535cf72",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
     "philippine-peso": {
       "hash": "sha256:3e75b13ee4b27b0044f0d0d6e489401a4531276701ddbb6dbe56bdc58b6ef65c",
       "by": ["Mary Read"],
@@ -5995,6 +6010,11 @@
       "hash": "sha256:5bae0f1605e679ca9d9f0a5085acfaed1c01aa22431691e6c772fcf60ffb41fa",
       "by": ["Mary Read"],
       "ref": "#38"
+    },
+    "pi": {
+      "hash": "sha256:3aadb493ed255ee81f8bb7bb174a73e123e611667b5925067c3ea127bb236c4d",
+      "by": ["Mary Read"],
+      "ref": "#105"
     },
     "piano": {
       "hash": "sha256:573bc6283e876ad9bc888a65c4c468e1a75a1c142101bd2b75e4b11cf1afed58",
@@ -7026,6 +7046,11 @@
       "by": ["Mary Read"],
       "ref": "#33"
     },
+    "sigma": {
+      "hash": "sha256:9a359760be472198a6bfe077e7ae2785404969e8daa1c00a59e1cd89e8c543ac",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
     "signal": {
       "hash": "sha256:040fa7e5bbd022960bbb7b8dc1037014a4bf93b0b23a6906f95f012fc13c5a0d",
       "by": ["Mary Read"],
@@ -7825,6 +7850,31 @@
       "hash": "sha256:08147d7b5c4afaa265c82bc8d2ab35d059958e22944af920e01c7a764e1be360",
       "by": ["Mary Read"],
       "ref": "#101"
+    },
+    "tally-1": {
+      "hash": "sha256:5bba317508a72081f192e13a6f758161d6486077ae53281629ab32f99da3d401",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "tally-2": {
+      "hash": "sha256:c59bf9975515ae1ef941145b48fe4608b57ffc0602428e5219427859b4af2c37",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "tally-3": {
+      "hash": "sha256:89552953574eb22ef985ea1ae6968b0f90e915ad32d1539de29b0208cb82e0e9",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "tally-4": {
+      "hash": "sha256:e2e3eb8cbeb00f774f15c5c211c647fb4688e0fdab8a4ae63ebaf575021121c0",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "tally-5": {
+      "hash": "sha256:ed913033f0c48bb3dd8895e644e5179fb65c96222e523324d23c6f713b2c269e",
+      "by": ["Mary Read"],
+      "ref": "#105"
     },
     "target": {
       "hash": "sha256:b0a6f4a61be990d1d0d77dca202508b8d91fa2d7c616599ed55595d58a40678e",
@@ -8820,6 +8870,71 @@
       "hash": "sha256:94335951a22aad6fdc14b703643d1deded70f7cfeef57ec7d99a37f9ea858611",
       "by": ["Mary Read"],
       "ref": "#96"
+    },
+    "zodiac-aquarius": {
+      "hash": "sha256:7726bfb658c5fc7ce0c470b0024dc582265a980d47b123f843f310322a85af4f",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-aries": {
+      "hash": "sha256:f66bcc6ce203958d8ca73d84cb19e935674e5c42e8f64ccfe72066c7a031b514",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-cancer": {
+      "hash": "sha256:6bcd38b98b76aaa83054650924f4b929e5104e13d0c8cb23717ed4e232020ce8",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-capricorn": {
+      "hash": "sha256:bf10eb9324add1906518b06c59b399635361847c5ecbcd968b51cba8d5919202",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-gemini": {
+      "hash": "sha256:db6e741f75ef407cbae88a56289ff7744bbfc7a0c49923bc1fa480ac24c46482",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-leo": {
+      "hash": "sha256:d9c218bdcdf2346a27a7b6af00ec84eccc527445219517ad9c41e4a798442356",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-libra": {
+      "hash": "sha256:23d9b3b1b0323fbbadc307662840bf9fd90d07c461ac183e8d01c66085a3aaa2",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-ophiuchus": {
+      "hash": "sha256:bb92be6abc01c5455969ec681b3bc29a485f0856dc8ee75adbb5f3694600839a",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-pisces": {
+      "hash": "sha256:5b5fe7b5b77aa1a85c4084272df595853fde4e46b825c67a405724e25c3ee9d9",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-sagittarius": {
+      "hash": "sha256:c6a431869b36b4edcb743f1552bc57ea557f666df79888a55a117a224165e965",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-scorpio": {
+      "hash": "sha256:2462959855e364a4ede1441ffa56a9d6bb66bd5ecace09c231a9ea20cce5577d",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-taurus": {
+      "hash": "sha256:b288f9b59f9d00f7fd447965b515fc24b1eb67f7e8d0c6d77dc7005bd10b3163",
+      "by": ["Mary Read"],
+      "ref": "#105"
+    },
+    "zodiac-virgo": {
+      "hash": "sha256:fa7e7e703241e564307a4cb65199576e1fcb77bc7117fe47d42372f87d52fbf3",
+      "by": ["Mary Read"],
+      "ref": "#105"
     },
     "zoom-in": {
       "hash": "sha256:21a103cdd0724c5527b03bcf9a8aa0667422fcd02598e7cbda1f77adfbf31b6a",

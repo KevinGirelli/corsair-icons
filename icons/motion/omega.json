@@ -1,0 +1,26 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The end of the film: get up, there is a bonus scene, sit down, get up, another bonus scene, sit down, the lights come on, and it is only the cleaner.",
+  "family": "symbols",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [0.97, 1.07] },
+        { "offset": 0.27, "scale": [1.04, 0.88] },
+        { "offset": 0.41, "scale": [0.96, 1.09] },
+        { "offset": 0.55, "scale": [1.04, 0.87] },
+        { "offset": 0.74, "scale": [0.95, 1.1], "rotate": 4 },
+        { "offset": 0.89, "scale": [1.02, 0.97], "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}
