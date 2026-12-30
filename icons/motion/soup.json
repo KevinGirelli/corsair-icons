@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Grandma's soup: blow on it, still hot, blow harder, still hot, the guest is watching, swallow it anyway, and smile through the tears.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [5, 4, 3],
+      "origin": "11.5 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -5, "scale": [1, 0.94] },
+        { "offset": 0.24, "rotate": 3 },
+        { "offset": 0.36, "rotate": -7, "scale": [1, 0.9] },
+        { "offset": 0.48, "rotate": 3 },
+        { "offset": 0.6, "scale": [1, 0.82], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 1.12], "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "19.5 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24 },
+        { "offset": 0.36, "rotate": 5 },
+        { "offset": 0.48, "rotate": 2 },
+        { "offset": 0.6, "rotate": 8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -1.5 },
+        { "offset": 0.24, "rotate": 1 },
+        { "offset": 0.36, "rotate": -2.5 },
+        { "offset": 0.48, "rotate": 1.5 },
+        { "offset": 0.6, "y": 0.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "y": -1, "rotate": 3 },
+        {}
+      ]
+    }
+  ]
+}

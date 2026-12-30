@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The wine expert: swirl the glass, sniff, swirl again, sniff deeper, look very wise, and declare that it is made of grapes.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 5 },
+        { "offset": 0.23, "rotate": -5 },
+        { "offset": 0.35, "rotate": 7 },
+        { "offset": 0.47, "rotate": -7 },
+        { "offset": 0.59, "rotate": 1, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "rotate": 3, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -5 },
+        { "offset": 0.23, "rotate": 5 },
+        { "offset": 0.35, "rotate": -7 },
+        { "offset": 0.47, "rotate": 7 },
+        { "offset": 0.59, "scale": [0.96, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "rotate": -3 },
+        {}
+      ]
+    }
+  ]
+}

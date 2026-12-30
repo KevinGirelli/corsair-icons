@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The waiter's first day: balance, lean this way, balance, lean that way, smile as if it were on purpose, and the pudding carries on without him.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 3, 4],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -3 },
+        { "offset": 0.24, "rotate": 1 },
+        { "offset": 0.36, "rotate": 4, "y": -0.5 },
+        { "offset": 0.48, "rotate": -2, "y": -0.3 },
+        { "offset": 0.6, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "y": -1.4, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "origin": "5 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 1.2 },
+        { "offset": 0.24 },
+        { "offset": 0.36, "rotate": -1.8 },
+        { "offset": 0.48, "rotate": 1 },
+        { "offset": 0.6, "y": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "y": -0.3, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

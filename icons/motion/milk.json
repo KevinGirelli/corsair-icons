@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The cat on the edge of the counter: push it an inch, look you in the eye, push it one more inch, look you in the eye, lick a paw, and knock it over.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "16 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 0.6, "rotate": 1.5 },
+        { "offset": 0.23, "x": 0.6, "rotate": -1 },
+        { "offset": 0.35, "x": 1.1, "rotate": 3 },
+        { "offset": 0.47, "x": 1.1, "rotate": -1 },
+        { "offset": 0.6, "x": 0.8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "x": 0.9, "rotate": 6.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -4 },
+        { "offset": 0.23, "rotate": 3 },
+        { "offset": 0.35, "rotate": -6 },
+        { "offset": 0.47, "rotate": 4 },
+        { "offset": 0.6, "scale": [1, 0.85], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "rotate": -7, "scale": [1, 1.1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.47 },
+        { "offset": 0.6, "scale": [0.92, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1.12, 1] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A shaken fizzy drink: shake it, whistle innocently, shake it more, whistle again, hand it to your brother, and run.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "12 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": 0.6 },
+        { "offset": 0.22, "y": -0.4 },
+        { "offset": 0.33, "y": 1 },
+        { "offset": 0.44, "y": -0.6 },
+        { "offset": 0.57, "y": 1.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "y": -0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": -0.6 },
+        { "offset": 0.22, "y": 0.4 },
+        { "offset": 0.33, "y": -1 },
+        { "offset": 0.44, "y": 0.6 },
+        { "offset": 0.57, "y": -1.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "y": 0.9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 3 },
+        { "offset": 0.22, "rotate": -3 },
+        { "offset": 0.33, "rotate": 4.5 },
+        { "offset": 0.44, "rotate": -4.5 },
+        { "offset": 0.57, "scale": [1.03, 0.96], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.72, "y": -1.1 },
+        {}
+      ]
+    }
+  ]
+}
