@@ -35350,6 +35350,29 @@
       ]
     },
     {
+      "name": "animated-armenian-dram",
+      "type": "registry:component",
+      "title": "Armenian dram, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "armenian-dram",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/armenian-dram.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/armenian-dram"
+      ]
+    },
+    {
       "name": "animated-arrow-big-down",
       "type": "registry:component",
       "title": "Arrow big down, animated",
@@ -37144,6 +37167,29 @@
       ]
     },
     {
+      "name": "animated-bangladeshi-taka",
+      "type": "registry:component",
+      "title": "Bangladeshi taka, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bangladeshi-taka",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bangladeshi-taka.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bangladeshi-taka"
+      ]
+    },
+    {
       "name": "animated-banknote",
       "type": "registry:component",
       "title": "Banknote, animated",
@@ -38176,6 +38222,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/birdhouse"
+      ]
+    },
+    {
+      "name": "animated-bitcoin",
+      "type": "registry:component",
+      "title": "Bitcoin, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bitcoin",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bitcoin.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bitcoin"
       ]
     },
     {
@@ -45493,6 +45562,52 @@
       ]
     },
     {
+      "name": "animated-copyleft",
+      "type": "registry:component",
+      "title": "Copyleft, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copyleft",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copyleft.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copyleft"
+      ]
+    },
+    {
+      "name": "animated-copyright",
+      "type": "registry:component",
+      "title": "Copyright, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "copyright",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/copyright.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/copyright"
+      ]
+    },
+    {
       "name": "animated-corner-down-left",
       "type": "registry:component",
       "title": "Corner down left, animated",
@@ -45697,6 +45812,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cpu"
+      ]
+    },
+    {
+      "name": "animated-creative-commons",
+      "type": "registry:component",
+      "title": "Creative commons, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "creative-commons",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/creative-commons.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/creative-commons"
       ]
     },
     {
@@ -45996,6 +46134,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cupcake"
+      ]
+    },
+    {
+      "name": "animated-currency",
+      "type": "registry:component",
+      "title": "Currency, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "currency",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/currency.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/currency"
       ]
     },
     {
@@ -46804,6 +46965,29 @@
       ]
     },
     {
+      "name": "animated-dollar-sign",
+      "type": "registry:component",
+      "title": "Dollar sign, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "dollar-sign",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/dollar-sign.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/dollar-sign"
+      ]
+    },
+    {
       "name": "animated-donut",
       "type": "registry:component",
       "title": "Donut, animated",
@@ -47537,6 +47721,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/ethernet-port"
+      ]
+    },
+    {
+      "name": "animated-euro",
+      "type": "registry:component",
+      "title": "Euro, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "euro",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/euro.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/euro"
       ]
     },
     {
@@ -51151,6 +51358,29 @@
       ]
     },
     {
+      "name": "animated-georgian-lari",
+      "type": "registry:component",
+      "title": "Georgian lari, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "georgian-lari",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/georgian-lari.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/georgian-lari"
+      ]
+    },
+    {
       "name": "animated-germ",
       "type": "registry:component",
       "title": "Germ, animated",
@@ -53773,6 +54003,29 @@
       ]
     },
     {
+      "name": "animated-indian-rupee",
+      "type": "registry:component",
+      "title": "Indian rupee, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "indian-rupee",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/indian-rupee.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/indian-rupee"
+      ]
+    },
+    {
       "name": "animated-info",
       "type": "registry:component",
       "title": "Info, animated",
@@ -53911,6 +54164,29 @@
       ]
     },
     {
+      "name": "animated-japanese-yen",
+      "type": "registry:component",
+      "title": "Japanese yen, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "japanese-yen",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/japanese-yen.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/japanese-yen"
+      ]
+    },
+    {
       "name": "animated-joystick",
       "type": "registry:component",
       "title": "Joystick, animated",
@@ -53977,6 +54253,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/kayak"
+      ]
+    },
+    {
+      "name": "animated-kazakh-tenge",
+      "type": "registry:component",
+      "title": "Kazakh tenge, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "kazakh-tenge",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/kazakh-tenge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/kazakh-tenge"
       ]
     },
     {
@@ -59546,6 +59845,29 @@
       ]
     },
     {
+      "name": "animated-nepali-rupee",
+      "type": "registry:component",
+      "title": "Nepali rupee, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "nepali-rupee",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/nepali-rupee.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/nepali-rupee"
+      ]
+    },
+    {
       "name": "animated-network",
       "type": "registry:component",
       "title": "Network, animated",
@@ -61248,6 +61570,29 @@
       ]
     },
     {
+      "name": "animated-philippine-peso",
+      "type": "registry:component",
+      "title": "Philippine peso, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "philippine-peso",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/philippine-peso.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/philippine-peso"
+      ]
+    },
+    {
       "name": "animated-phone",
       "type": "registry:component",
       "title": "Phone, animated",
@@ -62165,6 +62510,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/popsicle"
+      ]
+    },
+    {
+      "name": "animated-pound-sterling",
+      "type": "registry:component",
+      "title": "Pound sterling, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pound-sterling",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pound-sterling.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pound-sterling"
       ]
     },
     {
@@ -64008,6 +64376,29 @@
       ]
     },
     {
+      "name": "animated-russian-ruble",
+      "type": "registry:component",
+      "title": "Russian ruble, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "russian-ruble",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/russian-ruble.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/russian-ruble"
+      ]
+    },
+    {
       "name": "animated-sailboat",
       "type": "registry:component",
       "title": "Sailboat, animated",
@@ -64120,6 +64511,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/satellite-dish"
+      ]
+    },
+    {
+      "name": "animated-saudi-riyal",
+      "type": "registry:component",
+      "title": "Saudi riyal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "saudi-riyal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/saudi-riyal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/saudi-riyal"
       ]
     },
     {
@@ -69298,6 +69712,29 @@
       ]
     },
     {
+      "name": "animated-swiss-franc",
+      "type": "registry:component",
+      "title": "Swiss franc, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "swiss-franc",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/swiss-franc.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/swiss-franc"
+      ]
+    },
+    {
       "name": "animated-switch-camera",
       "type": "registry:component",
       "title": "Switch camera, animated",
@@ -71503,6 +71940,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/tube-lotion"
+      ]
+    },
+    {
+      "name": "animated-turkish-lira",
+      "type": "registry:component",
+      "title": "Turkish lira, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "turkish-lira",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/turkish-lira.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/turkish-lira"
       ]
     },
     {

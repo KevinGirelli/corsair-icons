@@ -1,0 +1,68 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The drinking fountain in a Yerevan square: press, a trickle, lean lower, press harder, it squirts up your nose, and the whole queue saw it coming.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "17 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 3 },
+        { "offset": 0.28, "rotate": -2 },
+        { "offset": 0.42, "rotate": 5 },
+        { "offset": 0.56, "rotate": -3 },
+        { "offset": 0.73, "rotate": -8, "scale": [1, 1.03] },
+        { "offset": 0.89, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "17 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 0.6 },
+        { "offset": 0.28, "x": -0.6 },
+        { "offset": 0.42, "x": 1.1 },
+        { "offset": 0.56, "x": -0.5 },
+        { "offset": 0.73, "x": -1.4, "y": -0.3 },
+        { "offset": 0.89 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "17 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "x": -0.5 },
+        { "offset": 0.31, "x": 0.6 },
+        { "offset": 0.45, "x": -1 },
+        { "offset": 0.59, "x": 0.6 },
+        { "offset": 0.75, "x": -1 },
+        { "offset": 0.9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.42, "y": 0.3 },
+        { "offset": 0.56 },
+        { "offset": 0.73, "y": -1.1 },
+        { "offset": 0.89, "y": 0.2 },
+        {}
+      ]
+    }
+  ]
+}

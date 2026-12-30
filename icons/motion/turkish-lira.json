@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The Turkish ice cream man: hold out the cone, whip it back, turn it upside down, whip it back, hand over an empty one, and the kid nearly cries, then laughs.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "9 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": 1.2, "y": -0.6 },
+        { "offset": 0.24, "x": -1, "y": 0.5 },
+        { "offset": 0.37, "x": 1.4, "y": -0.7 },
+        { "offset": 0.49, "x": -1.2, "y": 0.6 },
+        { "offset": 0.68, "rotate": -8 },
+        { "offset": 0.85, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9 11.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.9, "y": 0.45 },
+        { "offset": 0.24, "x": 1, "y": -0.5 },
+        { "offset": 0.37, "x": -1.2, "y": 0.6 },
+        { "offset": 0.49, "x": 1.3, "y": -0.65 },
+        { "offset": 0.68, "rotate": -8 },
+        { "offset": 0.85, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": -3 },
+        { "offset": 0.37, "rotate": 4 },
+        { "offset": 0.49, "rotate": -5 },
+        { "offset": 0.68, "y": -1.2, "rotate": 6 },
+        { "offset": 0.85, "y": 0.2, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}
