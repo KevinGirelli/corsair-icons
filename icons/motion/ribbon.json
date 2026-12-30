@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The charity walk: one step, a friend joins, another step, one more joins, the whole street holding hands, and grandma crosses the line first.",
+  "family": "health",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4],
+      "origin": "12 11.2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -6 },
+        { "offset": 0.31, "rotate": 5 },
+        { "offset": 0.47, "rotate": -8, "scale": 1.02 },
+        { "offset": 0.62, "rotate": 7, "scale": 1.02 },
+        { "offset": 0.8, "scale": [0.96, 1.06] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "y": -0.4 },
+        { "offset": 0.31, "y": 0.3 },
+        { "offset": 0.47, "y": -0.6 },
+        { "offset": 0.62, "y": 0.2 },
+        { "offset": 0.8, "y": -1.1 },
+        {}
+      ]
+    }
+  ]
+}

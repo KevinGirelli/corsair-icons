@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The corner pharmacy: pop in for an aspirin, grab shampoo, grab batteries, grab chocolate, get home, and there is no aspirin.",
+  "family": "health",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 1.08 },
+        { "offset": 0.2, "scale": 0.9 },
+        { "offset": 0.32, "scale": 1.1 },
+        { "offset": 0.43, "scale": 0.88 },
+        { "offset": 0.57, "scale": 1.12, "rotate": -5 },
+        { "offset": 0.72, "scale": 0.86, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "x": -0.4 },
+        { "offset": 0.43, "x": 0.5 },
+        { "offset": 0.57, "y": -1 },
+        { "offset": 0.72, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

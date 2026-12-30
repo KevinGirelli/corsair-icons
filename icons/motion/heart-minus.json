@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Accidentally liking a photo from ten years ago: freeze, unlike it, check, put the phone down, breathe, and the notification is already there.",
+  "family": "health",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "18 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [0.82, 1] },
+        { "offset": 0.29, "scale": [1.03, 1] },
+        { "offset": 0.44, "scale": [0.8, 1] },
+        { "offset": 0.6, "scale": [0.8, 1] },
+        { "offset": 0.78, "scale": [1.04, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "11 15",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 1.04 },
+        { "offset": 0.29, "scale": 0.97 },
+        { "offset": 0.44, "scale": 0.91 },
+        { "offset": 0.6, "scale": 0.92 },
+        { "offset": 0.78, "scale": 1.04 },
+        {}
+      ]
+    }
+  ]
+}

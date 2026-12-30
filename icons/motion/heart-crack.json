@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A broken heart: cry, eat ice cream, cry, eat more ice cream, their song comes on, and suddenly the ice cream guy is kind of cute.",
+  "family": "health",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12.4 5.8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.15, 1] },
+        { "offset": 0.26, "scale": [0.95, 1] },
+        { "offset": 0.4, "scale": [1.2, 1] },
+        { "offset": 0.54, "scale": [0.94, 1] },
+        { "offset": 0.74, "scale": [0.85, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.02, 0.96] },
+        { "offset": 0.26 },
+        { "offset": 0.4, "scale": [1.03, 0.93] },
+        { "offset": 0.54 },
+        { "offset": 0.74, "y": -1, "rotate": -3 },
+        { "offset": 0.88, "scale": 0.99 },
+        {}
+      ]
+    }
+  ]
+}
