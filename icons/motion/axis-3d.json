@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "First go with a virtual reality headset: look up, look down, take a step, stretch an arm out, dodge the dragon, and knock over the vase.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "14.25 9.75",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 0.8, "y": -0.8 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "x": 1.2, "y": -1.2 },
+        { "offset": 0.56, "x": -0.2, "y": 0.2 },
+        { "offset": 0.74, "x": 1.4, "y": -1.4 },
+        { "offset": 0.89 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "9.75 14.25",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 0.5, "y": -0.5 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "x": 0.8, "y": -0.8 },
+        { "offset": 0.56, "x": -0.2, "y": 0.2 },
+        { "offset": 0.74, "x": 0.95, "y": -0.95 },
+        { "offset": 0.89 },
+        {}
+      ]
+    },
+    {
+      "origin": "4 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -3 },
+        { "offset": 0.28, "rotate": 3 },
+        { "offset": 0.42, "rotate": -4 },
+        { "offset": 0.56, "rotate": 4 },
+        { "offset": 0.74, "rotate": -6 },
+        { "offset": 0.89, "rotate": 1 },
+        {}
+      ]
+    }
+  ]
+}

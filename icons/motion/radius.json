@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A pair of compasses in art class: plant the point, turn slowly, the point slips, plant it again, turn crossly, and out comes an egg.",
+  "family": "symbols",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "rotate": -22 },
+        { "offset": 0.32, "rotate": 14 },
+        { "offset": 0.48, "rotate": -40 },
+        { "offset": 0.62, "rotate": -34 },
+        { "offset": 0.8, "rotate": 12 },
+        { "offset": 0.92, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16, "scale": 0.88 },
+        { "offset": 0.32, "scale": 1.03 },
+        { "offset": 0.48, "scale": 0.86 },
+        { "offset": 0.62, "scale": 0.95 },
+        { "offset": 0.8, "scale": 1.04 },
+        { "offset": 0.92 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.48, "rotate": -2 },
+        { "offset": 0.62, "y": -1.1 },
+        { "offset": 0.8, "scale": [1.04, 0.93] },
+        { "offset": 0.92, "scale": [0.99, 1.01] },
+        {}
+      ]
+    }
+  ]
+}
