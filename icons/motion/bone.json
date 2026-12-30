@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Fetch the bone: he brings it back, throw it further, he brings it back, throw it to the end of the yard, he lies down, and now you are the one fetching.",
+  "family": "health",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -14 },
+        { "offset": 0.27, "rotate": 5 },
+        { "offset": 0.43, "rotate": -20 },
+        { "offset": 0.56, "rotate": 8 },
+        { "offset": 0.75, "rotate": 18, "scale": 0.96 },
+        { "offset": 0.89, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 0.6, "y": -0.6 },
+        { "offset": 0.27 },
+        { "offset": 0.43, "x": 1.2, "y": -1.1 },
+        { "offset": 0.56, "x": -0.2, "y": 0.3 },
+        { "offset": 0.75, "y": 1 },
+        { "offset": 0.89, "y": -0.2 },
+        {}
+      ]
+    }
+  ]
+}

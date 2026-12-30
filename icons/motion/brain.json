@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Who was that actor: he was in the evening soap, no, the late one, he had a moustache, let it go, lights off, and your brain answers at three in the morning.",
+  "family": "health",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 6, 7],
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "scale": [1.05, 0.94], "rotate": -2 },
+        { "offset": 0.3, "scale": [0.97, 1.03], "rotate": 2 },
+        { "offset": 0.45, "scale": [1.06, 0.91], "rotate": -3 },
+        { "offset": 0.62, "scale": [1.02, 0.95] },
+        { "offset": 0.78, "scale": [0.97, 1.08] },
+        { "offset": 0.9, "scale": [1.01, 0.98] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "x": -0.4 },
+        { "offset": 0.3, "x": 0.5 },
+        { "offset": 0.45, "x": -0.7 },
+        { "offset": 0.62, "y": 1 },
+        { "offset": 0.78, "y": -0.7 },
+        {}
+      ]
+    }
+  ]
+}
