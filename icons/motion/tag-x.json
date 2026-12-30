@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The sticker that will not come off the mug: scrape it with a nail, it tears, scrape more, soak it, scrape it with a key, and that corner stays forever.",
+  "family": "commerce",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "origin": "19 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -7 },
+        { "offset": 0.23, "rotate": 7 },
+        { "offset": 0.35, "rotate": -9, "scale": 0.95 },
+        { "offset": 0.47, "rotate": 9 },
+        { "offset": 0.66, "scale": 0.75 },
+        { "offset": 0.84, "scale": 1.06 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 3, 4],
+      "origin": "19 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "rotate": 1.5 },
+        { "offset": 0.29, "rotate": -1 },
+        { "offset": 0.41, "rotate": 2 },
+        { "offset": 0.53, "rotate": -2 },
+        { "offset": 0.7, "rotate": 6.3, "scale": 0.98 },
+        { "offset": 0.86, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

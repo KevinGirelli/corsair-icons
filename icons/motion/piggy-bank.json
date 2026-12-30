@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The piggy bank before Christmas: swallow a coin, wag the tail, swallow another, see the hammer, blink, and swear it is a real pig.",
+  "family": "commerce",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "5 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -12 },
+        { "offset": 0.24, "rotate": 12 },
+        { "offset": 0.35, "rotate": -13 },
+        { "offset": 0.46, "rotate": 14 },
+        { "offset": 0.78, "rotate": -13 },
+        { "offset": 0.9, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "16 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.46 },
+        { "offset": 0.56, "scale": 1.15 },
+        { "offset": 0.64, "scale": [0.7, 0.45] },
+        { "offset": 0.72, "scale": 1.15 },
+        { "offset": 0.88 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -0.4, "scale": [1.02, 0.95] },
+        { "offset": 0.24, "y": 0.2 },
+        { "offset": 0.36, "y": -0.6, "scale": [1.03, 0.93] },
+        { "offset": 0.56, "rotate": -3, "y": -0.4 },
+        { "offset": 0.78, "rotate": 4, "y": -1 },
+        { "offset": 0.9, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Checking the price of a coat: turn the tag over, act casual, turn it again in case you read it wrong, let go, and say you never liked the colour.",
+  "family": "commerce",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "7.5 7.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "rotate": 14 },
+        { "offset": 0.29, "rotate": -6 },
+        { "offset": 0.44, "rotate": 17 },
+        { "offset": 0.59, "rotate": -9 },
+        { "offset": 0.74, "rotate": 6 },
+        { "offset": 0.88, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "y": -0.4 },
+        { "offset": 0.44, "y": -1 },
+        { "offset": 0.59, "y": 0.4 },
+        {}
+      ]
+    }
+  ]
+}
