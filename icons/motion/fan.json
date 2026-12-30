@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A fan stored since last summer: it hums and does not turn, hums louder and does not turn, gets a flick, thinks it over, and takes off.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 9 },
+        { "offset": 0.19, "rotate": -2 },
+        { "offset": 0.3, "rotate": 14 },
+        { "offset": 0.4, "rotate": -3 },
+        { "offset": 0.5, "rotate": -10, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+        { "rotate": 360 }
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.3, "scale": 0.9 },
+        { "offset": 0.5, "scale": 0.82, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "scale": 1.15 },
+        { "offset": 0.84 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 1 },
+        { "offset": 0.19, "rotate": -0.8 },
+        { "offset": 0.3, "rotate": 1.6 },
+        { "offset": 0.4, "rotate": -1 },
+        { "offset": 0.5, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": -1, "rotate": -1.5 },
+        {}
+      ]
+    }
+  ]
+}

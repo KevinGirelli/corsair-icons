@@ -1,0 +1,70 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Paperwork from the old job: it swallows a bit, chokes, swallows more, chokes, swallows it all at once, and spits out confetti.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": [1, 0.93] },
+        { "offset": 0.2, "scale": [1, 0.96] },
+        { "offset": 0.32, "scale": [1, 0.87] },
+        { "offset": 0.42, "scale": [1, 0.91] },
+        { "offset": 0.53, "scale": [1, 0.84], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "scale": [1, 1.04] },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 4],
+      "origin": "14 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": 0.5 },
+        { "offset": 0.2, "y": 0.2 },
+        { "offset": 0.32, "y": 0.9 },
+        { "offset": 0.42, "y": 0.4 },
+        { "offset": 0.53, "y": 0.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": 1.5, "scale": [1, 1.1] },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 6],
+      "origin": "10 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "y": 0.2 },
+        { "offset": 0.2, "y": 0.5 },
+        { "offset": 0.32, "y": 0.4 },
+        { "offset": 0.42, "y": 1 },
+        { "offset": 0.53, "y": 0.2, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "y": 1.6, "scale": [1, 1.15] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -0.8 },
+        { "offset": 0.2, "rotate": 1.2 },
+        { "offset": 0.32, "rotate": -1 },
+        { "offset": 0.42, "rotate": 1.5 },
+        { "offset": 0.53, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.67, "y": -1, "rotate": -1.5 },
+        {}
+      ]
+    }
+  ]
+}
