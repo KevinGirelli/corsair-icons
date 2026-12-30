@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Who does this kid take after: sings in the bath, burns the rice, loses the keys, nobody in the family is like that, and grandpa walks in singing, locked out.",
+  "family": "health",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -3 },
+        { "offset": 0.28, "rotate": 2 },
+        { "offset": 0.42, "rotate": -4, "scale": 0.97 },
+        { "offset": 0.57, "rotate": 2 },
+        { "offset": 0.76, "rotate": 5, "scale": 0.92 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 4, 5],
+      "origin": "17 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": 0.3, "y": -0.3 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "x": 0.5, "y": -0.5 },
+        { "offset": 0.57 },
+        { "offset": 0.76, "x": 0.6, "y": -0.6, "opacity": 0.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 6, 7, 8, 9],
+      "origin": "7 17",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -0.3, "y": 0.3 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "x": -0.5, "y": 0.5 },
+        { "offset": 0.57 },
+        { "offset": 0.76, "x": -0.6, "y": 0.6, "opacity": 0.5 },
+        {}
+      ]
+    }
+  ]
+}

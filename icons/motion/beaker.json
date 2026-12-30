@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Chemistry class: add a drop, nothing, add another, nothing, pour in the whole bottle, and the teacher comes out without her eyebrows.",
+  "family": "health",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -1, "rotate": 3 },
+        { "offset": 0.26, "y": 0.4, "rotate": -3 },
+        { "offset": 0.4, "y": -1.4, "rotate": 5 },
+        { "offset": 0.53, "y": 0.5, "rotate": -4 },
+        { "offset": 0.72, "y": -3, "rotate": -7 },
+        { "offset": 0.87, "y": 0.7, "rotate": 3 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4, "rotate": 2 },
+        { "offset": 0.53, "rotate": -1.5 },
+        { "offset": 0.72, "y": -1, "rotate": 3 },
+        { "offset": 0.87, "y": 0.2, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

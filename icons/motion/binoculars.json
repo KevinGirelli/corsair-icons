@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The new neighbour on the balcony: adjust the focus, look, adjust it more, look closer, he waves, and suddenly it is all about birdwatching.",
+  "family": "maps",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "17 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1, 0.89] },
+        { "offset": 0.27, "scale": [1, 1.1] },
+        { "offset": 0.42, "scale": [1, 0.89] },
+        { "offset": 0.56, "scale": [1, 1.1] },
+        { "offset": 0.88, "scale": [1, 0.95] },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "7 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1, 1.1] },
+        { "offset": 0.27, "scale": [1, 0.89] },
+        { "offset": 0.42, "scale": [1, 1.1] },
+        { "offset": 0.56, "scale": [1, 0.89] },
+        { "offset": 0.88, "scale": [1, 0.95] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.27, "y": -0.4 },
+        { "offset": 0.56, "y": -1.2, "rotate": -2 },
+        { "offset": 0.74, "y": 0.6, "rotate": 5 },
+        { "offset": 0.88, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}

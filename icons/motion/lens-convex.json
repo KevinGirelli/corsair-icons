@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Bottle-bottom glasses: take them off to clean, cannot find them, feel around the table, feel the cat, feel the forehead, and there they are.",
+  "family": "health",
+  "duration": 1000,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -7, "scale": [1.05, 1] },
+        { "offset": 0.28, "rotate": 5 },
+        { "offset": 0.42, "rotate": -12 },
+        { "offset": 0.56, "rotate": 10, "scale": [0.95, 1] },
+        { "offset": 0.72, "rotate": -14 },
+        { "offset": 0.87, "rotate": 3, "scale": [1.14, 0.97] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -0.7 },
+        { "offset": 0.28, "x": 0.6 },
+        { "offset": 0.42, "x": -1.1 },
+        { "offset": 0.56, "x": 1.1 },
+        { "offset": 0.72, "y": -1 },
+        { "offset": 0.87, "y": 0.3 },
+        {}
+      ]
+    }
+  ]
+}

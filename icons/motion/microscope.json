@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Focusing on a microbe: blurry, turn the knob, blurrier, turn it back, nearly, there it is, and it is waving at you.",
+  "family": "health",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3, 4, 5],
+      "origin": "10 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": 0.45 },
+        { "offset": 0.29, "y": -1 },
+        { "offset": 0.44, "y": 0.4 },
+        { "offset": 0.58, "y": -0.7 },
+        { "offset": 0.7, "y": 0.3 },
+        { "offset": 0.84, "y": -0.2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "10 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [0.94, 1] },
+        { "offset": 0.29, "scale": [1.05, 1] },
+        { "offset": 0.44, "scale": [0.9, 1] },
+        { "offset": 0.58, "scale": [1.03, 1] },
+        { "offset": 0.78, "scale": [1.12, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.29, "rotate": -1.5 },
+        { "offset": 0.44, "rotate": 1.5 },
+        { "offset": 0.58 },
+        { "offset": 0.78, "y": -1 },
+        {}
+      ]
+    }
+  ]
+}
