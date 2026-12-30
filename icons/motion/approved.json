@@ -256,6 +256,11 @@
       "by": ["Mary Read"],
       "ref": "#87"
     },
+    "armenian-dram": {
+      "hash": "sha256:944b3458a620a892cda522873c5fa3996d89aaaec0fecf6d4064f1ee80d783db",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "arrow-big-down": {
       "hash": "sha256:5a0a3a726270af0aceeef77c234c16dcdacfa0415943c2ddcd80e5b2e6ec08c5",
       "by": ["Mary Read"],
@@ -646,6 +651,11 @@
       "by": ["Mary Read"],
       "ref": "#97"
     },
+    "bangladeshi-taka": {
+      "hash": "sha256:8b1e83d6d88f5d4fe50a3e03a7a9220ba2c7e79536bfa7ff93db9208c6d70a2b",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "banknote": {
       "hash": "sha256:79049781feedea2f8c3b331bc41933a6651e77e0fac59de8edb2a17246d7702b",
       "by": ["Mary Read"],
@@ -870,6 +880,11 @@
       "hash": "sha256:d4746d2264889507a6766e124c8662b1e6140826366a85b88392a6032b77bce2",
       "by": ["Mary Read"],
       "ref": "#93"
+    },
+    "bitcoin": {
+      "hash": "sha256:64e9ae608b2c32a0ae19107a8a9ef571f1bc65078131b45a1477db427889cefa",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "blend": {
       "hash": "sha256:f9fc745a22587566c0a94844c69ad9f8fe19123215340946967bbd89056d107f",
@@ -2461,6 +2476,16 @@
       "by": ["Mary Read"],
       "ref": "#60"
     },
+    "copyleft": {
+      "hash": "sha256:5d97caeeb56685c05345751f0b473b3223117c9a232bca1828bb46d457a0d3f4",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
+    "copyright": {
+      "hash": "sha256:af9d84cc3d2dcdcb36e52ee9001bd8cc3b66658ea08cfb70ec72e7c12469a7f4",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "corner-down-left": {
       "hash": "sha256:c541329bc7e9740355dc4b7d2d4f8deebfcc78247df96d1870c34824e7ffc3d7",
       "by": ["Mary Read"],
@@ -2505,6 +2530,11 @@
       "hash": "sha256:f55eabf47c3ae726381616d03be37b3bde005bb27f0e5974c855a23d429e99d3",
       "by": ["Mary Read"],
       "ref": "#69"
+    },
+    "creative-commons": {
+      "hash": "sha256:bb705585c9f6465e8884a97a9e6f2f87e6606b568a322b744d40ebd0c2c18eb0",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "credit-card": {
       "hash": "sha256:80798489de813d493c526629675dd8c05254b52a3d98ba6b02fceffe1a1a83b5",
@@ -2570,6 +2600,11 @@
       "hash": "sha256:34322e95032035be745d69ea570e8bb49f94e48d11996acf244ad2f19a71a031",
       "by": ["Mary Read"],
       "ref": "#91"
+    },
+    "currency": {
+      "hash": "sha256:f110f3deb1678287adc0d6e4a4847f378b9b10f36ee00c7b556ce06d3a8da848",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "dam": {
       "hash": "sha256:e38e0a60792298893be1f0c776870a6ced5f8a12c30fb7d864cda07ee6eae2b8",
@@ -2746,6 +2781,11 @@
       "by": ["Mary Read"],
       "ref": "#93"
     },
+    "dollar-sign": {
+      "hash": "sha256:8a00394094f1b7f637d1266f3991a6052ad71a64eed72171a59f976942056ec3",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "donut": {
       "hash": "sha256:dc8a2f0ca2f784e9d183b554d83cbf76ff25369f5c70122b2dc8e427d5bfe33b",
       "by": ["Mary Read"],
@@ -2905,6 +2945,11 @@
       "hash": "sha256:d6371022227444e4f3ae00cb396ffe61a4496fbb6e59d7a5ab7c06ea716afa16",
       "by": ["Mary Read"],
       "ref": "#69"
+    },
+    "euro": {
+      "hash": "sha256:53fade83616ff7552130ef6c3784b98c6afc4fde378f4aff8b25b01c48782b32",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "ev-charger": {
       "hash": "sha256:43bf7892f36c1c5b4b36d6b49cc9fe273d0c62f43ce742b0076dfb30caa8fe97",
@@ -3691,6 +3736,11 @@
       "by": ["Mary Read"],
       "ref": "#101"
     },
+    "georgian-lari": {
+      "hash": "sha256:0a5e9cd58f3ce327d84d53626e83c457fa3215cbd0a7cc613b88454ccbcdaeed",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "germ": {
       "hash": "sha256:26e0463de5e23b82b95eed63edbfb8da94d7b6f5fd593bdb0315f6247118b98b",
       "by": ["Mary Read"],
@@ -4261,6 +4311,11 @@
       "by": ["Mary Read"],
       "ref": "#31"
     },
+    "indian-rupee": {
+      "hash": "sha256:5aa1f495622e1e025ac4f2fd65600b891cb6d57e1ce5032ce76cdd82912a880a",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "info": {
       "hash": "sha256:310a329ffde182e61b5f719634524c9cdf104c298a1c78847211164e7a346e99",
       "by": ["Mary Read"],
@@ -4291,6 +4346,11 @@
       "by": ["Mary Read"],
       "ref": "#97"
     },
+    "japanese-yen": {
+      "hash": "sha256:559b7f76e3f5439075dde1a53257096e878762fe6636b3533631ca70651cd03e",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "joystick": {
       "hash": "sha256:1ab0af617f021bf9b31c7b165572166aa9d007e23144756e8c164b87cf478e4e",
       "by": ["Mary Read"],
@@ -4305,6 +4365,11 @@
       "hash": "sha256:3d3f794b655f9ab237b8942743cbf246326292ae04ecd5358a485e58b17b7bbd",
       "by": ["Mary Read"],
       "ref": "#84"
+    },
+    "kazakh-tenge": {
+      "hash": "sha256:c84724651606960478753409d56abb1f847e276325b1f3f48ce24cb1ff60ba9f",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "key": {
       "hash": "sha256:6f4a8d35d091109e49e9ade6930c13e94c2675d9917656e7266bef53c231fa63",
@@ -5516,6 +5581,11 @@
       "by": ["Mary Read"],
       "ref": "#37"
     },
+    "nepali-rupee": {
+      "hash": "sha256:0902956744b4696ae849b6ac6100714698fa4d0bd94021484dc8daf6527bdd67",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "network": {
       "hash": "sha256:dec7c87c81e13758366b6ff7f9b5a04e9d5a30b3f6b41050afc1faca3cfd309c",
       "by": ["Mary Read"],
@@ -5886,6 +5956,11 @@
       "by": ["Mary Read"],
       "ref": "#76"
     },
+    "philippine-peso": {
+      "hash": "sha256:3e75b13ee4b27b0044f0d0d6e489401a4531276701ddbb6dbe56bdc58b6ef65c",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "phone": {
       "hash": "sha256:3cca1fe3748578ed64fe9d52bfb05a0605150e6b8471781ee6d194f2092462a5",
       "by": ["Mary Read"],
@@ -6085,6 +6160,11 @@
       "hash": "sha256:7ba052c8f23c3a9342558025920e0ba3b0fdd74d74b0b21bb1d8f44e597fed04",
       "by": ["Mary Read"],
       "ref": "#91"
+    },
+    "pound-sterling": {
+      "hash": "sha256:b92ed15a147b5bb4fe4d4a00e55c37db0540706d6b7b487e0231f481760bbe8f",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "power": {
       "hash": "sha256:676b169dfa920d3f6cde450f9b03e13e06823a6e2d7899fe5a1e2322f425d4f6",
@@ -6486,6 +6566,11 @@
       "by": ["Mary Read"],
       "ref": "#89"
     },
+    "russian-ruble": {
+      "hash": "sha256:ee4ea3e94540072e75fecd28a9ca53c6781f4370bb8fd2a104f27fa0c0271645",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "sailboat": {
       "hash": "sha256:41f1069658797935095ae1561fb0b83bc7f3b82e85f14504db5a0fc093610178",
       "by": ["Mary Read"],
@@ -6510,6 +6595,11 @@
       "hash": "sha256:01d6ced5fa1b834806f6e4b126e911b06fc98152a03f9ea81c8eaad3c55256c8",
       "by": ["Mary Read"],
       "ref": "#38"
+    },
+    "saudi-riyal": {
+      "hash": "sha256:ac1b27ae9e26c2986dcbd404a3b677fd86ba03f6951a8a349ccb9d220f5a0d51",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "save": {
       "hash": "sha256:60d52d8d39278fe2eba038784c7b9378d883b377b133a359be9e99e41cf11f6a",
@@ -7636,6 +7726,11 @@
       "by": ["Mary Read"],
       "ref": "#35"
     },
+    "swiss-franc": {
+      "hash": "sha256:9dd64bd8af5ff095107d6303ce76a7c15fd93f033b85b9ec7f6082c4ebc515d4",
+      "by": ["Mary Read"],
+      "ref": "#104"
+    },
     "switch-camera": {
       "hash": "sha256:1ae08b1bc6f30607d3915cf620e7c5aa50e19da762c3f8c32a63264bc84fec52",
       "by": ["Mary Read"],
@@ -8115,6 +8210,11 @@
       "hash": "sha256:530834b11031cb8ac094e1426ec47d5dc06365f5d0176a95d223a7f442817c3e",
       "by": ["Mary Read"],
       "ref": "#88"
+    },
+    "turkish-lira": {
+      "hash": "sha256:b3ff09bab457602d229edf59e487d187b83cc38856d3aec32f65cc34adccf1b6",
+      "by": ["Mary Read"],
+      "ref": "#104"
     },
     "turntable": {
       "hash": "sha256:3e98af27b10cad34550e72d8851d3a973c736d0bbde031be275c84eaca7211f8",

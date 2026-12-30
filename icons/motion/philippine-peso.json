@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A packed jeepney: room for one more, squeeze, room for one more, squeeze, the fare goes hand to hand up to the driver, and the change comes back the same way.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": 1.1 },
+        { "offset": 0.26, "x": -0.4 },
+        { "offset": 0.39, "x": 1.3 },
+        { "offset": 0.52, "x": -1.2 },
+        { "offset": 0.7, "x": 1.5 },
+        { "offset": 0.87, "x": -0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.4 },
+        { "offset": 0.26, "x": 1.1 },
+        { "offset": 0.39, "x": -1.2 },
+        { "offset": 0.52, "x": 1.3 },
+        { "offset": 0.7, "x": -1.5 },
+        { "offset": 0.87, "x": 0.3 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [0.97, 1.02] },
+        { "offset": 0.26, "scale": [1.02, 0.97] },
+        { "offset": 0.39, "scale": [0.95, 1.03], "rotate": -2 },
+        { "offset": 0.52, "scale": [1.03, 0.96], "rotate": 2 },
+        { "offset": 0.7, "y": -1, "rotate": -3 },
+        { "offset": 0.87, "y": 0.2, "rotate": 1 },
+        {}
+      ]
+    }
+  ]
+}

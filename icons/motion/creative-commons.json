@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The cat photo is free to use: on a poster, on a T-shirt, on a birthday cake, everybody gives credit, and the cat would like to be paid in tuna.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "6.5 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 0.8, "rotate": -10 },
+        { "offset": 0.27, "scale": 1.05 },
+        { "offset": 0.41, "scale": 0.75, "rotate": -14 },
+        { "offset": 0.55, "scale": 1.05 },
+        { "offset": 0.73, "y": -0.8 },
+        { "offset": 0.89 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "17 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13 },
+        { "offset": 0.27, "scale": 0.8, "rotate": 10 },
+        { "offset": 0.41, "scale": 1.05 },
+        { "offset": 0.55, "scale": 0.75, "rotate": 14 },
+        { "offset": 0.73, "y": -0.8 },
+        { "offset": 0.89 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -3 },
+        { "offset": 0.27, "rotate": 3 },
+        { "offset": 0.41, "rotate": -4 },
+        { "offset": 0.55, "rotate": 4 },
+        { "offset": 0.73, "y": -1, "scale": [1, 1.02] },
+        { "offset": 0.89, "y": 0.2 },
+        {}
+      ]
+    }
+  ]
+}
