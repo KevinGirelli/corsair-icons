@@ -1,0 +1,47 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Fog on the mountain road: the car ahead vanishes, comes back, the road sign vanishes, comes back, the whole road goes, and they arrive at the wrong house.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "11.5 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "scale": [0.85, 1], "opacity": 0.4 },
+        { "offset": 0.31, "x": 0.4 },
+        { "offset": 0.47, "scale": [0.8, 1], "x": 0.4, "opacity": 0.5 },
+        { "offset": 0.62, "x": 0.2 },
+        { "offset": 0.79, "scale": [0.75, 1], "opacity": 0.35 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "13 21",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "x": 1 },
+        { "offset": 0.31, "x": 2.2, "opacity": 0.4 },
+        { "offset": 0.47, "x": -0.5 },
+        { "offset": 0.62, "x": -2, "opacity": 0.5 },
+        { "offset": 0.79, "x": 1.4, "opacity": 0.35 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.31, "x": 0.5 },
+        { "offset": 0.62, "x": -0.6 },
+        { "offset": 0.79, "x": -1.1 },
+        {}
+      ]
+    }
+  ]
+}

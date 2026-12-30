@@ -1,0 +1,64 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A leak at night: a drip on the forehead, roll over, a drip on the ear, roll over again, a drip on the toe, and the moon watches it all.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "7 20",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": 1.6, "opacity": 0, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.14, "y": -0.8, "opacity": 0 },
+        { "offset": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.7, "y": 1.6, "opacity": 0, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.71, "y": -0.8, "opacity": 0 },
+        { "offset": 0.87, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "11 21",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.25 },
+        { "offset": 0.4, "y": 1.6, "opacity": 0, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { "offset": 0.41, "y": -0.8, "opacity": 0 },
+        { "offset": 0.57, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "16 9",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 3 },
+        { "offset": 0.4, "rotate": -8 },
+        { "offset": 0.57, "rotate": -3 },
+        { "offset": 0.7, "rotate": 4 },
+        { "offset": 0.87, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "8 21.5",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1.01, 0.97] },
+        { "offset": 0.3 },
+        { "offset": 0.4, "x": -0.3, "scale": [1.01, 0.95] },
+        { "offset": 0.57 },
+        { "offset": 0.7, "x": -0.3, "scale": [1.02, 0.91] },
+        { "offset": 0.87 },
+        {}
+      ]
+    }
+  ]
+}

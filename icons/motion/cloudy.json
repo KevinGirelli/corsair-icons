@@ -1,0 +1,37 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A cloud traffic jam: the front one inches along, the back one honks, inches along, honks louder, green light, and they were going opposite ways.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "9 14",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -0.8 },
+        { "offset": 0.29, "x": -0.5 },
+        { "offset": 0.44, "x": -1.5 },
+        { "offset": 0.58, "x": -1.1 },
+        { "offset": 0.78, "x": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9 14",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -0.8, "rotate": 1 },
+        { "offset": 0.29, "x": -0.5, "rotate": -5 },
+        { "offset": 0.44, "x": -1.5, "rotate": 1 },
+        { "offset": 0.58, "x": -1.1, "rotate": -7 },
+        { "offset": 0.78, "x": 1, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}

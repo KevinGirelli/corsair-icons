@@ -43423,6 +43423,29 @@
       ]
     },
     {
+      "name": "animated-cloud",
+      "type": "registry:component",
+      "title": "Cloud, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud"
+      ]
+    },
+    {
       "name": "animated-cloud-alert",
       "type": "registry:component",
       "title": "Cloud alert, animated",
@@ -43538,6 +43561,144 @@
       ]
     },
     {
+      "name": "animated-cloud-drizzle",
+      "type": "registry:component",
+      "title": "Cloud drizzle, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-drizzle",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-drizzle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-drizzle"
+      ]
+    },
+    {
+      "name": "animated-cloud-fog",
+      "type": "registry:component",
+      "title": "Cloud fog, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-fog",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-fog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-fog"
+      ]
+    },
+    {
+      "name": "animated-cloud-hail",
+      "type": "registry:component",
+      "title": "Cloud hail, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-hail",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-hail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-hail"
+      ]
+    },
+    {
+      "name": "animated-cloud-lightning",
+      "type": "registry:component",
+      "title": "Cloud lightning, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-lightning",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-lightning.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-lightning"
+      ]
+    },
+    {
+      "name": "animated-cloud-moon",
+      "type": "registry:component",
+      "title": "Cloud moon, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-moon",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-moon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-moon"
+      ]
+    },
+    {
+      "name": "animated-cloud-moon-rain",
+      "type": "registry:component",
+      "title": "Cloud moon rain, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-moon-rain",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-moon-rain.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-moon-rain"
+      ]
+    },
+    {
       "name": "animated-cloud-off",
       "type": "registry:component",
       "title": "Cloud off, animated",
@@ -43558,6 +43719,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cloud-off"
+      ]
+    },
+    {
+      "name": "animated-cloud-rain",
+      "type": "registry:component",
+      "title": "Cloud rain, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-rain",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-rain.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-rain"
+      ]
+    },
+    {
+      "name": "animated-cloud-rain-wind",
+      "type": "registry:component",
+      "title": "Cloud rain wind, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-rain-wind",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-rain-wind.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-rain-wind"
+      ]
+    },
+    {
+      "name": "animated-cloud-snow",
+      "type": "registry:component",
+      "title": "Cloud snow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-snow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-snow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-snow"
+      ]
+    },
+    {
+      "name": "animated-cloud-sun",
+      "type": "registry:component",
+      "title": "Cloud sun, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-sun",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-sun.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-sun"
+      ]
+    },
+    {
+      "name": "animated-cloud-sun-rain",
+      "type": "registry:component",
+      "title": "Cloud sun rain, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloud-sun-rain",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloud-sun-rain.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloud-sun-rain"
       ]
     },
     {
@@ -43604,6 +43880,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cloud-upload"
+      ]
+    },
+    {
+      "name": "animated-cloudy",
+      "type": "registry:component",
+      "title": "Cloudy, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cloudy",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cloudy.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cloudy"
       ]
     },
     {
@@ -45559,6 +45858,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/earth-lock"
+      ]
+    },
+    {
+      "name": "animated-eclipse",
+      "type": "registry:component",
+      "title": "Eclipse, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "eclipse",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/eclipse.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/eclipse"
       ]
     },
     {
@@ -50527,6 +50849,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/hat-glasses"
+      ]
+    },
+    {
+      "name": "animated-haze",
+      "type": "registry:component",
+      "title": "Haze, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "haze",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/haze.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/haze"
       ]
     },
     {
@@ -56234,6 +56579,52 @@
       ]
     },
     {
+      "name": "animated-moon",
+      "type": "registry:component",
+      "title": "Moon, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "moon",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/moon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/moon"
+      ]
+    },
+    {
+      "name": "animated-moon-star",
+      "type": "registry:component",
+      "title": "Moon star, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "moon-star",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/moon-star.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/moon-star"
+      ]
+    },
+    {
       "name": "animated-mop",
       "type": "registry:component",
       "title": "Mop, animated",
@@ -59819,6 +60210,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/radio-tower"
+      ]
+    },
+    {
+      "name": "animated-rainbow",
+      "type": "registry:component",
+      "title": "Rainbow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rainbow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rainbow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rainbow"
       ]
     },
     {
@@ -65638,6 +66052,144 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/sun"
+      ]
+    },
+    {
+      "name": "animated-sun-dim",
+      "type": "registry:component",
+      "title": "Sun dim, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sun-dim",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sun-dim.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sun-dim"
+      ]
+    },
+    {
+      "name": "animated-sun-medium",
+      "type": "registry:component",
+      "title": "Sun medium, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sun-medium",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sun-medium.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sun-medium"
+      ]
+    },
+    {
+      "name": "animated-sun-moon",
+      "type": "registry:component",
+      "title": "Sun moon, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sun-moon",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sun-moon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sun-moon"
+      ]
+    },
+    {
+      "name": "animated-sun-snow",
+      "type": "registry:component",
+      "title": "Sun snow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sun-snow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sun-snow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sun-snow"
+      ]
+    },
+    {
+      "name": "animated-sunrise",
+      "type": "registry:component",
+      "title": "Sunrise, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sunrise",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sunrise.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sunrise"
+      ]
+    },
+    {
+      "name": "animated-sunset",
+      "type": "registry:component",
+      "title": "Sunset, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sunset",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sunset.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sunset"
       ]
     },
     {

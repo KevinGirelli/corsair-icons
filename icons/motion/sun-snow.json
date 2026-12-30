@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Four seasons in one day: out in shorts and it freezes, on with the scarf and it boils, off again and it snows, so the whole closet goes in the backpack.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 7, 9, 10],
+      "origin": "10 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 1.1 },
+        { "offset": 0.3, "scale": 0.92, "opacity": 0.45 },
+        { "offset": 0.47, "scale": 1.12 },
+        { "offset": 0.64, "scale": 0.9, "opacity": 0.4 },
+        { "offset": 0.82, "scale": 1.04 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "10 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 1.06 },
+        { "offset": 0.3, "scale": 0.96 },
+        { "offset": 0.47, "scale": 1.08 },
+        { "offset": 0.64, "scale": 0.92 },
+        {}
+      ]
+    },
+    {
+      "parts": [3, 4, 5, 6, 8],
+      "origin": "15 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 0.96 },
+        { "offset": 0.3, "scale": 1.06 },
+        { "offset": 0.47, "scale": 0.94 },
+        { "offset": 0.64, "scale": 1.09 },
+        { "offset": 0.82, "scale": 0.98 },
+        {}
+      ]
+    }
+  ]
+}
