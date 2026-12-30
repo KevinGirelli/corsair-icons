@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The cat at five in the morning: stare, meow, come closer, meow louder, one slow blink, and the bowl is still full.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 2],
+      "origin": "12 14.2",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1, 1.12] },
+        { "offset": 0.27, "scale": [0.99, 0.9] },
+        { "offset": 0.41, "scale": [1, 1.12] },
+        { "offset": 0.58, "opacity": 0.3 },
+        { "offset": 0.72, "opacity": 0.35 },
+        { "offset": 0.86 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "12 16.4",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "y": -0.15 },
+        { "offset": 0.27, "y": -0.12 },
+        { "offset": 0.41, "y": -0.15 },
+        { "offset": 0.52, "y": -0.1, "scale": 0.92 },
+        { "offset": 0.72, "y": -0.05 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 3 },
+        { "offset": 0.27, "rotate": 1, "y": -0.4 },
+        { "offset": 0.41, "rotate": 5 },
+        { "offset": 0.52, "rotate": 3, "y": -0.7 },
+        { "offset": 0.66, "rotate": -1 },
+        { "offset": 0.82, "rotate": -6 },
+        {}
+      ]
+    }
+  ]
+}

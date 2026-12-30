@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The squirrel in the park: ask for a biscuit, make a cute face, ask for another, fill both cheeks, ask for one more, and run off with the packet.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 22",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 3 },
+        { "offset": 0.24, "rotate": 1 },
+        { "offset": 0.36, "rotate": 4.5 },
+        { "offset": 0.48, "rotate": 1.5 },
+        { "offset": 0.61, "rotate": 6, "y": -0.4 },
+        { "offset": 0.79, "x": -1, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "18 13",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 1.12 },
+        { "offset": 0.24, "opacity": 0.45 },
+        { "offset": 0.36, "scale": 1.12 },
+        { "offset": 0.48 },
+        { "offset": 0.61, "scale": 1.12 },
+        { "offset": 0.79, "opacity": 0.45 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "15.2 22",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.24, "rotate": -3 },
+        { "offset": 0.36, "rotate": 2 },
+        { "offset": 0.48, "rotate": -5 },
+        { "offset": 0.61, "rotate": 3 },
+        { "offset": 0.79, "rotate": -7 },
+        {}
+      ]
+    }
+  ]
+}

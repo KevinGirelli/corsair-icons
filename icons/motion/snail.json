@@ -1,0 +1,65 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A snail moving house: put the house on your back, go one inch, have a rest, go one more inch, get rained on, and here we are, same spot.",
+  "family": "nature",
+  "duration": 1500,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "19.1 5.2",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -7 },
+        { "offset": 0.25, "rotate": 4 },
+        { "offset": 0.39, "rotate": -9 },
+        { "offset": 0.53, "rotate": 4 },
+        { "offset": 0.67, "rotate": 10 },
+        { "offset": 0.84, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "20.9 5.2",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 5 },
+        { "offset": 0.25, "rotate": -3 },
+        { "offset": 0.39, "rotate": 8 },
+        { "offset": 0.53, "rotate": -4 },
+        { "offset": 0.67, "rotate": -10 },
+        { "offset": 0.84, "rotate": 6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "10 13",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -3 },
+        { "offset": 0.25, "rotate": -1 },
+        { "offset": 0.39, "rotate": -5 },
+        { "offset": 0.53, "rotate": -2 },
+        { "offset": 0.67, "rotate": -7 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "x": -0.3 },
+        { "offset": 0.25, "x": 0.5 },
+        { "offset": 0.39, "x": 0.4, "y": 0.1 },
+        { "offset": 0.53, "x": 1.1 },
+        { "offset": 0.67, "x": 1, "y": 0.4 },
+        { "offset": 0.84, "x": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

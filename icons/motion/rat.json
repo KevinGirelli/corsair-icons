@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A little mouse in the kitchen at night: sniff, stop, sniff further, stop, the light comes on, and it pretends to be a slipper.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "6 18",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -2.5 },
+        { "offset": 0.22 },
+        { "offset": 0.34, "rotate": -4.5 },
+        { "offset": 0.47, "rotate": -1 },
+        { "offset": 0.6, "rotate": -6, "y": -0.3 },
+        { "offset": 0.78, "rotate": 1.5, "y": 0.3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "16 9",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": 1.1 },
+        { "offset": 0.22 },
+        { "offset": 0.47 },
+        { "offset": 0.6, "scale": 1.12 },
+        { "offset": 0.78, "opacity": 0.35 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "16 18",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": [0.97, 1] },
+        { "offset": 0.34, "scale": [0.93, 1] },
+        { "offset": 0.47, "scale": [1.02, 1] },
+        { "offset": 0.6, "scale": [0.88, 1] },
+        { "offset": 0.78, "scale": [1.02, 1] },
+        {}
+      ]
+    }
+  ]
+}
