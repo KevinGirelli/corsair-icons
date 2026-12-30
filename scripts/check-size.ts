@@ -88,7 +88,14 @@ for (const record of readManifest(root).icons) {
   const movement = movementOf(record, choreographies, sources);
   if (!movement || !isApproved(approvals, name, movement)) continue;
   const { engine } = buildMotion(movement.choreography, movement.drawings, movement.base);
-  const bytes = motionBytes(engine);
+  // A7 measures the movement of its own of a style apart from the one of the icon.
+  const { styles = {}, ...shared } = engine;
+  const { duration, easing, cycle } = engine;
+  const movements = [
+    shared,
+    ...Object.values(styles).flatMap((own) => (own ? [{ duration, easing, cycle, ...own }] : [])),
+  ];
+  const bytes = Math.max(...movements.map(motionBytes));
   if (bytes > heaviest.bytes) heaviest = { name, bytes };
 }
 

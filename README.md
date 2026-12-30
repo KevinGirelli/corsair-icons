@@ -98,7 +98,7 @@ They take the props of the icon and three more:
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `animate`             | `"hover"`, `"click"`, `"focus"`, `"loop"` or `"active"`, or a list of them. Hover, click and focus run it once; a trigger during a run is ignored. |
 | `active`              | With `animate="active"`, `true` holds the icon in its end state and `false` brings it back, from wherever it is.                                   |
-| `onAnimationComplete` | Called when a run ends. Not called when nothing moves: with reduced motion, or in a style where the icon stays still.                              |
+| `onAnimationComplete` | Called when a run ends. Not called when nothing moves, as with reduced motion.                                                                     |
 
 - **What starts it.** The nearest `button`, `a`, `[role=button]`, `[role=menuitem]` or `[data-icon-trigger]` around the icon, or the icon itself. A touch does not count as hover, and focus counts only from the keyboard.
 - **Reduced motion.** When the system asks for less motion nothing moves, and `active` jumps to its end state.
@@ -127,7 +127,7 @@ They take the props of the icon and three more:
 
 - **Tuning.** `--icon-duration` sets the length of a run, from 150 to 1600 ms. A loop cycle goes from 800 to 3600 ms: it grows with the run in an icon that rests between runs, and is twice the run in the others. `--icon-ease` sets the easing.
 
-Every icon has an animated copy, with an animation made by hand for what it shows: an arrow hops where it points, the three dots of `ellipsis` make a little wave. Moving is a choice: `search` is the static icon and `animated-search` the one that moves. In a style whose drawing does not have the parts an animation moves, such as some `filled` icons, the icon stays still.
+Every icon has an animated copy, with an animation made by hand for what it shows: an arrow hops where it points, the three dots of `ellipsis` make a little wave. Moving is a choice: `search` is the static icon and `animated-search` the one that moves. It moves in every style the icon has: where a drawing does not have the parts of the regular one, as in some `filled` icons, the animation is made again for that drawing.
 
 Only `transform` and `opacity` move, with the Web Animations API, so nothing re-renders while an icon moves. React Native gets animated icons later.
 

@@ -15,6 +15,7 @@ import path from "node:path";
 import { inkOf } from "./ink.ts";
 import type { IconRecord } from "./manifest.ts";
 import { elementLines, MAX_REACH, parseOrigin, partsHash, posed, reach } from "./motion.ts";
+import { withSquareEnds } from "./sharp.ts";
 import { piecesOf } from "./split.ts";
 import { orderedAttributes, paintedBox, parseSvg, type Shape, type ShapeTag } from "./svg.ts";
 
@@ -93,10 +94,30 @@ export const STYLE_NAMES = ["thin", "light", "bold", "sharp", "filled", "duotone
 export type StyleName = (typeof STYLE_NAMES)[number];
 
 /**
- * How a style plays: `auto` finds the parts in its drawing, `static` keeps it
- * still, and a list gives the index in its drawing of each regular element.
+ * The movement of a style whose drawing does not have the parts of the regular
+ * one, such as a solid with the details cut out: its parts are the elements of
+ * that drawing. The trigger and the times are the ones of the file. Its extras
+ * go along with the whole icon, so one can cover a cut-out detail as it turns.
  */
-export type StyleRule = "auto" | "static" | number[];
+export interface OwnMovement {
+  tracks: Track[];
+  extras?: string[];
+  split?: Split[];
+}
+
+/** The styles that may have a movement of their own: the ones with their own drawing. */
+export const OWN_STYLES = ["sharp", "filled"] as const;
+type OwnStyle = (typeof OWN_STYLES)[number];
+
+/**
+ * How a style plays: `auto` finds the parts in its drawing, `static` keeps it
+ * still, a list gives the index in its drawing of each regular element, and an
+ * object is a movement of its own.
+ */
+export type StyleRule = "auto" | "static" | number[] | OwnMovement;
+
+const isOwn = (rule: StyleRule | undefined): rule is OwnMovement =>
+  typeof rule === "object" && !Array.isArray(rule);
 
 /** The text of `icons/motion/<name>.json`. */
 export interface Choreography {
@@ -120,6 +141,8 @@ export interface Choreography {
   tracks: Track[];
   /** Shapes the drawing does not have, on the 24 grid, hidden at rest: `<path d="…" />`. */
   extras?: string[];
+  /** The extras go along with the whole icon: set by the build for the movement of its own of a style, never in a file. */
+  together?: true;
   split?: Split[];
   variants?: Partial<Record<StyleName, StyleRule>>;
 }
@@ -164,6 +187,8 @@ export interface EngineChoreography {
   apart?: number;
   /** For a style with its elements in another order: the index there of each one. */
   map?: Partial<Record<string, number[]>>;
+  /** For a style with a movement of its own. `still` lists it too, for an engine from before this. */
+  styles?: Partial<Record<string, Pick<EngineChoreography, "tracks" | "add" | "apart">>>;
 }
 
 /** The longest are for weight and balance to settle; each family of the motion guide has its own times. */
@@ -297,6 +322,8 @@ export interface Moving {
   add: Shape[];
   /** How many of `add`, at its end, are extras; the rest are pieces. */
   extras: number;
+  /** How many of them stay where they are when the whole icon moves: all, but for the movement of its own of a style. */
+  apart: number;
   /** Tracks as the file and its base write them, before a stagger spreads them. */
   written: number;
   hide: number[];
@@ -429,6 +456,7 @@ export function resolveChoreography(
   const choreography = withBase(original, base, regular, report);
   const count = elementLines(regular).length;
   const shapes = parseSvg(regular).shapes;
+  const solid = isSolid(regular);
 
   const extras: Shape[] = [];
   (choreography.extras ?? []).forEach((text, index) => {
@@ -453,7 +481,9 @@ export function resolveChoreography(
       continue;
     }
     try {
-      const found = piecesOf(shape, segments);
+      const found = solid(shape)
+        ? solidPieces(regular, part, shape, segments)
+        : piecesOf(shape, segments);
       firstPiece.set(part, { at: pieces.length, count: found.length });
       pieces.push(...found);
     } catch (error) {
@@ -528,6 +558,7 @@ export function resolveChoreography(
       count,
       add: [...pieces, ...extras],
       extras: extras.length,
+      apart: choreography.together ? 0 : extras.length,
       hide: [...firstPiece.keys()].sort((a, b) => a - b),
       variants: choreography.variants ?? {},
       written: choreography.tracks.length,
@@ -607,6 +638,8 @@ export interface StyleMotion {
   map: Partial<Record<string, number[]>>;
   /** The elements `duotone` paints behind, when one of them moves. */
   tone?: number[];
+  /** The styles with a movement of their own, read against their drawing. */
+  own?: Partial<Record<OwnStyle, Moving>>;
 }
 
 /**
@@ -641,6 +674,13 @@ export function engineChoreography(
   styles: StyleMotion = { still: [], map: {} }
 ): EngineChoreography {
   const map = Object.entries(styles.map);
+  const own = Object.entries(styles.own ?? {}).map(([style, movement]) => {
+    const { tracks, add, apart } = engineChoreography(movement);
+    return [style, { tracks, ...(add ? { add } : {}), ...(apart ? { apart } : {}) }] as const;
+  });
+  const still = STYLE_NAMES.filter(
+    (style) => styles.still.includes(style) || own.some(([name]) => name === style)
+  );
   const tracks = moving.tracks.map((track): EngineTrack => {
     const origin = originOf(track.origin);
     const steps = timeline(track);
@@ -659,13 +699,14 @@ export function engineChoreography(
     cycle: moving.cycle,
     ...(moving.rests ? { rests: true as const } : {}),
     tracks: [...tracks, ...swapTracks(moving)],
-    ...(styles.still.length > 0 ? { still: [...styles.still] } : {}),
+    ...(still.length > 0 ? { still } : {}),
     ...(styles.tone ? { tone: [...styles.tone] } : {}),
     ...(moving.add.length > 0 ? { add: moving.add.map(engineElement) } : {}),
-    ...(moving.extras > 0 && moving.tracks.some((track) => !track.parts)
-      ? { apart: moving.extras }
+    ...(moving.apart > 0 && moving.tracks.some((track) => !track.parts)
+      ? { apart: moving.apart }
       : {}),
     ...(map.length > 0 ? { map: Object.fromEntries(map) } : {}),
+    ...(own.length > 0 ? { styles: Object.fromEntries(own) } : {}),
   };
 }
 
@@ -761,6 +802,51 @@ const SEAM_SIDE = 960;
  */
 const SEAM = 0.002;
 
+/** Whether a shape of a drawing is painted inside: by itself, or by the svg around it. */
+export function isSolid(drawing: string): (shape: Shape) => boolean {
+  const around = /<svg[^>]*\sfill="([^"]*)"/.exec(drawing)?.[1] ?? "none";
+  return ({ attributes }) => (attributes.fill ?? around) !== "none";
+}
+
+/**
+ * The pieces of a solid shape: areas instead of lengths, so together they have
+ * to paint what it paints, to within `SEAM`.
+ */
+function solidPieces(
+  drawing: string,
+  part: number,
+  { attributes }: Shape,
+  segments: readonly string[]
+): Shape[] {
+  const rule = attributes["fill-rule"];
+  const pieces = segments.map((d): Shape => ({
+    tag: "path",
+    attributes: { d, ...(rule ? { "fill-rule": rule } : {}) },
+  }));
+  const [open = "", ...lines] = drawing.replaceAll("currentColor", "#000").trim().split("\n");
+  const drawn = pieces.map(
+    (piece) =>
+      `<path ${orderedAttributes(piece)
+        .map(([name, value]) => `${name}="${value}"`)
+        .join(" ")} />`
+  );
+  const whole = inkOf([open, lines[part], "</svg>"].join("\n"), SEAM_SIDE);
+  const again = inkOf([open, ...drawn, "</svg>"].join("\n"), SEAM_SIDE);
+  if (differs(whole, again)) throw new Error("the segments do not paint the element again");
+  return pieces;
+}
+
+/** Whether two inks differ by more than `SEAM` of the first. */
+function differs(whole: Uint8Array, again: Uint8Array): boolean {
+  let ink = 0;
+  let changed = 0;
+  whole.forEach((painted, at) => {
+    ink += painted;
+    if (painted !== again[at]) changed++;
+  });
+  return changed > ink * SEAM;
+}
+
 /** Whether the pieces of the split lines, with square ends, draw the `sharp` icon again. */
 function squareSeams(
   moving: Moving,
@@ -784,14 +870,29 @@ function squareSeams(
     ...pieces,
     ...lines.slice(-1),
   ].join("\n");
-  const [whole, again] = [inkOf(drawing, SEAM_SIDE), inkOf(split, SEAM_SIDE)];
-  let ink = 0;
-  let changed = 0;
-  whole.forEach((painted, at) => {
-    ink += painted;
-    if (painted !== again[at]) changed++;
-  });
-  return changed <= ink * SEAM;
+  return !differs(inkOf(drawing, SEAM_SIDE), inkOf(split, SEAM_SIDE));
+}
+
+/**
+ * The movement of its own a style has, read against its drawing, as if it were
+ * the regular one. None when the style takes the movement of the icon.
+ */
+function ownMovement(
+  moving: Pick<Moving, "variants" | "trigger" | "duration" | "easing" | "cycle" | "regular">,
+  drawings: StyleDrawings,
+  style: OwnStyle
+): { file: Choreography; drawing: string } | undefined {
+  const rule = moving.variants[style];
+  if (!isOwn(rule)) return undefined;
+  // Without a drawing of its own, `sharp` is the regular one with square ends.
+  const drawing =
+    drawings[style] ?? (style === "sharp" ? withSquareEnds(moving.regular) : undefined);
+  if (drawing === undefined) return undefined;
+  const { trigger, duration, easing, cycle } = moving;
+  return {
+    drawing,
+    file: { ...rule, version: 2, together: true, trigger, duration, easing, cycle },
+  };
 }
 
 /**
@@ -805,9 +906,20 @@ function squareSeams(
 export function styleMotion(moving: Moving, drawings: StyleDrawings): StyleMotion {
   const still: string[] = [];
   const map: Partial<Record<string, number[]>> = {};
+  const own: Partial<Record<OwnStyle, Moving>> = {};
   const parts = movedParts(moving);
   for (const style of STYLE_NAMES) {
     if (drawings.variants && !drawings.variants.includes(style)) continue;
+    if (style === "sharp" || style === "filled") {
+      const movement = ownMovement(moving, drawings, style);
+      if (movement) {
+        const found = resolveChoreography(movement.file, movement.drawing).moving;
+        // With a problem, which the check reports, it stays still.
+        if (found) own[style] = found;
+        else still.push(style);
+        continue;
+      }
+    }
     const rule = moving.variants[style] ?? "auto";
     const splits =
       moving.hide.length > 0 &&
@@ -845,7 +957,12 @@ export function styleMotion(moving: Moving, drawings: StyleDrawings): StyleMotio
     else if (found) map[style] = full(order);
   }
   const tone = drawings.tone?.some((index) => parts.includes(index)) && !still.includes("duotone");
-  return { still, map, ...(tone ? { tone: drawings.tone } : {}) };
+  return {
+    still,
+    map,
+    ...(tone ? { tone: drawings.tone } : {}),
+    ...(Object.keys(own).length > 0 ? { own } : {}),
+  };
 }
 
 /** Where a style draws an element of the movement: by its order (`StyleMotion.map`), or in the same place. */
@@ -989,7 +1106,7 @@ const shapesOf = (moving: Moving) => [...parseSvg(moving.regular).shapes, ...mov
 /**
  * Every element of the drawing at one moment, the pieces in the place of a
  * split one, with its own track and the one of the whole icon added up. With
- * `extras`, those too, with only their own: the whole icon leaves them behind.
+ * `extras`, those too, with only their own when the whole icon leaves them behind.
  */
 export function drawnAt(
   moving: Moving,
@@ -1012,7 +1129,7 @@ export function drawnAt(
     );
     drawn.set(
       part,
-      extra
+      part >= shapes.length - moving.apart
         ? own
         : { matrix: times(whole.matrix, own.matrix), opacity: whole.opacity * own.opacity }
     );
@@ -1174,7 +1291,7 @@ export function choreographyReach(moving: Moving): number {
   const drawing = movingDrawing(moving);
   const far = choreographyMoments(moving).map((moment) => {
     const { whole, each, faded } = placedAt(moving, moment);
-    return reach(posed(drawing, whole, each, faded, moving.extras));
+    return reach(posed(drawing, whole, each, faded, moving.apart));
   });
   return Math.max(0, ...far);
 }
@@ -1320,7 +1437,7 @@ export function choreographyProblems(
     const styles = styleMotion(moving, { variants: record.variants, ...drawings });
     for (const style of ["sharp", "filled"] as const) {
       const drawing = drawings[style];
-      if (drawing === undefined || styles.still.includes(style)) continue;
+      if (drawing === undefined || styles.still.includes(style) || styles.own?.[style]) continue;
       const order = styles.map[style];
       const [place] = awayIn(movingIn(moving, drawing, order));
       if (place === undefined) continue;
@@ -1345,6 +1462,24 @@ export function choreographyProblems(
       report("A5", `extra ${extra} is in no track: it never shows`);
   }
 
+  for (const style of OWN_STYLES) {
+    if (!isOwn(moving.variants[style])) continue;
+    if (!record.variants.includes(style)) {
+      report("A5", `the ${style} movement does nothing: the icon has no ${style}`);
+      continue;
+    }
+    const own = ownMovement(moving, drawings, style);
+    if (!own) continue;
+    const { file: movement, drawing } = own;
+    const read = resolveChoreography(movement, drawing).moving;
+    const summed = read ? movedParts(read) : [];
+    // The approval covers the drawing of the style: there is no hash to keep in the record.
+    const parts = summed.length > 0 ? partsHash(drawing, summed) : undefined;
+    const icon = { ...record, partsHash: parts };
+    for (const { rule, message } of choreographyProblems(icon, drawing, movement)) {
+      report(rule, `in ${style}, ${message}`);
+    }
+  }
   for (const [style, rule] of Object.entries(moving.variants)) {
     if (!Array.isArray(rule)) continue;
     if (style !== "sharp" && style !== "filled") {

@@ -735,6 +735,43 @@ test("a style the build marked as still does not move, and the others do", () =>
   expect(animations).toHaveLength(2);
 });
 
+test("a style with a movement of its own plays it, on its drawing, and the others play the one of the icon", () => {
+  const Own = createAnimatedIcon(STATIC_BOX, {
+    ...SWING,
+    still: ["filled"],
+    add: [["path", { d: "M1 1h2", opacity: "0" }]],
+    styles: {
+      filled: {
+        tracks: [
+          { run: [[0], [0.5, 0, 2], [1]] },
+          {
+            parts: [1],
+            run: [
+              [0, 0, 0, 0, 1, 1, 0],
+              [0.5, 1],
+              [1, 0, 0, 0, 1, 1, 0],
+            ],
+          },
+        ],
+        add: [["path", { d: "M5 5h2", opacity: "0" }]],
+        apart: 1,
+      },
+    },
+  });
+  const { container } = render(<Own animate="click" variant="filled" />);
+  const svg = svgOf(container);
+  // The extra of the style, apart from the drawing, and not the one of the icon.
+  expect(svg.querySelector('[d="M1 1h2"]')).toBeNull();
+  const extra = svg.querySelector('[d="M5 5h2"]');
+  fireEvent.click(svg);
+  expect(animations.map(({ target }) => target)).toEqual([svg.querySelector("g"), extra]);
+
+  const bold = render(<Own animate="click" variant="bold" />);
+  expect(bold.container.querySelector('[d="M5 5h2"]')).toBeNull();
+  fireEvent.click(svgOf(bold.container));
+  expect(animations).toHaveLength(3);
+});
+
 test("in duotone the parts are the regular drawing, not the tone painted behind it", () => {
   const { container } = render(<Stamp animate="click" variant="duotone" />);
   const lid = partOf(container, "lid");
