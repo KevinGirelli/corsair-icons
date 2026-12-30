@@ -1,0 +1,36 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An eclipse in the backyard: a little darker, pass the glasses, darker still, pass the glasses, the rooster goes to bed, and wakes up two minutes later.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "rotate": -14 },
+        { "offset": 0.33, "rotate": -11 },
+        { "offset": 0.5, "rotate": -32 },
+        { "offset": 0.66, "rotate": -28 },
+        { "offset": 0.84, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.17, "scale": 0.98 },
+        { "offset": 0.33, "scale": 0.99 },
+        { "offset": 0.5, "scale": 0.94 },
+        { "offset": 0.66, "scale": 0.95 },
+        { "offset": 0.84, "y": -1, "scale": 1.02 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The pot at the end of the rainbow: run to the tip, it moves, run faster, it moves again, reach it at last, and the pot is full of toffee.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": 1.12 },
+        { "offset": 0.25, "scale": 0.92 },
+        { "offset": 0.48, "scale": 1.15 },
+        { "offset": 0.62, "scale": 0.88 },
+        { "offset": 0.8, "scale": 1.05 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11 },
+        { "offset": 0.18, "scale": 1.06 },
+        { "offset": 0.32, "scale": 0.97 },
+        { "offset": 0.55, "scale": 1.08 },
+        { "offset": 0.69, "scale": 0.94 },
+        { "offset": 0.86, "scale": 1.02 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18 },
+        { "offset": 0.25, "scale": 1.05 },
+        { "offset": 0.39, "scale": 0.98 },
+        { "offset": 0.62, "scale": 1.08 },
+        { "offset": 0.76, "scale": 0.97 },
+        {}
+      ]
+    }
+  ]
+}

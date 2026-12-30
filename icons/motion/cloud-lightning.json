@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Scared of thunder: a flash, dad says it is nothing, another flash, still nothing, a huge boom, and the one under the bed is dad.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "opacity": 0.3, "scale": 0.92 },
+        { "offset": 0.13, "scale": 1.08 },
+        { "offset": 0.34, "opacity": 0.3, "scale": 0.9 },
+        { "offset": 0.4, "scale": 1.1 },
+        { "offset": 0.62, "opacity": 0.25, "y": -0.6, "scale": 0.9 },
+        { "offset": 0.68, "y": 0.6, "scale": 1.14 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13 },
+        { "offset": 0.24, "scale": [1.01, 0.98] },
+        { "offset": 0.4 },
+        { "offset": 0.52, "scale": [1.02, 0.97] },
+        { "offset": 0.7 },
+        { "offset": 0.8, "scale": [1.04, 0.92] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68 },
+        { "offset": 0.74, "x": -1, "rotate": -1.5 },
+        { "offset": 0.81, "x": 1, "rotate": 1.5 },
+        { "offset": 0.89, "x": -0.5 },
+        {}
+      ]
+    }
+  ]
+}

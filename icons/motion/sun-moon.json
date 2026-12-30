@@ -1,0 +1,49 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Calling Japan: it is day here and night there, wait a bit, now it is night here and day there, and somebody in pyjamas picks up anyway.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 3, 4],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -8, "scale": 1.06 },
+        { "offset": 0.32, "scale": 0.9, "opacity": 0.4 },
+        { "offset": 0.5, "rotate": 8, "scale": 1.08 },
+        { "offset": 0.68, "scale": 0.88, "opacity": 0.35 },
+        { "offset": 0.84, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": 1.06 },
+        { "offset": 0.32, "scale": 0.98 },
+        { "offset": 0.5, "scale": 1.08 },
+        { "offset": 0.68, "scale": 0.98 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "10 14",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 4, "scale": 0.97 },
+        { "offset": 0.32, "rotate": -6, "scale": 1.01 },
+        { "offset": 0.5, "rotate": 3, "scale": 0.97 },
+        { "offset": 0.68, "rotate": -7, "scale": 1.02 },
+        { "offset": 0.84, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}
