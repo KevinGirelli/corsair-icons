@@ -1,0 +1,38 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A soap opera tear: hold it, the chin trembles, hold it a bit longer, the camera moves in, it swells, and it drops right on the commercial break.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 3",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.96, 1.05] },
+        { "offset": 0.25, "scale": [1.05, 0.96] },
+        { "offset": 0.4, "scale": [0.93, 1.08] },
+        { "offset": 0.53, "scale": [1.09, 0.91] },
+        { "offset": 0.72, "scale": [0.92, 1.09] },
+        { "offset": 0.86, "scale": [1.04, 0.95] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 3",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -2 },
+        { "offset": 0.25, "rotate": 2 },
+        { "offset": 0.4, "rotate": -3 },
+        { "offset": 0.53, "y": -1, "rotate": 1 },
+        { "offset": 0.72, "y": 0.4 },
+        { "offset": 0.86, "y": -0.2 },
+        {}
+      ]
+    }
+  ]
+}

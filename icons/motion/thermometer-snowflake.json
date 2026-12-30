@@ -1,0 +1,50 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The coldest day of the year: one sock, another sock, three coats, a woolly hat, step outside like a ball, and your arm will not bend to reach the key.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "18 18.5",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1, 0.97] },
+        { "offset": 0.28, "scale": [1, 0.94] },
+        { "offset": 0.44, "scale": [1, 0.96] },
+        { "offset": 0.6, "scale": [1, 0.88] },
+        { "offset": 0.78, "scale": [1, 1.04] },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1, 2, 3, 5, 6, 7],
+      "origin": "8 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 5 },
+        { "offset": 0.28, "rotate": -2, "scale": 0.98 },
+        { "offset": 0.44, "rotate": 8 },
+        { "offset": 0.6, "rotate": -3, "scale": 0.95 },
+        { "offset": 0.78, "rotate": 12, "scale": 1.02 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "x": -0.4 },
+        { "offset": 0.36, "x": 0.5 },
+        { "offset": 0.6, "x": -0.7 },
+        { "offset": 0.68, "x": 1 },
+        { "offset": 0.76, "x": -0.6 },
+        { "offset": 0.84, "x": 0.4 },
+        {}
+      ]
+    }
+  ]
+}

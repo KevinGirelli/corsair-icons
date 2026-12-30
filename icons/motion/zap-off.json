@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The power goes out on the penalty kick: darkness, one neighbour swears it went in, another swears it hit the post, they argue out the window, and it is back in time for the ads.",
+  "family": "weather",
+  "duration": 1300,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -3, "scale": 0.98 },
+        { "offset": 0.27, "rotate": 1 },
+        { "offset": 0.4, "rotate": -4 },
+        { "offset": 0.53, "rotate": 2 },
+        { "offset": 0.7, "rotate": 6, "scale": 0.92 },
+        { "offset": 0.86, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "17 7",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "opacity": 0.35 },
+        { "offset": 0.27, "x": 0.3, "y": -0.3, "opacity": 0.6 },
+        { "offset": 0.4, "opacity": 0.35 },
+        { "offset": 0.53, "x": 0.4, "y": -0.4 },
+        { "offset": 0.7, "x": 0.8, "y": -0.8, "opacity": 0.35 },
+        { "offset": 0.86 },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "8 14",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "opacity": 0.35 },
+        { "offset": 0.27, "rotate": -2, "opacity": 0.6 },
+        { "offset": 0.4, "opacity": 0.35 },
+        { "offset": 0.53, "rotate": -3 },
+        { "offset": 0.7, "scale": 0.92, "opacity": 0.35 },
+        { "offset": 0.86 },
+        {}
+      ]
+    }
+  ]
+}

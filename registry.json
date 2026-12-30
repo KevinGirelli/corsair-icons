@@ -45723,6 +45723,75 @@
       ]
     },
     {
+      "name": "animated-droplet",
+      "type": "registry:component",
+      "title": "Droplet, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "droplet",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/droplet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/droplet"
+      ]
+    },
+    {
+      "name": "animated-droplet-off",
+      "type": "registry:component",
+      "title": "Droplet off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "droplet-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/droplet-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/droplet-off"
+      ]
+    },
+    {
+      "name": "animated-droplets",
+      "type": "registry:component",
+      "title": "Droplets, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "droplets",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/droplets.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/droplets"
+      ]
+    },
+    {
       "name": "animated-drum",
       "type": "registry:component",
       "title": "Drum, animated",
@@ -48135,6 +48204,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/flag-triangle-right"
+      ]
+    },
+    {
+      "name": "animated-flame",
+      "type": "registry:component",
+      "title": "Flame, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "flame",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/flame.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/flame"
+      ]
+    },
+    {
+      "name": "animated-flame-kindling",
+      "type": "registry:component",
+      "title": "Flame kindling, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "flame-kindling",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/flame-kindling.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/flame-kindling"
       ]
     },
     {
@@ -63732,6 +63847,29 @@
       ]
     },
     {
+      "name": "animated-snowflake",
+      "type": "registry:component",
+      "title": "Snowflake, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "snowflake",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/snowflake.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/snowflake"
+      ]
+    },
+    {
       "name": "animated-soap-dispenser-droplet",
       "type": "registry:component",
       "title": "Soap dispenser droplet, animated",
@@ -66883,6 +67021,75 @@
       ]
     },
     {
+      "name": "animated-thermometer",
+      "type": "registry:component",
+      "title": "Thermometer, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "thermometer",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/thermometer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/thermometer"
+      ]
+    },
+    {
+      "name": "animated-thermometer-snowflake",
+      "type": "registry:component",
+      "title": "Thermometer snowflake, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "thermometer-snowflake",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/thermometer-snowflake.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/thermometer-snowflake"
+      ]
+    },
+    {
+      "name": "animated-thermometer-sun",
+      "type": "registry:component",
+      "title": "Thermometer sun, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "thermometer-sun",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/thermometer-sun.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/thermometer-sun"
+      ]
+    },
+    {
       "name": "animated-thumbs-down",
       "type": "registry:component",
       "title": "Thumbs down, animated",
@@ -67202,6 +67409,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/toothbrush-sparkles"
+      ]
+    },
+    {
+      "name": "animated-tornado",
+      "type": "registry:component",
+      "title": "Tornado, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tornado",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tornado.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tornado"
       ]
     },
     {
@@ -67961,6 +68191,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/type-outline"
+      ]
+    },
+    {
+      "name": "animated-umbrella",
+      "type": "registry:component",
+      "title": "Umbrella, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "umbrella",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/umbrella.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/umbrella"
+      ]
+    },
+    {
+      "name": "animated-umbrella-off",
+      "type": "registry:component",
+      "title": "Umbrella off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "umbrella-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/umbrella-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/umbrella-off"
       ]
     },
     {
@@ -69551,6 +69827,52 @@
       ]
     },
     {
+      "name": "animated-waves-arrow-down",
+      "type": "registry:component",
+      "title": "Waves arrow down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "waves-arrow-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/waves-arrow-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/waves-arrow-down"
+      ]
+    },
+    {
+      "name": "animated-waves-arrow-up",
+      "type": "registry:component",
+      "title": "Waves arrow up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "waves-arrow-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/waves-arrow-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/waves-arrow-up"
+      ]
+    },
+    {
       "name": "animated-waves-horizontal",
       "type": "registry:component",
       "title": "Waves horizontal, animated",
@@ -69571,6 +69893,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/waves-horizontal"
+      ]
+    },
+    {
+      "name": "animated-waves-ladder",
+      "type": "registry:component",
+      "title": "Waves ladder, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "waves-ladder",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/waves-ladder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/waves-ladder"
+      ]
+    },
+    {
+      "name": "animated-waves-vertical",
+      "type": "registry:component",
+      "title": "Waves vertical, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "waves-vertical",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/waves-vertical.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/waves-vertical"
       ]
     },
     {
@@ -70011,6 +70379,75 @@
       ]
     },
     {
+      "name": "animated-wind",
+      "type": "registry:component",
+      "title": "Wind, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wind",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wind.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wind"
+      ]
+    },
+    {
+      "name": "animated-wind-arrow-down",
+      "type": "registry:component",
+      "title": "Wind arrow down, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wind-arrow-down",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wind-arrow-down.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wind-arrow-down"
+      ]
+    },
+    {
+      "name": "animated-wind-arrow-up",
+      "type": "registry:component",
+      "title": "Wind arrow up, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wind-arrow-up",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wind-arrow-up.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wind-arrow-up"
+      ]
+    },
+    {
       "name": "animated-wine",
       "type": "registry:component",
       "title": "Wine, animated",
@@ -70215,6 +70652,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/zap"
+      ]
+    },
+    {
+      "name": "animated-zap-off",
+      "type": "registry:component",
+      "title": "Zap off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zap-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zap-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zap-off"
       ]
     },
     {
