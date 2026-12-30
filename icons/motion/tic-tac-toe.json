@@ -1,0 +1,79 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Tic-tac-toe with a five-year-old: cross, circle, cross, circle, a draw, another round, a draw, and she invents a triangle.",
+  "family": "actions",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4, 5],
+      "origin": "5.5 5.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 0.75 },
+        { "offset": 0.22, "scale": 1.1 },
+        { "offset": 0.36 },
+        { "offset": 0.58, "scale": 1.1 },
+        { "offset": 0.72 },
+        {}
+      ]
+    },
+    {
+      "parts": [6],
+      "origin": "18.5 5.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14 },
+        { "offset": 0.24, "scale": 0.72 },
+        { "offset": 0.36, "scale": 1.12 },
+        { "offset": 0.5 },
+        { "offset": 0.62, "scale": 1.1 },
+        { "offset": 0.76 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "18.5 18.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28 },
+        { "offset": 0.38, "scale": 0.75 },
+        { "offset": 0.5, "scale": 1.1 },
+        { "offset": 0.64, "scale": 1.1 },
+        { "offset": 0.8 },
+        {}
+      ]
+    },
+    {
+      "parts": [7],
+      "origin": "5.5 18.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.4 },
+        { "offset": 0.5, "scale": 0.72 },
+        { "offset": 0.63, "scale": 1.12 },
+        { "offset": 0.8, "scale": 0.9 },
+        { "offset": 0.9, "scale": 1.05 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63 },
+        { "offset": 0.78, "rotate": 7 },
+        { "offset": 0.9, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}
