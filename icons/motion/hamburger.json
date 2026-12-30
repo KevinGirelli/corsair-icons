@@ -1,0 +1,67 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A burger bigger than your mouth: size it up, too big, squash the bun, size it up, still too big, squash with both hands, and it all lands in your lap.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 1.04] },
+        { "offset": 0.23, "scale": [1, 0.95] },
+        { "offset": 0.35, "scale": [1, 1.05] },
+        { "offset": 0.47, "scale": [1, 0.93] },
+        { "offset": 0.59, "scale": [1, 0.86], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 1.08], "y": -0.4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 16",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.23, "scale": [1, 0.96] },
+        { "offset": 0.35, "scale": [1, 1.03] },
+        { "offset": 0.47, "scale": [1, 0.94] },
+        { "offset": 0.59, "scale": [1, 0.88], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 1.08] },
+        {}
+      ]
+    },
+    {
+      "parts": [3],
+      "origin": "13 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.35, "scale": [1, 1.01] },
+        { "offset": 0.47, "scale": [1, 0.95] },
+        { "offset": 0.59, "scale": [1, 0.89], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "scale": [1, 0.98] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": -0.4 },
+        { "offset": 0.23, "rotate": -1.5 },
+        { "offset": 0.35, "y": -0.6, "rotate": 1 },
+        { "offset": 0.47, "rotate": 2 },
+        { "offset": 0.59, "scale": [1.02, 0.97], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.75, "y": -1.1, "rotate": -3 },
+        {}
+      ]
+    }
+  ]
+}

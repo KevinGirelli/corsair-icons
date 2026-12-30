@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The lucky ice lolly: lick, peek at the stick, lick, peek again, bite with your front teeth, and it says try again.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "16.7 16.7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": 0.97 },
+        { "offset": 0.22, "scale": 1.01 },
+        { "offset": 0.34, "scale": 0.95 },
+        { "offset": 0.45, "scale": 1.01 },
+        { "offset": 0.58, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "origin": "22 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 4 },
+        { "offset": 0.22, "rotate": -2 },
+        { "offset": 0.34, "rotate": 6 },
+        { "offset": 0.45, "rotate": -3 },
+        { "offset": 0.58, "rotate": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.74, "rotate": 7.5 },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Unwrapping a sweet at the theatre: twist one end, it crackles, freeze, twist the other end, it crackles more, and the actress looks at you.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [2],
+      "origin": "16.5 7.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -12 },
+        { "offset": 0.21, "rotate": 7 },
+        { "offset": 0.31 },
+        { "offset": 0.62, "rotate": -13, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.77, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "7.5 16.5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.21 },
+        { "offset": 0.31 },
+        { "offset": 0.42, "rotate": -12 },
+        { "offset": 0.52, "rotate": 7 },
+        { "offset": 0.62, "rotate": -13, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.77, "rotate": 9 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.31, "scale": [1, 0.97] },
+        { "offset": 0.42, "scale": [1, 0.95] },
+        { "offset": 0.62, "scale": [1, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.77 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": 2 },
+        { "offset": 0.21, "rotate": -1 },
+        { "offset": 0.42, "rotate": -3 },
+        { "offset": 0.52, "rotate": 1.5 },
+        { "offset": 0.62, "scale": 0.95, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.77, "rotate": 6 },
+        {}
+      ]
+    }
+  ]
+}

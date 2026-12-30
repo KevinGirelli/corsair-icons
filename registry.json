@@ -39260,6 +39260,52 @@
       ]
     },
     {
+      "name": "animated-cake",
+      "type": "registry:component",
+      "title": "Cake, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cake",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cake.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cake"
+      ]
+    },
+    {
+      "name": "animated-cake-slice",
+      "type": "registry:component",
+      "title": "Cake slice, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cake-slice",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cake-slice.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cake-slice"
+      ]
+    },
+    {
       "name": "animated-calculator",
       "type": "registry:component",
       "title": "Calculator, animated",
@@ -39901,6 +39947,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/can-soda"
+      ]
+    },
+    {
+      "name": "animated-candy",
+      "type": "registry:component",
+      "title": "Candy, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "candy",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/candy.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/candy"
+      ]
+    },
+    {
+      "name": "animated-candy-cane",
+      "type": "registry:component",
+      "title": "Candy cane, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "candy-cane",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/candy-cane.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/candy-cane"
+      ]
+    },
+    {
+      "name": "animated-candy-off",
+      "type": "registry:component",
+      "title": "Candy off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "candy-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/candy-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/candy-off"
       ]
     },
     {
@@ -43538,6 +43653,29 @@
       ]
     },
     {
+      "name": "animated-cookie",
+      "type": "registry:component",
+      "title": "Cookie, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cookie",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cookie.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cookie"
+      ]
+    },
+    {
       "name": "animated-cooking-pot",
       "type": "registry:component",
       "title": "Cooking pot, animated",
@@ -43929,6 +44067,29 @@
       ]
     },
     {
+      "name": "animated-croissant",
+      "type": "registry:component",
+      "title": "Croissant, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "croissant",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/croissant.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/croissant"
+      ]
+    },
+    {
       "name": "animated-crop",
       "type": "registry:component",
       "title": "Crop, animated",
@@ -44018,6 +44179,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cup-soda"
+      ]
+    },
+    {
+      "name": "animated-cupcake",
+      "type": "registry:component",
+      "title": "Cupcake, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cupcake",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cupcake.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cupcake"
       ]
     },
     {
@@ -44343,6 +44527,29 @@
       ]
     },
     {
+      "name": "animated-dessert",
+      "type": "registry:component",
+      "title": "Dessert, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "dessert",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/dessert.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/dessert"
+      ]
+    },
+    {
       "name": "animated-diamond-minus",
       "type": "registry:component",
       "title": "Diamond minus, animated",
@@ -44524,6 +44731,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/dock"
+      ]
+    },
+    {
+      "name": "animated-donut",
+      "type": "registry:component",
+      "title": "Donut, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "donut",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/donut.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/donut"
       ]
     },
     {
@@ -44892,6 +45122,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/earth-lock"
+      ]
+    },
+    {
+      "name": "animated-egg",
+      "type": "registry:component",
+      "title": "Egg, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "egg",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/egg.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/egg"
+      ]
+    },
+    {
+      "name": "animated-egg-fried",
+      "type": "registry:component",
+      "title": "Egg fried, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "egg-fried",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/egg-fried.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/egg-fried"
+      ]
+    },
+    {
+      "name": "animated-egg-off",
+      "type": "registry:component",
+      "title": "Egg off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "egg-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/egg-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/egg-off"
       ]
     },
     {
@@ -49196,6 +49495,29 @@
       ]
     },
     {
+      "name": "animated-hamburger",
+      "type": "registry:component",
+      "title": "Hamburger, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "hamburger",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/hamburger.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/hamburger"
+      ]
+    },
+    {
       "name": "animated-hammer",
       "type": "registry:component",
       "title": "Hammer, animated",
@@ -50159,6 +50481,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/houses"
+      ]
+    },
+    {
+      "name": "animated-ice-cream-bowl",
+      "type": "registry:component",
+      "title": "Ice cream bowl, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ice-cream-bowl",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ice-cream-bowl.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ice-cream-bowl"
+      ]
+    },
+    {
+      "name": "animated-ice-cream-cone",
+      "type": "registry:component",
+      "title": "Ice cream cone, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "ice-cream-cone",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/ice-cream-cone.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/ice-cream-cone"
       ]
     },
     {
@@ -52643,6 +53011,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/logs"
+      ]
+    },
+    {
+      "name": "animated-lollipop",
+      "type": "registry:component",
+      "title": "Lollipop, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lollipop",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lollipop.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lollipop"
       ]
     },
     {
@@ -57683,6 +58074,29 @@
       ]
     },
     {
+      "name": "animated-pizza",
+      "type": "registry:component",
+      "title": "Pizza, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pizza",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pizza.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pizza"
+      ]
+    },
+    {
       "name": "animated-plane",
       "type": "registry:component",
       "title": "Plane, animated",
@@ -58002,6 +58416,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/popcorn"
+      ]
+    },
+    {
+      "name": "animated-popsicle",
+      "type": "registry:component",
+      "title": "Popsicle, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "popsicle",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/popsicle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/popsicle"
       ]
     },
     {
@@ -59497,6 +59934,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/sailboat"
+      ]
+    },
+    {
+      "name": "animated-salad",
+      "type": "registry:component",
+      "title": "Salad, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "salad",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/salad.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/salad"
+      ]
+    },
+    {
+      "name": "animated-sandwich",
+      "type": "registry:component",
+      "title": "Sandwich, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sandwich",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sandwich.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sandwich"
       ]
     },
     {
