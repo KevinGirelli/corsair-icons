@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A monster under the bed: a creak, silence, another creak, you hold your breath, the bed rises a little, and it was the dog.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -1.6 },
+        { "offset": 0.18 },
+        { "offset": 0.3, "rotate": 2 },
+        { "offset": 0.38 },
+        { "offset": 0.5, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "y": -1.8, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 18",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "y": 0.4 },
+        { "offset": 0.18 },
+        { "offset": 0.3, "y": 0.5 },
+        { "offset": 0.38 },
+        { "offset": 0.5, "y": 0.6, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.66, "y": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 10",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.38 },
+        { "offset": 0.5, "scale": [1, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.67, "scale": [1, 1.12] },
+        { "offset": 0.84, "scale": [1, 0.98] },
+        {}
+      ]
+    }
+  ]
+}

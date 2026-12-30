@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A good idea that keeps escaping: it lights up, slips away, lights up weaker, slips away, you pretend to forget, and it comes back in the shower.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 14",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 1.06 },
+        { "offset": 0.2, "scale": 0.95 },
+        { "offset": 0.31, "scale": 1.03 },
+        { "offset": 0.41, "scale": 0.93 },
+        { "offset": 0.52, "scale": 0.9, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.67, "scale": 1.12, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2],
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "rotate": 3 },
+        { "offset": 0.31, "rotate": -2 },
+        { "offset": 0.52, "scale": [0.92, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.68, "rotate": -4 },
+        { "offset": 0.85, "rotate": 1.5 },
+        {}
+      ]
+    }
+  ]
+}

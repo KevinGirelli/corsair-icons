@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The dog on the forbidden armchair: up it sneaks, the seat sinks, it gets comfortable, the seat sinks more, a key turns in the door, and nobody saw a thing.",
+  "family": "home",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1.02, 0.96] },
+        { "offset": 0.22, "scale": [1, 0.99] },
+        { "offset": 0.36, "scale": [1.03, 0.92] },
+        { "offset": 0.48, "scale": [1.03, 0.91], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "y": -1.3, "scale": [0.98, 1.05] },
+        { "offset": 0.81, "y": 0.3, "scale": [1.01, 0.98] },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "12 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": [1, 0.95] },
+        { "offset": 0.23 },
+        { "offset": 0.38, "scale": [1, 0.92] },
+        { "offset": 0.49, "scale": [1, 0.92], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.65, "scale": [1, 1.09] },
+        { "offset": 0.83, "scale": [1, 0.98] },
+        {}
+      ]
+    }
+  ]
+}
