@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (2026-12-30)
+
+Every icon has an animation of its own, on the web:
+
+- 640 more animations by hand, so all 1,865 icons have an `animated-<name>` item next to the static one. Each movement shows what the icon is, and each was approved in the design review.
+- 296 of the 1,865 animations are made for a click, such as the shapes, the math signs and the Greek letters. The others are made for hover, but for 5 loops and 8 that turn to another state. `animate` still takes any trigger.
+- The drawings, names, props and engine are the ones of 0.1.0. An icon you already added does not change.
+
 ## 0.1.0 (2026-12-29)
 
 The first icons, for the web. The React Native ones are in the repository and are not published yet:

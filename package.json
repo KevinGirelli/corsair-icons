@@ -1,6 +1,6 @@
 {
   "name": "corsair-icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Copy-and-own icons for React and React Native, distributed as a shadcn-compatible registry.",
   "license": "MIT",
