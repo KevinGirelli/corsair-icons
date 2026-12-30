@@ -36523,6 +36523,29 @@
       ]
     },
     {
+      "name": "animated-award",
+      "type": "registry:component",
+      "title": "Award, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "award",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/award.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/award"
+      ]
+    },
+    {
       "name": "animated-axe",
       "type": "registry:component",
       "title": "Axe, animated",
@@ -36796,6 +36819,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/baggage-claim"
+      ]
+    },
+    {
+      "name": "animated-balloon",
+      "type": "registry:component",
+      "title": "Balloon, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "balloon",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/balloon.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/balloon"
       ]
     },
     {
@@ -38912,6 +38958,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/bottle-wine"
+      ]
+    },
+    {
+      "name": "animated-bow-arrow",
+      "type": "registry:component",
+      "title": "Bow arrow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "bow-arrow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/bow-arrow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/bow-arrow"
       ]
     },
     {
@@ -42799,6 +42868,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/circle-question-mark"
+      ]
+    },
+    {
+      "name": "animated-circle-star",
+      "type": "registry:component",
+      "title": "Circle star, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "circle-star",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/circle-star.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/circle-star"
       ]
     },
     {
@@ -50484,6 +50576,29 @@
       ]
     },
     {
+      "name": "animated-gift",
+      "type": "registry:component",
+      "title": "Gift, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "gift",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/gift.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/gift"
+      ]
+    },
+    {
       "name": "animated-git-branch",
       "type": "registry:component",
       "title": "Git branch, animated",
@@ -51056,6 +51171,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/globe-x"
+      ]
+    },
+    {
+      "name": "animated-goal",
+      "type": "registry:component",
+      "title": "Goal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "goal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/goal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/goal"
       ]
     },
     {
@@ -56162,6 +56300,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/maximize-2"
+      ]
+    },
+    {
+      "name": "animated-medal",
+      "type": "registry:component",
+      "title": "Medal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "medal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/medal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/medal"
       ]
     },
     {
@@ -62651,6 +62812,29 @@
       ]
     },
     {
+      "name": "animated-rugby-ball",
+      "type": "registry:component",
+      "title": "Rugby ball, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rugby-ball",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rugby-ball.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rugby-ball"
+      ]
+    },
+    {
       "name": "animated-ruler",
       "type": "registry:component",
       "title": "Ruler, animated",
@@ -65250,6 +65434,29 @@
       ]
     },
     {
+      "name": "animated-sparkle",
+      "type": "registry:component",
+      "title": "Sparkle, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sparkle",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sparkle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sparkle"
+      ]
+    },
+    {
       "name": "animated-sparkles",
       "type": "registry:component",
       "title": "Sparkles, animated",
@@ -66745,6 +66952,29 @@
       ]
     },
     {
+      "name": "animated-square-star",
+      "type": "registry:component",
+      "title": "Square star, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "square-star",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/square-star.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/square-star"
+      ]
+    },
+    {
       "name": "animated-square-stop",
       "type": "registry:component",
       "title": "Square stop, animated",
@@ -67041,6 +67271,144 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/star"
+      ]
+    },
+    {
+      "name": "animated-star-check",
+      "type": "registry:component",
+      "title": "Star check, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "star-check",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/star-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/star-check"
+      ]
+    },
+    {
+      "name": "animated-star-half",
+      "type": "registry:component",
+      "title": "Star half, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "star-half",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/star-half.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/star-half"
+      ]
+    },
+    {
+      "name": "animated-star-minus",
+      "type": "registry:component",
+      "title": "Star minus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "star-minus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/star-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/star-minus"
+      ]
+    },
+    {
+      "name": "animated-star-off",
+      "type": "registry:component",
+      "title": "Star off, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "star-off",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/star-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/star-off"
+      ]
+    },
+    {
+      "name": "animated-star-plus",
+      "type": "registry:component",
+      "title": "Star plus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "star-plus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/star-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/star-plus"
+      ]
+    },
+    {
+      "name": "animated-star-x",
+      "type": "registry:component",
+      "title": "Star x, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "star-x",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/star-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/star-x"
       ]
     },
     {
@@ -67688,6 +68056,52 @@
       ]
     },
     {
+      "name": "animated-sword",
+      "type": "registry:component",
+      "title": "Sword, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sword",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sword.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sword"
+      ]
+    },
+    {
+      "name": "animated-swords",
+      "type": "registry:component",
+      "title": "Swords, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "swords",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/swords.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/swords"
+      ]
+    },
+    {
       "name": "animated-syringe",
       "type": "registry:component",
       "title": "Syringe, animated",
@@ -67961,6 +68375,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/tablets"
+      ]
+    },
+    {
+      "name": "animated-target",
+      "type": "registry:component",
+      "title": "Target, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "target",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/target.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/target"
       ]
     },
     {
@@ -68976,6 +69413,29 @@
       ]
     },
     {
+      "name": "animated-toy-brick",
+      "type": "registry:component",
+      "title": "Toy brick, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "toy-brick",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/toy-brick.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/toy-brick"
+      ]
+    },
+    {
       "name": "animated-tractor",
       "type": "registry:component",
       "title": "Tractor, animated",
@@ -69410,6 +69870,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/triangle-right"
+      ]
+    },
+    {
+      "name": "animated-trophy",
+      "type": "registry:component",
+      "title": "Trophy, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "trophy",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/trophy.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/trophy"
       ]
     },
     {
@@ -71043,6 +71526,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/voicemail"
+      ]
+    },
+    {
+      "name": "animated-volleyball",
+      "type": "registry:component",
+      "title": "Volleyball, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "volleyball",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/volleyball.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/volleyball"
       ]
     },
     {

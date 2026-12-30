@@ -511,6 +511,11 @@
       "by": ["Mary Read"],
       "ref": "#28"
     },
+    "award": {
+      "hash": "sha256:a057ca024c28656f43adc4e6a10231c935f2bda3cf5155fda5d4ca727fca97ed",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "axe": {
       "hash": "sha256:7e916d1b36c9a679f6d761d0139ff79c0268b723cb89d0267a7377470d455739",
       "by": ["Mary Read"],
@@ -570,6 +575,11 @@
       "hash": "sha256:47c21c1c638ce1379e4c6c4e6184707f9754ac4171746227cd21991b394a3655",
       "by": ["Mary Read"],
       "ref": "#84"
+    },
+    "balloon": {
+      "hash": "sha256:2f9c4e4076107e52daf98eab7d6616faf0d21cfde20ae1cb2c4d4a7304feef37",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "ban": {
       "hash": "sha256:f27f88c548567e171396b695d33eb076d70b486a818b67cecec3495ee4f2d530",
@@ -1030,6 +1040,11 @@
       "hash": "sha256:abd28ddd3db1fb3479cb58f6489b87afec32eb54e48120d467236fcb9a3b51c0",
       "by": ["Mary Read"],
       "ref": "#90"
+    },
+    "bow-arrow": {
+      "hash": "sha256:e5c44475a755a8d99082f39dd4f50cec03ab226381aaeafb9a4dcefd1e0b2044",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "box": {
       "hash": "sha256:7ae50755191cdbea17cea637be913d3993d7cf72ac10a21d2cc7e974f90f393e",
@@ -1875,6 +1890,11 @@
       "hash": "sha256:201b7745b0b65ed57cbe8df3b34dd30f6c5428df3198caba9d95f5bb797d8286",
       "by": ["Mary Read"],
       "ref": "#36"
+    },
+    "circle-star": {
+      "hash": "sha256:d142943cc2936d496006b44874f64d06bb34922fa5a12d160af9372b63f209d2",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "circle-stop": {
       "hash": "sha256:d14a6a3e6bf2560f53f4846d3d73e47cc4d62e4f695817005b6f0354ee45c48a",
@@ -3546,6 +3566,11 @@
       "by": ["Mary Read"],
       "ref": "#93"
     },
+    "gift": {
+      "hash": "sha256:9705063931e203e4619d9febf6f17601b61bd15c81f1b987c042199c67781062",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "git-branch": {
       "hash": "sha256:9431ccdcd69cd578ad9e565e4fe764e3639684df4e23de673a541a92507569db",
       "by": ["Mary Read"],
@@ -3670,6 +3695,11 @@
       "hash": "sha256:a4305b8feeb6499fd91671bf60df92a4e22053616eaff1ce8a894972ea342dea",
       "by": ["Mary Read"],
       "ref": "#86"
+    },
+    "goal": {
+      "hash": "sha256:72d038af7d03392f7a355640461c6acff8c42b58b528b88aca0fdeeafa611ab4",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "gpu": {
       "hash": "sha256:6437b23f9a0a15ece91a684a170c8f57f1239f930656126d3a30bc6844b7c03a",
@@ -4780,6 +4810,11 @@
       "hash": "sha256:4722104a1987ce0934a656e10bfe5b8219d847ddacfe3ed3d2fe816574586f24",
       "by": ["Mary Read"],
       "ref": "#34"
+    },
+    "medal": {
+      "hash": "sha256:5fe1d9f4b8b88a6aeed7d8d48eae885760beb00fe8ead7ad1d502aa6076d1982",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "megaphone": {
       "hash": "sha256:9381e136c047efad558f5891d91e5145a64594d008a095d6b51ffdf63fb4aff6",
@@ -6191,6 +6226,11 @@
       "by": ["Mary Read"],
       "ref": "#38"
     },
+    "rugby-ball": {
+      "hash": "sha256:b61298ef33c89a5f93816cb877dda71d3ed9acec5c61d91c4e28d74659d96897",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "ruler": {
       "hash": "sha256:91b6389824a7425c6c914a8328053d99e7bfd294284782bdcccc7f0988502172",
       "by": ["Mary Read"],
@@ -6756,6 +6796,11 @@
       "by": ["Mary Read"],
       "ref": "#99"
     },
+    "sparkle": {
+      "hash": "sha256:47e6dad633134fa6b8f8c34a11c11ebf26c3b11b8425bbbebf23032544a354a4",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "sparkles": {
       "hash": "sha256:8ea381dadb670ad81bfeb0c7c965420385ffb6e7c6f91f30099d9a4bd59f695f",
       "by": ["Mary Read"],
@@ -7081,6 +7126,11 @@
       "by": ["Mary Read"],
       "ref": "#62"
     },
+    "square-star": {
+      "hash": "sha256:47eae701e21e5ecbc905d5f27af6756081a854abc71b59b24e8176568b782bb5",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "square-stop": {
       "hash": "sha256:69c02f3a0009159663a7886afae3f9c853a120dd28a7b9b9326cd564a993a442",
       "by": ["Mary Read"],
@@ -7145,6 +7195,36 @@
       "hash": "sha256:ca1c2085248eb7728df72957b0192945a959ed07031a8ecd75a7f33eb631eb57",
       "by": ["Mary Read"],
       "ref": "#31"
+    },
+    "star-check": {
+      "hash": "sha256:8d48b4cef30f534e06f7411a33a6c31b572f7b0220025855971658e44b0bd62c",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
+    "star-half": {
+      "hash": "sha256:02a4f608e31be6f6b9e2beb14c5c32559b76b320419640d46b8a517edcacc6cf",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
+    "star-minus": {
+      "hash": "sha256:037f9db8192e3a41d76605fc1ada57b5c87edb117168b4d11f88e2f0c23c83d4",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
+    "star-off": {
+      "hash": "sha256:2f627f0d14158b19d0d1a5e5e52b9b9427919f0ccdb01b9603f84968010bbc60",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
+    "star-plus": {
+      "hash": "sha256:02328fb4b72a9268cff75edba462577612c2f983ab8383add9f7dbf539ed0e94",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
+    "star-x": {
+      "hash": "sha256:068606db4517f381a02e7cb92f681255b1dd6299cee9cf1541ae3d3f1255bcfa",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "step-back": {
       "hash": "sha256:9ac08d747f863c7b1d4c7305da9a3637d489870128d8115aeedda6cf1074e398",
@@ -7286,6 +7366,16 @@
       "by": ["Mary Read"],
       "ref": "#40"
     },
+    "sword": {
+      "hash": "sha256:35faaa1149a6e67c27f816e1bc3e7c4fbeea06e51a133d401e3b8a5982dc68bd",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
+    "swords": {
+      "hash": "sha256:2b27cf9d7d92f0fbe69eb92d823e193c61385e70eeaa65df8dc4df7de7187e21",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "syringe": {
       "hash": "sha256:42a9b1afb034c3f1d084614770e43fa2e0d77a18df812416e192b0b3f9eeb9d3",
       "by": ["Mary Read"],
@@ -7345,6 +7435,11 @@
       "hash": "sha256:45ac1e7a80bdaa5d13ac965abba6b909d129f3d917210bd98ced54fd5ee1e7ed",
       "by": ["Mary Read"],
       "ref": "#97"
+    },
+    "target": {
+      "hash": "sha256:b0a6f4a61be990d1d0d77dca202508b8d91fa2d7c616599ed55595d58a40678e",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "telescope": {
       "hash": "sha256:f172770d15a1f2ea671b6891a0e28a75f07fb87ef012240a753c03ff93a375db",
@@ -7566,6 +7661,11 @@
       "by": ["Mary Read"],
       "ref": "#84"
     },
+    "toy-brick": {
+      "hash": "sha256:d100de16ac5744cf2911496c74d8c1ed179e09bd70d4b8f314908321f5e9f57f",
+      "by": ["Mary Read"],
+      "ref": "#100"
+    },
     "tractor": {
       "hash": "sha256:f2b6e0b46794a3f85a7180b214a5427e0c3fe50bc7327dc72bb444b3fd502460",
       "by": ["Mary Read"],
@@ -7660,6 +7760,11 @@
       "hash": "sha256:9cc564866ee60ab83d7d048c65083c46e00bdf7b7748f07b218f30716e421477",
       "by": ["Mary Read"],
       "ref": "#66"
+    },
+    "trophy": {
+      "hash": "sha256:e2557cc72361d2a93ba68daf4646fe3c9ff9f10d81737a75c55df43e32c7381e",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "truck": {
       "hash": "sha256:8a765330f7bfece29917944f38d1e2ed45156c331589afb05a4c75385001c974",
@@ -8015,6 +8120,11 @@
       "hash": "sha256:734b98a7d167d79a0020601e732ed00d6956cce1ffd92d7db263b0d3fe6ff85a",
       "by": ["Mary Read"],
       "ref": "#38"
+    },
+    "volleyball": {
+      "hash": "sha256:5eb8b8ad025965460ca9c120cfb7b1a2354b31748aedf9b1642aa157dcc8252b",
+      "by": ["Mary Read"],
+      "ref": "#100"
     },
     "volume": {
       "hash": "sha256:9d08119e8c50ff6e46ed31b68c95cd40aca998d39aef1ea8baa0ad13da251de4",

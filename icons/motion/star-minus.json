@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A lovely driver, a cold pizza: take a star off, think of the rain he rode through, give it back, bite the icy crust, and take it off again.",
+  "family": "symbols",
+  "duration": 700,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "18 18",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "scale": [0.75, 1] },
+        { "offset": 0.3, "scale": [1.03, 1] },
+        { "offset": 0.46 },
+        { "offset": 0.66, "scale": [0.72, 1] },
+        { "offset": 0.84, "scale": [1.03, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "10 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.15, "rotate": 5, "scale": 0.96 },
+        { "offset": 0.32, "rotate": -1 },
+        { "offset": 0.46 },
+        { "offset": 0.68, "rotate": 7, "scale": 0.92 },
+        { "offset": 0.86, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}
