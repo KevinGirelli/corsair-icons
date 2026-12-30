@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A balloon in the park: up it goes, the boy pulls the string, up again, he pulls once more, the string slips away, and grandpa is already buying another.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [7],
+      "origin": "19 6",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -0.8, "x": 0.2 },
+        { "offset": 0.27, "y": 0.4 },
+        { "offset": 0.41, "y": -1.2, "x": -0.3 },
+        { "offset": 0.54, "y": 0.6 },
+        { "offset": 0.74, "y": -2, "x": 0.4 },
+        { "offset": 0.88, "y": -0.6 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "8 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 2 },
+        { "offset": 0.27, "rotate": -2 },
+        { "offset": 0.41, "rotate": 4 },
+        { "offset": 0.54, "rotate": -3 },
+        { "offset": 0.74, "rotate": 6 },
+        { "offset": 0.88, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

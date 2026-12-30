@@ -36362,6 +36362,29 @@
       ]
     },
     {
+      "name": "animated-astroid",
+      "type": "registry:component",
+      "title": "Astroid, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "astroid",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/astroid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/astroid"
+      ]
+    },
+    {
       "name": "animated-at-sign",
       "type": "registry:component",
       "title": "At sign, animated",
@@ -40226,6 +40249,52 @@
       ]
     },
     {
+      "name": "animated-cannabis",
+      "type": "registry:component",
+      "title": "Cannabis, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cannabis",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cannabis.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cannabis"
+      ]
+    },
+    {
+      "name": "animated-cannabis-off",
+      "type": "registry:component",
+      "title": "Cannabis off, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "cannabis-off",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/cannabis-off.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/cannabis-off"
+      ]
+    },
+    {
       "name": "animated-captions",
       "type": "registry:component",
       "title": "Captions, animated",
@@ -43535,6 +43604,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/cloud-upload"
+      ]
+    },
+    {
+      "name": "animated-clover",
+      "type": "registry:component",
+      "title": "Clover, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "clover",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/clover.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/clover"
       ]
     },
     {
@@ -47767,6 +47859,52 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/flashlight-off"
+      ]
+    },
+    {
+      "name": "animated-flower",
+      "type": "registry:component",
+      "title": "Flower, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "flower",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/flower.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/flower"
+      ]
+    },
+    {
+      "name": "animated-flower-2",
+      "type": "registry:component",
+      "title": "Flower 2, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "flower-2",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/flower-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/flower-2"
       ]
     },
     {
@@ -52462,6 +52600,29 @@
       ]
     },
     {
+      "name": "animated-leaf",
+      "type": "registry:component",
+      "title": "Leaf, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "leaf",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/leaf.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/leaf"
+      ]
+    },
+    {
       "name": "animated-leafy-green",
       "type": "registry:component",
       "title": "Leafy green, animated",
@@ -56165,6 +56326,52 @@
       ]
     },
     {
+      "name": "animated-mountain",
+      "type": "registry:component",
+      "title": "Mountain, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mountain",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mountain.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mountain"
+      ]
+    },
+    {
+      "name": "animated-mountain-snow",
+      "type": "registry:component",
+      "title": "Mountain snow, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "mountain-snow",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/mountain-snow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/mountain-snow"
+      ]
+    },
+    {
       "name": "animated-mouse",
       "type": "registry:component",
       "title": "Mouse, animated",
@@ -57982,6 +58189,29 @@
       ]
     },
     {
+      "name": "animated-parasol",
+      "type": "registry:component",
+      "title": "Parasol, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "parasol",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/parasol.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/parasol"
+      ]
+    },
+    {
       "name": "animated-parentheses",
       "type": "registry:component",
       "title": "Parentheses, animated",
@@ -58002,6 +58232,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/parentheses"
+      ]
+    },
+    {
+      "name": "animated-park",
+      "type": "registry:component",
+      "title": "Park, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "park",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/park.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/park"
       ]
     },
     {
@@ -58830,6 +59083,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/plane-takeoff"
+      ]
+    },
+    {
+      "name": "animated-plant-pot",
+      "type": "registry:component",
+      "title": "Plant pot, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "plant-pot",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/plant-pot.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/plant-pot"
       ]
     },
     {
@@ -60210,6 +60486,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/roller-coaster"
+      ]
+    },
+    {
+      "name": "animated-rose",
+      "type": "registry:component",
+      "title": "Rose, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "rose",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/rose.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/rose"
       ]
     },
     {
@@ -62536,6 +62835,29 @@
       ]
     },
     {
+      "name": "animated-shrub",
+      "type": "registry:component",
+      "title": "Shrub, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shrub",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shrub.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shrub"
+      ]
+    },
+    {
       "name": "animated-shuffle",
       "type": "registry:component",
       "title": "Shuffle, animated",
@@ -63338,6 +63660,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/spray-can"
+      ]
+    },
+    {
+      "name": "animated-sprout",
+      "type": "registry:component",
+      "title": "Sprout, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sprout",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sprout.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sprout"
       ]
     },
     {
@@ -65112,6 +65457,29 @@
       ]
     },
     {
+      "name": "animated-stone",
+      "type": "registry:component",
+      "title": "Stone, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "stone",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/stone.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/stone"
+      ]
+    },
+    {
       "name": "animated-store",
       "type": "registry:component",
       "title": "Store, animated",
@@ -66604,6 +66972,98 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/trash-off"
+      ]
+    },
+    {
+      "name": "animated-tree-deciduous",
+      "type": "registry:component",
+      "title": "Tree deciduous, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tree-deciduous",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tree-deciduous.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tree-deciduous"
+      ]
+    },
+    {
+      "name": "animated-tree-palm",
+      "type": "registry:component",
+      "title": "Tree palm, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tree-palm",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tree-palm.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tree-palm"
+      ]
+    },
+    {
+      "name": "animated-tree-pine",
+      "type": "registry:component",
+      "title": "Tree pine, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tree-pine",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tree-pine.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tree-pine"
+      ]
+    },
+    {
+      "name": "animated-trees",
+      "type": "registry:component",
+      "title": "Trees, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "trees",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/trees.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/trees"
       ]
     },
     {

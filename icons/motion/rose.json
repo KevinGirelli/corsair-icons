@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A rose between the teeth, dancing tango: one step this way, one step that way, a sharp look, freeze, the big dip, and the thorn says hello.",
+  "family": "nature",
+  "duration": 1250,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 4],
+      "origin": "9.8 12",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": 5 },
+        { "offset": 0.23, "rotate": -5 },
+        { "offset": 0.35, "rotate": 9 },
+        { "offset": 0.48, "rotate": 9 },
+        { "offset": 0.65, "rotate": -10 },
+        { "offset": 0.82, "rotate": 4 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "4.5 17",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -4 },
+        { "offset": 0.23, "rotate": 6 },
+        { "offset": 0.35, "rotate": -3 },
+        { "offset": 0.48 },
+        { "offset": 0.65, "rotate": 9 },
+        { "offset": 0.82, "rotate": -5 },
+        {}
+      ]
+    },
+    {
+      "origin": "2 22",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -2 },
+        { "offset": 0.23, "rotate": 2 },
+        { "offset": 0.35, "rotate": -3 },
+        { "offset": 0.48, "rotate": -3 },
+        { "offset": 0.65, "rotate": 6 },
+        { "offset": 0.82, "rotate": -1 },
+        {}
+      ]
+    }
+  ]
+}
