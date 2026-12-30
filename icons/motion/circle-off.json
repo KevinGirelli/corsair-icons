@@ -1,0 +1,68 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "No bikes allowed: a brand new sign, it sways in the wind, settles, sways more, settles, and there is a bike chained to it.",
+  "family": "symbols",
+  "duration": 575,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 2, "scale": 0.94 },
+        { "offset": 0.28, "rotate": -2 },
+        { "offset": 0.42, "rotate": 2.5, "scale": 0.92 },
+        { "offset": 0.56, "rotate": -2 },
+        { "offset": 0.76, "scale": 1.03 },
+        { "offset": 0.91, "scale": 0.99 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14 },
+        { "offset": 0.42, "x": 0.75, "y": -0.75 },
+        { "offset": 0.56 },
+        { "offset": 0.76, "x": 0.5, "y": -0.5 },
+        { "offset": 0.91 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 2",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 4 },
+        { "offset": 0.28, "rotate": -3 },
+        { "offset": 0.42, "rotate": 7 },
+        { "offset": 0.56, "rotate": -5 },
+        { "offset": 0.76, "rotate": 2 },
+        { "offset": 0.91, "rotate": -1 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14 },
+        { "offset": 0.42, "x": -0.75, "y": 0.75 },
+        { "offset": 0.56 },
+        { "offset": 0.76, "x": -0.5, "y": 0.5 },
+        { "offset": 0.91 },
+        {}
+      ]
+    }
+  ]
+}

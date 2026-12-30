@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The pharaoh visits the building site: it leans, push it, now it leans the other way, push it, it is straight, and he wanted a round one.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -5 },
+        { "offset": 0.28, "rotate": 3 },
+        { "offset": 0.42, "rotate": 6, "scale": [0.97, 1.02] },
+        { "offset": 0.56, "rotate": -4 },
+        { "offset": 0.76, "scale": [1.05, 0.93] },
+        { "offset": 0.91, "scale": [0.99, 1.02] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "x": -1 },
+        { "offset": 0.28, "x": 0.4 },
+        { "offset": 0.42, "x": 1.2 },
+        { "offset": 0.56, "x": -0.4 },
+        { "offset": 0.76 },
+        { "offset": 0.91 },
+        {}
+      ]
+    }
+  ]
+}

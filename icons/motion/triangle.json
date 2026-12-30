@@ -1,0 +1,26 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Putting up a tent: lift one side, the other drops, lift the other, the first one drops, tie it all down, and it starts to rain inside.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1.02, 0.88], "rotate": -3 },
+        { "offset": 0.28, "scale": [0.97, 1.05] },
+        { "offset": 0.42, "scale": [1.01, 0.84], "rotate": 3 },
+        { "offset": 0.56, "scale": [0.96, 1.06] },
+        { "offset": 0.75, "rotate": -7 },
+        { "offset": 0.9, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}

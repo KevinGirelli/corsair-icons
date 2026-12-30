@@ -1,0 +1,29 @@
+"use client";
+// Generated from icons/motion/pentagon.json, an animation by hand. Edit that file instead.
+import { createAnimatedIcon } from "@/registry/default/components/icons/animated/icon";
+import { Pentagon as PentagonStatic } from "@/registry/default/components/icons/pentagon";
+
+export const Pentagon = /* @__PURE__ */ createAnimatedIcon(PentagonStatic, {
+  duration: 750,
+  easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+  cycle: 2250,
+  rests: true,
+  tracks: [
+    {
+      parts: [0],
+      origin: [12, 13],
+      run: [
+        [0],
+        [0.13, 0.8, 0, -12],
+        [0.26, 0, 0.5, 4],
+        [0.39, 1, 0, -18],
+        [0.52, 0, 0.6, 6, 1.03, 0.96],
+        [0.7, 0, -1.6, -26],
+        [0.87, 0, 0, 4],
+        [1],
+      ],
+      easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "", "", "", "", "", 0.36],
+    },
+  ],
+});
+export { Pentagon as PentagonIcon };
