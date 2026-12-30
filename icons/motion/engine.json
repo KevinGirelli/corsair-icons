@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "An old jalopy in the cold: it coughs and dies, coughs for longer and dies, gets a pat on the bonnet, and wakes up the whole block.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "13 7",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "scale": [1, 0.88] },
+        { "offset": 0.16 },
+        { "offset": 0.27, "scale": [1, 0.82] },
+        { "offset": 0.38 },
+        { "offset": 0.5, "scale": [1, 0.75], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "scale": [1, 1.12] },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3],
+      "origin": "6 13",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "scale": [1.06, 1] },
+        { "offset": 0.16 },
+        { "offset": 0.27, "scale": [1.08, 1] },
+        { "offset": 0.38 },
+        { "offset": 0.5, "scale": [0.85, 1], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "scale": [1.1, 1] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.08, "rotate": -1.5 },
+        { "offset": 0.16, "rotate": 0.5 },
+        { "offset": 0.27, "rotate": 2.4 },
+        { "offset": 0.38, "rotate": -0.8 },
+        { "offset": 0.5, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.63, "y": -1.2, "rotate": -3 },
+        {}
+      ]
+    }
+  ]
+}

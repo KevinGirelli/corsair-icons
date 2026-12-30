@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A picnic without a corkscrew: open the nail file, no use, open the magnifier, no use, find the corkscrew, and the bottle has a screw cap.",
+  "family": "actions",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "5 13.2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 0.94] },
+        { "offset": 0.24 },
+        { "offset": 0.36, "scale": [1, 0.92] },
+        { "offset": 0.48, "scale": [1, 0.9], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": [1, 1.07], "rotate": 2 },
+        { "offset": 0.82, "scale": [1, 0.97] },
+        {}
+      ]
+    },
+    {
+      "parts": [4],
+      "origin": "20 8.8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [1, 1.05] },
+        { "offset": 0.24 },
+        { "offset": 0.36, "scale": [1, 1.08] },
+        { "offset": 0.48, "scale": [1, 0.98], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "scale": [1, 1.08] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 3 },
+        { "offset": 0.24, "rotate": -1 },
+        { "offset": 0.36, "rotate": -4 },
+        { "offset": 0.48, "rotate": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.64, "rotate": -6.5 },
+        { "offset": 0.82, "rotate": 2 },
+        {}
+      ]
+    }
+  ]
+}

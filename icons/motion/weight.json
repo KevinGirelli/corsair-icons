@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "First day at the gym: pull, it does not move, pull with both hands, it does not move, wait until the coach is watching, and lift it by an inch.",
+  "family": "actions",
+  "duration": 675,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": [0.96, 1.1] },
+        { "offset": 0.22 },
+        { "offset": 0.34, "scale": [0.95, 1.15] },
+        { "offset": 0.45 },
+        { "offset": 0.57, "scale": [1.06, 0.93], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.71, "scale": [0.95, 1.12] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.22 },
+        { "offset": 0.34, "rotate": -1 },
+        { "offset": 0.45 },
+        { "offset": 0.57, "scale": [1.02, 0.97], "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.71, "y": -1.2, "rotate": 2.5 },
+        {}
+      ]
+    }
+  ]
+}
