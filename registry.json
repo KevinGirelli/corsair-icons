@@ -54417,6 +54417,29 @@
       ]
     },
     {
+      "name": "animated-lambda",
+      "type": "registry:component",
+      "title": "Lambda, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "lambda",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/lambda.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/lambda"
+      ]
+    },
+    {
       "name": "animated-lamp",
       "type": "registry:component",
       "title": "Lamp, animated",
@@ -60259,6 +60282,29 @@
       ]
     },
     {
+      "name": "animated-omega",
+      "type": "registry:component",
+      "title": "Omega, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "omega",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/omega.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/omega"
+      ]
+    },
+    {
       "name": "animated-orbit",
       "type": "registry:component",
       "title": "Orbit, animated",
@@ -61570,6 +61616,29 @@
       ]
     },
     {
+      "name": "animated-phi",
+      "type": "registry:component",
+      "title": "Phi, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "phi",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/phi.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/phi"
+      ]
+    },
+    {
       "name": "animated-philippine-peso",
       "type": "registry:component",
       "title": "Philippine peso, animated",
@@ -61751,6 +61820,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/phone-outgoing"
+      ]
+    },
+    {
+      "name": "animated-pi",
+      "type": "registry:component",
+      "title": "Pi, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "pi",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/pi.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/pi"
       ]
     },
     {
@@ -66492,6 +66584,29 @@
       ]
     },
     {
+      "name": "animated-sigma",
+      "type": "registry:component",
+      "title": "Sigma, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "sigma",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/sigma.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/sigma"
+      ]
+    },
+    {
       "name": "animated-signal",
       "type": "registry:component",
       "title": "Signal, animated",
@@ -70169,6 +70284,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/tags"
+      ]
+    },
+    {
+      "name": "animated-tally-1",
+      "type": "registry:component",
+      "title": "Tally 1, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tally-1",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tally-1.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tally-1"
+      ]
+    },
+    {
+      "name": "animated-tally-2",
+      "type": "registry:component",
+      "title": "Tally 2, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tally-2",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tally-2.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tally-2"
+      ]
+    },
+    {
+      "name": "animated-tally-3",
+      "type": "registry:component",
+      "title": "Tally 3, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tally-3",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tally-3.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tally-3"
+      ]
+    },
+    {
+      "name": "animated-tally-4",
+      "type": "registry:component",
+      "title": "Tally 4, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tally-4",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tally-4.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tally-4"
+      ]
+    },
+    {
+      "name": "animated-tally-5",
+      "type": "registry:component",
+      "title": "Tally 5, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tally-5",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tally-5.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tally-5"
       ]
     },
     {
@@ -74746,6 +74976,305 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/zap-off"
+      ]
+    },
+    {
+      "name": "animated-zodiac-aquarius",
+      "type": "registry:component",
+      "title": "Zodiac aquarius, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-aquarius",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-aquarius.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-aquarius"
+      ]
+    },
+    {
+      "name": "animated-zodiac-aries",
+      "type": "registry:component",
+      "title": "Zodiac aries, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-aries",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-aries.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-aries"
+      ]
+    },
+    {
+      "name": "animated-zodiac-cancer",
+      "type": "registry:component",
+      "title": "Zodiac cancer, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-cancer",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-cancer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-cancer"
+      ]
+    },
+    {
+      "name": "animated-zodiac-capricorn",
+      "type": "registry:component",
+      "title": "Zodiac capricorn, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-capricorn",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-capricorn.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-capricorn"
+      ]
+    },
+    {
+      "name": "animated-zodiac-gemini",
+      "type": "registry:component",
+      "title": "Zodiac gemini, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-gemini",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-gemini.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-gemini"
+      ]
+    },
+    {
+      "name": "animated-zodiac-leo",
+      "type": "registry:component",
+      "title": "Zodiac leo, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-leo",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-leo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-leo"
+      ]
+    },
+    {
+      "name": "animated-zodiac-libra",
+      "type": "registry:component",
+      "title": "Zodiac libra, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-libra",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-libra.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-libra"
+      ]
+    },
+    {
+      "name": "animated-zodiac-ophiuchus",
+      "type": "registry:component",
+      "title": "Zodiac ophiuchus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-ophiuchus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-ophiuchus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-ophiuchus"
+      ]
+    },
+    {
+      "name": "animated-zodiac-pisces",
+      "type": "registry:component",
+      "title": "Zodiac pisces, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-pisces",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-pisces.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-pisces"
+      ]
+    },
+    {
+      "name": "animated-zodiac-sagittarius",
+      "type": "registry:component",
+      "title": "Zodiac sagittarius, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-sagittarius",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-sagittarius.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-sagittarius"
+      ]
+    },
+    {
+      "name": "animated-zodiac-scorpio",
+      "type": "registry:component",
+      "title": "Zodiac scorpio, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-scorpio",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-scorpio.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-scorpio"
+      ]
+    },
+    {
+      "name": "animated-zodiac-taurus",
+      "type": "registry:component",
+      "title": "Zodiac taurus, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-taurus",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-taurus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-taurus"
+      ]
+    },
+    {
+      "name": "animated-zodiac-virgo",
+      "type": "registry:component",
+      "title": "Zodiac virgo, animated",
+      "description": "Icon with its own animation, made for click. Also on hover, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "zodiac-virgo",
+        "trigger": "click"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/zodiac-virgo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/zodiac-virgo"
       ]
     },
     {

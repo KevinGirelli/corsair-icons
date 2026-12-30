@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The washing-up score between flatmates: I did it yesterday, you did it before, I washed a glass, you washed a spoon, and the pile has not moved.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "4 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 1.1] },
+        { "offset": 0.28, "scale": [1, 0.85] },
+        { "offset": 0.42, "scale": [1, 1.12] },
+        { "offset": 0.56, "scale": [1, 0.8] },
+        { "offset": 0.75, "rotate": -5 },
+        { "offset": 0.9, "rotate": 1 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "9 20",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 0.88] },
+        { "offset": 0.28, "scale": [1, 1.1] },
+        { "offset": 0.42, "scale": [1, 0.82] },
+        { "offset": 0.56, "scale": [1, 1.12] },
+        { "offset": 0.75, "rotate": 11 },
+        { "offset": 0.9, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}
