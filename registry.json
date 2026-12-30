@@ -36914,6 +36914,29 @@
       ]
     },
     {
+      "name": "animated-barcode",
+      "type": "registry:component",
+      "title": "Barcode, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "barcode",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/barcode.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/barcode"
+      ]
+    },
+    {
       "name": "animated-barrel",
       "type": "registry:component",
       "title": "Barrel, animated",
@@ -44504,6 +44527,29 @@
       ]
     },
     {
+      "name": "animated-coins",
+      "type": "registry:component",
+      "title": "Coins, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "coins",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/coins.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/coins"
+      ]
+    },
+    {
       "name": "animated-columns-2",
       "type": "registry:component",
       "title": "Columns 2, animated",
@@ -45237,6 +45283,121 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/credit-card"
+      ]
+    },
+    {
+      "name": "animated-credit-card-check",
+      "type": "registry:component",
+      "title": "Credit card check, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "credit-card-check",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/credit-card-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/credit-card-check"
+      ]
+    },
+    {
+      "name": "animated-credit-card-minus",
+      "type": "registry:component",
+      "title": "Credit card minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "credit-card-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/credit-card-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/credit-card-minus"
+      ]
+    },
+    {
+      "name": "animated-credit-card-plus",
+      "type": "registry:component",
+      "title": "Credit card plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "credit-card-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/credit-card-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/credit-card-plus"
+      ]
+    },
+    {
+      "name": "animated-credit-card-reader",
+      "type": "registry:component",
+      "title": "Credit card reader, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "credit-card-reader",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/credit-card-reader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/credit-card-reader"
+      ]
+    },
+    {
+      "name": "animated-credit-card-x",
+      "type": "registry:component",
+      "title": "Credit card x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "credit-card-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/credit-card-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/credit-card-x"
       ]
     },
     {
@@ -50507,6 +50668,29 @@
       ]
     },
     {
+      "name": "animated-gem",
+      "type": "registry:component",
+      "title": "Gem, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "gem",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/gem.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/gem"
+      ]
+    },
+    {
       "name": "animated-germ",
       "type": "registry:component",
       "title": "Germ, animated",
@@ -51769,6 +51953,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/hand-platter"
+      ]
+    },
+    {
+      "name": "animated-handbag",
+      "type": "registry:component",
+      "title": "Handbag, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "handbag",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/handbag.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/handbag"
       ]
     },
     {
@@ -59937,6 +60144,29 @@
       ]
     },
     {
+      "name": "animated-paper-bag",
+      "type": "registry:component",
+      "title": "Paper bag, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "paper-bag",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/paper-bag.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/paper-bag"
+      ]
+    },
+    {
       "name": "animated-paperclip",
       "type": "registry:component",
       "title": "Paperclip, animated",
@@ -60624,6 +60854,29 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/picture-in-picture-2"
+      ]
+    },
+    {
+      "name": "animated-piggy-bank",
+      "type": "registry:component",
+      "title": "Piggy bank, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "piggy-bank",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/piggy-bank.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/piggy-bank"
       ]
     },
     {
@@ -64652,6 +64905,121 @@
       ]
     },
     {
+      "name": "animated-shopping-bag",
+      "type": "registry:component",
+      "title": "Shopping bag, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shopping-bag",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shopping-bag.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shopping-bag"
+      ]
+    },
+    {
+      "name": "animated-shopping-basket",
+      "type": "registry:component",
+      "title": "Shopping basket, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shopping-basket",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shopping-basket.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shopping-basket"
+      ]
+    },
+    {
+      "name": "animated-shopping-cart",
+      "type": "registry:component",
+      "title": "Shopping cart, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shopping-cart",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shopping-cart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shopping-cart"
+      ]
+    },
+    {
+      "name": "animated-shopping-cart-minus",
+      "type": "registry:component",
+      "title": "Shopping cart minus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shopping-cart-minus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shopping-cart-minus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shopping-cart-minus"
+      ]
+    },
+    {
+      "name": "animated-shopping-cart-plus",
+      "type": "registry:component",
+      "title": "Shopping cart plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "shopping-cart-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/shopping-cart-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/shopping-cart-plus"
+      ]
+    },
+    {
       "name": "animated-shovel",
       "type": "registry:component",
       "title": "Shovel, animated",
@@ -68378,6 +68746,98 @@
       ]
     },
     {
+      "name": "animated-tag",
+      "type": "registry:component",
+      "title": "Tag, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tag",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tag.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tag"
+      ]
+    },
+    {
+      "name": "animated-tag-plus",
+      "type": "registry:component",
+      "title": "Tag plus, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tag-plus",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tag-plus.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tag-plus"
+      ]
+    },
+    {
+      "name": "animated-tag-x",
+      "type": "registry:component",
+      "title": "Tag x, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tag-x",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tag-x.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tag-x"
+      ]
+    },
+    {
+      "name": "animated-tags",
+      "type": "registry:component",
+      "title": "Tags, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "tags",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/tags.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/tags"
+      ]
+    },
+    {
       "name": "animated-target",
       "type": "registry:component",
       "title": "Target, animated",
@@ -71687,6 +72147,75 @@
       "registryDependencies": [
         "@corsair-icons/animated-icon",
         "@corsair-icons/vote"
+      ]
+    },
+    {
+      "name": "animated-wallet",
+      "type": "registry:component",
+      "title": "Wallet, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wallet",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wallet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wallet"
+      ]
+    },
+    {
+      "name": "animated-wallet-cards",
+      "type": "registry:component",
+      "title": "Wallet cards, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wallet-cards",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wallet-cards.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wallet-cards"
+      ]
+    },
+    {
+      "name": "animated-wallet-minimal",
+      "type": "registry:component",
+      "title": "Wallet minimal, animated",
+      "description": "Icon with its own animation, made for hover. Also on click, focus, loop or active.",
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "variantOf": "wallet-minimal",
+        "trigger": "hover"
+      },
+      "files": [
+        {
+          "path": "registry/default/components/icons/animated/wallet-minimal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "@corsair-icons/animated-icon",
+        "@corsair-icons/wallet-minimal"
       ]
     },
     {

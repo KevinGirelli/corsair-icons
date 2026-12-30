@@ -596,6 +596,11 @@
       "by": ["Mary Read"],
       "ref": "#97"
     },
+    "barcode": {
+      "hash": "sha256:5cb6bbdf8d62444490902a15445834645031ae4559c8a780f671ed76e2d448b2",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
     "barrel": {
       "hash": "sha256:b21099ed0fcc94514453892066cc9664f0310993d3a915e8f4260e3bc618101f",
       "by": ["Mary Read"],
@@ -2246,6 +2251,11 @@
       "by": ["Mary Read"],
       "ref": "#34"
     },
+    "coins": {
+      "hash": "sha256:a66035f82775fc8cde30025b35d6c71c7f2a0bb32d8064d888ef3f70080f1f97",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
     "columns-2": {
       "hash": "sha256:7b4acba3fea03c20ecc38030cf5ed2b299b2c367ee427036ef489a0bb007aee2",
       "by": ["Mary Read"],
@@ -2405,6 +2415,31 @@
       "hash": "sha256:80798489de813d493c526629675dd8c05254b52a3d98ba6b02fceffe1a1a83b5",
       "by": ["Mary Read"],
       "ref": "#32"
+    },
+    "credit-card-check": {
+      "hash": "sha256:803080725b4329099acf35bb38c9ab8d0850f9f3ebe986c7405883622794d611",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "credit-card-minus": {
+      "hash": "sha256:a9f2fa695e8150cde7300ed5b7f286ec3c177c4adeb33f36014b4da4d398435c",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "credit-card-plus": {
+      "hash": "sha256:c0e51230ba961d49fae89dd831cd604969631a520333d2cdd7eae64f28f6ff7e",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "credit-card-reader": {
+      "hash": "sha256:c166fb00baa08fb8730e5f598816d5c88c31712da6b28aa07253ccc734b4a292",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "credit-card-x": {
+      "hash": "sha256:8b2891cf431027da9f904d504ef182eebac5813fef16865c462ea223958c4b07",
+      "by": ["Mary Read"],
+      "ref": "#101"
     },
     "croissant": {
       "hash": "sha256:e6b27f0380d64877825583632cb098bcef2ea51d4da2621603e1ab68cab19f68",
@@ -3551,6 +3586,11 @@
       "by": ["Mary Read"],
       "ref": "#70"
     },
+    "gem": {
+      "hash": "sha256:08ee96bc8948e8ed1889704ed52ce4c98f1addd5af44759d25c04d5b47315d4d",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
     "germ": {
       "hash": "sha256:26e0463de5e23b82b95eed63edbfb8da94d7b6f5fd593bdb0315f6247118b98b",
       "by": ["Mary Read"],
@@ -3825,6 +3865,11 @@
       "hash": "sha256:e8d5c7b6716f07281cb47c30b21db5e51aeb7d0861163bf94c91dcbe7f6ee98b",
       "by": ["Mary Read"],
       "ref": "#90"
+    },
+    "handbag": {
+      "hash": "sha256:dcb6ff7cfda580154481b6fab8b6fc31fbed08f6ad9930dc0b4925bc41bcff5b",
+      "by": ["Mary Read"],
+      "ref": "#101"
     },
     "handshake": {
       "hash": "sha256:fab6e6f5a4bc2fc670b8c0f3f0493089a383fc0e01b48521319be639b803e1a8",
@@ -5601,6 +5646,11 @@
       "by": ["Mary Read"],
       "ref": "#37"
     },
+    "paper-bag": {
+      "hash": "sha256:6e6e0b49be293a321844d2803d3cce4b6b5c218ffb82b39faa46b8257efc385b",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
     "paperclip": {
       "hash": "sha256:3bfe4711ccbc8ec8070a53f1acf6f12e7b60e5120f22f4be53df4a2067676282",
       "by": ["Mary Read"],
@@ -5750,6 +5800,11 @@
       "hash": "sha256:3258ba0a9ef4f81025b97c00d5f95d7fb0ee6a7d02bfb0ed49bbf3b818406119",
       "by": ["Mary Read"],
       "ref": "#56"
+    },
+    "piggy-bank": {
+      "hash": "sha256:a62c7949581bf3b3b933bbcca799250e24e2432a4fd8cc2658b9413ff0a88cf0",
+      "by": ["Mary Read"],
+      "ref": "#101"
     },
     "pilcrow": {
       "hash": "sha256:cef1a2e353b7e95bd217e4078bf886ed74eee3a6e5f50e9d05577033232d6d57",
@@ -6626,6 +6681,31 @@
       "by": ["Mary Read"],
       "ref": "#76"
     },
+    "shopping-bag": {
+      "hash": "sha256:80860cbc61a14768dd1b8bacd2c39710bb196e297e7bbd71111e6abaa4240e62",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "shopping-basket": {
+      "hash": "sha256:a35feaaa749d9501a3976b3f5f37caf969fa88ea1139fbbee33526011453c019",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "shopping-cart": {
+      "hash": "sha256:9a729759ae8535acb147a59a3a4efca827619efc58f0dcf4fd4a135c5a2230c1",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "shopping-cart-minus": {
+      "hash": "sha256:81273f4572d1773d967048078496f74f8a70e3031278366a5e94a5bdd25e79fa",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "shopping-cart-plus": {
+      "hash": "sha256:22213c12eec05dff7cc2b9df57af499432bf451aaa19aa2dfad4bf433c2c1b03",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
     "shovel": {
       "hash": "sha256:e40e1cd98a51fc028d14cd9ff768db8cc1c8ca93c1a64d0d626e59af6a139b3c",
       "by": ["Mary Read"],
@@ -7436,6 +7516,26 @@
       "by": ["Mary Read"],
       "ref": "#97"
     },
+    "tag": {
+      "hash": "sha256:cce93c6e225f471fcf25219ec55ff52380384066b0cf00f55fbad5c632314f32",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "tag-plus": {
+      "hash": "sha256:fdf0d4b12255de20ca630a965060589c45e77b88a1d6127d12758ff5c4fe39c9",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "tag-x": {
+      "hash": "sha256:fd671b3c461db62b233d8cfbb4c871e3ed25f1bc199dc3596c920d4e1e213a27",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "tags": {
+      "hash": "sha256:08147d7b5c4afaa265c82bc8d2ab35d059958e22944af920e01c7a764e1be360",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
     "target": {
       "hash": "sha256:b0a6f4a61be990d1d0d77dca202508b8d91fa2d7c616599ed55595d58a40678e",
       "by": ["Mary Read"],
@@ -8155,6 +8255,21 @@
       "hash": "sha256:7a8b894fd2ebfb569e40e7f38807e73727cefe2ffaf3b0ad1e429f1075a8cbfe",
       "by": ["Mary Read"],
       "ref": "#54"
+    },
+    "wallet": {
+      "hash": "sha256:29436057b0d9b186380cd58d0614903d99e1cdc7634e0111e0eb47799fa3b84c",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "wallet-cards": {
+      "hash": "sha256:e99ddc4814045818a0bad16c33d78492df1eeb98fbae7bc3cf34b76620f41faf",
+      "by": ["Mary Read"],
+      "ref": "#101"
+    },
+    "wallet-minimal": {
+      "hash": "sha256:a9777ac76b8527656b95590650f98a1b7da39933b75be881cf7306620f5a9dc6",
+      "by": ["Mary Read"],
+      "ref": "#101"
     },
     "wallpaper": {
       "hash": "sha256:7d7a532654c2d02f6167718707528a258d627600f905874dde56a5a90789aa70",

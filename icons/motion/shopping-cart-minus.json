@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The monthly shop on a tight budget: out goes the fancy cheese, out goes the juice, add it all up again, out goes the ice cream, and cry in the car park.",
+  "family": "commerce",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "19 5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [0.7, 1] },
+        { "offset": 0.28, "scale": [1.05, 1] },
+        { "offset": 0.42, "scale": [0.65, 1] },
+        { "offset": 0.56, "scale": [1.05, 1] },
+        { "offset": 0.74, "scale": [0.55, 1], "y": -0.8 },
+        { "offset": 0.89, "scale": [1.03, 1] },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2, 3, 4, 5],
+      "origin": "13 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.2, "rotate": -2 },
+        { "offset": 0.34, "rotate": 1 },
+        { "offset": 0.48, "rotate": -3, "y": -0.4 },
+        { "offset": 0.61, "rotate": 1 },
+        { "offset": 0.78, "rotate": -3, "y": -1.1 },
+        { "offset": 0.91, "y": 0.2 },
+        {}
+      ]
+    }
+  ]
+}

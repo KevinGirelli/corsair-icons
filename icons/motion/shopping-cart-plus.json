@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Shopping with a toddler in the cart: in goes a cereal box, mum takes it out, in go two, mum takes one out, and at the till there are six.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "19 5",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "scale": 0.8, "y": -0.6 },
+        { "offset": 0.27 },
+        { "offset": 0.41, "scale": 0.75, "y": -0.8 },
+        { "offset": 0.56 },
+        { "offset": 0.71, "scale": 0.7, "y": -1.1 },
+        { "offset": 0.86, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "parts": [2, 3, 4, 5, 6],
+      "origin": "13 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.16 },
+        { "offset": 0.28, "scale": [1.02, 0.95] },
+        { "offset": 0.43, "scale": [0.99, 1.01] },
+        { "offset": 0.58, "scale": [1.03, 0.91] },
+        { "offset": 0.71, "rotate": -2 },
+        { "offset": 0.87, "scale": [1.03, 0.95] },
+        {}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Express lane, ten items or fewer: count eleven, take out a chocolate, count ten, put the chocolate back, and keep a very straight face.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "19 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 12 },
+        { "offset": 0.28, "rotate": -4 },
+        { "offset": 0.43, "rotate": 15 },
+        { "offset": 0.58, "rotate": -5 },
+        { "offset": 0.74, "rotate": 16 },
+        { "offset": 0.89, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "5 11",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.18, "rotate": -12 },
+        { "offset": 0.32, "rotate": 4 },
+        { "offset": 0.47, "rotate": -15 },
+        { "offset": 0.62, "rotate": 5 },
+        { "offset": 0.76, "rotate": -16 },
+        { "offset": 0.89, "rotate": 2 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 20",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": 0.2 },
+        { "offset": 0.28, "y": -0.8 },
+        { "offset": 0.43, "y": 0.3 },
+        { "offset": 0.58, "y": -1, "rotate": 2 },
+        { "offset": 0.74, "y": -0.4, "rotate": -4 },
+        { "offset": 0.89, "rotate": 1 },
+        {}
+      ]
+    }
+  ]
+}
