@@ -1,0 +1,54 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "One cent short at closing time: shake the drawer, count it all, shake it again, count it all, put in one of your own, and now there is one too many.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": -10, "scale": 0.9 },
+        { "offset": 0.29, "rotate": 10, "scale": 0.9 },
+        { "offset": 0.44, "rotate": -12, "scale": 0.85 },
+        { "offset": 0.58, "rotate": 5 },
+        { "offset": 0.76, "scale": 1.05 },
+        { "offset": 0.9 },
+        {}
+      ]
+    },
+    {
+      "parts": [2],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.29, "scale": [0.98, 1.03] },
+        { "offset": 0.44 },
+        { "offset": 0.58, "scale": [1.02, 0.97] },
+        { "offset": 0.76, "scale": [0.98, 1.08] },
+        { "offset": 0.9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 5 },
+        { "offset": 0.29, "rotate": -5 },
+        { "offset": 0.44, "rotate": 6 },
+        { "offset": 0.58, "rotate": -3 },
+        { "offset": 0.76, "y": -0.3 },
+        { "offset": 0.9 },
+        {}
+      ]
+    }
+  ]
+}

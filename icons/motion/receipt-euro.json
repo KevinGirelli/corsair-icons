@@ -1,0 +1,52 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "A table of twelve splitting the bill: add it up, divide, someone only had water, add it up again, someone has already left, and whoever did the maths pays the rest.",
+  "family": "commerce",
+  "duration": 775,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 2],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "x": -0.4, "scale": 0.94 },
+        { "offset": 0.27, "x": 0.4 },
+        { "offset": 0.41, "x": -0.4, "scale": 0.9 },
+        { "offset": 0.55, "x": 0.4 },
+        { "offset": 0.74, "scale": 0.8, "rotate": -6 },
+        { "offset": 0.89, "scale": 1.04 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.55 },
+        { "offset": 0.74, "scale": [1.03, 0.9] },
+        { "offset": 0.89, "scale": [0.99, 1.01] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 22",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": 3, "x": -0.6 },
+        { "offset": 0.27, "rotate": -3, "x": 0.6 },
+        { "offset": 0.41, "rotate": 5, "x": -0.8 },
+        { "offset": 0.55, "rotate": -6, "x": 0.7 },
+        { "offset": 0.74, "y": 0.3 },
+        { "offset": 0.89 },
+        {}
+      ]
+    }
+  ]
+}

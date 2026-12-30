@@ -1,0 +1,41 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Swapping business cards: one bows, the other bows lower, the first lower still, the other touches the table with his forehead, and they got their own cards back.",
+  "family": "commerce",
+  "duration": 900,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 6 },
+        { "offset": 0.27, "rotate": 1 },
+        { "offset": 0.41, "rotate": -9 },
+        { "offset": 0.54, "rotate": -1 },
+        { "offset": 0.72, "rotate": 11 },
+        { "offset": 0.88, "rotate": -2 },
+        {}
+      ]
+    },
+    {
+      "parts": [1, 2, 3, 4],
+      "origin": "12 21",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 6 },
+        { "offset": 0.27, "rotate": 1 },
+        { "offset": 0.41, "rotate": -9, "scale": [1, 0.95] },
+        { "offset": 0.54, "rotate": -1 },
+        { "offset": 0.72, "rotate": 11, "scale": [1, 0.88] },
+        { "offset": 0.88, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}
