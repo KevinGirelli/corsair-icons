@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "The warning triangle from the car boot: fit one leg, the other comes off, fit both, the top falls out, and the tow truck has been and gone.",
+  "family": "symbols",
+  "duration": 800,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "origin": "12 15",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 9 },
+        { "offset": 0.28, "rotate": -7 },
+        { "offset": 0.42, "rotate": 14, "scale": 0.95 },
+        { "offset": 0.56, "rotate": -10 },
+        { "offset": 0.75, "scale": 1.04, "rotate": 20 },
+        { "offset": 0.9, "rotate": -3 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "y": -0.6 },
+        { "offset": 0.28 },
+        { "offset": 0.42, "y": -1 },
+        { "offset": 0.56 },
+        { "offset": 0.75, "y": -0.8 },
+        { "offset": 0.9 },
+        {}
+      ]
+    }
+  ]
+}

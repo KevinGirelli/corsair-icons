@@ -1,0 +1,39 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "Reading the news in bed at three in the morning: the screen burns your eyes, goes black, burns your eyes, goes black, find the perfect spot, and now nobody is sleepy.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 28 },
+        { "offset": 0.28, "rotate": -14 },
+        { "offset": 0.42, "rotate": 40 },
+        { "offset": 0.56, "rotate": -22 },
+        { "offset": 0.76, "rotate": 60, "scale": 0.93 },
+        { "offset": 0.91, "rotate": -4 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.28, "y": 0.5 },
+        { "offset": 0.42 },
+        { "offset": 0.56, "y": 0.6 },
+        { "offset": 0.76, "y": -1.1 },
+        { "offset": 0.91 },
+        {}
+      ]
+    }
+  ]
+}

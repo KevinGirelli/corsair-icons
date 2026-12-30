@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A party hat that is far too small: on it goes, off it pops, on again, off again, hook the elastic under your chin, snap, and it suits the dog better.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0],
+      "origin": "12 19",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 0.93] },
+        { "offset": 0.28, "scale": [1, 1.01] },
+        { "offset": 0.42, "scale": [1, 0.9] },
+        { "offset": 0.56, "scale": [1, 1.01] },
+        { "offset": 0.75, "scale": [1, 0.9] },
+        { "offset": 0.9, "scale": [1, 1.01] },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "12 19",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "scale": [1, 1.12] },
+        { "offset": 0.28, "scale": [1, 0.92] },
+        { "offset": 0.42, "scale": [1, 1.15] },
+        { "offset": 0.56, "scale": [1, 0.9] },
+        { "offset": 0.75, "scale": [1, 1.1] },
+        { "offset": 0.9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 21",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.14, "rotate": 3 },
+        { "offset": 0.28, "rotate": -3 },
+        { "offset": 0.42, "rotate": 5 },
+        { "offset": 0.56, "rotate": -4 },
+        { "offset": 0.75, "y": 0.3, "rotate": 7 },
+        { "offset": 0.9, "rotate": -2 },
+        {}
+      ]
+    }
+  ]
+}

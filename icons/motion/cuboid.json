@@ -1,0 +1,40 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "click",
+  "intent": "A bar of soap at the washtub: hold it, it slips, hold it with both hands, it slips, squeeze hard, it flies, and lands in the clean bucket.",
+  "family": "symbols",
+  "duration": 750,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [0, 1, 2],
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13, "rotate": -6 },
+        { "offset": 0.26, "rotate": 4 },
+        { "offset": 0.39, "rotate": -8, "scale": [0.96, 1.02] },
+        { "offset": 0.52, "rotate": 6 },
+        { "offset": 0.7, "rotate": -13, "scale": 0.95 },
+        { "offset": 0.87, "rotate": 2, "scale": [1.03, 0.95] },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "loose",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.13 },
+        { "offset": 0.26, "x": 1.1 },
+        { "offset": 0.39 },
+        { "offset": 0.52, "x": -1.1 },
+        { "offset": 0.7, "y": -1.6 },
+        { "offset": 0.87, "y": 0.5 },
+        {}
+      ]
+    }
+  ]
+}
