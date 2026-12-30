@@ -1,0 +1,53 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Meat-free Monday: breakfast is fine, lunch is fine, the neighbour lights the grill, shut the window, open it just a crack, and suddenly it is Tuesday.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [4],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "scale": 0.98 },
+        { "offset": 0.22, "scale": 1.01 },
+        { "offset": 0.33, "scale": 0.97 },
+        { "offset": 0.44, "scale": 0.93 },
+        { "offset": 0.56, "scale": 1.02 },
+        { "offset": 0.73, "scale": 0.88 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "13 8",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.33, "scale": 1.05 },
+        { "offset": 0.44, "scale": 0.92 },
+        { "offset": 0.56, "scale": 1.06 },
+        { "offset": 0.73, "scale": 0.9 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.11, "rotate": -2 },
+        { "offset": 0.22, "rotate": 1.5 },
+        { "offset": 0.33, "rotate": -3.5 },
+        { "offset": 0.44, "rotate": 2 },
+        { "offset": 0.56, "rotate": -1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "rotate": 6.5 },
+        {}
+      ]
+    }
+  ]
+}

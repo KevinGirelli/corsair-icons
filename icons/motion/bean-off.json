@@ -1,0 +1,67 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Sorting beans at the kitchen table: good, good, a pebble, good, a pebble, good, and somebody sneezes all over it.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [3],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.23, "scale": 0.96 },
+        { "offset": 0.34, "scale": 1.01 },
+        { "offset": 0.45, "scale": 0.95 },
+        { "offset": 0.6, "scale": 0.91, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.76, "scale": 1.02 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "9 9",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": 3 },
+        { "offset": 0.23 },
+        { "offset": 0.45 },
+        { "offset": 0.6, "rotate": 1.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.76, "rotate": 6.5 },
+        {}
+      ]
+    },
+    {
+      "parts": [1],
+      "origin": "10.75 5.1",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -3 },
+        { "offset": 0.23 },
+        { "offset": 0.45 },
+        { "offset": 0.6, "rotate": -1.5, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.76, "rotate": -6.5 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "rotate": -2 },
+        { "offset": 0.23, "rotate": 2.5 },
+        { "offset": 0.34, "rotate": -1.5 },
+        { "offset": 0.45, "rotate": 4 },
+        { "offset": 0.6, "rotate": -1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.76, "rotate": -6.5 },
+        {}
+      ]
+    }
+  ]
+}

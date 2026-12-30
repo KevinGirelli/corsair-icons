@@ -1,0 +1,55 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "The last drumstick on Sunday: one brother pulls, the other pulls, one pulls harder, the other pulls harder, both fall over, and dad eats it.",
+  "family": "food",
+  "duration": 950,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1],
+      "origin": "9.8 14.2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "rotate": -5 },
+        { "offset": 0.2, "rotate": 4 },
+        { "offset": 0.31, "rotate": -6 },
+        { "offset": 0.42, "rotate": 6 },
+        { "offset": 0.56, "rotate": 8, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "rotate": -6 },
+        {}
+      ]
+    },
+    {
+      "parts": [0],
+      "origin": "9.8 14.2",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "scale": 1.02 },
+        { "offset": 0.2, "scale": 0.98 },
+        { "offset": 0.31, "scale": 1.03 },
+        { "offset": 0.42, "scale": 0.96 },
+        { "offset": 0.56, "scale": 0.91, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "scale": 1.03 },
+        {}
+      ]
+    },
+    {
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.1, "x": -0.7, "y": 0.7 },
+        { "offset": 0.2, "x": 0.6, "y": -0.6 },
+        { "offset": 0.31, "x": -1, "y": 1 },
+        { "offset": 0.42, "x": 0.9, "y": -0.9 },
+        { "offset": 0.56, "rotate": -3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.73, "rotate": 6.5 },
+        {}
+      ]
+    }
+  ]
+}
