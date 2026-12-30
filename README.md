@@ -17,7 +17,7 @@
 
 1,865 icons on a 24 × 24 grid. You add the ones you need with the shadcn CLI, and each one lands in your project as a small React component that you own.
 
-> **Status: 0.1.0, the first release, for the web.** React Native is [coming soon](#react-native).
+> **Status: 0.2.0, for the web.** React Native is [coming soon](#react-native).
 
 ## Add an icon
 
@@ -127,13 +127,13 @@ They take the props of the icon and three more:
 
 - **Tuning.** `--icon-duration` sets the length of a run, from 150 to 1600 ms. A loop cycle goes from 800 to 3600 ms: it grows with the run in an icon that rests between runs, and is twice the run in the others. `--icon-ease` sets the easing.
 
-Only icons with their own animation, made by hand for what each one shows, have an animated copy: an arrow hops where it points, the three dots of `ellipsis` make a little wave. The others stay static, with no `animated-<name>`. `docs/coverage.md` lists the ones that have one. In a style whose drawing does not have the parts an animation moves, such as some `filled` icons, the icon stays still.
+Every icon has an animated copy, with an animation made by hand for what it shows: an arrow hops where it points, the three dots of `ellipsis` make a little wave. Moving is a choice: `search` is the static icon and `animated-search` the one that moves. In a style whose drawing does not have the parts an animation moves, such as some `filled` icons, the icon stays still.
 
 Only `transform` and `opacity` move, with the Web Animations API, so nothing re-renders while an icon moves. React Native gets animated icons later.
 
 ## React Native
 
-Coming soon. The same icons, with the same props and drawn with `react-native-svg`, are in `registry/native`, but there is nothing to install yet: they still have to be tried on a device with a screen reader. The first release is for the web.
+Coming soon. The same icons, with the same props and drawn with `react-native-svg`, are in `registry/native`, but there is nothing to install yet: they still have to be tried on a device with a screen reader.
 
 ## Why a separate repository
 
