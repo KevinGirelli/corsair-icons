@@ -1,0 +1,56 @@
+{
+  "$schema": "../motion.schema.json",
+  "version": 2,
+  "trigger": "hover",
+  "intent": "Payday: the salary lands, out goes the rent, out goes the power bill, out goes the school, out goes one coffee, and now just wait thirty days.",
+  "family": "commerce",
+  "duration": 850,
+  "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+  "tracks": [
+    {
+      "parts": [1, 3],
+      "origin": "19 19",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "y": 0.7 },
+        { "offset": 0.23, "y": 0.1 },
+        { "offset": 0.35, "y": 1.1 },
+        { "offset": 0.47, "y": 0.1 },
+        { "offset": 0.65, "y": 1.5 },
+        { "offset": 0.83, "y": 0.1 },
+        {}
+      ]
+    },
+    {
+      "parts": [5],
+      "origin": "12 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "scale": 0.9 },
+        { "offset": 0.28, "scale": 1.05 },
+        { "offset": 0.42, "scale": 0.85 },
+        { "offset": 0.56, "scale": 0.95 },
+        { "offset": 0.7, "scale": 0.6 },
+        { "offset": 0.86, "scale": 1.05 },
+        {}
+      ]
+    },
+    {
+      "parts": [0, 2, 4],
+      "origin": "10 12",
+      "spring": "lively",
+      "frames": [
+        { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+        { "offset": 0.12, "x": -0.4, "y": -0.3 },
+        { "offset": 0.28, "y": 0.1, "rotate": 0.5 },
+        { "offset": 0.42, "x": -0.4, "y": -0.4, "rotate": -1 },
+        { "offset": 0.56, "y": 0.1, "rotate": 0.5 },
+        { "offset": 0.7, "x": -0.6, "y": -1, "rotate": -3 },
+        { "offset": 0.86, "rotate": 0.5 },
+        {}
+      ]
+    }
+  ]
+}
