@@ -131,7 +131,11 @@ function literal(value: unknown, indent: string): string {
 export function animatedComponent(name: string, motion: EngineChoreography): string {
   const component = componentName(name);
   const base = `${component}Static`;
-  const fields = Object.entries(motion).map(([key, value]) => `${key}: ${literal(value, "  ")}`);
+  const { styles, ...shared } = motion;
+  const fields = Object.entries(shared).map(([key, value]) => `${key}: ${literal(value, "  ")}`);
+  // Spread, so the file also compiles beside an engine from before `styles`: TypeScript refuses
+  // an unknown field it finds written in place.
+  if (styles) fields.push(`...${literal({ styles }, "  ")}`);
   return [
     '"use client";',
     `// Generated from icons/motion/${name}.json, an animation by hand. Edit that file instead.`,

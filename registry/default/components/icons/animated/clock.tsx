@@ -50,20 +50,22 @@ export const Clock = /* @__PURE__ */ createAnimatedIcon(ClockStatic, {
       { d: "m12 12 4 2", opacity: "0" },
     ],
   ],
-  styles: {
-    filled: {
-      tracks: [
-        {
-          origin: [12, 12],
-          run: [
-            [0, 0, 0, -360],
-            [0.18, 0, 0, -390],
-            [0.72, 0, 0, 16],
-            [1],
-          ],
-          easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.5, 0, 0.2, 1)", 0.5],
-        },
-      ],
+  ...{
+    styles: {
+      filled: {
+        tracks: [
+          {
+            origin: [12, 12],
+            run: [
+              [0, 0, 0, -360],
+              [0.18, 0, 0, -390],
+              [0.72, 0, 0, 16],
+              [1],
+            ],
+            easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.5, 0, 0.2, 1)", 0.5],
+          },
+        ],
+      },
     },
   },
 });
