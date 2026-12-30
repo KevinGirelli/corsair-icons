@@ -6,7 +6,92 @@
   "family": "status",
   "duration": 700,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "extras": ["<path d=\"M2 11.4h18v1.2h-18z\"/>", "<path d=\"M2 11.4h18v1.2h-18z\"/>"],
+      "tracks": [
+        {
+          "origin": "12 12",
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            {
+              "offset": 0.2,
+              "rotate": -18,
+              "scale": 1.07,
+              "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)"
+            },
+            { "offset": 0.38, "rotate": 8, "scale": 0.88 },
+            {}
+          ]
+        },
+        {
+          "parts": ["e0"],
+          "origin": "2 12",
+          "frames": [
+            {
+              "x": 9.631,
+              "y": 3.631,
+              "rotate": -135,
+              "scale": [0.355, 1],
+              "opacity": 0,
+              "easing": "linear"
+            },
+            { "offset": 0.1, "x": 9.631, "y": 3.631, "rotate": -135, "scale": [0.355, 1] },
+            {
+              "offset": 0.36,
+              "x": 9.631,
+              "y": 3.631,
+              "rotate": -135,
+              "scale": [0.355, 1],
+              "easing": "linear"
+            },
+            {
+              "offset": 0.44,
+              "x": 9.631,
+              "y": 3.631,
+              "rotate": -135,
+              "scale": [0, 1],
+              "easing": "steps(1, end)"
+            },
+            { "x": 9.631, "y": 3.631, "rotate": -135, "scale": [0, 1], "opacity": 0 }
+          ]
+        },
+        {
+          "parts": ["e1"],
+          "origin": "2 12",
+          "frames": [
+            {
+              "x": 15.131,
+              "y": -4.131,
+              "rotate": 135,
+              "scale": [0.578, 1],
+              "opacity": 0,
+              "easing": "linear"
+            },
+            { "offset": 0.1, "x": 15.131, "y": -4.131, "rotate": 135, "scale": [0.578, 1] },
+            {
+              "offset": 0.42,
+              "x": 15.131,
+              "y": -4.131,
+              "rotate": 135,
+              "scale": [0.578, 1],
+              "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)"
+            },
+            {
+              "offset": 0.58,
+              "x": 15.131,
+              "y": -4.131,
+              "rotate": 135,
+              "scale": [0, 1],
+              "easing": "steps(1, end)"
+            },
+            { "x": 15.131, "y": -4.131, "rotate": 135, "scale": [0, 1], "opacity": 0 }
+          ]
+        }
+      ]
+    }
+  },
   "split": [{ "part": 1, "segments": ["M16 9 10.5 14.5", "M10.5 14.5 8 12"] }],
   "tracks": [
     {

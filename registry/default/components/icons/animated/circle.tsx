@@ -59,5 +59,52 @@ export const Circle = /* @__PURE__ */ createAnimatedIcon(CircleStatic, {
       { cx: "12", cy: "12", r: "7", opacity: "0" },
     ],
   ],
+  styles: {
+    filled: {
+      tracks: [
+        {
+          parts: [2],
+          origin: [12, 12],
+          run: [
+            [0],
+            [0.22, 0, -5, 0, 0.16],
+            [0.38, 0, 0, 0, 0.16],
+            [0.64, 0, 0, 0, 1.09],
+            [1],
+          ],
+          easing: ["cubic-bezier(0.45, 0, 0.55, 1)", "cubic-bezier(0.55, 0, 0.9, 0.5)", "cubic-bezier(0.2, 0.7, 0.3, 1)", 0.5],
+        },
+        {
+          parts: [1],
+          origin: [12, 12],
+          run: [
+            [0],
+            [0.24, 0, 0, 0, 0.96],
+            [0.46, 0, 0, 0, 0.98],
+            [0.64, 0, 0, 0, 1.09],
+            [1],
+          ],
+          easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.45, 0, 0.55, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", 0.5],
+        },
+        {
+          parts: [0],
+          run: [
+            [0, 0, 0, 0, 1, 1, 0],
+            [1, 0, 0, 0, 1, 1, 0],
+          ],
+        },
+      ],
+      add: [
+        [
+          "path",
+          { d: "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0zM2 12a10 10 0 1 1 20 0a10 10 0 1 1-20 0z", opacity: "0" },
+        ],
+        [
+          "path",
+          { d: "M3.3000000000000007 12a8.7 8.7 0 1 0 17.4 0a8.7 8.7 0 1 0-17.4 0z", opacity: "0" },
+        ],
+      ],
+    },
+  },
 });
 export { Circle as CircleIcon };

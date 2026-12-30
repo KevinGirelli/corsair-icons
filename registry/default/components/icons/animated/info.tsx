@@ -36,5 +36,80 @@ export const Info = /* @__PURE__ */ createAnimatedIcon(InfoStatic, {
     },
   ],
   still: ["filled"],
+  styles: {
+    filled: {
+      tracks: [
+        {
+          parts: [3],
+          run: [
+            [0],
+            [0.14, 0, 0.7],
+            [0.36, 0, -2.4],
+            [0.56, 0, 1],
+            [0.62, 0, 1.5],
+            [1],
+          ],
+          easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.55, 0, 0.9, 0.5)", "cubic-bezier(0.2, 0.7, 0.3, 1)", 0.5],
+        },
+        {
+          parts: [4],
+          run: [
+            [0],
+            [0.14, 0, 0.7],
+            [0.32, 0, -0.8],
+            [0.5, 0, -0.4],
+            [0.56, 0, 1],
+            [0.62, 0, 1.5],
+            [1],
+          ],
+          easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "", "linear", "cubic-bezier(0.2, 0.7, 0.3, 1)", 0.5],
+        },
+        {
+          parts: [2],
+          run: [
+            [0],
+            [0.14, 0, 0.3],
+            [0.36, 0, -2.1],
+            [0.56, 0, 0.4],
+            [0.62, 0, 0.6],
+            [1],
+          ],
+          easing: ["cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.2, 0.7, 0.3, 1)", "cubic-bezier(0.55, 0, 0.9, 0.5)", "cubic-bezier(0.2, 0.7, 0.3, 1)", 0.5],
+        },
+        {
+          parts: [1],
+          run: [
+            [0],
+            [1],
+          ],
+        },
+        {
+          parts: [0],
+          run: [
+            [0, 0, 0, 0, 1, 1, 0],
+            [1, 0, 0, 0, 1, 1, 0],
+          ],
+        },
+      ],
+      add: [
+        [
+          "path",
+          { d: "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM10 16V5.4a2 2 0 0 1 4 0V16a2 2 0 0 1-4 0z", fillRule: "evenodd", opacity: "0" },
+        ],
+        [
+          "path",
+          { d: "M10.8 4.4h2.4v1.1h-2.4z", fillRule: "evenodd", opacity: "0" },
+        ],
+        [
+          "path",
+          { d: "M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0zM10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0z", fillRule: "evenodd", opacity: "0" },
+        ],
+        [
+          "path",
+          { d: "M10.4 9.2A2 2 0 0 0 13.6 9.2V10.8A2 2 0 0 0 10.4 10.8z", fillRule: "evenodd", opacity: "0" },
+        ],
+      ],
+    },
+  },
 });
 export { Info as InfoIcon };

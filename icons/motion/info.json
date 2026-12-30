@@ -6,7 +6,60 @@
   "family": "status",
   "duration": 650,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "split": [
+        {
+          "part": 0,
+          "segments": [
+            "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM10 16V5.4a2 2 0 0 1 4 0V16a2 2 0 0 1-4 0z",
+            "M10.8 4.4h2.4v1.1h-2.4z",
+            "M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0zM10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0z",
+            "M10.4 9.2A2 2 0 0 0 13.6 9.2V10.8A2 2 0 0 0 10.4 10.8z"
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "parts": ["0.2"],
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.14, "y": 0.7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.36, "y": -2.4, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+            { "offset": 0.56, "y": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.62, "y": 1.5 },
+            {}
+          ]
+        },
+        {
+          "parts": ["0.3"],
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.14, "y": 0.7, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.32, "y": -0.8 },
+            { "offset": 0.5, "y": -0.4, "easing": "linear" },
+            { "offset": 0.56, "y": 1, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.62, "y": 1.5 },
+            {}
+          ]
+        },
+        {
+          "parts": ["0.1"],
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.14, "y": 0.3, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.36, "y": -2.1, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+            { "offset": 0.56, "y": 0.4, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.62, "y": 0.6 },
+            {}
+          ]
+        }
+      ]
+    }
+  },
   "tracks": [
     {
       "parts": [2],

@@ -101,6 +101,11 @@ test("the paint of the shape goes with its pieces", () => {
     { d: "M4 4h8", fill: "none", "fill-rule": "evenodd" },
     { d: "M12 4h8", fill: "none", "fill-rule": "evenodd" },
   ]);
+  // Without its limit a piece would grow a point the still icon does not have.
+  const corner = shapeOf('<path d="M4 20 12 4l8 16" stroke-miterlimit="2" />');
+  expect(piecesOf(corner, ["M4 20 12 4l4 8", "M16 12l4 8"])[0]?.attributes).toMatchObject({
+    "stroke-miterlimit": "2",
+  });
 });
 
 test("a dot is a small filled circle, or a stroke with no length to speak of", () => {

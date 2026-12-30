@@ -6,7 +6,45 @@
   "family": "status",
   "duration": 800,
   "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "split": [
+        {
+          "part": 0,
+          "segments": [
+            "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0zM2 12a10 10 0 1 1 20 0a10 10 0 1 1-20 0z",
+            "M3.3000000000000007 12a8.7 8.7 0 1 0 17.4 0a8.7 8.7 0 1 0-17.4 0z"
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "parts": ["0.1"],
+          "origin": "12 12",
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+            { "offset": 0.22, "y": -5, "scale": 0.16, "easing": "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+            { "offset": 0.38, "scale": 0.16, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.64, "scale": 1.09 },
+            {}
+          ]
+        },
+        {
+          "parts": ["0.0"],
+          "origin": "12 12",
+          "spring": "lively",
+          "frames": [
+            { "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.24, "scale": 0.96, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+            { "offset": 0.46, "scale": 0.98, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.64, "scale": 1.09 },
+            {}
+          ]
+        }
+      ]
+    }
+  },
   "extras": ["<path d=\"M12 12h.01\"/>", "<circle cx=\"12\" cy=\"12\" r=\"7\"/>"],
   "tracks": [
     {

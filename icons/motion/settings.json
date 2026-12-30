@@ -6,7 +6,47 @@
   "family": "actions",
   "duration": 900,
   "easing": "cubic-bezier(0.3, 0, 0.2, 1)",
-  "variants": { "filled": "static" },
+  "variants": {
+    "filled": {
+      "split": [
+        {
+          "part": 0,
+          "segments": [
+            "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915zM7.2 12a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0z",
+            "M7.6 12a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0-8.8 0zM8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "origin": "12 12",
+          "spring": "loose",
+          "frames": [
+            { "rotate": -120, "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+            { "offset": 0.12, "rotate": -129 },
+            { "offset": 0.32, "rotate": -53, "easing": "cubic-bezier(0.45, 0, 0.55, 1)" },
+            { "offset": 0.42, "rotate": -62 },
+            { "offset": 0.48, "rotate": -66, "easing": "cubic-bezier(0.3, 0, 0.2, 1)" },
+            { "offset": 0.66, "rotate": 8 },
+            {}
+          ]
+        },
+        {
+          "parts": ["0.1"],
+          "origin": "12 12",
+          "spring": "lively",
+          "frames": [
+            {},
+            { "offset": 0.14, "scale": 0.78 },
+            { "offset": 0.32, "scale": 1.14 },
+            { "offset": 0.48, "scale": 0.8 },
+            { "offset": 0.66, "scale": 1.18 },
+            {}
+          ]
+        }
+      ]
+    }
+  },
   "tracks": [
     {
       "parts": [0],

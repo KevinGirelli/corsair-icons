@@ -71,5 +71,71 @@ export const Activity = /* @__PURE__ */ createAnimatedIcon(ActivityStatic, {
       { d: "M14.76 21.82a.25.25 0 0 0 .48 0l2.35-8.36A2 2 0 0 1 19.52 12H22", opacity: "0" },
     ],
   ],
+  styles: {
+    sharp: {
+      tracks: [
+        {
+          parts: [1],
+          origin: [2, 12],
+          run: [
+            [0],
+            [0.08, 0, 0, 0, 1, 1, 0],
+            [0.12, 0, 0, 0, 0.15, 0.15, 0],
+            [0.14, 0, 0, 0, 0.2],
+            [0.34],
+            [1],
+          ],
+          easing: ["linear", "steps(1, end)", "linear", "linear", ""],
+        },
+        {
+          parts: [2],
+          origin: [8.6, 2.749],
+          run: [
+            [0],
+            [0.08, 0, 0, 0, 1, 1, 0],
+            [0.33, 0, 0, 0, 0.15, 0.15, 0],
+            [0.35, 0, 0, 0, 0.2],
+            [0.48],
+            [1],
+          ],
+          easing: ["linear", "steps(1, end)", "linear", "linear", ""],
+        },
+        {
+          parts: [3],
+          origin: [14.6, 21.251],
+          run: [
+            [0],
+            [0.08, 0, 0, 0, 1, 1, 0],
+            [0.47, 0, 0, 0, 0.15, 0.15, 0],
+            [0.49, 0, 0, 0, 0.2],
+            [0.68, 0, 0, 0, 1.06],
+            [1],
+          ],
+          easing: ["linear", "steps(1, end)", "linear", "cubic-bezier(0.2, 0.7, 0.3, 1)", 0.5],
+        },
+        {
+          parts: [0],
+          run: [
+            [0, 0, 0, 0, 1, 1, 0],
+            [1, 0, 0, 0, 1, 1, 0],
+          ],
+        },
+      ],
+      add: [
+        [
+          "path",
+          { d: "M2 12L6 12L8.6 2.749", strokeMiterlimit: "2", opacity: "0" },
+        ],
+        [
+          "path",
+          { d: "M8.6 2.749L9 1.326L14.6 21.251", strokeMiterlimit: "2", opacity: "0" },
+        ],
+        [
+          "path",
+          { d: "M14.6 21.251L15 22.674L18 12L22 12", strokeMiterlimit: "2", opacity: "0" },
+        ],
+      ],
+    },
+  },
 });
 export { Activity as ActivityIcon };
